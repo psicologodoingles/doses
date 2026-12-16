@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doses · Psicólogo do Inglês</title>
+<meta name="description" content="Doses do Psicólogo do Inglês: lições curtas de fonética e gramática do inglês para brasileiros, com áudio em cada exemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#2bb7b8;--teal-d:#229293;--teal-xd:#1A6E6E;--or:#f78a2f;--or-d:#C66E26;
+--bg:light-dark(#fff,#0f2222);--card:light-dark(#f1fcfc,#163333);--line:light-dark(#baefef,#235050);--ink:light-dark(#404040,#e6f4f4);--gray:light-dark(#666,#9fbcbc);--strong:light-dark(#222,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 60%,var(--teal-xd) 100%);color:#fff}
+header .wrap{padding:38px 18px 30px}
+.kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:3px 14px;border-radius:99px;font-size:15px;font-style:italic;margin-bottom:12px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;font-weight:900}
+header p{margin:0;font-size:17px;opacity:.95}
+.tabs{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tabs a{flex:1 1 200px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:14px;padding:10px 14px;font-weight:800;min-height:44px}
+.tabs a small{display:block;font-weight:600;opacity:.85}
+.tabs a[aria-current=true]{background:#fff;color:var(--teal-xd);border-color:#fff}
+.tabs a[aria-current=true] small{color:var(--gray)}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar .wrap{padding:12px 18px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--or)}
+main .wrap{padding-top:18px;padding-bottom:50px}
+h2{font-size:15px;color:var(--teal-d);font-weight:800;margin:26px 0 10px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px;transition:border-color .15s,transform .15s}
+li a:hover,li a:focus-visible{border-color:var(--or);outline:none;transform:translateX(3px)}
+.n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.t{flex:1;font-weight:800;color:var(--strong)}
+.go{flex:none;color:var(--or);font-weight:900;font-size:20px}
+.empty{color:var(--gray);display:none;margin-top:16px}
+footer{color:var(--gray);font-size:14px;padding:0 0 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="kicker">Psicólogo do Inglês · Doses</span>
+  <h1>Todas as doses, em ordem 📚</h1>
+  <p>Toque numa dose para abrir. Para achar uma, digite o número ou uma palavra do título.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#fonetica" data-s="fonetica">Fonética 🗣️<small>Doses 1 a 29</small></a>
+    <a href="#gramatica" data-s="gramatica">Gramática 🧱<small>Doses 1 a 39</small></a>
+  </nav>
+</div></header>
+<div class="bar"><div class="wrap"><input id="q" type="search" placeholder="Buscar: 12, R, schwa, vogais…" aria-label="Buscar dose"></div></div>
+<main><div class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">Nenhuma dose com esse número ou palavra.</p>
+</div></main>
+<footer><div class="wrap">Psicólogo do Inglês · <a href="https://www.psicologodoingles.com.br/" style="color:inherit">psicologodoingles.com.br</a></div></footer>
+<script>
+{
+const pad=n=>String(n).padStart(3,'0');
+const S={"fonetica": {"groups": [["Antes de tudo", [[1, "Por que começar pelos sons", "XZ8jha13PFY5HXZbvsqnLZ"], [2, "O português fala por você", "Wod93jnKSPFtH95bdDZxNn"], [3, "Thiaguês: um jeito de escrever sons", "D4WpKVxTvicYtFtNLtb56s"]]], ["Diferenças essenciais", [[4, "Ritmo: sílabas fortes e fracas", "LQm88E1QKJTx6tHiWxyHdC"], [5, "Palavras fortes e fracas", "XJ31rekXVh4YMKrcS4crpi"], [6, "Schwa: a vogal econômica", "7i4NGCcrkLE779xqwCvDzy"], [7, "A vogal que não está escrita", "GuyCBBKLZpfQarfFxktc7G"], [8, "O [e] mágico", "T6nW2edzcPqDv3MwzSEtkr"], [9, "As vogais com R", "2Pm2rjgSWSJzwk3TCV7u6D"], [10, "Letras mudas e consoantes dobradas", "VRM2CG99jso5bJoiY3nZVU"], [11, "O R caipira no lugar certo", "Wr4AtfE75KGFY2PYU3GVMr"], [12, "O R escrito com outras letras", "JhTfhNSBFR1vrJdvXW41ny"], [13, "O sopro do /p/, do /t/ e do /k/", "MtAdNpLVst2ipvbcLte4wH"], [14, "Palavras que se conectam", "6AhQiMbHV1Xm4Mnd2caNps"], [15, "Emendar sem pressa", "DUYb9Q3drrD4y5owWLDLkC"]]], ["Diferenças complementares", [[16, "Vogais e ditongos que já são seus", "SxpUFtEh7xkQnMcP3VFigj"], [17, "Vogais que esticam e encolhem", "HAanjpug5JcS3C8oVAxr6R"], [18, "Vogais do meio do caminho", "32uMjk199RDsG3XWwqpgPM"], [19, "Os dois sons do [th]", "4xP8ewCZne7iTH5zD2NSaU"], [20, "Finais que vão até o fim", "67GAyTLzq2NnCkxQQ1RfBU"], [21, "Da letra ao som", "Wyy2mpvBF4Q3ChLECnazmB"]]], ["Da letra ao som: as vogais", [[22, "O [a] sozinho", "8YeCGhxRcX6gi5n1h7P5R8"], [23, "O [a] acompanhado", "MN2rCBUv6ZivPobvz4ms1H"], [24, "O [e] sozinho", "GRVcZuQ2ttZ6ipQQ3pFPfc"], [25, "O [e] acompanhado", "GxY7VFGVPnTQKsBhxS8rQE"], [26, "O [i] e o [y]", "17pyMzLeKTJgm7vw7rQuoj"], [27, "O [o] sozinho", "2FzQJrKm6ybCksJYStSGSt"], [28, "O [o] acompanhado", "9vdRdMDK4LVsA8RHoGR42u"], [29, "O [u]", "QSoc9bvxGdp9eBWbTAvgh7"]]]]}, "gramatica": {"groups": [["As 100 palavras", [[1, "Por que começar por 100 palavras", "CBCMGy6ERNpyEmDXKEbGCj"], [2, "Os tijolos da frase", "GUgaRiPUMuYMLQNokXhNYf"], [3, "Novo ou conhecido", "KjBQRy8qXfhBgoGEyVm6DB"], [4, "Perto ou longe", "H84dbZGccSVNcGVHmK6fmN"], [5, "Meu e seu", "KDRvmbevnsGvLn1p2KFQ3a"], [6, "Dele e dela", "E8cU98SXR4Jpcwi5ahUNvb"], [7, "Nosso, de vocês e deles", "TEo1MvcxUT7dDg3daRcnyw"], [8, "Quanto e em que ordem", "TtizpKgCyAY3ftMfudUdxz"], [9, "Alguns e um pouco", "2GNNtg8vFdxjXT6taPf1Dm"], [10, "Qualquer, algum e nenhum", "MKYzskyVrmnSm2JQj7YbrB"], [11, "Eu e você", "MXhue1xjNnvR8ChFYmDbrv"], [12, "Ele, ela e it", "6NbAZB76nVevXszzV1VdPG"], [13, "Nós, vocês e eles", "UVVqWQnEyEHehjJ8sHKrmp"], [14, "Me, te, o e a", "JorP5gBvdmgtToaF5Gby7G"], [15, "Ser e estar", "L9GLs5VVUPpJ9LKYKTnVeD"], [16, "Ter, querer e gostar", "9EdmY1iMhyX9Mf9fM9pH7t"], [17, "Ir e vir", "JTGSXiw9m1rxTia1BtC4aU"], [18, "Ver e olhar", "PhXKXsdhJU9DLVEy92WnQU"], [19, "Saber, pensar e achar", "PSRRAdQvXELni2T1BwXN6c"], [20, "Falar para alguém: say e tell", "7tWRjX4dnyR3fDYYjH6q8s"], [21, "Conversar e falar: talk e speak", "JZKENVwyQ8s2AJ7LKp8ySQ"], [22, "Fazer: do e make", "86hy9eruK4FsBsTyhBakMC"], [23, "Receber, dar e pegar: get, give e take", "18kKBzdeq5Jv9KZUT45rkP"], [24, "As palavrinhas antes do verbo: could, will e would", "JLcFy6nNTtV5PQhMnhDTuD"], [25, "Em: in, on e at (lugar)", "GKMoQqVMuq88REVbkeswbK"], [26, "Na porta: in, on ou at?", "GX9X7xSNkVGXbEkXhMjh3R"], [27, "Em: in, on e at (tempo)", "TJghuaXWPFfPkkMTxiaZZa"], [28, "O nosso \"de\": of, from e by", "PXUb5RxDJ3tzhPdbfy8SmH"], [29, "O nosso \"para\": to e for", "GxAf2zeBTTCpDmRJWshmLe"], [30, "O nosso \"sobre\": about e over", "CXkX8dmG2wt7FVvLjEfujS"], [31, "O nosso \"como\": as e like", "NDSDx5gGD1o8px14KZUGS9"], [32, "Com, antes e depois", "UUUypdoyeyWrJqaywzUxtR"], [33, "E, mas e ou", "MAgZdqxb71jfpvd6FeJQtD"], [34, "Porque, então, se e que", "Mms2vcjwDzP6tUJgdUXvYh"], [35, "Agora, depois e lá", "HB9Yd3or686RhTcN3S6rg8"], [36, "Só, apenas e até", "B1x4Vv6DqJun77MHMBagPJ"], [37, "Também, bem e tão", "3x8UwHfGpsSxDLUxv2p6wV"], [38, "Para dentro, para fora e para cima", "HsdHMJY1mgh1MAtbNXd7Tu"], [39, "O que muda de lugar", "LLGMzP37gxKWACZE4WY4fD"]]]]}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
+let cur='fonetica';
+function draw(){
+  const v=norm(q.value.trim());let shown=0;
+  list.innerHTML=S[cur].groups.map(([g,items])=>{
+    const f=items.filter(([n,t])=>!v||(/^\d+$/.test(v)?String(n)===v:norm(t).includes(v)));
+    shown+=f.length;if(!f.length)return'';
+    return '<h2>'+esc(g)+'</h2><ol>'+f.map(([n,t,id])=>'<li><a href="'+cur+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';
+  }).join('');
+  empty.style.display=shown?'none':'block';
+}
+function route(){
+  const h=location.hash.slice(1);cur=S[h]?h:'fonetica';
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur));
+  draw();
+}
+q.addEventListener('input',draw);
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

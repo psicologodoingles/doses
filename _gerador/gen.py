@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Gera o site estático das doses (doses.psicologodoingles.com.br).
+
+Uso: python3 gen.py <pasta-de-saida>
+Entrada: doses.json (séries, grupos, número, título, id do artifact) e
+fontes/<f|g>NN.html (HTML de cada dose, igual ao artifact).
+Saída: index.html (índice), <serie>/<NNN>/index.html, CNAME, 404.html,
+robots.txt, sitemap.xml. Para dose nova: pôr o HTML em fontes/, acrescentar
+a linha em doses.json e rodar de novo.
+"""
+import html, json, os, re, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+DOMINIO = 'doses.psicologodoingles.com.br'
+SERIES = {
+    'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f'},
+    'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g'},
+}
+
+NAV_CSS = """<style id="pdi-nav-css">
+.pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
+.pdi-nav a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-align:center;border:2px solid #2bb7b8;color:#1A6E6E;background:transparent}
+.pdi-nav a small{display:block;font-weight:600;font-size:14px;opacity:.85}
+.pdi-nav a.pdi-next{background:#f78a2f;border-color:#f78a2f;color:#fff}
+.pdi-nav a:hover,.pdi-nav a:focus-visible{filter:brightness(.95);outline:none;transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){.pdi-nav a{color:#baefef}}
+</style>"""
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def carregar():
+    data = json.load(open(os.path.join(AQUI, 'doses.json'), encoding='utf-8'))
+    lista = {}
+    for serie, grupos in data.items():
+        lista[serie] = [d for g in grupos for d in g['doses']]
+    return data, lista
+
+
+def pagina_dose(serie, i, doses):
+    n, titulo, _ = doses[i]
+    letra = SERIES[serie]['letra']
+    src = open(os.path.join(AQUI, 'fontes', '%s%02d.html' % (letra, n)), encoding='utf-8').read()
+    # metadados para Google e para a prévia do link no WhatsApp
+    m = re.search(r'<meta name="claude:search" content="([^"]*)"', src)
+    desc = html.unescape(m.group(1)) if m else titulo
+    src = re.sub(r'\s*<meta name="claude:[^"]*"[^>]*>', '', src)
+    url = 'https://%s/%s/%03d/' % (DOMINIO, serie, n)
+    nome = 'Doses de %s · Dose %d' % (SERIES[serie]['nome'].lower(), n)
+    head = ('\n<link rel="canonical" href="%s">\n<meta name="description" content="%s">\n'
+            '<meta property="og:type" content="article">\n<meta property="og:site_name" content="Psicólogo do Inglês">\n'
+            '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+            '<meta property="og:url" content="%s">\n%s\n') % (
+        url, esc(desc), esc(nome + ': ' + titulo), esc(desc), url, NAV_CSS)
+    src = src.replace('</head>', head + '</head>', 1)
+    # botões: anterior, todas as doses, próxima (links relativos)
+    partes = []
+    if i > 0:
+        p = doses[i - 1][0]
+        partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
+    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % serie)
+    if i + 1 < len(doses):
+        q, tq, _ = doses[i + 1]
+        partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
+    nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
+    if '<footer' in src:
+        k = src.rfind('<footer')
+        src = src[:k] + nav + src[k:]
+    else:
+        src = src.replace('</body>', nav + '</body>', 1)
+    return src, url
+
+
+def indice(data):
+    t = open(os.path.join(AQUI, 'indice-modelo.html'), encoding='utf-8').read()
+    S = {s: {'groups': [[g['grupo'], g['doses']] for g in gs]} for s, gs in data.items()}
+    for s, gs in data.items():
+        nums = [d[0] for g in gs for d in g['doses']]
+        t = t.replace('{{faixa_%s}}' % s, 'Doses %d a %d' % (min(nums), max(nums)))
+    return t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False))
+
+
+def main(out):
+    data, lista = carregar()
+    urls = ['https://%s/' % DOMINIO]
+    for serie, doses in lista.items():
+        for i in range(len(doses)):
+            pg, url = pagina_dose(serie, i, doses)
+            d = os.path.join(out, serie, '%03d' % doses[i][0])
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
+            urls.append(url)
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data))
+    open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'
+        '<h1 style="color:#229293">Essa dose não está aqui 🔎</h1><p><a href="/" style="color:#f78a2f;font-weight:800">Ver todas as doses</a></p></body></html>')
+    open(os.path.join(out, 'CNAME'), 'w').write(DOMINIO + '\n')
+    open(os.path.join(out, '.nojekyll'), 'w').write('')
+    open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: https://%s/sitemap.xml\n' % DOMINIO)
+    open(os.path.join(out, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
+    print('%d páginas geradas em %s' % (len(urls), out))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, 'saida'))
