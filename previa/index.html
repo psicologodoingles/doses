@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<base href="/">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +9,7 @@
 <meta property="og:title" content="Aprender inglês é dose. · Psicólogo do Inglês">
 <meta property="og:description" content="Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.">
 <meta name="theme-color" content="#0b3436">
-
+<link rel="canonical" href="https://doses.psicologodoingles.com.br/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <style>
@@ -135,7 +134,7 @@ footer a{color:inherit}
   <div class="grain"></div>
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="./"><span class="dot">💊</span>Psicólogo do Inglês · Doses</a>
+      <a class="brand" href="/previa/"><span class="dot">💊</span>Psicólogo do Inglês · Doses</a>
       <a class="site" href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a>
     </div>
     <div class="hgrid">
@@ -178,7 +177,7 @@ let cur='';
 function items(s,v){
   return S[s].groups.map(([g,its])=>[g,its.filter(([p,n,t])=>!v||(/^\d+$/.test(v)?String(n)===v:norm(t+' '+g).includes(v)))]).filter(([g,f])=>f.length);
 }
-function ol(f){return '<ol>'+f.map(([p,n,t])=>'<li><a href="'+p+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
+function ol(f){return '<ol>'+f.map(([p,n,t])=>'<li><a href="/'+p+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
 function draw(){
   const v=norm(q.value.trim());let html='',shown=0;
   const which=v&&!cur?Object.keys(S):(cur?[cur]:[]);
