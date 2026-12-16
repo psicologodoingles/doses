@@ -55,7 +55,7 @@ function ficha(a) {
     const m = { ate: $('ate').value || null, prazo: $('prazo').value || null, ritmo: r > 0 ? r : null, desde: $('desde').value || null, nota: $('nota').value.trim() || null };
     Object.keys(m).forEach(k => m[k] === null && delete m[k]);
     if (!m.ritmo) delete m.desde;
-    try { await fb.updateDoc(refAluno(a.id), { meta: m }); a.meta = m; $('msg').className = 'msg ok'; $('msg').textContent = 'Combinado salvo.'; }
+    try { await fb.updateDoc(refAluno(a.id), { meta: m }); a.meta = m; ficha(a); $('msg').className = 'msg ok'; $('msg').textContent = 'Combinado salvo.'; }
     catch (e) { $('msg').className = 'msg erro'; $('msg').textContent = 'Não salvou (' + (e.code || e) + ').'; }
   };
   let conf = false;
