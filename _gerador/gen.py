@@ -15,8 +15,16 @@ DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
-    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
+    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
+# Cartões da página inicial, na ordem; cada seção junta uma ou mais séries
+SECOES = [
+    {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'series': ['fonetica']},
+    {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'series': ['anki']},
+    {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'series': ['gramatica']},
+]
+# Página inicial nova (prévia em /previa/): só vira a oficial quando o Thiago aprovar
+PAGINA_NOVA = True
 # Título e subtítulo da página inicial (escolha do Thiago)
 TITULO = 'Aprender inglês é dose. 💊'
 SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
@@ -68,7 +76,7 @@ def pagina_dose(serie, i, doses):
     if i > 0:
         p = doses[i - 1][0]
         partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % serie)
+    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % (SERIES[serie].get('secao', serie) if PAGINA_NOVA else serie))
     if i + 1 < len(doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
@@ -83,6 +91,27 @@ def pagina_dose(serie, i, doses):
 
 def indice(data):
     t = open(os.path.join(AQUI, 'indice-modelo.html'), encoding='utf-8').read()
+    S, cartoes, total = {}, '', 0
+    for sec in SECOES:
+        groups = []
+        for s in sec['series']:
+            multi = len(sec['series']) > 1 or s != sec['id']
+            for g in data.get(s, []):
+                nomeg = (SERIES[s]['nome'] + ' · ' + g['grupo']) if multi else g['grupo']
+                groups.append([nomeg, [[s, d[0], d[1]] for d in g['doses']]])
+        k = sum(len(g[1]) for g in groups)
+        total += k
+        S[sec['id']] = {'nome': sec['nome'], 'groups': groups}
+        cartoes += ('<a class="card c-%s" href="#%s" data-s="%s"><span class="ill" aria-hidden="true"></span>'
+                    '<span class="em" aria-hidden="true">%s</span><b>%s</b><span class="d">%s</span>'
+                    '<small><strong>%d</strong> doses <i>→</i></small></a>'
+                    % (sec['id'], sec['id'], sec['id'], sec['emoji'], esc(sec['nome']), esc(sec['desc']), k))
+    return (t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
+             .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
+
+
+def indice_antigo(data):
+    t = open(os.path.join(AQUI, 'indice-antigo.html'), encoding='utf-8').read()
     S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
     cartoes = ''
     for s in S:
@@ -105,7 +134,7 @@ def main(out):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'

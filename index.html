@@ -4,95 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doses · Psicólogo do Inglês</title>
-<meta name="description" content="Doses do Psicólogo do Inglês: lições curtas de fonética e gramática do inglês para brasileiros, com áudio em cada exemplo.">
-<meta property="og:title" content="Doses · Psicólogo do Inglês">
+<meta name="description" content="Doses do Psicólogo do Inglês: lições curtas de fonética, vocabulário e gramática do inglês para brasileiros, com áudio em cada exemplo.">
+<meta property="og:title" content="Aprender inglês é dose. · Psicólogo do Inglês">
 <meta property="og:description" content="Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.">
+<meta name="theme-color" content="#0b3436">
 <link rel="canonical" href="https://doses.psicologodoingles.com.br/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--teal:#2bb7b8;--teal-d:#229293;--teal-xd:#1A6E6E;--or:#f78a2f;
---bg:light-dark(#fff,#0f2222);--card:light-dark(#f1fcfc,#163333);--line:light-dark(#baefef,#235050);--ink:light-dark(#404040,#e6f4f4);--gray:light-dark(#666,#9fbcbc);--strong:light-dark(#222,#fff)}
+:root{color-scheme:light dark;--teal:#2bb7b8;--teal-d:#229293;--teal-xd:#1A6E6E;--deep:#0b3436;--or:#f78a2f;--or-l:#ffb36b;
+--bg:light-dark(#f6fbfb,#0a1d1e);--card:light-dark(#ffffff,#112a2b);--line:light-dark(#d8eeee,#1f4444);--ink:light-dark(#3c4a4a,#dceeee);--gray:light-dark(#6b7b7b,#8fb0b0);--strong:light-dark(#142222,#ffffff);
+--shadow:light-dark(0 1px 2px rgba(11,52,54,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 12px 32px -12px rgba(11,52,54,.18),0 16px 40px -14px rgba(0,0,0,.6))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 60%,var(--teal-xd) 100%);color:#fff}
-header .wrap{padding:40px 18px 34px}
-.kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:3px 14px;border-radius:99px;font-size:15px;font-style:italic;margin-bottom:14px}
-h1{font-size:clamp(32px,6.4vw,50px);line-height:1.08;margin:0 0 12px;font-weight:900}
-header p{margin:0;font-size:19px;opacity:.95;max-width:560px}
-main .wrap{padding-top:26px;padding-bottom:50px}
-.series{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.series a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;min-height:132px;transition:border-color .15s,transform .15s}
-.series a:hover,.series a:focus-visible{border-color:var(--or);outline:none;transform:translateY(-2px)}
-.series a[aria-current=true]{border-color:var(--teal);background:light-dark(#e3f8f8,#1b4040)}
-.series .em{font-size:30px;line-height:1}
-.series b{font-size:21px;font-weight:900;color:var(--strong)}
-.series span{font-size:15px;color:var(--gray)}
-.series small{margin-top:auto;font-weight:800;color:var(--or);font-size:14px}
-.how{margin:22px 0 0;color:var(--gray);font-size:16px}
-.bar{margin:26px 0 4px}
-input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:34px 0 150px}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.75}
+.hero::before{width:620px;height:620px;left:-160px;top:-260px;background:radial-gradient(circle,#2bb7b8 0%,rgba(43,183,184,0) 70%);animation:drift 18s ease-in-out infinite alternate}
+.hero::after{width:520px;height:520px;right:-140px;top:40px;background:radial-gradient(circle,#f78a2f 0%,rgba(247,138,47,0) 68%);opacity:.45;animation:drift 22s ease-in-out infinite alternate-reverse}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+@keyframes drift{to{transform:translate(90px,60px) scale(1.12)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.2px}
+.brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--or));display:grid;place-items:center;font-size:16px;box-shadow:0 6px 18px -6px rgba(247,138,47,.7)}
+.top a.site{color:rgba(255,255,255,.75);text-decoration:none;font-size:15px;font-weight:700;border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:99px;transition:background .2s,color .2s}
+.top a.site:hover{background:rgba(255,255,255,.1);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;margin-top:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--or-l)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+h1{font-size:clamp(44px,8.2vw,92px);line-height:.98;letter-spacing:-2px;margin:18px 0 22px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ffd29e 0%,var(--or) 45%,#ff6b3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+h1 .pill{display:inline-block;font-size:.62em;vertical-align:.12em;animation:wobble 4.5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
+.lead{font-size:clamp(19px,2.3vw,23px);line-height:1.45;color:rgba(255,255,255,.86);max-width:540px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+.facts b{color:var(--or-l);font-weight:900}
+
+/* cápsulas flutuando */
+.caps{position:relative;height:340px}
+.cap{position:absolute;width:150px;height:56px;border-radius:99px;overflow:hidden;box-shadow:0 22px 40px -16px rgba(0,0,0,.55),inset 0 -6px 12px rgba(0,0,0,.15),inset 0 6px 10px rgba(255,255,255,.35);animation:float 7s ease-in-out infinite}
+.cap::before,.cap::after{content:"";position:absolute;top:0;bottom:0;width:50%}
+.cap::before{left:0;background:linear-gradient(180deg,#5fd6d7,var(--teal) 55%,#1c8f90)}
+.cap::after{right:0;background:linear-gradient(180deg,#ffc08a,var(--or) 55%,#d96a12)}
+.cap i{position:absolute;left:16px;right:16px;top:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.55);z-index:1;filter:blur(1px)}
+.cap.a{left:8%;top:30px;transform:rotate(-28deg);--r:-28deg}
+.cap.b{left:44%;top:130px;width:120px;height:46px;--r:22deg;animation-delay:-2.5s;animation-duration:8.5s}
+.cap.c{left:4%;top:230px;width:96px;height:38px;--r:-8deg;animation-delay:-4s;animation-duration:6.5s;opacity:.9}
+.cap.d{left:66%;top:10px;width:70px;height:28px;--r:48deg;animation-delay:-1s;opacity:.7;filter:blur(1px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-22px) rotate(calc(var(--r) + 8deg))}}
+
+/* CARTÕES */
+main{position:relative;margin-top:-104px}
+.series{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.card{--c:var(--teal);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 22px;min-height:290px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.card:nth-child(2){animation-delay:.12s;--c:var(--or)}
+.card:nth-child(3){animation-delay:.24s;--c:light-dark(#1A6E6E,#4fc9ca)}
+@keyframes rise{to{opacity:1;transform:none}}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--c);outline:none;box-shadow:var(--shadow),0 24px 50px -20px var(--c)}
+.card[aria-current=true]{border-color:var(--c);box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.card .em{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 14%,transparent);margin-bottom:10px}
+.card b{font-size:27px;line-height:1.1;font-weight:900;color:var(--strong);letter-spacing:-.4px}
+.card .d{font-size:16px;color:var(--gray);max-width:30ch}
+.card small{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:800;color:var(--gray)}
+.card small strong{font-size:30px;font-weight:900;color:var(--c);letter-spacing:-1px}
+.card small i{font-style:normal;margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:19px;transition:transform .3s}
+.card:hover small i{transform:translateX(4px)}
+/* ilustrações animadas */
+.ill{position:absolute;right:-6px;top:18px;width:150px;height:110px;opacity:.9;pointer-events:none}
+.wave{position:absolute;right:26px;top:26px;display:flex;align-items:center;gap:5px;height:64px}
+.wave i{width:6px;border-radius:6px;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 40%,transparent));animation:eq 1.2s ease-in-out infinite;height:30%}
+@keyframes eq{0%,100%{height:22%}50%{height:100%}}
+.flash{position:absolute;right:26px;top:26px;width:82px;height:58px}
+.flash i{position:absolute;inset:0;border-radius:10px;background:var(--card);border:2px solid var(--or);box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+.flash i:nth-child(1){transform:rotate(-12deg) translate(-10px,6px);opacity:.45}
+.flash i:nth-child(2){transform:rotate(-4deg) translate(-4px,2px);opacity:.7}
+.flash i:nth-child(3){animation:flip 4s ease-in-out infinite;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--or);font-size:15px}
+@keyframes flip{0%,55%{transform:rotate(6deg) rotateY(0)}75%,100%{transform:rotate(6deg) rotateY(360deg)}}
+.blocks{position:absolute;right:28px;top:24px;width:96px;height:72px}
+.blocks i{position:absolute;width:30px;height:22px;border-radius:6px;background:var(--teal-xd)}
+.blocks i:nth-child(1){left:0;bottom:0}.blocks i:nth-child(2){left:33px;bottom:0;background:var(--teal)}.blocks i:nth-child(3){left:66px;bottom:0}
+.blocks i:nth-child(4){left:16px;bottom:25px;background:var(--teal)}.blocks i:nth-child(5){left:49px;bottom:25px}
+.blocks i:nth-child(6){left:33px;bottom:50px;background:var(--or);animation:drop 3.2s cubic-bezier(.5,0,.3,1.4) infinite}
+@keyframes drop{0%,15%{transform:translateY(-34px);opacity:0}35%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+
+/* LISTA */
+.how{margin:34px auto 0;max-width:620px;text-align:center;color:var(--gray);font-size:16px}
+.panel{max-width:760px;margin:26px auto 0}
+.search{position:relative}
+.search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--gray)}
+input{width:100%;font:inherit;font-size:16px;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:border-color .2s}
 input:focus{outline:none;border-color:var(--or)}
-h2{font-size:15px;color:var(--teal-d);font-weight:800;margin:26px 0 10px}
-h2.s{font-size:22px;color:var(--strong);font-weight:900;margin:34px 0 0}
+h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-d);font-weight:900;margin:30px 0 10px}
+h2.s{font-size:26px;letter-spacing:-.4px;text-transform:none;color:var(--strong);margin:40px 0 0}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px;transition:border-color .15s,transform .15s}
-li a:hover,li a:focus-visible{border-color:var(--or);outline:none;transform:translateX(3px)}
-.n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+li a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;min-height:60px;transition:border-color .2s,transform .2s,box-shadow .2s}
+li a:hover,li a:focus-visible{border-color:var(--or);outline:none;transform:translateX(4px);box-shadow:var(--shadow)}
+.n{flex:none;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-d);display:grid;place-items:center;font-weight:900;font-size:17px}
+li a:hover .n{background:var(--teal);color:#fff}
 .t{flex:1;font-weight:800;color:var(--strong)}
 .go{flex:none;color:var(--or);font-weight:900;font-size:20px}
-.empty{color:var(--gray);display:none;margin-top:16px}
-footer{color:var(--gray);font-size:14px;padding:0 0 40px}
+.empty{color:var(--gray);display:none;margin-top:16px;text-align:center}
+footer{color:var(--gray);font-size:14px;padding:60px 0 40px;text-align:center}
 footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-width:880px){
+  .hgrid{grid-template-columns:1fr;margin-top:44px}
+  .caps{position:absolute;right:-40px;top:40px;height:200px;width:220px;opacity:.55;pointer-events:none}
+  .cap.b,.cap.d{display:none}
+  .hero{padding-bottom:130px}
+  .series{grid-template-columns:1fr}
+  .card{min-height:0}
+}
+@media (max-width:520px){
+  .top a.site{display:none}
+  h1{letter-spacing:-1px}
+  .caps{right:-70px;top:10px;opacity:.4}
+  .ill,.flash,.blocks{transform:scale(.8);transform-origin:top right}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <span class="kicker">Psicólogo do Inglês · Doses</span>
-  <h1>Aprender inglês é dose. 💊</h1>
-  <p>Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.</p>
-</div></header>
+<header class="hero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><span class="dot">💊</span>Psicólogo do Inglês · Doses</a>
+      <a class="site" href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a>
+    </div>
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow">Inglês, versão brasileira</span>
+        <h1>Aprender inglês é dose. 💊</h1>
+        <p class="lead">Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.</p>
+        <div class="facts"><span><b>90</b> doses</span><span>🎧 áudio em cada exemplo</span><span>⏱️ poucos minutos cada</span></div>
+      </div>
+      <div class="caps" aria-hidden="true"><span class="cap a"><i></i></span><span class="cap b"><i></i></span><span class="cap c"><i></i></span><span class="cap d"><i></i></span></div>
+    </div>
+  </div>
+</header>
 <main><div class="wrap">
-  <nav class="series" id="series" aria-label="Séries"><a href="#fonetica" data-s="fonetica"><span class="em">🗣️</span><b>Fonética</b><span>Os sons do inglês e como ler cada palavra.</span><small>40 doses ›</small></a><a href="#gramatica" data-s="gramatica"><span class="em">🧱</span><b>Gramática</b><span>Do nível A1 em diante, começando pelas 100 palavras mais usadas.</span><small>40 doses ›</small></a><a href="#anki" data-s="anki"><span class="em">🗂️</span><b>Manual do Anki</b><span>Como estudar com o baralho, do primeiro dia em diante.</span><small>10 doses ›</small></a></nav>
-  <p class="how">Cada dose se lê em poucos minutos, com áudio em cada exemplo. Escolha uma série para ver as doses em ordem.</p>
-  <div class="bar"><input id="q" type="search" placeholder="Buscar uma dose: 12, schwa, verbos…" aria-label="Buscar dose"></div>
-  <div id="list"></div>
-  <p class="empty" id="empty">Nenhuma dose com esse número ou palavra.</p>
+  <nav class="series" id="series" aria-label="Séries"><a class="card c-fonetica" href="#fonetica" data-s="fonetica"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🗣️</span><b>Fonética</b><span class="d">Os sons do inglês e como ler cada palavra.</span><small><strong>40</strong> doses <i>→</i></small></a><a class="card c-vocabulario" href="#vocabulario" data-s="vocabulario"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🗂️</span><b>Vocabulário</b><span class="d">As palavras e os blocos que você leva para a vida, com o Manual do Anki.</span><small><strong>10</strong> doses <i>→</i></small></a><a class="card c-gramatica" href="#gramatica" data-s="gramatica"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🧱</span><b>Gramática</b><span class="d">Do nível A1 em diante, começando pelas 100 palavras mais usadas.</span><small><strong>40</strong> doses <i>→</i></small></a></nav>
+  <p class="how">Escolha uma série para ver as doses em ordem, ou procure uma dose pelo número ou por uma palavra.</p>
+  <div class="panel">
+    <div class="search"><input id="q" type="search" placeholder="Buscar: 12, schwa, verbos, Anki…" aria-label="Buscar dose"></div>
+    <div id="list"></div>
+    <p class="empty" id="empty">Nenhuma dose com esse número ou palavra.</p>
+  </div>
 </div></main>
 <footer><div class="wrap">Psicólogo do Inglês · <a href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a></div></footer>
 <script>
 {
-const S={"fonetica": {"nome": "Fonética", "groups": [["Antes de tudo", [[1, "Por que começar pelos sons"], [2, "O português fala por você"], [3, "Thiaguês: um jeito de escrever sons"]]], ["Diferenças essenciais", [[4, "Ritmo: sílabas fortes e fracas"], [5, "Palavras fortes e fracas"], [6, "Schwa: a vogal econômica"], [7, "A vogal que não está escrita"], [8, "O [e] mágico"], [9, "As vogais com R"], [10, "Letras mudas e consoantes dobradas"], [11, "O R caipira no lugar certo"], [12, "O R escrito com outras letras"], [13, "O sopro do /p/, do /t/ e do /k/"], [14, "Palavras que se conectam"], [15, "Emendar sem pressa"]]], ["Diferenças complementares", [[16, "Vogais e ditongos que já são seus"], [17, "Vogais que esticam e encolhem"], [18, "Vogais do meio do caminho"], [19, "Os dois sons do [th]"], [20, "Finais que vão até o fim"], [21, "Da letra ao som"]]], ["Da letra ao som: as vogais", [[22, "O [a] sozinho"], [23, "O [a] acompanhado"], [24, "O [e] sozinho"], [25, "O [e] acompanhado"], [26, "O [i] e o [y]"], [27, "O [o] sozinho"], [28, "O [o] acompanhado"], [29, "O [u]"], [30, "Do som à letra"]]], ["Top 10 correções fonéticas mais necessárias para um brasileiro que já tentou aprender inglês", [[31, "Correção 1 · A batida no lugar certo"], [32, "Correção 2 · Sem vogal no fim"], [33, "Correção 3 · Palavras pequenas sem força"], [34, "Correção 4 · A letra não é o som"], [35, "Correção 5 · O [ed] do passado"], [36, "Correção 6 · Palavras que o português adotou"], [37, "Correção 7 · O \"e\" antes do [s]"], [38, "Correção 8 · O R de \"rato\" na letra [r]"], [39, "Correção 9 · [l], [m] e [n] até o fim"], [40, "Correção 10 · Emendar as palavras"]]]]}, "gramatica": {"nome": "Gramática", "groups": [["Nível A1 · As 100 palavras", [[1, "Por que começar por 100 palavras"], [2, "Os tijolos da frase"], [3, "Novo ou conhecido"], [4, "Perto ou longe"], [5, "Meu e seu"], [6, "Dele e dela"], [7, "Nosso, de vocês e deles"], [8, "Quanto e em que ordem"], [9, "Alguns e um pouco"], [10, "Qualquer, algum e nenhum"], [11, "Eu e você"], [12, "Ele, ela e it"], [13, "Nós, vocês e eles"], [14, "Me, te, o e a"], [15, "Ser e estar"], [16, "Ter, querer e gostar"], [17, "Ir e vir"], [18, "Ver e olhar"], [19, "Saber, pensar e achar"], [20, "Falar para alguém: say e tell"], [21, "Conversar e falar: talk e speak"], [22, "Fazer: do e make"], [23, "Receber, dar e pegar: get, give e take"], [24, "As palavrinhas antes do verbo: could, will e would"], [25, "Em: in, on e at (lugar)"], [26, "Na porta: in, on ou at?"], [27, "Em: in, on e at (tempo)"], [28, "O nosso \"de\": of, from e by"], [29, "O nosso \"para\": to e for"], [30, "O nosso \"sobre\": about e over"], [31, "O nosso \"como\": as e like"], [32, "Com, antes e depois"], [33, "E, mas e ou"], [34, "Porque, então, se e que"], [35, "Agora, depois e lá"], [36, "Só, apenas e até"], [37, "Também, bem e tão"], [38, "Para dentro, para fora e para cima"], [39, "Não: not e o do"], [40, "As palavras de pergunta"]]]]}, "anki": {"nome": "Manual do Anki", "groups": [["Introdução", [[1, "Instalação"]]], ["Essenciais", [[2, "A primeira sessão"], [3, "Revisões e o cartão 2"], [4, "Por que o método é assim"], [5, "O ritmo das semanas"], [6, "Dias perdidos e fim de semana"]]], ["Complementares", [[7, "Funções úteis do aplicativo"], [8, "A ciência da repetição espaçada"], [9, "Hábito"], [10, "Problemas comuns"]]]]}};
+const S={"fonetica": {"nome": "Fonética", "groups": [["Antes de tudo", [["fonetica", 1, "Por que começar pelos sons"], ["fonetica", 2, "O português fala por você"], ["fonetica", 3, "Thiaguês: um jeito de escrever sons"]]], ["Diferenças essenciais", [["fonetica", 4, "Ritmo: sílabas fortes e fracas"], ["fonetica", 5, "Palavras fortes e fracas"], ["fonetica", 6, "Schwa: a vogal econômica"], ["fonetica", 7, "A vogal que não está escrita"], ["fonetica", 8, "O [e] mágico"], ["fonetica", 9, "As vogais com R"], ["fonetica", 10, "Letras mudas e consoantes dobradas"], ["fonetica", 11, "O R caipira no lugar certo"], ["fonetica", 12, "O R escrito com outras letras"], ["fonetica", 13, "O sopro do /p/, do /t/ e do /k/"], ["fonetica", 14, "Palavras que se conectam"], ["fonetica", 15, "Emendar sem pressa"]]], ["Diferenças complementares", [["fonetica", 16, "Vogais e ditongos que já são seus"], ["fonetica", 17, "Vogais que esticam e encolhem"], ["fonetica", 18, "Vogais do meio do caminho"], ["fonetica", 19, "Os dois sons do [th]"], ["fonetica", 20, "Finais que vão até o fim"], ["fonetica", 21, "Da letra ao som"]]], ["Da letra ao som: as vogais", [["fonetica", 22, "O [a] sozinho"], ["fonetica", 23, "O [a] acompanhado"], ["fonetica", 24, "O [e] sozinho"], ["fonetica", 25, "O [e] acompanhado"], ["fonetica", 26, "O [i] e o [y]"], ["fonetica", 27, "O [o] sozinho"], ["fonetica", 28, "O [o] acompanhado"], ["fonetica", 29, "O [u]"], ["fonetica", 30, "Do som à letra"]]], ["Top 10 correções fonéticas mais necessárias para um brasileiro que já tentou aprender inglês", [["fonetica", 31, "Correção 1 · A batida no lugar certo"], ["fonetica", 32, "Correção 2 · Sem vogal no fim"], ["fonetica", 33, "Correção 3 · Palavras pequenas sem força"], ["fonetica", 34, "Correção 4 · A letra não é o som"], ["fonetica", 35, "Correção 5 · O [ed] do passado"], ["fonetica", 36, "Correção 6 · Palavras que o português adotou"], ["fonetica", 37, "Correção 7 · O \"e\" antes do [s]"], ["fonetica", 38, "Correção 8 · O R de \"rato\" na letra [r]"], ["fonetica", 39, "Correção 9 · [l], [m] e [n] até o fim"], ["fonetica", 40, "Correção 10 · Emendar as palavras"]]]]}, "vocabulario": {"nome": "Vocabulário", "groups": [["Manual do Anki · Introdução", [["anki", 1, "Instalação"]]], ["Manual do Anki · Essenciais", [["anki", 2, "A primeira sessão"], ["anki", 3, "Revisões e o cartão 2"], ["anki", 4, "Por que o método é assim"], ["anki", 5, "O ritmo das semanas"], ["anki", 6, "Dias perdidos e fim de semana"]]], ["Manual do Anki · Complementares", [["anki", 7, "Funções úteis do aplicativo"], ["anki", 8, "A ciência da repetição espaçada"], ["anki", 9, "Hábito"], ["anki", 10, "Problemas comuns"]]]]}, "gramatica": {"nome": "Gramática", "groups": [["Nível A1 · As 100 palavras", [["gramatica", 1, "Por que começar por 100 palavras"], ["gramatica", 2, "Os tijolos da frase"], ["gramatica", 3, "Novo ou conhecido"], ["gramatica", 4, "Perto ou longe"], ["gramatica", 5, "Meu e seu"], ["gramatica", 6, "Dele e dela"], ["gramatica", 7, "Nosso, de vocês e deles"], ["gramatica", 8, "Quanto e em que ordem"], ["gramatica", 9, "Alguns e um pouco"], ["gramatica", 10, "Qualquer, algum e nenhum"], ["gramatica", 11, "Eu e você"], ["gramatica", 12, "Ele, ela e it"], ["gramatica", 13, "Nós, vocês e eles"], ["gramatica", 14, "Me, te, o e a"], ["gramatica", 15, "Ser e estar"], ["gramatica", 16, "Ter, querer e gostar"], ["gramatica", 17, "Ir e vir"], ["gramatica", 18, "Ver e olhar"], ["gramatica", 19, "Saber, pensar e achar"], ["gramatica", 20, "Falar para alguém: say e tell"], ["gramatica", 21, "Conversar e falar: talk e speak"], ["gramatica", 22, "Fazer: do e make"], ["gramatica", 23, "Receber, dar e pegar: get, give e take"], ["gramatica", 24, "As palavrinhas antes do verbo: could, will e would"], ["gramatica", 25, "Em: in, on e at (lugar)"], ["gramatica", 26, "Na porta: in, on ou at?"], ["gramatica", 27, "Em: in, on e at (tempo)"], ["gramatica", 28, "O nosso \"de\": of, from e by"], ["gramatica", 29, "O nosso \"para\": to e for"], ["gramatica", 30, "O nosso \"sobre\": about e over"], ["gramatica", 31, "O nosso \"como\": as e like"], ["gramatica", 32, "Com, antes e depois"], ["gramatica", 33, "E, mas e ou"], ["gramatica", 34, "Porque, então, se e que"], ["gramatica", 35, "Agora, depois e lá"], ["gramatica", 36, "Só, apenas e até"], ["gramatica", 37, "Também, bem e tão"], ["gramatica", 38, "Para dentro, para fora e para cima"], ["gramatica", 39, "Não: not e o do"], ["gramatica", 40, "As palavras de pergunta"]]]]}};
+// título: destaca "dose." e anima o emoji
+const h=document.querySelector('h1');
+h.innerHTML=h.innerHTML.replace(/dose\.?\s*💊?/,m=>'<span style="white-space:nowrap"><em>'+m.replace('💊','').trim()+'</em> <span class="pill">💊</span></span>');
+// ilustrações dos cartões
+const ill={fonetica:'<span class="wave">'+[.0,.15,.3,.45,.6,.75,.9,1.05,.2,.5,.8].map(d=>'<i style="animation-delay:-'+d+'s"></i>').join('')+'</span>',
+  vocabulario:'<span class="flash"><i></i><i></i><i>dose</i></span>',
+  gramatica:'<span class="blocks"><i></i><i></i><i></i><i></i><i></i><i></i></span>'};
+document.querySelectorAll('.card').forEach(c=>{const x=ill[c.dataset.s];if(x)c.querySelector('.ill').outerHTML=x;});
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pad=n=>String(n).padStart(3,'0');
 const list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
 let cur='';
 function items(s,v){
-  return S[s].groups.map(([g,its])=>{
-    const f=its.filter(([n,t])=>!v||(/^\d+$/.test(v)?String(n)===v:norm(t).includes(v)));
-    return [g,f];
-  }).filter(([g,f])=>f.length);
+  return S[s].groups.map(([g,its])=>[g,its.filter(([p,n,t])=>!v||(/^\d+$/.test(v)?String(n)===v:norm(t+' '+g).includes(v)))]).filter(([g,f])=>f.length);
 }
-function ol(s,f){return '<ol>'+f.map(([n,t])=>'<li><a href="'+s+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
+function ol(f){return '<ol>'+f.map(([p,n,t])=>'<li><a href="'+p+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
 function draw(){
   const v=norm(q.value.trim());let html='',shown=0;
   const which=v&&!cur?Object.keys(S):(cur?[cur]:[]);
   which.forEach(s=>{
     const gs=items(s,v);if(!gs.length)return;
     if(which.length>1)html+='<h2 class="s">'+esc(S[s].nome)+'</h2>';
-    gs.forEach(([g,f])=>{shown+=f.length;html+='<h2>'+esc(g)+'</h2>'+ol(s,f);});
+    gs.forEach(([g,f])=>{shown+=f.length;html+='<h2>'+esc(g)+'</h2>'+ol(f);});
   });
   list.innerHTML=html;
   empty.style.display=(v&&!shown)?'block':'none';
 }
 function route(){
-  const h=location.hash.slice(1);cur=S[h]?h:'';
+  const h=location.hash.slice(1);cur=S[h]?h:(h==='anki'?'vocabulario':'');
   document.querySelectorAll('#series a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur));
   draw();
-  if(cur&&document.activeElement&&document.activeElement.closest('#series'))document.getElementById('q').scrollIntoView({behavior:'smooth',block:'start'});
+  if(cur&&document.activeElement&&document.activeElement.closest('#series'))document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 q.addEventListener('input',draw);
 window.addEventListener('hashchange',route);
