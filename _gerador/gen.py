@@ -14,9 +14,72 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
+    'correcoes': {'nome': 'Top 10 correções', 'emoji': '🔧', 'letra': 'c', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
-    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
+    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
+# Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
+# dentro de cada um, cartões menores (coleções); na Gramática, primeiro os níveis.
+SECOES = [
+    {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'kids': [
+        {'id': 'basica', 'nome': 'Fonética básica', 'emoji': '🗣️', 'desc': 'Os sons do inglês, do ritmo às vogais, em ordem.', 'serie': 'fonetica'},
+        {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes'},
+    ]},
+    {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'kids': [
+        {'id': 'anki', 'nome': 'Manual do Anki', 'emoji': '🗂️', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'serie': 'anki'},
+    ]},
+    {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'niveis': ['A1', 'A2', 'B1', 'B2']},
+]
+# Coleções da Gramática: cada grupo "Nível X · Nome" do doses.json vira um cartão dentro do nível X
+COLECOES_GRAM = {
+    'As 100 palavras': {'nome': 'Top 100', 'emoji': '💯', 'desc': 'As 100 palavras mais usadas do inglês, uma ideia por dose.'},
+    'Primeiras conversas': {'nome': 'Primeiras conversas', 'emoji': '💬', 'desc': 'Situações do dia a dia: soletrar, números, horas, apresentações.'},
+}
+NIVEIS_DESC = {'A1': 'Primeiros passos', 'A2': 'Básico', 'B1': 'Intermediário', 'B2': 'Intermediário avançado'}
+
+
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def arvore(data):
+    """Monta a árvore da página inicial e o endereço (#…) da lista de cada dose."""
+    onde = {}
+    def folha(base, k, serie, grupos):
+        gs = [[g['grupo'], [[serie, d[0], d[1]] for d in g['doses']]] for g in grupos]
+        h = base + '/' + k['id']
+        for g in grupos:
+            for d in g['doses']:
+                onde[(serie, d[0])] = h
+        return dict(id=k['id'], nome=k['nome'], emoji=k['emoji'], desc=k['desc'], groups=gs,
+                    count=sum(len(x[1]) for x in gs))
+    tree = []
+    for sec in SECOES:
+        kids = []
+        if 'kids' in sec:
+            for k in sec['kids']:
+                kids.append(folha(sec['id'], k, k['serie'], data.get(k['serie'], [])))
+        else:
+            for nv in sec['niveis']:
+                cols = []
+                for g in data.get('gramatica', []):
+                    m = re.match(r'N[ií]vel (\w+) · (.*)', g['grupo'])
+                    if not m or m.group(1) != nv:
+                        continue
+                    info = COLECOES_GRAM.get(m.group(2), {'nome': m.group(2), 'emoji': '📘', 'desc': ''})
+                    k = dict(info, id=slug(info['nome']))
+                    cols.append(folha(sec['id'] + '/' + nv.lower(), k, 'gramatica', [g]))
+                kids.append(dict(id=nv.lower(), nome='Nível ' + nv, emoji='', badge=nv, desc=NIVEIS_DESC.get(nv, ''),
+                                 kids=cols, count=sum(c['count'] for c in cols)))
+        tree.append(dict(id=sec['id'], nome=sec['nome'], emoji=sec['emoji'], desc=sec['desc'], kids=kids,
+                         count=sum(c['count'] for c in kids)))
+    return tree, onde
+
+
+# Página inicial nova (prévia em /previa/): só vira a oficial quando o Thiago aprovar
+PAGINA_NOVA = True
 # Título e subtítulo da página inicial (escolha do Thiago)
 TITULO = 'Aprender inglês é dose. 💊'
 SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
@@ -68,7 +131,7 @@ def pagina_dose(serie, i, doses):
     if i > 0:
         p = doses[i - 1][0]
         partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % serie)
+    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % ONDE.get((serie, n), serie))
     if i + 1 < len(doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
@@ -83,6 +146,20 @@ def pagina_dose(serie, i, doses):
 
 def indice(data):
     t = open(os.path.join(AQUI, 'indice-modelo.html'), encoding='utf-8').read()
+    tree, _ = arvore(data)
+    cartoes = ''
+    for sec in tree:
+        cartoes += ('<a class="card c-%s" href="#%s" data-s="%s"><span class="ill" aria-hidden="true"></span>'
+                    '<span class="em" aria-hidden="true">%s</span><b>%s</b><span class="d">%s</span>'
+                    '<small><strong>%d</strong> doses <i>→</i></small></a>'
+                    % (sec['id'], sec['id'], sec['id'], sec['emoji'], esc(sec['nome']), esc(sec['desc']), sec['count']))
+    total = sum(x['count'] for x in tree)
+    return (t.replace('{{DADOS}}', json.dumps(tree, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
+             .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
+
+
+def indice_antigo(data):
+    t = open(os.path.join(AQUI, 'indice-antigo.html'), encoding='utf-8').read()
     S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
     cartoes = ''
     for s in S:
@@ -93,8 +170,12 @@ def indice(data):
              .replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
 
 
+ONDE = {}
+
+
 def main(out):
     data, lista = carregar()
+    ONDE.update(arvore(data)[1])
     urls = ['https://%s/' % DOMINIO]
     for serie in SERIES:
         doses = lista.get(serie, [])
@@ -105,7 +186,7 @@ def main(out):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'
