@@ -102,6 +102,27 @@ function selos(marcas) {
   new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
 }
 
+// ---------- tempo guardado no aparelho até poder enviar ----------
+const chavePend = uid => 'pdi-pend-' + uid;
+function pendente(uid, id, s) {
+  try {
+    const p = JSON.parse(localStorage.getItem(chavePend(uid)) || '{}');
+    p.m = p.m || {}; p.d = p.d || {};
+    p.m[id] = (p.m[id] || 0) + s;
+    p.d[hoje()] = (p.d[hoje()] || 0) + s;
+    localStorage.setItem(chavePend(uid), JSON.stringify(p));
+  } catch (e) {}
+}
+async function enviarPendente(uid) {
+  let p;
+  try { p = JSON.parse(localStorage.getItem(chavePend(uid)) || 'null'); } catch (e) { return; }
+  if (!p) return;
+  const upd = {};
+  for (const [id, s] of Object.entries(p.m || {})) if (/^[a-z]\d{3}$/.test(id)) upd['marcas.' + id + '.s'] = fb.increment(s);
+  for (const [d, s] of Object.entries(p.d || {})) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) upd['dias.' + d] = fb.increment(s);
+  try { if (Object.keys(upd).length) await fb.updateDoc(refAluno(uid), upd); localStorage.removeItem(chavePend(uid)); } catch (e) {}
+}
+
 // ---------- página de dose ----------
 async function paginaDose(box) {
   const id = box.dataset.dose;
@@ -114,6 +135,7 @@ async function paginaDose(box) {
   }
   let aluno = await lerAluno(user.uid);
   if (!aluno) { location.href = '/entrar/?volta=' + volta; return; }
+  await enviarPendente(user.uid);
   const ref = refAluno(user.uid);
   const agora = fb.serverTimestamp();
   const upd = { ultimo: agora };
@@ -155,22 +177,21 @@ async function paginaDose(box) {
     });
     io.observe(box);
   }
-  // tempo de leitura (só conta com a aba visível)
+  // tempo de leitura (só conta com a aba visível). Durante a leitura, envia a cada 30 s;
+  // ao sair da página, guarda o resto no aparelho e envia na próxima página aberta.
   let seg = 0, inicio = document.visibilityState === 'visible' ? Date.now() : 0;
   const somar = () => { if (inicio) { seg += Math.round((Date.now() - inicio) / 1000); inicio = Date.now(); } };
-  const enviar = () => {
-    somar();
-    const s = Math.min(seg, 3600);
-    seg = 0;
-    if (s < 5) return;
-    fb.updateDoc(ref, { ['marcas.' + id + '.s']: fb.increment(s), ['dias.' + hoje()]: fb.increment(s) }).catch(() => {});
-  };
+  const tirar = () => { somar(); const s = Math.min(seg, 1800); seg = 0; return s; };
+  const guardar = () => { const s = tirar(); if (s) pendente(user.uid, id, s); };
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') inicio = Date.now();
-    else { enviar(); inicio = 0; }
+    else { guardar(); inicio = 0; }
   });
-  addEventListener('pagehide', enviar);
-  setInterval(() => { somar(); if (seg >= 120) enviar(); }, 30000);
+  addEventListener('pagehide', guardar);
+  setInterval(() => {
+    somar();
+    if (seg >= 30) { const s = tirar(); fb.updateDoc(ref, { ['marcas.' + id + '.s']: fb.increment(s), ['dias.' + hoje()]: fb.increment(s) }).catch(() => pendente(user.uid, id, s)); }
+  }, 30000);
   selos(Object.assign({}, aluno.marcas, { [id]: null }));
 }
 
@@ -182,6 +203,7 @@ async function paginaInicial(slot) {
     if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>');
     return;
   }
+  await enviarPendente(user.uid);
   const aluno = await lerAluno(user.uid);
   if (!aluno) { if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>'); return; }
   const admin = await souAdmin(user.uid);
