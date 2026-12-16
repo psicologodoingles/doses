@@ -15,8 +15,14 @@ DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
-    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
+    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
+# Cartões da página inicial, na ordem; cada seção junta uma ou mais séries
+SECOES = [
+    {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'series': ['fonetica']},
+    {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'series': ['anki']},
+    {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'series': ['gramatica']},
+]
 # Título e subtítulo da página inicial (escolha do Thiago)
 TITULO = 'Aprender inglês é dose. 💊'
 SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
@@ -68,7 +74,7 @@ def pagina_dose(serie, i, doses):
     if i > 0:
         p = doses[i - 1][0]
         partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % serie)
+    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % SERIES[serie].get('secao', serie))
     if i + 1 < len(doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
@@ -83,14 +89,23 @@ def pagina_dose(serie, i, doses):
 
 def indice(data):
     t = open(os.path.join(AQUI, 'indice-modelo.html'), encoding='utf-8').read()
-    S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
-    cartoes = ''
-    for s in S:
-        k = sum(len(g[1]) for g in S[s]['groups'])
-        cartoes += ('<a href="#%s" data-s="%s"><span class="em">%s</span><b>%s</b><span>%s</span><small>%d doses ›</small></a>'
-                    % (s, s, SERIES[s]['emoji'], esc(SERIES[s]['nome']), esc(SERIES[s]['desc']), k))
+    S, cartoes, total = {}, '', 0
+    for sec in SECOES:
+        groups = []
+        for s in sec['series']:
+            multi = len(sec['series']) > 1 or s != sec['id']
+            for g in data.get(s, []):
+                nomeg = (SERIES[s]['nome'] + ' · ' + g['grupo']) if multi else g['grupo']
+                groups.append([nomeg, [[s, d[0], d[1]] for d in g['doses']]])
+        k = sum(len(g[1]) for g in groups)
+        total += k
+        S[sec['id']] = {'nome': sec['nome'], 'groups': groups}
+        cartoes += ('<a class="card c-%s" href="#%s" data-s="%s"><span class="ill" aria-hidden="true"></span>'
+                    '<span class="em" aria-hidden="true">%s</span><b>%s</b><span class="d">%s</span>'
+                    '<small><strong>%d</strong> doses <i>→</i></small></a>'
+                    % (sec['id'], sec['id'], sec['id'], sec['emoji'], esc(sec['nome']), esc(sec['desc']), k))
     return (t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
-             .replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
+             .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
 
 
 def main(out):
