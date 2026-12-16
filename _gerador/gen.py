@@ -13,9 +13,13 @@ import html, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
-    'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f'},
-    'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g'},
+    'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
+    'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'As 100 palavras mais usadas e como elas se juntam.'},
+    'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
 }
+# Título e subtítulo da página inicial (escolha do Thiago)
+TITULO = 'Aprender inglês é dose? 💊'
+SUB = 'Eu também acho. Por isso ele vem aqui em doses pequenas.'
 
 NAV_CSS = """<style id="pdi-nav-css">
 .pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
@@ -48,13 +52,17 @@ def pagina_dose(serie, i, doses):
     desc = html.unescape(m.group(1)) if m else titulo
     src = re.sub(r'\s*<meta name="claude:[^"]*"[^>]*>', '', src)
     url = 'https://%s/%s/%03d/' % (DOMINIO, serie, n)
-    nome = 'Doses de %s · Dose %d' % (SERIES[serie]['nome'].lower(), n)
+    nome = '%s · Dose %d' % (SERIES[serie]['nome'], n)
+    if SERIES[serie].get('noindex'):
+        head0 = '\n<meta name="robots" content="noindex">'
+    else:
+        head0 = ''
     head = ('\n<link rel="canonical" href="%s">\n<meta name="description" content="%s">\n'
             '<meta property="og:type" content="article">\n<meta property="og:site_name" content="Psicólogo do Inglês">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
             '<meta property="og:url" content="%s">\n%s\n') % (
         url, esc(desc), esc(nome + ': ' + titulo), esc(desc), url, NAV_CSS)
-    src = src.replace('</head>', head + '</head>', 1)
+    src = src.replace('</head>', head0 + head + '</head>', 1)
     # botões: anterior, todas as doses, próxima (links relativos)
     partes = []
     if i > 0:
@@ -75,23 +83,28 @@ def pagina_dose(serie, i, doses):
 
 def indice(data):
     t = open(os.path.join(AQUI, 'indice-modelo.html'), encoding='utf-8').read()
-    S = {s: {'groups': [[g['grupo'], g['doses']] for g in gs]} for s, gs in data.items()}
-    for s, gs in data.items():
-        nums = [d[0] for g in gs for d in g['doses']]
-        t = t.replace('{{faixa_%s}}' % s, 'Doses %d a %d' % (min(nums), max(nums)))
-    return t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False))
+    S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
+    cartoes = ''
+    for s in S:
+        k = sum(len(g[1]) for g in S[s]['groups'])
+        cartoes += ('<a href="#%s" data-s="%s"><span class="em">%s</span><b>%s</b><span>%s</span><small>%d doses ›</small></a>'
+                    % (s, s, SERIES[s]['emoji'], esc(SERIES[s]['nome']), esc(SERIES[s]['desc']), k))
+    return (t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
+             .replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
 
 
 def main(out):
     data, lista = carregar()
     urls = ['https://%s/' % DOMINIO]
-    for serie, doses in lista.items():
+    for serie in SERIES:
+        doses = lista.get(serie, [])
         for i in range(len(doses)):
             pg, url = pagina_dose(serie, i, doses)
             d = os.path.join(out, serie, '%03d' % doses[i][0])
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
-            urls.append(url)
+            if not SERIES[serie].get('noindex'):
+                urls.append(url)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

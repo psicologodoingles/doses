@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Anki · Dose 1 · Instalação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2bb7b8; --teal-l:#75dedf; --teal-xl:#baefef; --teal-xxl:#f1fcfc;
+  --teal-d:#229293; --teal-xd:#1A6E6E; --teal-xxd:#11494A;
+  --or:#f78a2f; --or-l:#f9a35b; --or-xl:#fcd1ad; --or-xxl:#fef6ef;
+  --or-d:#C66E26; --or-xd:#94531C;
+  --ink:#404040; --gray:#666666; --gray-l:#BFBFBF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:19px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+/* ---------- Trilha ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--teal-xl)}
+.progress{height:5px;background:var(--teal-xxl)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--or));transition:width .15s linear;border-radius:0 3px 3px 0}
+.trail{display:flex;align-items:center;max-width:720px;margin:0 auto;padding:8px 14px 4px}
+.trail button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--teal-xl);background:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .25s;padding:0}
+.trail .line{flex:1 1 auto;height:3px;background:var(--teal-xl);border-radius:2px;transition:background .25s;min-width:6px}
+.trail button.done{background:var(--teal-xxl);border-color:var(--teal)}
+.trail .line.done{background:var(--teal)}
+.trail button.now{border-color:var(--or);background:var(--or-xxl);transform:scale(1.18);box-shadow:0 0 0 4px rgba(247,138,47,.18)}
+.where{max-width:720px;margin:0 auto;padding:0 16px 8px;font-size:14px;color:var(--gray);display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.where .step{font-weight:800;color:var(--teal-d);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.where .name{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Abertura ---------- */
+.hero{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 60%,var(--teal-xd) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:44px;padding-bottom:52px;position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:99px;font-size:15px;font-style:italic;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.12;margin:0;font-weight:900}
+.hero h1 .dose{display:block;font-size:.5em;font-weight:800;color:var(--or-xl);letter-spacing:.04em;margin-bottom:4px}
+.hero .time{margin-top:14px;font-size:15px;opacity:.9}
+.hero svg.deco{position:absolute;right:-24px;bottom:-40px;width:220px;opacity:.22}
+
+/* ---------- Seções ---------- */
+section{padding:34px 0 8px;scroll-margin-top:96px}
+h2{font-size:clamp(25px,6vw,31px);line-height:1.2;color:var(--teal-xd);margin:0 0 18px;font-weight:900}
+h2 .n{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--or-d);font-weight:800;margin-bottom:6px}
+p{margin:0 0 18px}
+.k{color:var(--or-d);font-weight:800}
+a{color:var(--teal-d);font-weight:800}
+.lab{font-weight:900;color:var(--teal-xd)}
+
+/* ---------- Listas de passos ---------- */
+ol.steps{list-style:none;counter-reset:s;margin:0 0 22px;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:2px 0 12px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+ul.dots{margin:0 0 22px;padding-left:22px}
+ul.dots li{margin-bottom:8px}
+ul.dots li::marker{color:var(--teal)}
+
+/* ---------- Nome de botão da tela ---------- */
+.ui{display:inline-block;font-size:.84em;font-weight:700;color:#333;background:#f3f3f3;border:1px solid #d9d9d9;border-bottom-width:2px;border-radius:8px;padding:0 8px;line-height:1.5;white-space:nowrap}
+
+/* ---------- Aparelhos ---------- */
+.devs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 22px}
+.dev{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:14px 12px;text-align:center}
+.dev .ic{font-size:30px;line-height:1.2}
+.dev .t{display:block;font-weight:900;color:var(--teal-xd);font-size:18px}
+.dev .app{display:block;font-size:16px}
+.dev .pr{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;border-radius:99px;padding:1px 10px;background:#fff;border:1px solid var(--teal-l);color:var(--teal-d)}
+.dev .pr.pago{border-color:var(--or-l);color:var(--or-d)}
+@media(max-width:560px){.devs{grid-template-columns:1fr}.dev{display:flex;align-items:center;gap:12px;text-align:left}.dev .pr{margin-top:0;margin-left:auto}}
+
+/* ---------- Sanfonas ---------- */
+details.acc{border:1.5px solid var(--teal-xl);border-radius:16px;background:#fff;margin:0 0 12px;box-shadow:0 2px 0 var(--teal-xl);overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:900;color:var(--teal-xd);font-size:19px;display:flex;align-items:center;gap:12px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::before{content:"";flex:0 0 auto;width:10px;height:10px;border-right:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg);transition:transform .2s;margin-right:2px}
+details.acc[open] summary::before{transform:rotate(45deg)}
+details.acc[open] summary{background:var(--teal-xxl);border-bottom:1.5px solid var(--teal-xl)}
+details.acc summary .sub{font-weight:600;color:var(--gray);font-size:16px}
+details.acc .body{padding:18px 16px 4px}
+.accs{margin:0 0 24px}
+
+/* ---------- Caixas ---------- */
+.box-tip{margin:10px 0 28px;border-radius:18px;background:var(--or-xxl);border:2px solid var(--or-l);border-left-width:8px;padding:20px 18px 6px}
+.box-tip h3{margin:0 0 12px;font-size:21px;color:var(--or-xd);font-weight:900}
+.next{margin:28px 0 0;background:linear-gradient(160deg,var(--teal-d),var(--teal-xd));color:#fff;border-radius:20px;padding:24px 20px;font-style:italic;font-size:19px}
+footer{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--gray)}
+footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin:0 6px;vertical-align:middle}
+
+/* ---------- Dentro do site (Wix) ---------- */
+nav.dnav{display:none}
+html.embed .topbar{display:none}
+html.embed{scrollbar-width:none}
+html.embed::-webkit-scrollbar{display:none}
+html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
+.nb{border:1.5px solid var(--teal-l);border-radius:99px;padding:8px 18px;font-weight:800;font-size:16px;text-decoration:none;color:var(--teal-xd);background:#fff}
+.nb.main{background:var(--or);border-color:var(--or);color:#fff}
+</style>
+
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://doses.psicologodoingles.com.br/anki/001/">
+<meta name="description" content="Instalação">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Psicólogo do Inglês">
+<meta property="og:title" content="Manual do Anki · Dose 1: Instalação">
+<meta property="og:description" content="Instalação">
+<meta property="og:url" content="https://doses.psicologodoingles.com.br/anki/001/">
+<style id="pdi-nav-css">
+.pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
+.pdi-nav a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-align:center;border:2px solid #2bb7b8;color:#1A6E6E;background:transparent}
+.pdi-nav a small{display:block;font-weight:600;font-size:14px;opacity:.85}
+.pdi-nav a.pdi-next{background:#f78a2f;border-color:#f78a2f;color:#fff}
+.pdi-nav a:hover,.pdi-nav a:focus-visible{filter:brightness(.95);outline:none;transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){.pdi-nav a{color:#baefef}}
+</style>
+</head>
+<body>
+<div class="topbar" aria-label="Trilha da dose">
+  <div class="progress"><i id="bar"></i></div>
+  <nav class="trail" id="trail"></nav>
+  <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dose 1</span></div>
+</div>
+
+<header class="hero">
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+    <rect x="40" y="30" width="110" height="140" rx="16" transform="rotate(-10 95 100)"/>
+    <rect x="60" y="40" width="110" height="140" rx="16" transform="rotate(8 115 110)"/>
+  </svg>
+  <div class="wrap">
+    <span class="kicker">Manual do Anki · Introdução</span>
+    <h1><span class="dose">DOSE 1</span>Instalação 🧰</h1>
+    <div class="time">Leitura de uns 3 minutos · preparação de uns 15</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="s1" data-title="O que é o Anki" data-emoji="🃏">
+  <h2><span class="n">Etapa 1</span>O que é o Anki 🃏</h2>
+  <p>O Anki é um aplicativo de cartões de memória. A cada dia, ele decide <span class="k">quais cartões você precisa ver</span> com base em quanto você lembra de cada um. Você não escolhe o que estudar: o aplicativo escolhe e você faz.</p>
+  <p>Este manual tem dez doses curtas. A sugestão é ler <span class="k">uma dose por dia</span> no começo do estudo. Quem preferir ler tudo de uma vez pode ler; depois, vale voltar a cada dose quando a situação dela aparecer.</p>
+  <p>Esta primeira dose prepara tudo em cinco passos. Ela é feita <span class="k">uma vez só</span>, antes do primeiro cartão.</p>
+</section>
+
+<section id="s2" data-title="Crie sua conta" data-emoji="🔑">
+  <h2><span class="n">Etapa 2 · Passo 1</span>Crie sua conta 🔑</h2>
+  <p>A conta no AnkiWeb é gratuita e é <span class="k">o passo mais importante</span>. Ela guarda o seu progresso e deixa todos os seus aparelhos no mesmo ponto.</p>
+  <ol class="steps">
+    <li>Entre no site <a href="https://ankiweb.net" target="_blank" rel="noopener">ankiweb.net</a> e toque em <span class="ui">Sign Up / Inscrever-se</span>.</li>
+    <li>Coloque o seu e-mail e crie uma senha.</li>
+    <li>Abra o seu e-mail e clique no link de confirmação. A conta só funciona depois disso.</li>
+  </ol>
+</section>
+
+<section id="s3" data-title="Instale o aplicativo" data-emoji="📲">
+  <h2><span class="n">Etapa 3 · Passo 2</span>Instale o aplicativo 📲</h2>
+  <p>Instale o Anki no aparelho em que você vai estudar e <span class="k">entre com a sua conta</span>. Existe uma versão para cada tipo de aparelho:</p>
+  <div class="devs">
+    <div class="dev"><span class="ic">🤖</span><span><span class="t">Android</span><span class="app">AnkiDroid</span></span><span class="pr">gratuito</span></div>
+    <div class="dev"><span class="ic">🍎</span><span><span class="t">iPhone</span><span class="app">AnkiMobile</span></span><span class="pr pago">pago</span></div>
+    <div class="dev"><span class="ic">💻</span><span><span class="t">Computador</span><span class="app">Anki</span></span><span class="pr">gratuito</span></div>
+  </div>
+  <aside class="box-tip">
+    <h3>⚠️ Só no Android</h3>
+    <p>Depois de entrar na conta, ligue a sincronização automática. No AnkiDroid, ela <span class="k">vem desligada de fábrica</span>, e sem ela os aparelhos não conversam.</p>
+  </aside>
+  <p>Se você já sabe instalar aplicativos, isso basta. Para ver o passo a passo, <span class="k">abra só a sua opção</span>:</p>
+
+  <div class="accs">
+    <details class="acc">
+      <summary>🤖 Android <span class="sub">AnkiDroid</span></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Instale o AnkiDroid pela Play Store e abra o aplicativo.</li>
+          <li>Na primeira tela, toque em <span class="ui">Sync from AnkiWeb / Sincronizar do AnkiWeb</span>.</li>
+          <li>Coloque o e-mail e a senha da sua conta.</li>
+          <li>Abra o menu lateral (as três linhas no canto de cima) e toque em <span class="ui">Settings / Configurações</span>. Depois toque em <span class="ui">Sync / Sincronização</span>.</li>
+          <li>Ligue <span class="ui">Automatic synchronization / Sincronização automática</span>.</li>
+        </ol>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>🍎 iPhone <span class="sub">AnkiMobile</span></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Instale o AnkiMobile pela App Store e abra o aplicativo.</li>
+          <li>Toque no botão de sincronizar e coloque o e-mail e a senha da sua conta.</li>
+        </ol>
+        <p>Quem não quiser pagar pode estudar pelo AnkiWeb, no navegador do celular. Nesse caso, a primeira importação do baralho <span class="k">precisa de um computador</span>.</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>💻 Computador <span class="sub">Anki</span></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Entre no site <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">apps.ankiweb.net</a> e clique em <span class="ui">Download Anki</span>.</li>
+          <li>A página desce sozinha. Clique no botão grande de download, que já mostra o seu sistema (por exemplo, <span class="ui">Download for Windows 10+</span>).</li>
+          <li>Abra o arquivo baixado. Ele aparece na barra de downloads do navegador ou na pasta Downloads.</li>
+          <li>Na instalação, clique em <span class="ui">Next</span>. Marque <span class="ui">I accept the terms in the License Agreement</span> e clique em <span class="ui">Next</span> mais duas vezes. No fim, clique em <span class="ui">Install</span> e depois em <span class="ui">Finish</span>.</li>
+          <li>Abra o Anki pelo atalho que apareceu na área de trabalho.</li>
+          <li>Clique em <span class="ui">Sync / Sincronizar</span>, no alto da tela, e coloque o e-mail e a senha da sua conta.</li>
+        </ol>
+        <p>No computador, a sincronização automática <span class="k">já vem ligada</span>.</p>
+        <p>Se o Anki não abrir e o Windows mostrar um erro sobre política de Controle de Aplicativo, <span class="k">o bloqueio vem do Windows</span>. A solução está na Dose 10.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="s4" data-title="Importe o baralho" data-emoji="📥">
+  <h2><span class="n">Etapa 4 · Passo 3</span>Importe o baralho 📥</h2>
+  <p>Você recebeu um arquivo que termina em .apkg. Esse arquivo é <span class="k">o baralho</span> com todos os cartões.</p>
+  <ul class="dots">
+    <li><span class="lab">No celular:</span> toque no arquivo e escolha abrir com o AnkiDroid ou com o AnkiMobile.</li>
+    <li><span class="lab">No computador:</span> dê dois cliques no arquivo.</li>
+  </ul>
+  <aside class="box-tip">
+    <h3>⚠️ Antes de confirmar</h3>
+    <p>Abre uma tela com as opções de importação. Ligue a opção <span class="ui">Import any deck presets</span> e só depois toque em <span class="ui">Import</span>.</p>
+    <p>Esse passo é <span class="k">essencial</span>. É ele que traz as configurações do baralho, como a quantidade de cartões novos por dia e o tempo até cada cartão voltar. Sem ele, o aplicativo usa as configurações de fábrica, e o ritmo descrito nestas doses não acontece.</p>
+  </aside>
+  <p>Importe <span class="k">uma vez só</span>, num aparelho só. Depois sincronize, e o baralho aparece sozinho nos outros aparelhos.</p>
+</section>
+
+<section id="s5" data-title="Horário e alarme" data-emoji="⏰">
+  <h2><span class="n">Etapa 5 · Passo 4</span>Horário e alarme ⏰</h2>
+  <p>Estudar no mesmo horário ajuda a transformar o Anki <span class="k">em hábito</span>. Escolha um horário realista e ligado a algo que você já faz, como o café da manhã.</p>
+  <ol class="steps">
+    <li>Crie no celular um alarme diário nesse horário.</li>
+    <li>Deixe as notificações do Anki ligadas. Elas avisam quando há cartões pendentes, mas não deixam escolher o horário.</li>
+  </ol>
+  <p>O horário é um apoio e pode mudar num dia corrido. <span class="k">Pular o dia</span> é a única coisa que não pode.</p>
+</section>
+
+<section id="s6" data-title="Comece a estudar" data-emoji="▶️">
+  <h2><span class="n">Etapa 6 · Passo 5</span>Comece a estudar ▶️</h2>
+  <p>Na lista de baralhos, toque no nome do baralho. Se aparecer o botão <span class="ui">Study Now / Estudar agora</span>, toque nele. O primeiro cartão <span class="k">aparece em seguida</span>.</p>
+  <p>Antes de responder o primeiro cartão, <span class="k">leia a Dose 2</span>. Ela explica como fazer cada cartão e quais botões usar.</p>
+  <div class="next">Na próxima dose: a primeira sessão, o cartão de áudio e os dois botões que você vai usar.</div>
+  <nav class="dnav" aria-label="Navegação entre doses">
+    <a class="nb" href="https://www.psicologodoingles.com.br/doses/anki" target="_top">Todas as doses</a>
+    <a class="nb main" href="https://www.psicologodoingles.com.br/doses/anki/dose-002" target="_top">Dose 2 →</a>
+  </nav>
+</section>
+
+</main>
+<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-all" href="../../#anki">Todas as doses</a><a class="pdi-next" href="../002/"><span>Dose 2 →<small>A primeira sessão</small></span></a></nav>
+<footer>Psicólogo do Inglês<span class="dot"></span>Manual do Anki · Dose 1</footer>
+<script>
+(function(){
+  try{ if(window.self!==window.top) document.documentElement.classList.add('embed'); }catch(e){ document.documentElement.classList.add('embed'); }
+  /* uma sanfona aberta por vez */
+  var accs=[].slice.call(document.querySelectorAll('details.acc'));
+  accs.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) accs.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+  /* trilha e progresso */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  var trail=document.getElementById('trail'), dots=[], lines=[];
+  secs.forEach(function(s,i){
+    if(i){ var l=document.createElement('span'); l.className='line'; trail.appendChild(l); lines.push(l); }
+    var b=document.createElement('button'); b.type='button'; b.textContent=s.dataset.emoji;
+    b.setAttribute('aria-label','Ir para a etapa '+(i+1)+': '+s.dataset.title);
+    b.onclick=function(){ s.scrollIntoView({behavior:'smooth'}); };
+    trail.appendChild(b); dots.push(b);
+  });
+  var bar=document.getElementById('bar'), step=document.getElementById('step'), sname=document.getElementById('sname');
+  function update(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+    var idx=-1, y=scrollY+innerHeight*0.35;
+    secs.forEach(function(s,i){ if(s.offsetTop<=y) idx=i; });
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=secs.length-1;
+    dots.forEach(function(d,i){ d.classList.toggle('now',i===idx); d.classList.toggle('done',i<idx); });
+    lines.forEach(function(l,i){ l.classList.toggle('done',i<idx); });
+    if(idx<0){ step.textContent='Início'; sname.textContent='Dose 1 · Instalação'; }
+    else { step.textContent='Etapa '+(idx+1)+' de '+secs.length; sname.textContent=secs[idx].dataset.title; }
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
+</script>
+</body>
+</html>

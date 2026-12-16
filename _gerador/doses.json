@@ -367,5 +367,47 @@
     ]
    ]
   }
+ ],
+ "anki": [
+  {
+   "grupo": "Introdução",
+   "doses": [
+    [
+     1,
+     "Instalação",
+     "QDACocRR4wRFNvKrWKtvVB"
+    ]
+   ]
+  },
+  {
+   "grupo": "Essenciais",
+   "doses": [
+    [
+     2,
+     "A primeira sessão",
+     "SD72juFRNjdjBGWdMQmNdT"
+    ],
+    [
+     3,
+     "Revisões e o cartão 2",
+     "XKwJujZqJaskYL5rC6jU4X"
+    ],
+    [
+     4,
+     "Por que o método é assim",
+     "2k77UhFry6KGtb7PmCryHE"
+    ],
+    [
+     5,
+     "O ritmo das semanas",
+     "JfgF1Cu5K9XTq6Gjanunyt"
+    ],
+    [
+     6,
+     "Dias perdidos e fim de semana",
+     "NwQcsPLAc1wB12gpDJzzzn"
+    ]
+   ]
+  }
  ]
 }
