@@ -19,6 +19,17 @@
 <script type="module">
 import { LIGADO, firebase, getAuthDb, usuario, souAdmin, refAluno, situacao, porId, nomeDose, esc, data, dataHora, minutos, hoje } from '/conta/conta.js';
 import { DOSES, SERIES } from '/conta/doses.js';
+import { BARALHOS } from '/treino/baralhos.js';
+import { resumo as resumoTreino } from '/treino/srs.js';
+const CARTOES = BARALHOS.flatMap(b => b.cartoes);
+function treinoHtml(a) {
+  const t = a.treino || {}, est = t.c || {}, r = resumoTreino(CARTOES, est, hoje());
+  if (!r.vistos) return '<p>Ainda não treinou.</p>';
+  const dias = [...Array(14)].map((_, k) => hoje(dia(new Date(), k - 13)));
+  const lin = dias.filter(d => t.d?.[d]).reverse().map(d => '<tr><td>' + data(d + 'T12:00') + '</td><td>' + (t.d[d].r || 0) + '</td><td>' + (t.d[d].n || 0) + '</td><td>' + Math.round(100 * (t.d[d].ok || 0) / Math.max(1, t.d[d].r || 0)) + '%</td></tr>').join('');
+  return '<p>Cartões vistos: <b>' + r.vistos + '</b> de ' + r.total + ' · aposentados: <b>' + r.aposentados + '</b> · para hoje: <b>' + r.hojeDevidos + '</b></p>' +
+    (lin ? '<table><tr><th>Dia</th><th>Respostas</th><th>Novos</th><th>Bom</th></tr>' + lin + '</table>' : '');
+}
 const $ = id => document.getElementById(id);
 const c = $('conteudo');
 let fb, db, alunos = [];
@@ -60,6 +71,7 @@ function ficha(a) {
     '<div><label for="ritmo">Ritmo (doses por dia; 0,5 = uma a cada dois dias)</label><input id="ritmo" inputmode="decimal" value="' + (meta.ritmo ? String(meta.ritmo).replace('.', ',') : '') + '"></div><div><label for="desde">Contando desde</label><input type="date" id="desde" value="' + (meta.desde || hoje()) + '"></div></div>' +
     '<label for="nota">Recado para o aluno (aparece na conta dele)</label><textarea id="nota" rows="2">' + esc(meta.nota || '') + '</textarea>' +
     '<button class="btn" id="salvar">Salvar combinado</button><p class="msg" id="msg"></p></div>' +
+    '<h2>Treino (cartões)</h2><div class="box">' + treinoHtml(a) + '</div>' +
     '<h2>Dias com leitura (últimos 30)</h2><div class="box"><div class="cal">' + cal + '</div><p style="font-size:14px;color:var(--gray);margin-bottom:0">Mais escuro = mais tempo lendo. Passe o mouse para ver os minutos.</p></div>' +
     '<h2>Doses abertas</h2><div class="box" style="overflow-x:auto">' + (linhas ? '<table><tr><th>Dose</th><th>1ª visita</th><th>Chegou ao fim</th><th>Concluiu</th><th>Tempo</th></tr>' + linhas + '</table>' : '<p>Nenhuma dose aberta com a conta ainda.</p>') + '</div>' +
     '<p style="margin-top:30px"><button class="link" id="apagar" style="color:#c0392b">Apagar os dados deste aluno</button></p>';
