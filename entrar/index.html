@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Doses · Psicólogo do Inglês</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3436">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/conta/conta.css">
+</head>
+<body class="pdi-pg ">
+<header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
+<main><div class="w">
+<h1>Entrar 🔑</h1>
+<p>Com a sua conta, o site guarda as doses que você já concluiu e mostra a próxima. Quem não entra continua lendo tudo normalmente.</p>
+<div id="desligado" class="box" hidden><p>O login ainda não está ligado neste site.</p></div>
+
+<div id="porta" class="box" hidden>
+  <button type="button" class="btn full" id="google">Entrar com Google</button>
+  <p class="ou">ou com e-mail e senha</p>
+  <div class="abas"><button type="button" data-aba="entrar" aria-pressed="true">Já tenho conta</button><button type="button" data-aba="criar" aria-pressed="false">Criar conta</button></div>
+  <form id="form" novalidate>
+    <div id="so-criar" hidden><label for="nome">Seu nome</label><input id="nome" autocomplete="name"></div>
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+    <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required minlength="6">
+    <button class="btn full" id="enviar">Entrar</button>
+  </form>
+  <p style="margin-top:12px"><button type="button" class="link" id="esqueci">Esqueci a senha</button></p>
+  <p class="msg" id="msg" role="status"></p>
+</div>
+
+<div id="aceite" class="box" hidden>
+  <h2 style="margin-top:0">Antes de começar 🛡️</h2>
+  <p>O site vai guardar o seu nome, o seu e-mail e o que você estuda aqui (doses abertas e concluídas, datas e tempo de leitura). Quem vê esses dados é só o Thiago, para acompanhar o seu estudo. Você pode apagar tudo quando quiser.</p>
+  <label for="nome2">Como quer ser chamado(a)?</label><input id="nome2" autocomplete="name">
+  <label class="chk"><input type="checkbox" id="ok"> <span>Li e concordo com a <a href="/privacidade/" target="_blank">página de privacidade</a>.</span></label>
+  <button type="button" class="btn full" id="confirmar">Começar</button>
+  <p style="margin-top:10px"><button type="button" class="link" id="sair">Prefiro não continuar</button></p>
+  <p class="msg" id="msg2" role="status"></p>
+</div>
+
+<script type="module">
+import { LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno } from '/conta/conta.js';
+const $ = id => document.getElementById(id);
+const volta = (() => { const v = new URLSearchParams(location.search).get('volta') || '/'; return v.startsWith('/') && !v.startsWith('//') ? v : '/'; })();
+const ERROS = {
+  'auth/invalid-credential': 'E-mail ou senha não conferem.', 'auth/wrong-password': 'E-mail ou senha não conferem.', 'auth/user-not-found': 'E-mail ou senha não conferem.',
+  'auth/email-already-in-use': 'Já existe uma conta com esse e-mail. Use "Já tenho conta".', 'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+  'auth/invalid-email': 'Esse e-mail não parece certo.', 'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de terminar.',
+  'auth/too-many-requests': 'Muitas tentativas seguidas. Espere alguns minutos.', 'auth/network-request-failed': 'Sem conexão. Confira a internet.'
+};
+const erro = (el, e) => { el.className = 'msg erro'; el.textContent = ERROS[e?.code] || 'Algo deu errado (' + (e?.code || e) + ').'; };
+let aba = 'entrar';
+
+async function depoisDoLogin(user) {
+  const aluno = await lerAluno(user.uid);
+  if (aluno) { location.replace(volta); return; }
+  $('porta').hidden = true;
+  $('nome2').value = user.displayName || $('nome').value || '';
+  $('aceite').hidden = false;
+}
+
+if (!LIGADO) $('desligado').hidden = false;
+else {
+  const fb = await firebase();
+  const { auth, db } = getAuthDb();
+  const user = await usuario();
+  if (user) await depoisDoLogin(user); else $('porta').hidden = false;
+
+  document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
+    aba = b.dataset.aba;
+    document.querySelectorAll('[data-aba]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('so-criar').hidden = aba !== 'criar';
+    $('enviar').textContent = aba === 'criar' ? 'Criar conta' : 'Entrar';
+    $('senha').autocomplete = aba === 'criar' ? 'new-password' : 'current-password';
+  });
+  $('google').onclick = async () => {
+    try { const r = await fb.signInWithPopup(auth, new fb.GoogleAuthProvider()); await depoisDoLogin(r.user); } catch (e) { erro($('msg'), e); }
+  };
+  $('form').onsubmit = async ev => {
+    ev.preventDefault();
+    const email = $('email').value.trim(), senha = $('senha').value;
+    $('enviar').disabled = true;
+    try {
+      let r;
+      if (aba === 'criar') {
+        if (!$('nome').value.trim()) throw { code: 'nome' };
+        r = await fb.createUserWithEmailAndPassword(auth, email, senha);
+        await fb.updateProfile(r.user, { displayName: $('nome').value.trim() });
+      } else r = await fb.signInWithEmailAndPassword(auth, email, senha);
+      await depoisDoLogin(r.user);
+    } catch (e) {
+      if (e.code === 'nome') { $('msg').className = 'msg erro'; $('msg').textContent = 'Escreva o seu nome.'; } else erro($('msg'), e);
+    }
+    $('enviar').disabled = false;
+  };
+  $('esqueci').onclick = async () => {
+    const email = $('email').value.trim();
+    if (!email) { $('msg').className = 'msg erro'; $('msg').textContent = 'Escreva o seu e-mail acima e clique de novo.'; return; }
+    try { await fb.sendPasswordResetEmail(auth, email); $('msg').className = 'msg ok'; $('msg').textContent = 'Se existir uma conta com esse e-mail, chega um link para criar uma senha nova.'; }
+    catch (e) { erro($('msg'), e); }
+  };
+  $('confirmar').onclick = async () => {
+    if (!$('ok').checked) { $('msg2').className = 'msg erro'; $('msg2').textContent = 'Para continuar, marque que concorda com a página de privacidade.'; return; }
+    const u = auth.currentUser, nome = $('nome2').value.trim() || u.displayName || '';
+    $('confirmar').disabled = true;
+    try {
+      await fb.setDoc(refAluno(u.uid), { nome, email: u.email || '', criado: fb.serverTimestamp(), ultimo: fb.serverTimestamp(), aceite: fb.serverTimestamp(), marcas: {}, dias: {} });
+      location.replace(volta);
+    } catch (e) { erro($('msg2'), e); $('confirmar').disabled = false; }
+  };
+  $('sair').onclick = async () => { await fb.signOut(auth); location.replace('/'); };
+}
+</script>
+</div></main>
+<footer><a href="/">Todas as doses</a> · <a href="/privacidade/">Privacidade</a></footer>
+</body>
+</html>

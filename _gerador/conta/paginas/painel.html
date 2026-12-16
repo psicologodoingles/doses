@@ -1,0 +1,95 @@
+Painel|largo
+<h1>Painel dos alunos 📊</h1>
+<div id="conteudo"><p>Carregando…</p></div>
+
+<script type="module">
+import { LIGADO, firebase, getAuthDb, usuario, souAdmin, refAluno, situacao, porId, nomeDose, esc, data, dataHora, minutos, hoje } from '/conta/conta.js';
+import { DOSES, SERIES } from '/conta/doses.js';
+const $ = id => document.getElementById(id);
+const c = $('conteudo');
+let fb, db, alunos = [];
+
+const dia = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+function resumo(a) {
+  const ms = Object.entries(a.marcas || {});
+  const feitas = ms.filter(([, m]) => m.c).sort((x, y) => y[1].c.toMillis() - x[1].c.toMillis());
+  const sete = dia(new Date(), -7);
+  const d30 = Object.entries(a.dias || {}).filter(([k, s]) => k >= hoje(dia(new Date(), -29)) && s >= 30).length;
+  return { feitas, semana: feitas.filter(([, m]) => m.c.toDate() >= sete).length, d30 };
+}
+const tags = a => { const s = situacao(a); return s.length ? s.map(x => '<span class="tag ' + x.st + '">' + esc(x.txt) + '</span>').join('<br>') : '<span class="tag neutro">sem combinado</span>'; };
+
+function lista() {
+  history.replaceState(null, '', '#');
+  alunos.sort((x, y) => (y.ultimo?.toMillis?.() || 0) - (x.ultimo?.toMillis?.() || 0));
+  c.innerHTML = '<p>' + alunos.length + (alunos.length === 1 ? ' aluno' : ' alunos') + '. Clique numa linha para ver a ficha. <button class="link" id="csv">Baixar planilha (CSV)</button></p>' +
+    '<div class="box" style="overflow-x:auto"><table><tr><th>Aluno</th><th>Último acesso</th><th>Concluídas</th><th class="esconde-cel">Última concluída</th><th class="esconde-cel">Dias com leitura (30)</th><th>Combinado</th></tr>' +
+    alunos.map((a, i) => { const r = resumo(a); return '<tr class="clic" data-i="' + i + '"><td><b>' + esc(a.nome || '(sem nome)') + '</b><br><small>' + esc(a.email) + '</small></td><td>' + dataHora(a.ultimo) +
+      '</td><td><b>' + r.feitas.length + '</b><br><small>' + r.semana + ' na semana</small></td><td class="esconde-cel">' + (r.feitas[0] ? esc(nomeDose(r.feitas[0][0])) + '<br><small>' + data(r.feitas[0][1].c) + '</small>' : '—') +
+      '</td><td class="esconde-cel">' + r.d30 + '</td><td>' + tags(a) + '</td></tr>'; }).join('') + '</table></div>';
+  c.querySelectorAll('tr.clic').forEach(tr => tr.onclick = () => ficha(alunos[+tr.dataset.i]));
+  $('csv').onclick = csv;
+}
+
+function ficha(a) {
+  history.replaceState(null, '', '#' + a.id);
+  const meta = a.meta || {};
+  const cal = [...Array(30)].map((_, k) => { const d = dia(new Date(), k - 29), s = (a.dias || {})[hoje(d)] || 0;
+    return '<span class="' + (s >= 900 ? 'l3' : s >= 300 ? 'l2' : s >= 30 ? 'l1' : '') + '" title="' + d.toLocaleDateString('pt-BR') + ': ' + minutos(s) + '">' + d.getDate() + '</span>'; }).join('');
+  const linhas = DOSES.filter(d => a.marcas?.[d.id]).map(d => { const m = a.marcas[d.id];
+    return '<tr><td>' + esc(nomeDose(d.id)) + '<br><small>' + esc(d.t) + '</small></td><td>' + data(m.v) + '</td><td>' + (m.f ? data(m.f) : '—') + '</td><td>' + (m.c ? '<b>' + data(m.c) + '</b>' : '—') + '</td><td>' + minutos(m.s || 0) + '</td></tr>'; }).join('');
+  const opcoes = '<option value="">(nenhuma)</option>' + Object.keys(SERIES).map(s => '<optgroup label="' + esc(SERIES[s]) + '">' + DOSES.filter(d => d.serie === s).map(d => '<option value="' + d.id + '"' + (meta.ate === d.id ? ' selected' : '') + '>Dose ' + d.n + ' · ' + esc(d.t) + '</option>').join('') + '</optgroup>').join('');
+  c.innerHTML = '<p><button class="link" id="voltar">← Todos os alunos</button></p>' +
+    '<div class="box"><h2 style="margin-top:0">' + esc(a.nome || '(sem nome)') + '</h2><p style="margin:0;color:var(--gray)">' + esc(a.email) + ' · conta criada em ' + data(a.criado) + ' · último acesso ' + dataHora(a.ultimo) + '</p><p>' + tags(a) + '</p></div>' +
+    '<h2>Combinado</h2><div class="box"><div class="grade">' +
+    '<div><label for="ate">Ler até a dose</label><select id="ate">' + opcoes + '</select></div><div><label for="prazo">Até o dia</label><input type="date" id="prazo" value="' + (meta.prazo || '') + '"></div>' +
+    '<div><label for="ritmo">Ritmo (doses por dia; 0,5 = uma a cada dois dias)</label><input id="ritmo" inputmode="decimal" value="' + (meta.ritmo ? String(meta.ritmo).replace('.', ',') : '') + '"></div><div><label for="desde">Contando desde</label><input type="date" id="desde" value="' + (meta.desde || hoje()) + '"></div></div>' +
+    '<label for="nota">Recado para o aluno (aparece na conta dele)</label><textarea id="nota" rows="2">' + esc(meta.nota || '') + '</textarea>' +
+    '<button class="btn" id="salvar">Salvar combinado</button><p class="msg" id="msg"></p></div>' +
+    '<h2>Dias com leitura (últimos 30)</h2><div class="box"><div class="cal">' + cal + '</div><p style="font-size:14px;color:var(--gray);margin-bottom:0">Mais escuro = mais tempo lendo. Passe o mouse para ver os minutos.</p></div>' +
+    '<h2>Doses abertas</h2><div class="box" style="overflow-x:auto">' + (linhas ? '<table><tr><th>Dose</th><th>1ª visita</th><th>Chegou ao fim</th><th>Concluiu</th><th>Tempo</th></tr>' + linhas + '</table>' : '<p>Nenhuma dose aberta com a conta ainda.</p>') + '</div>' +
+    '<p style="margin-top:30px"><button class="link" id="apagar" style="color:#c0392b">Apagar os dados deste aluno</button></p>';
+  $('voltar').onclick = lista;
+  $('salvar').onclick = async () => {
+    const r = parseFloat($('ritmo').value.replace(',', '.'));
+    const m = { ate: $('ate').value || null, prazo: $('prazo').value || null, ritmo: r > 0 ? r : null, desde: $('desde').value || null, nota: $('nota').value.trim() || null };
+    Object.keys(m).forEach(k => m[k] === null && delete m[k]);
+    if (!m.ritmo) delete m.desde;
+    try { await fb.updateDoc(refAluno(a.id), { meta: m }); a.meta = m; ficha(a); $('msg').className = 'msg ok'; $('msg').textContent = 'Combinado salvo.'; }
+    catch (e) { $('msg').className = 'msg erro'; $('msg').textContent = 'Não salvou (' + (e.code || e) + ').'; }
+  };
+  let conf = false;
+  $('apagar').onclick = async () => {
+    if (!conf) { conf = true; $('apagar').textContent = 'Clique de novo para apagar o progresso de ' + (a.nome || 'este aluno') + ' (não dá para desfazer)'; return; }
+    await fb.deleteDoc(refAluno(a.id));
+    alunos = alunos.filter(x => x !== a);
+    lista();
+  };
+}
+
+function csv() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const iso = t => t?.toDate ? t.toDate().toISOString().slice(0, 16).replace('T', ' ') : '';
+  const rows = [['aluno', 'email', 'serie', 'dose', 'titulo', 'primeira_visita', 'chegou_ao_fim', 'concluiu', 'segundos']];
+  alunos.forEach(a => Object.entries(a.marcas || {}).forEach(([id, m]) => { const d = porId[id] || {};
+    rows.push([a.nome, a.email, SERIES[d.serie] || '', d.n || id, d.t || '', iso(m.v), iso(m.f), iso(m.c), m.s || 0]); }));
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'doses-progresso-' + hoje() + '.csv'; a.click();
+}
+
+if (!LIGADO) c.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
+else {
+  fb = await firebase();
+  db = getAuthDb().db;
+  const user = await usuario();
+  if (!user) location.replace('/entrar/?volta=/painel/');
+  else if (!(await souAdmin(user.uid))) c.innerHTML = '<div class="box"><p>Esta página é só do Thiago.</p><p style="font-size:14px;color:var(--gray)">Código da sua conta: <code>' + esc(user.uid) + '</code></p></div>';
+  else {
+    const snap = await fb.getDocs(fb.collection(db, 'alunos'));
+    alunos = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    const alvo = alunos.find(a => a.id === location.hash.slice(1));
+    alvo ? ficha(alvo) : lista();
+  }
+}
+</script>

@@ -138,11 +138,14 @@ def pagina_dose(serie, i, doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
     nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
+    # caixa do login/progresso (só aparece com o Firebase ligado em conta/config.js)
+    nav = '<div id="pdi-conta" data-dose="%s%03d" hidden></div>\n' % (letra, n) + nav
     if '<footer' in src:
         k = src.rfind('<footer')
         src = src[:k] + nav + src[k:]
     else:
         src = src.replace('</body>', nav + '</body>', 1)
+    src = src.replace('</body>', SCRIPT_CONTA + '</body>', 1)
     return src, url
 
 
@@ -157,7 +160,9 @@ def indice(data):
                     % (sec['id'], sec['id'], sec['id'], sec['emoji'], esc(sec['nome']), esc(sec['desc']), sec['count']))
     total = sum(x['count'] for x in tree)
     return (t.replace('{{DADOS}}', json.dumps(tree, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
-             .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
+             .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB))
+             .replace('<p class="how">', '<div id="pdi-faixa" hidden></div>\n  <p class="how">', 1)
+             .replace('</body>', SCRIPT_CONTA + '</body>', 1))
 
 
 def indice_antigo(data):
@@ -173,6 +178,52 @@ def indice_antigo(data):
 
 
 ONDE = {}
+SCRIPT_CONTA = '<script type="module" src="/conta/conta.js"></script>\n'
+PAGINA_CONTA = '''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s · Doses · Psicólogo do Inglês</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3436">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/conta/conta.css">
+</head>
+<body class="pdi-pg %s">
+<header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
+<main><div class="w">
+%s
+</div></main>
+<footer><a href="/">Todas as doses</a> · <a href="/privacidade/">Privacidade</a></footer>
+</body>
+</html>
+'''
+
+
+def conta(out, lista):
+    """Login e progresso: copia conta/ (js, css) e gera /entrar/, /minha-conta/, /painel/, /privacidade/."""
+    import shutil
+    orig = os.path.join(AQUI, 'conta')
+    d = os.path.join(out, 'conta')
+    os.makedirs(d, exist_ok=True)
+    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js'):
+        shutil.copy(os.path.join(orig, f), os.path.join(d, f))
+    doses = [dict(id='%s%03d' % (SERIES[s]['letra'], x[0]), serie=s, n=x[0], t=x[1], url='/%s/%03d/' % (s, x[0]))
+             for s in SERIES for x in lista.get(s, [])]
+    open(os.path.join(d, 'doses.js'), 'w', encoding='utf-8').write(
+        '// Gerado por gen.py\nexport const SERIES = %s;\nexport const DOSES = %s;\n' % (
+            json.dumps({s: SERIES[s]['nome'] for s in SERIES}, ensure_ascii=False), json.dumps(doses, ensure_ascii=False)))
+    pg = os.path.join(orig, 'paginas')
+    for f in sorted(os.listdir(pg)):
+        if not f.endswith('.html'):
+            continue
+        cab, corpo = open(os.path.join(pg, f), encoding='utf-8').read().split('\n', 1)
+        titulo, classe = (cab.split('|') + [''])[:2]
+        dd = os.path.join(out, f[:-5])
+        os.makedirs(dd, exist_ok=True)
+        open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(PAGINA_CONTA % (esc(titulo), classe, corpo.strip()))
 
 
 def main(out):
@@ -189,6 +240,7 @@ def main(out):
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
+    conta(out, lista)
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'

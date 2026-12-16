@@ -168,6 +168,7 @@ footer a{color:inherit}
 </header>
 <main><div class="wrap">
   <nav class="series" id="series" aria-label="Séries"><a class="card c-fonetica" href="#fonetica" data-s="fonetica"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🗣️</span><b>Fonética</b><span class="d">Os sons do inglês e como ler cada palavra.</span><small><strong>40</strong> doses <i>→</i></small></a><a class="card c-vocabulario" href="#vocabulario" data-s="vocabulario"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🗂️</span><b>Vocabulário</b><span class="d">As palavras e os blocos que você leva para a vida, com o Manual do Anki.</span><small><strong>20</strong> doses <i>→</i></small></a><a class="card c-gramatica" href="#gramatica" data-s="gramatica"><span class="ill" aria-hidden="true"></span><span class="em" aria-hidden="true">🧱</span><b>Gramática</b><span class="d">Do nível A1 em diante, começando pelas 100 palavras mais usadas.</span><small><strong>50</strong> doses <i>→</i></small></a></nav>
+  <div id="pdi-faixa" hidden></div>
   <p class="how">Escolha um caminho para ver as doses em ordem, ou procure uma dose pelo número ou por uma palavra.</p>
   <div class="panel">
     <div id="nav"></div>
@@ -236,5 +237,6 @@ window.addEventListener('hashchange',route);
 route();
 }
 </script>
+<script type="module" src="/conta/conta.js"></script>
 </body>
 </html>
