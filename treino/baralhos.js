@@ -6,236 +6,264 @@ export const BARALHOS = [
 "dose": "/gramatica/039/",
 "cartoes": [
 {
-"id": "g039_01_1",
-"tipo": 1,
 "en": "I don't know.",
-"pt": "Eu não sei.",
+"bloco": "I <span style=\"color:#f78a2f\">don't</span> know.",
+"thiagues": "/ái · dôunᵗ · nôu/",
+"glosa": "Eu não sei.",
+"contexto": "",
 "mini": "Sem auxiliar: entra o <b>do</b> com o <b>not</b>.",
-"audio": "/treino/audio/5e5684b8b265.mp3"
+"imagem": "",
+"audio": "/treino/audio/5e5684b8b265.mp3",
+"id": "g039_01_1",
+"tipo": 1
 },
 {
+"en": "I don't know.",
+"bloco": "I <span style=\"color:#f78a2f\">don't</span> know.",
+"thiagues": "/ái · dôunᵗ · nôu/",
+"glosa": "Eu não sei.",
+"contexto": "",
+"mini": "Sem auxiliar: entra o <b>do</b> com o <b>not</b>.",
+"imagem": "",
+"audio": "/treino/audio/5e5684b8b265.mp3",
 "id": "g039_01_2",
 "tipo": 2,
-"en": "I don't know.",
-"pt": "Eu não sei.",
-"mini": "Sem auxiliar: entra o <b>do</b> com o <b>not</b>.",
-"audio": "/treino/audio/5e5684b8b265.mp3",
-"de": "I know.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I don't know.",
-"I do not know."
-],
-"irmao": "g039_01_1"
+"irmao": "g039_01_1",
+"lacuna": "I <span class=\"gap\"></span> know."
 },
 {
-"id": "g039_02_1",
-"tipo": 1,
 "en": "She doesn't know.",
-"pt": "Ela não sabe.",
+"bloco": "She <span style=\"color:#f78a2f\">doesn't</span> know.",
+"thiagues": "/shíí · 'dâ zãnᵗ · nôu/",
+"glosa": "Ela não sabe.",
+"contexto": "",
 "mini": "Com ela, o <b>do</b> vira <b>does</b>; o <b>know</b> fica igual.",
-"audio": "/treino/audio/84111c102054.mp3"
+"imagem": "",
+"audio": "/treino/audio/84111c102054.mp3",
+"id": "g039_02_1",
+"tipo": 1
 },
 {
+"en": "She doesn't know.",
+"bloco": "She <span style=\"color:#f78a2f\">doesn't</span> know.",
+"thiagues": "/shíí · 'dâ zãnᵗ · nôu/",
+"glosa": "Ela não sabe.",
+"contexto": "",
+"mini": "Com ela, o <b>do</b> vira <b>does</b>; o <b>know</b> fica igual.",
+"imagem": "",
+"audio": "/treino/audio/84111c102054.mp3",
 "id": "g039_02_2",
 "tipo": 2,
-"en": "She doesn't know.",
-"pt": "Ela não sabe.",
-"mini": "Com ela, o <b>do</b> vira <b>does</b>; o <b>know</b> fica igual.",
-"audio": "/treino/audio/84111c102054.mp3",
-"de": "She knows.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"She doesn't know.",
-"She does not know."
-],
-"irmao": "g039_02_1"
+"irmao": "g039_02_1",
+"lacuna": "She <span class=\"gap\"></span> know."
 },
 {
-"id": "g039_03_1",
-"tipo": 1,
 "en": "I didn't know.",
-"pt": "Eu não sabia.",
+"bloco": "I <span style=\"color:#f78a2f\">didn't</span> know.",
+"thiagues": "/ái · 'dî dãnᵗ · nôu/",
+"glosa": "Eu não sabia.",
+"contexto": "",
 "mini": "No passado, <b>did</b> para todo mundo; o verbo volta ao dicionário.",
-"audio": "/treino/audio/106d31ccea12.mp3"
+"imagem": "",
+"audio": "/treino/audio/106d31ccea12.mp3",
+"id": "g039_03_1",
+"tipo": 1
 },
 {
+"en": "I didn't know.",
+"bloco": "I <span style=\"color:#f78a2f\">didn't</span> know.",
+"thiagues": "/ái · 'dî dãnᵗ · nôu/",
+"glosa": "Eu não sabia.",
+"contexto": "",
+"mini": "No passado, <b>did</b> para todo mundo; o verbo volta ao dicionário.",
+"imagem": "",
+"audio": "/treino/audio/106d31ccea12.mp3",
 "id": "g039_03_2",
 "tipo": 2,
-"en": "I didn't know.",
-"pt": "Eu não sabia.",
-"mini": "No passado, <b>did</b> para todo mundo; o verbo volta ao dicionário.",
-"audio": "/treino/audio/106d31ccea12.mp3",
-"de": "I knew.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I didn't know.",
-"I did not know."
-],
-"irmao": "g039_03_1"
+"irmao": "g039_03_1",
+"lacuna": "I <span class=\"gap\"></span> know."
 },
 {
-"id": "g039_04_1",
-"tipo": 1,
 "en": "I'm not tired.",
-"pt": "Eu não estou cansado.",
+"bloco": "I<span style=\"color:#f78a2f\">'m not</span> tired.",
+"thiagues": "/áim · náᵗ · 'tái ãrᵈ/",
+"glosa": "Eu não estou cansado.",
+"contexto": "",
 "mini": "O <b>be</b> já é auxiliar: o <b>not</b> vem logo depois.",
-"audio": "/treino/audio/a78f1382f647.mp3"
+"imagem": "",
+"audio": "/treino/audio/a78f1382f647.mp3",
+"id": "g039_04_1",
+"tipo": 1
 },
 {
+"en": "I'm not tired.",
+"bloco": "I<span style=\"color:#f78a2f\">'m not</span> tired.",
+"thiagues": "/áim · náᵗ · 'tái ãrᵈ/",
+"glosa": "Eu não estou cansado.",
+"contexto": "",
+"mini": "O <b>be</b> já é auxiliar: o <b>not</b> vem logo depois.",
+"imagem": "",
+"audio": "/treino/audio/a78f1382f647.mp3",
 "id": "g039_04_2",
 "tipo": 2,
-"en": "I'm not tired.",
-"pt": "Eu não estou cansado.",
-"mini": "O <b>be</b> já é auxiliar: o <b>not</b> vem logo depois.",
-"audio": "/treino/audio/a78f1382f647.mp3",
-"de": "I'm tired.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I'm not tired.",
-"I am not tired."
-],
-"irmao": "g039_04_1"
+"irmao": "g039_04_1",
+"lacuna": "I <span class=\"gap\"></span> tired."
 },
 {
-"id": "g039_05_1",
-"tipo": 1,
 "en": "I can't go.",
-"pt": "Eu não posso ir.",
+"bloco": "I <span style=\"color:#f78a2f\">can't</span> go.",
+"thiagues": "/ái · kéénᵗ · gôu/",
+"glosa": "Eu não posso ir.",
+"contexto": "",
 "mini": "Com <b>can</b>, o <b>not</b> gruda: <b>can't</b>, forte e aberto.",
-"audio": "/treino/audio/72cf6451cc0d.mp3"
+"imagem": "",
+"audio": "/treino/audio/72cf6451cc0d.mp3",
+"id": "g039_05_1",
+"tipo": 1
 },
 {
+"en": "I can't go.",
+"bloco": "I <span style=\"color:#f78a2f\">can't</span> go.",
+"thiagues": "/ái · kéénᵗ · gôu/",
+"glosa": "Eu não posso ir.",
+"contexto": "",
+"mini": "Com <b>can</b>, o <b>not</b> gruda: <b>can't</b>, forte e aberto.",
+"imagem": "",
+"audio": "/treino/audio/72cf6451cc0d.mp3",
 "id": "g039_05_2",
 "tipo": 2,
-"en": "I can't go.",
-"pt": "Eu não posso ir.",
-"mini": "Com <b>can</b>, o <b>not</b> gruda: <b>can't</b>, forte e aberto.",
-"audio": "/treino/audio/72cf6451cc0d.mp3",
-"de": "I can go.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I can't go.",
-"I cannot go.",
-"I can not go."
-],
-"irmao": "g039_05_1"
+"irmao": "g039_05_1",
+"lacuna": "I <span class=\"gap\"></span> go."
 },
 {
-"id": "g039_06_1",
-"tipo": 1,
 "en": "I won't call.",
-"pt": "Eu não vou ligar.",
+"bloco": "I <span style=\"color:#f78a2f\">won't</span> call.",
+"thiagues": "/ái · wôunᵗ · kól/",
+"glosa": "Eu não vou ligar.",
+"contexto": "",
 "mini": "<b>will not</b> encolhe de outro jeito: <b>won't</b>.",
-"audio": "/treino/audio/eadc4a9bb9cc.mp3"
+"imagem": "",
+"audio": "/treino/audio/eadc4a9bb9cc.mp3",
+"id": "g039_06_1",
+"tipo": 1
 },
 {
+"en": "I won't call.",
+"bloco": "I <span style=\"color:#f78a2f\">won't</span> call.",
+"thiagues": "/ái · wôunᵗ · kól/",
+"glosa": "Eu não vou ligar.",
+"contexto": "",
+"mini": "<b>will not</b> encolhe de outro jeito: <b>won't</b>.",
+"imagem": "",
+"audio": "/treino/audio/eadc4a9bb9cc.mp3",
 "id": "g039_06_2",
 "tipo": 2,
-"en": "I won't call.",
-"pt": "Eu não vou ligar.",
-"mini": "<b>will not</b> encolhe de outro jeito: <b>won't</b>.",
-"audio": "/treino/audio/eadc4a9bb9cc.mp3",
-"de": "I'll call.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I won't call.",
-"I will not call."
-],
-"irmao": "g039_06_1"
+"irmao": "g039_06_1",
+"lacuna": "I <span class=\"gap\"></span> call."
 },
 {
-"id": "g039_07_1",
-"tipo": 1,
 "en": "He doesn't live here.",
-"pt": "Ele não mora aqui.",
+"bloco": "He <span style=\"color:#f78a2f\">doesn't</span> live here.",
+"thiagues": "/rríí · 'dâ zãnᵗ · lîv · rrír/",
+"glosa": "Ele não mora aqui.",
+"contexto": "",
 "mini": "Com ele, <b>does</b>; o <b>live</b> perde o <b>s</b>.",
-"audio": "/treino/audio/f7aa00005e0d.mp3"
+"imagem": "",
+"audio": "/treino/audio/f7aa00005e0d.mp3",
+"id": "g039_07_1",
+"tipo": 1
 },
 {
+"en": "He doesn't live here.",
+"bloco": "He <span style=\"color:#f78a2f\">doesn't</span> live here.",
+"thiagues": "/rríí · 'dâ zãnᵗ · lîv · rrír/",
+"glosa": "Ele não mora aqui.",
+"contexto": "",
+"mini": "Com ele, <b>does</b>; o <b>live</b> perde o <b>s</b>.",
+"imagem": "",
+"audio": "/treino/audio/f7aa00005e0d.mp3",
 "id": "g039_07_2",
 "tipo": 2,
-"en": "He doesn't live here.",
-"pt": "Ele não mora aqui.",
-"mini": "Com ele, <b>does</b>; o <b>live</b> perde o <b>s</b>.",
-"audio": "/treino/audio/f7aa00005e0d.mp3",
-"de": "He lives here.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"He doesn't live here.",
-"He does not live here."
-],
-"irmao": "g039_07_1"
+"irmao": "g039_07_1",
+"lacuna": "He <span class=\"gap\"></span> live here."
 },
 {
-"id": "g039_08_1",
-"tipo": 1,
 "en": "We didn't go.",
-"pt": "A gente não foi.",
+"bloco": "We <span style=\"color:#f78a2f\">didn't</span> go.",
+"thiagues": "/wíí · 'dî dãnᵗ · gôu/",
+"glosa": "A gente não foi.",
+"contexto": "",
 "mini": "Passado sem auxiliar: <b>did</b>; o <b>went</b> volta a <b>go</b>.",
-"audio": "/treino/audio/6d51ae5db5a4.mp3"
+"imagem": "",
+"audio": "/treino/audio/6d51ae5db5a4.mp3",
+"id": "g039_08_1",
+"tipo": 1
 },
 {
+"en": "We didn't go.",
+"bloco": "We <span style=\"color:#f78a2f\">didn't</span> go.",
+"thiagues": "/wíí · 'dî dãnᵗ · gôu/",
+"glosa": "A gente não foi.",
+"contexto": "",
+"mini": "Passado sem auxiliar: <b>did</b>; o <b>went</b> volta a <b>go</b>.",
+"imagem": "",
+"audio": "/treino/audio/6d51ae5db5a4.mp3",
 "id": "g039_08_2",
 "tipo": 2,
-"en": "We didn't go.",
-"pt": "A gente não foi.",
-"mini": "Passado sem auxiliar: <b>did</b>; o <b>went</b> volta a <b>go</b>.",
-"audio": "/treino/audio/6d51ae5db5a4.mp3",
-"de": "We went.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"We didn't go.",
-"We did not go."
-],
-"irmao": "g039_08_1"
+"irmao": "g039_08_1",
+"lacuna": "We <span class=\"gap\"></span> go."
 },
 {
-"id": "g039_09_1",
-"tipo": 1,
 "en": "I don't have time.",
-"pt": "Eu não tenho tempo.",
+"bloco": "I <span style=\"color:#f78a2f\">don't</span> have time.",
+"thiagues": "/ái · dôunᵗ · rréév · táim/",
+"glosa": "Eu não tenho tempo.",
+"contexto": "",
 "mini": "O <b>have</b> de \"ter\" é verbo principal: precisa do <b>do</b>.",
-"audio": "/treino/audio/c23ad9f20eb5.mp3"
+"imagem": "",
+"audio": "/treino/audio/c23ad9f20eb5.mp3",
+"id": "g039_09_1",
+"tipo": 1
 },
 {
+"en": "I don't have time.",
+"bloco": "I <span style=\"color:#f78a2f\">don't</span> have time.",
+"thiagues": "/ái · dôunᵗ · rréév · táim/",
+"glosa": "Eu não tenho tempo.",
+"contexto": "",
+"mini": "O <b>have</b> de \"ter\" é verbo principal: precisa do <b>do</b>.",
+"imagem": "",
+"audio": "/treino/audio/c23ad9f20eb5.mp3",
 "id": "g039_09_2",
 "tipo": 2,
-"en": "I don't have time.",
-"pt": "Eu não tenho tempo.",
-"mini": "O <b>have</b> de \"ter\" é verbo principal: precisa do <b>do</b>.",
-"audio": "/treino/audio/c23ad9f20eb5.mp3",
-"de": "I have time.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"I don't have time.",
-"I do not have time."
-],
-"irmao": "g039_09_1"
+"irmao": "g039_09_1",
+"lacuna": "I <span class=\"gap\"></span> have time."
 },
 {
-"id": "g039_10_1",
-"tipo": 1,
 "en": "It isn't open.",
-"pt": "Não está aberto.",
+"bloco": "It <span style=\"color:#f78a2f\">isn't</span> open.",
+"thiagues": "/îᵗ · 'î zãnᵗ · 'ôu pãn/",
+"glosa": "Não está aberto.",
+"contexto": "",
 "mini": "Com o <b>is</b>, o <b>not</b> gruda: <b>isn't</b>.",
-"audio": "/treino/audio/825afb533dc9.mp3"
+"imagem": "",
+"audio": "/treino/audio/825afb533dc9.mp3",
+"id": "g039_10_1",
+"tipo": 1
 },
 {
+"en": "It isn't open.",
+"bloco": "It <span style=\"color:#f78a2f\">isn't</span> open.",
+"thiagues": "/îᵗ · 'î zãnᵗ · 'ôu pãn/",
+"glosa": "Não está aberto.",
+"contexto": "",
+"mini": "Com o <b>is</b>, o <b>not</b> gruda: <b>isn't</b>.",
+"imagem": "",
+"audio": "/treino/audio/825afb533dc9.mp3",
 "id": "g039_10_2",
 "tipo": 2,
-"en": "It isn't open.",
-"pt": "Não está aberto.",
-"mini": "Com o <b>is</b>, o <b>not</b> gruda: <b>isn't</b>.",
-"audio": "/treino/audio/825afb533dc9.mp3",
-"de": "It's open.",
-"ordem": "Diga no negativo",
-"aceitas": [
-"It isn't open.",
-"It is not open.",
-"It's not open."
-],
-"irmao": "g039_10_1"
+"irmao": "g039_10_1",
+"lacuna": "It <span class=\"gap\"></span> open."
 }
 ]
 }

@@ -10,36 +10,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/conta/conta.css">
 <style>
-.pdi-pg{--teal-xl:light-dark(#c9eeee,#1f4444);--teal-d:#229293;--or-d:#d96a12}
-.tr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-weight:800;color:var(--gray);font-size:15px}
-.tr-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:18px}
-.tr-bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
-.card{border-radius:20px;border:2px solid var(--teal-xl);background:var(--card);box-shadow:0 6px 0 var(--teal-xl);min-height:300px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.card .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-.card .novo{font-size:12px;font-weight:900;color:#fff;background:var(--or);border-radius:99px;padding:2px 10px;margin-left:6px;letter-spacing:.04em}
-.card .play{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d)}
-.card .play.mini{width:52px;height:52px;font-size:22px}
-.card .play.tocando{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
-.card .hint{font-size:16px;color:var(--gray)}
-.card .ordem{font-size:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--or)}
-.card .de{font-size:30px;font-weight:900;color:var(--strong)}
-.card .back{display:none;flex-direction:column;align-items:center;gap:8px;border-top:2px dashed var(--line);padding-top:14px;width:100%}
-.card.aberto .back{display:flex}
-.card .en{font-size:28px;font-weight:900;color:var(--strong)}
-.card .pt{font-size:18px}
-.card .mini{font-size:15px;color:var(--gray);max-width:420px}
-.card .mini b{color:var(--or)}
-.mic{font:inherit;font-weight:900;font-size:17px;min-height:48px;padding:8px 20px;border-radius:99px;border:2px solid var(--teal);background:none;color:var(--ink);cursor:pointer}
-.mic.ouvindo{background:var(--or);border-color:var(--or);color:#fff}
-.ouvi{font-size:16px;min-height:24px}
-.ouvi.ok{color:#1e7a3a;font-weight:800}.ouvi.nao{color:#b3261e;font-weight:800}
-.acoes{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.acoes .btn{margin-top:0;min-width:150px}
-.pdi-pg .btn.again{background:#fdecec;color:#b3261e;border:2px solid #e9a3a3}
-.pdi-pg .btn.good{background:#e8f6ec;color:#1e7a3a;border:2px solid #9fd3ae}
-.pdi-pg .btn.sug{box-shadow:0 0 0 4px rgba(43,183,184,.35)}
-.pdi-pg .btn.again.sug{box-shadow:0 0 0 4px rgba(179,38,30,.25)}
-.dica1{font-size:14px;color:var(--gray);text-align:center;margin-top:10px}
+/* Cartões copiados do Anki de vocabulário do Thiago (Vocabulary v2, 11/12/2026) */
+.ak{--orange:#f78a2f;--orange-soft:#fff4ea;--teal:#2b9fa0;--teal-soft:#e8f7f7;--bg:#fff;--fg:#111827;--fg2:#404040;--muted:#6b7280;--thg:#808080;--line:#e5e7eb;--chip:#f3f4f6;--good:#16a34a;--again:#dc2626;--shadow:0 2px 12px rgba(17,24,39,.08);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.35;text-align:center;color:var(--fg)}
+@media (prefers-color-scheme:dark){.ak{--orange-soft:rgba(247,138,47,.15);--teal:#5cc8c9;--teal-soft:rgba(43,183,184,.15);--bg:#1f2937;--fg:#e5e7eb;--fg2:#e5e7eb;--muted:#9ca3af;--thg:#9ca3af;--line:#374151;--chip:#111827;--good:#4ade80;--again:#f87171;--shadow:none}
+ .ak .bloco span[style*="f78a2f"]{color:#f9a45c!important}}
+.ak .cardbox{max-width:640px;margin:8px auto;background:var(--bg);border-radius:20px;box-shadow:var(--shadow);padding:28px 26px 30px}
+.ak .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.2px;color:var(--orange);background:var(--orange-soft);border-radius:999px;padding:6px 14px}
+.ak .tag-teal{color:var(--teal);background:var(--teal-soft)}
+.ak .bloco{font-size:clamp(30px,7vw,40px);font-weight:800;line-height:1.15;color:var(--fg2);margin-top:26px}
+.ak .thiagues{font-size:clamp(19px,4.5vw,23px);font-weight:500;color:var(--thg);margin-top:8px}
+.ak .lacuna{margin-top:30px}
+.ak .gap{display:inline-block;min-width:2.4em;height:.9em;border-bottom:3px solid var(--orange);margin:0 .12em;vertical-align:baseline}
+.ak .audio{margin-top:18px}
+.ak .audio-big{margin:44px 0 34px}
+.ak .replay-button{display:inline-block;background:none;border:0;padding:0;cursor:pointer}
+.ak .replay-button svg{width:48px;height:48px;display:block}
+.ak .audio-big .replay-button svg{width:84px;height:84px}
+.ak .replay-button svg circle{fill:var(--chip)}
+.ak .replay-button svg path{fill:var(--fg)}
+.ak .divider{height:1px;background:var(--line);margin:22px 0}
+.ak .glosa{font-size:clamp(20px,4.8vw,24px);font-weight:600;color:var(--fg);margin-top:18px}
+.ak .divider + .glosa{margin-top:0}
+.ak .contexto{font-size:18px;font-style:italic;color:var(--muted);margin-top:4px}
+.ak .mini{margin-top:20px}
+.ak .mini summary{list-style:none;cursor:pointer;font-size:0}
+.ak .mini summary::-webkit-details-marker{display:none}
+.ak .mini summary::marker{content:""}
+.ak .mini summary::before{content:"📖";font-size:30px}
+.ak .mini[open] summary::before{opacity:.5}
+.ak .mini div{margin-top:8px;font-size:18px;line-height:1.45;text-align:left;background:var(--chip);border-radius:12px;padding:12px 14px}
+.ak .timer{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px}
+.ak .ring{width:64px;height:64px;box-sizing:border-box;border-radius:50%;border:4px solid var(--teal);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.ak .ring.go{border-color:var(--orange);color:var(--orange)}
+.ak .ring.end{border-color:var(--line);color:var(--muted)}
+.ak .timer-txt{text-align:left;min-width:150px}
+.ak .status{font-size:16px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.ak .status.go{color:var(--orange)}
+.ak .sub{font-size:15px;color:var(--muted)}
+.ak .foot{margin-top:26px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;line-height:2;color:var(--muted)}
+.ak .btn-ak{display:inline-block;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 10px;line-height:1.6;margin-right:4px}
+.ak .btn-ak.good{color:var(--good)}.ak .btn-ak.again{color:var(--again)}
+/* Barra de botões embaixo (o lugar dos botões do Anki) */
+.ak .barra{display:flex;gap:12px;justify-content:center;margin:16px auto 0;max-width:640px}
+.ak .barra button{font:inherit;font-weight:700;font-size:17px;min-height:50px;min-width:140px;padding:8px 20px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.ak .barra .again{color:var(--again);border-color:currentColor}
+.ak .barra .good{color:var(--good);border-color:currentColor}
+.ak .barra small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ak .topo{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 6px;font-size:15px;color:var(--muted)}
+.ak .topo a{color:var(--muted)}
+@media (max-width:480px){.ak .cardbox{padding:22px 18px 24px;border-radius:18px}.ak .tag{font-size:12px;padding:6px 12px}}
+.ak .box{text-align:left}
 .lista li{margin:4px 0}
 </style>
 </head>
@@ -47,88 +68,124 @@
 <header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
 <main><div class="w">
 <h1>Treino 🔁</h1>
-<div id="app"><p>Carregando…</p></div>
+<div id="app" class="ak"><p>Carregando…</p></div>
 </div></main>
 <footer><a href="/">Todas as doses</a> · <a href="/minha-conta/">Minha conta</a> · <a href="/privacidade/">Privacidade</a></footer>
 <script type="module">
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
-import { responder, filaDeHoje, resumo, confere, dia, NOVOS_POR_DIA } from '/treino/srs.js';
+import { responder, filaDeHoje, resumo, dia, NOVOS_POR_DIA } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SPEAK_WINDOW = 7;   // como no Anki: 3 s de preparo, 7 s para falar
+const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 let fb, user, estados = {}, hojeD = {}, hoje = dia();
-let fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null;
+let fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 
-function tocar(url, btn) {
-  if (som) som.pause();
-  som = new Audio(url);
-  if (btn) { btn.classList.add('tocando'); som.onended = som.onerror = () => btn.classList.remove('tocando'); }
-  som.play().catch(() => btn && btn.classList.remove('tocando'));
-}
+function tocar(url) { if (som) som.pause(); som = new Audio(url); som.play().catch(() => {}); }
+function limpar() { timers.forEach(clearInterval); timers = []; }
+const botaoAudio = () => '<button class="replay-button" data-play aria-label="Ouvir">' + PLAY + '</button>';
 
 function inicio() {
+  limpar(); lado = null;
   const todos = BARALHOS.flatMap(b => b.cartoes);
   const f = filaDeHoje(todos, estados, hoje, hojeD.n || 0);
   const r = resumo(todos, estados, hoje);
   app.innerHTML = '<div class="box"><p style="margin-top:0"><b>' + esc(BARALHOS.map(b => b.nome).join(', ')) + '</b></p>' +
     '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev.length + '</b></li><li>Cartões novos: <b>' + f.novos.length + '</b> (até ' + NOVOS_POR_DIA + ' por dia)</li>' +
     '<li>Já vistos: ' + r.vistos + ' de ' + r.total + ' · aposentados: ' + r.aposentados + '</li></ul>' +
-    ((f.rev.length + f.novos.length) ? '<button class="btn" id="comecar">Começar</button>' : '<p><b>Nada para hoje. 🎉</b> Volte amanhã.</p>') + '</div>' +
-    '<div class="box"><h2 style="margin-top:0">Como funciona</h2><p><b>Cartão 1:</b> ouça o áudio e repita em voz alta, imitando o ritmo. Depois vire o cartão.</p>' +
-    '<p><b>Cartão 2:</b> leia a frase, faça o que o cartão pede e fale em voz alta. Toque em Falar para o site conferir. Depois vire o cartão.</p>' +
-    '<p>Acertou, <span class="ui good">Bom</span>. Errou, <span class="ui again">De novo</span>. Na primeira vez de cada cartão, veja o verso e aperte Bom. Cada cartão volta em 1, 3, 7 e 21 dias e se aposenta depois de 4 acertos.</p></div>';
+    ((f.rev.length + f.novos.length) ? '<button class="btn" id="comecar">Começar</button>' : '<p><b>Nada para hoje. 🎉</b> Volte amanhã.</p>') + '</div>';
   const b = $('#comecar');
   if (b) b.onclick = () => { fila = [...f.rev, ...f.novos]; totalSessao = fila.length; feitos = 0; mostrar(); };
 }
 
-function mostrar() {
-  if (!fila.length) return fim();
-  const c = fila[0], novo = !estados[c.id];
-  let sugestao = null;
-  const pct = Math.round(100 * feitos / Math.max(1, totalSessao));
-  const frente = c.tipo === 1
-    ? '<button class="play" id="ouvir" aria-label="Ouvir">🔊</button><span class="hint">Ouça e repita em voz alta</span>'
-    : '<span class="ordem">' + esc(c.ordem) + '</span><span class="de">' + esc(c.de) + '</span>' +
-      (SR ? '<button class="mic" id="mic">🎤 Falar</button><span class="ouvi" id="ouvi"></span>' : '<span class="hint">Fale em voz alta</span>');
-  app.innerHTML = '<div class="tr-top"><span>' + (feitos + 1) + ' de ' + totalSessao + (fila.length > totalSessao - feitos ? ' (+ repetições)' : '') + '</span><a href="#" id="parar" style="color:var(--gray)">Parar</a></div>' +
-    '<div class="tr-bar"><i style="width:' + pct + '%"></i></div>' +
-    '<div class="card" id="card"><span class="lbl">Cartão ' + c.tipo + ' · frente' + (novo ? '<span class="novo">novo</span>' : '') + '</span>' + frente +
-    '<div class="back"><button class="play mini" id="ouvir2" aria-label="Ouvir de novo">🔊</button><span class="en">' + esc(c.en) + '</span><span class="pt">' + esc(c.pt) + '</span><span class="mini">' + c.mini + '</span></div></div>' +
-    '<div class="acoes" id="acoes"><button class="btn" id="virar">Mostrar resposta</button></div>' +
-    (novo ? '<p class="dica1">Cartão novo: veja o verso e aperte Bom.</p>' : '');
-  $('#parar').onclick = e => { e.preventDefault(); inicio(); };
-  if (c.tipo === 1) { const p = $('#ouvir'); p.onclick = () => tocar(c.audio, p); tocar(c.audio, p); }
-  $('#ouvir2').onclick = () => tocar(c.audio, $('#ouvir2'));
-  if (c.tipo === 2 && SR) {
-    $('#mic').onclick = () => {
-      const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
-      const m = $('#mic'), o = $('#ouvi');
-      m.classList.add('ouvindo'); m.textContent = '🎤 Ouvindo…'; o.textContent = ''; o.className = 'ouvi';
-      r.onresult = ev => {
-        const alts = [...ev.results[0]].map(x => x.transcript);
-        const ok = alts.some(a => confere(a, c.aceitas));
-        o.textContent = 'Ouvi: "' + (ok ? alts.find(a => confere(a, c.aceitas)) : alts[0]) + '" ' + (ok ? '✓' : '✗');
-        o.className = 'ouvi ' + (ok ? 'ok' : 'nao');
-        sugestao = ok;
-      };
-      r.onerror = () => { o.textContent = 'Não consegui ouvir. Tente de novo.'; };
-      r.onend = () => { m.classList.remove('ouvindo'); m.textContent = '🎤 Falar de novo'; };
-      r.start();
-    };
-  }
-  $('#virar').onclick = () => {
-    $('#card').classList.add('aberto');
-    if (c.tipo === 2) tocar(c.audio, $('#ouvir2'));
-    $('#acoes').innerHTML = '<button class="btn again" id="denovo">De novo</button><button class="btn good" id="bom">Bom</button>';
-    if (novo) $('#bom').classList.add('sug');
-    else if (sugestao !== null) $(sugestao ? '#bom' : '#denovo').classList.add('sug');
-    $('#denovo').onclick = () => responde(c, false);
-    $('#bom').onclick = () => responde(c, true);
-  };
+function topo() {
+  return '<div class="topo"><span>' + (feitos + 1) + ' de ' + totalSessao + '</span><a href="#" id="parar">Parar</a></div>';
 }
 
+function frente1(c) {
+  return '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div></div>';
+}
+function frente2(c) {
+  return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' +
+    '<div class="bloco lacuna">' + c.lacuna + '</div><div class="glosa">' + esc(c.glosa) + '</div>' +
+    (c.contexto ? '<div class="contexto">' + esc(c.contexto) + '</div>' : '') +
+    '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div></div>';
+}
+function verso(c) {
+  const t1 = c.tipo === 1;
+  return '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'OUÇA E REPITA JUNTO · 3X' : 'COMPARE COM O NATIVO') + '</div>' +
+    '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + esc(c.thiagues) + '</div>' +
+    '<div class="audio">' + botaoAudio() + '</div><div class="divider"></div>' +
+    '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.contexto ? '<div class="contexto">' + esc(c.contexto) + '</div>' : '') +
+    (c.mini ? (t1 ? '<div class="mini"><div>' + c.mini + '</div></div>' : '<details class="mini"><summary>gramática</summary><div>' + c.mini + '</div></details>') : '') +
+    '<div class="foot">' + (t1
+      ? '<div><span class="btn-ak good">Good</span> para seguir</div><div><span class="btn-ak again">Again</span> se não conseguiu repetir nada</div>'
+      : '<div><span class="btn-ak again">Again</span> se errou o bloco ou a pronúncia</div><div><span class="btn-ak good">Good</span> se acertou o bloco e a pronúncia</div>') +
+    '</div></div>';
+}
+
+function ligar(c) {
+  $('#parar').onclick = e => { e.preventDefault(); inicio(); };
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(c.audio));
+}
+
+function mostrar() {
+  limpar();
+  if (!fila.length) return fim();
+  const c = atual = fila[0];
+  lado = 'frente';
+  app.innerHTML = topo() + (c.tipo === 1 ? frente1(c) : frente2(c)) +
+    '<div class="barra"><button id="virar">Mostrar resposta</button></div>';
+  ligar(c);
+  $('#virar').onclick = virar;
+  if (c.tipo === 1) tocar(c.audio);
+  else contagem();
+}
+
+function contagem() {
+  let n = 3;
+  const t = setInterval(() => {
+    const ring = $('#ring'); if (!ring) return clearInterval(t);
+    n--;
+    if (n > 0) { ring.textContent = n; return; }
+    clearInterval(t);
+    $('#status').textContent = 'FALE AGORA! 🗣️'; $('#status').classList.add('go'); ring.classList.add('go');
+    let left = SPEAK_WINDOW; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
+    const t2 = setInterval(() => {
+      const r = $('#ring'); if (!r) return clearInterval(t2);
+      left--;
+      if (left > 0) { r.textContent = left; return; }
+      clearInterval(t2);
+      r.textContent = '–'; r.classList.remove('go'); r.classList.add('end');
+      $('#status').textContent = 'TEMPO ESGOTADO'; $('#status').classList.remove('go'); $('#status').classList.add('end');
+      $('#sub').textContent = matchMedia('(pointer:fine)').matches ? 'Aperte espaço para conferir.' : 'Toque em Mostrar resposta.';
+    }, 1000);
+    timers.push(t2);
+  }, 1000);
+  timers.push(t);
+}
+
+function virar() {
+  limpar();
+  const c = atual; lado = 'verso';
+  app.innerHTML = topo() + verso(c) +
+    '<div class="barra"><button class="again" id="denovo">Again<small>1</small></button><button class="good" id="bom">Good<small>espaço</small></button></div>';
+  ligar(c);
+  tocar(c.audio);
+  $('#denovo').onclick = () => responde(c, false);
+  $('#bom').onclick = () => responde(c, true);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.repeat) return;
+  if (lado === 'frente' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); virar(); }
+  else if (lado === 'verso' && (e.key === ' ' || e.key === 'Enter' || e.key === '3')) { e.preventDefault(); responde(atual, true); }
+  else if (lado === 'verso' && e.key === '1') { e.preventDefault(); responde(atual, false); }
+});
+
 async function responde(c, bom) {
+  lado = null;
   const antes = estados[c.id];
   const novo = !antes;
   const s = responder(antes, bom, hoje, erradosHoje.has(c.id));
@@ -144,9 +201,10 @@ async function responde(c, bom) {
 }
 
 function fim() {
+  lado = null;
   const todos = BARALHOS.flatMap(b => b.cartoes);
   const prox = todos.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
-  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>Você fez ' + totalSessao + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com De novo' : '') + '.</p>' +
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>Você fez ' + totalSessao + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com Again' : '') + '.</p>' +
     (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<a class="btn" href="/">Voltar às doses</a></div>';
 }
 
