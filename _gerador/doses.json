@@ -613,5 +613,42 @@
     ]
    ]
   }
+ ],
+ "vocabulario": [
+  {
+   "grupo": "Como as palavras trabalham",
+   "doses": [
+    [
+     1,
+     "Os trabalhos das palavras",
+     "GhHvDea6WNVWtJzRGpU51V"
+    ],
+    [
+     2,
+     "Uma palavra, vários trabalhos",
+     "XdAeq8H6x5S9Fvsv5JtSXt"
+    ],
+    [
+     3,
+     "Famílias de palavras",
+     "81JAtx8PuMgUSyhmCB4HzB"
+    ],
+    [
+     4,
+     "O jeito de fazer",
+     "1hiKHKDrDu85CYL2eCCdbt"
+    ]
+   ]
+  },
+  {
+   "grupo": "Além da tradução",
+   "doses": [
+    [
+     5,
+     "Nem tudo se traduz ao pé da letra",
+     "KTYMqDyBMr9CWwvaSvcYr7"
+    ]
+   ]
+  }
  ]
 }
