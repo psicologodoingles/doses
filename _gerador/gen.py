@@ -14,7 +14,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
-    'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'As 100 palavras mais usadas e como elas se juntam.'},
+    'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
 }
 # Título e subtítulo da página inicial (escolha do Thiago)
