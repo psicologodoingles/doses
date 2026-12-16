@@ -66,7 +66,7 @@ textarea{min-height:70px}
 <header class="hero"><div class="wrap">
 <span class="kick">Prática · Dose 39</span>
 <h1>Não: not e o do 🙅</h1>
-<p>Nove passos curtos: ouvir, escrever e falar. Use o celular com o som ligado. Para rever a explicação, abra a <a href="/gramatica/039/">Dose 39</a>.</p>
+<p>Sete passos curtos, quase todos falados. Use o celular com o som ligado. Para rever a explicação, abra a <a href="/gramatica/039/">Dose 39</a>.</p>
 </div></header>
 <main class="wrap">
 <div class="proto"><b>Protótipo.</b> Página de teste, fora do índice do site. Na fala, quem ouve é o reconhecimento de voz do próprio navegador (Chrome, Android ou iPhone).</div>
@@ -76,7 +76,7 @@ textarea{min-height:70px}
 <script>
 const ITENS=/*ITENS*/[];
 const AUDIO=/*AUDIO*/{};
-const KEY='pratica-g39-v2';
+const KEY='pratica-g39-v3';
 let feitos={};try{feitos=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -99,6 +99,7 @@ function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>Arra
 function maisPerto(dito,aceitas){const a=palavras(dito);let best=null;aceitas.forEach(t=>{const b=palavras(t),r=lcs(a,b),s=2*r.len/(a.length+b.length||1);if(!best||s>best.s)best={t,s,r,a,b}});return best}
 // ---------- tipos de item
 const card=[];
+function fim(it,i,v){if(it.fim)it.fim(v);else marcar(i,v)}
 function embaralhar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const R={
 escolhas(it,c,i){let feitas=0,acertos=0;it.perguntas.forEach(q=>{const bl=$('div');bl.style.margin='14px 0';const qr=$('div','row','<b>'+esc(q.ouvir)+'</b>');qr.appendChild(bSpk(q.ouvir,false));bl.appendChild(qr);let resp=false;const ops=embaralhar(q.opcoes.map((o,k)=>[o,k]));const bs=[];
@@ -112,7 +113,7 @@ escrever(it,c,i){const ins=it.campos.map(f=>{const l=$('div','row','<span>'+esc(
  go.onclick=()=>{let ac=0;fb.innerHTML='';it.campos.forEach((f,k)=>{const ok=f.aceitas.some(a=>igual(ins[k].value,a));if(ok)ac++;ins[k].style.borderColor=ok?'var(--teal)':'var(--or)';const r=$('div','row',ok?'<span class="ok">✓</span>':'<span class="no">→</span>');r.appendChild(bSpk(f.aceitas[0],true));fb.appendChild(r)});marcar(i,ac===it.campos.length?'certo':'quase')}},
 livre(it,c,i){const t=$('textarea');t.placeholder='I don\'t ...';c.appendChild(t);const go=$('button','go','Ver modelos');c.appendChild(go);const fb=$('div','fb');c.appendChild(fb);
  go.onclick=()=>{fb.innerHTML='';it.modelos.forEach(m=>{const r=$('div','row');r.appendChild(bSpk(m,true));fb.appendChild(r)});fb.appendChild($('div','dica',it.confira));fb.appendChild(autoav(i))}},
-falar(it,c,i){c.appendChild(bSpk(it.ouvir));if(it.dica)c.appendChild($('div','dica',it.dica));const area=$('div');c.appendChild(area);
+falar(it,c,i){if(it.ouvir)c.appendChild(bSpk(it.ouvir));if(it.dica)c.appendChild($('div','dica',it.dica));const area=$('div');c.appendChild(area);
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(SR){const mic=$('button','mic','🎤 Falar');area.appendChild(mic);const out=$('div');area.appendChild(out);let rec=null,tent=0;
   mic.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;mic.classList.add('on');mic.textContent='Ouvindo... toque para parar';
@@ -127,7 +128,7 @@ falar(it,c,i){c.appendChild(bSpk(it.ouvir));if(it.dica)c.appendChild($('div','di
    if(ok){html+='<div class="fb"><span class="ok">Certo.</span> Era isso mesmo.</div>'}
    else{const falt=p.b.filter((w,k)=>!p.r.inB.has(k));html+='<div class="fb"><span class="no">Quase.</span> A resposta mais parecida é <b>'+esc(p.t)+'</b>'+(falt.length?' (faltou: <b>'+esc(contrair(falt.join(' ')))+'</b>)':'')+'.</div>'}
    out.innerHTML=html;const m=$('div','modelo');m.appendChild(bSpk(it.modelo,true));out.appendChild(m);
-   if(ok){marcar(i,'certo')}else{tent++;out.appendChild($('div','dica',tent<3?'Toque em <b>Falar de novo</b> e tente outra vez.':'Ouça o modelo e tente mais uma vez quando quiser.'));if(tent>=3)marcar(i,'quase')}}
+   if(ok){fim(it,i,'certo')}else{tent++;out.appendChild($('div','dica',tent<3?'Toque em <b>Falar de novo</b> e tente outra vez.':'Ouça o modelo e tente mais uma vez quando quiser.'));if(tent>=3)fim(it,i,'quase')}}
  }else{// sem reconhecimento: gravar e comparar
   area.appendChild($('div','dica','Este navegador não reconhece voz. Grave a sua resposta, ouça e compare com o modelo.'));
   const g=$('button','mic','⏺ Gravar');area.appendChild(g);const out=$('div');area.appendChild(out);let mr=null,partes=[];
@@ -135,6 +136,8 @@ falar(it,c,i){c.appendChild(bSpk(it.ouvir));if(it.dica)c.appendChild($('div','di
    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(partes));out.innerHTML='';out.appendChild(a);const m=$('div','modelo');m.appendChild(bSpk(it.modelo,true));out.appendChild(m);out.appendChild(autoav(i));mr=null;g.classList.remove('on');g.textContent='⏺ Gravar de novo'};
    mr.start();g.classList.add('on');g.textContent='Gravando... toque para parar'}catch(e){out.innerHTML='<div class="ouviu">Não foi possível usar o microfone.</div>'}}}
 },
+falarvarios(it,c,i){let feitas=0,acertos=0;it.campos.forEach(f=>{const bl=$('div');bl.style.margin='16px 0';bl.appendChild($('div','row','<b>'+esc(f.de)+'</b>'));
+ R.falar({aceitas:f.aceitas,modelo:f.aceitas[0],fim:v=>{if(bl.dataset.f)return;bl.dataset.f=1;feitas++;if(v==='certo')acertos++;if(feitas===it.campos.length)marcar(i,acertos===feitas?'certo':'quase')}},bl,i);c.appendChild(bl)})},
 conversa(it,c,i){c.appendChild(bSpk(it.ouvir));const b=$('button','go','Combinado');b.onclick=()=>{marcar(i,'combinado');b.textContent='✓ Combinado'};c.appendChild(b)}
 };
 function autoav(i){const s=$('div','self');[['Acertei','certo'],['Quase','quase'],['Errei','errei']].forEach(([l,v])=>{const b=$('button','',l);b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');marcar(i,v)};s.appendChild(b)});return s}
