@@ -19,7 +19,7 @@ SERIES = {
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
-    'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
+    'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
@@ -32,6 +32,7 @@ SECOES = [
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'kids': [
         {'id': 'anki', 'nome': 'Manual do Anki', 'emoji': '🗂️', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'serie': 'anki'},
         {'id': 'palavras', 'nome': 'Como o vocabulário funciona', 'emoji': '🧩', 'desc': 'As classes de palavras e o que muda do português para o inglês.', 'serie': 'vocabulario'},
+        {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.', 'serie': 'verbos'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes-vocabulario'},
     ]},
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'niveis': ['A1', 'A2', 'B1', 'B2']},
@@ -43,8 +44,7 @@ COLECOES_GRAM = {
 }
 # Coleções da Gramática que são séries próprias (numeração 1-10), mostradas dentro de um nível
 EXTRAS_GRAM = {
-    'A1': [{'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'Os dez hábitos de gramática que mais pesam para quem já tentou aprender inglês.', 'serie': 'correcoes-gramatica'},
-           {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.', 'serie': 'verbos'}],
+    'A1': [{'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'Os dez hábitos de gramática que mais pesam para quem já tentou aprender inglês.', 'serie': 'correcoes-gramatica'}],
 }
 NIVEIS_DESC = {'A1': 'Primeiros passos', 'A2': 'Básico', 'B1': 'Intermediário', 'B2': 'Intermediário avançado'}
 
