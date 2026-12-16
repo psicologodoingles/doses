@@ -59,7 +59,7 @@ h1 .pill{display:inline-block;font-size:.62em;vertical-align:.12em;animation:wob
 
 /* CARTÕES */
 main{position:relative;margin-top:-104px}
-.series{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.series{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
 .card{--c:var(--teal);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 22px;min-height:290px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
 .card:nth-child(2){animation-delay:.12s;--c:var(--or)}
 .card:nth-child(3){animation-delay:.24s;--c:light-dark(#1A6E6E,#4fc9ca)}
@@ -90,6 +90,25 @@ main{position:relative;margin-top:-104px}
 .blocks i:nth-child(4){left:16px;bottom:25px;background:var(--teal)}.blocks i:nth-child(5){left:49px;bottom:25px}
 .blocks i:nth-child(6){left:33px;bottom:50px;background:var(--or);animation:drop 3.2s cubic-bezier(.5,0,.3,1.4) infinite}
 @keyframes drop{0%,15%{transform:translateY(-34px);opacity:0}35%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+
+
+/* CAMADAS: cartões menores dentro de cada seção */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--gray);margin:30px 0 4px}
+.crumb a{color:var(--teal-d);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb span.sep{opacity:.6}
+h2.cur{font-size:28px;letter-spacing:-.4px;text-transform:none;color:var(--strong);margin:2px 0 16px}
+.kids{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-bottom:26px}
+.kid{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+a.kid:hover,a.kid:focus-visible{transform:translateY(-4px);border-color:var(--or);outline:none}
+.kid .ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--teal) 14%,transparent);font-weight:900;color:var(--teal-d)}
+.kid .bd{flex:1;display:flex;flex-direction:column;gap:2px}
+.kid b{font-size:20px;font-weight:900;color:var(--strong);line-height:1.2}
+.kid .d{font-size:15px;color:var(--gray)}
+.kid .c{font-size:14px;font-weight:800;color:var(--or);margin-top:6px}
+.kid.off{opacity:.55;box-shadow:none}
+.kid.off .c{color:var(--gray)}
+@media (max-width:640px){.kids{grid-template-columns:1fr}}
 
 /* LISTA */
 .how{margin:34px auto 0;max-width:620px;text-align:center;color:var(--gray);font-size:16px}
@@ -149,8 +168,9 @@ footer a{color:inherit}
 </header>
 <main><div class="wrap">
   <nav class="series" id="series" aria-label="Séries">{{CARTOES}}</nav>
-  <p class="how">Escolha uma série para ver as doses em ordem, ou procure uma dose pelo número ou por uma palavra.</p>
+  <p class="how">Escolha um caminho para ver as doses em ordem, ou procure uma dose pelo número ou por uma palavra.</p>
   <div class="panel">
+    <div id="nav"></div>
     <div class="search"><input id="q" type="search" placeholder="Buscar: 12, schwa, verbos, Anki…" aria-label="Buscar dose"></div>
     <div id="list"></div>
     <p class="empty" id="empty">Nenhuma dose com esse número ou palavra.</p>
@@ -171,28 +191,45 @@ document.querySelectorAll('.card').forEach(c=>{const x=ill[c.dataset.s];if(x)c.q
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pad=n=>String(n).padStart(3,'0');
-const list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
-let cur='';
-function items(s,v){
-  return S[s].groups.map(([g,its])=>[g,its.filter(([p,n,t])=>!v||(/^\d+$/.test(v)?String(n)===v:norm(t+' '+g).includes(v)))]).filter(([g,f])=>f.length);
-}
+const list=document.getElementById('list'),nav=document.getElementById('nav'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const ALIAS={anki:'vocabulario/anki',correcoes:'fonetica/correcoes'};
+let path=[];
+function find(p){let n={kids:S},trail=[];for(const id of p){const k=(n.kids||[]).find(x=>x.id===id);if(!k)return null;trail.push(k);n=k;}return {node:n,trail};}
+function leaves(n,acc,h){if(n.groups)acc.push([n,h]);(n.kids||[]).forEach(k=>leaves(k,acc,h.concat(k.id)));return acc;}
 function ol(f){return '<ol>'+f.map(([p,n,t])=>'<li><a href="'+p+'/'+pad(n)+'/"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
+function kidCard(k,h){
+  const ic=k.badge?esc(k.badge):k.emoji;
+  if(!k.count)return '<div class="kid off"><span class="ic">'+ic+'</span><span class="bd"><b>'+esc(k.nome)+'</b><span class="d">'+esc(k.desc||'')+'</span><span class="c">em breve</span></span></div>';
+  return '<a class="kid" href="#'+h+'"><span class="ic">'+ic+'</span><span class="bd"><b>'+esc(k.nome)+'</b><span class="d">'+esc(k.desc||'')+'</span><span class="c">'+k.count+(k.count>1?' doses':' dose')+' →</span></span></a>';
+}
 function draw(){
   const v=norm(q.value.trim());let html='',shown=0;
-  const which=v&&!cur?Object.keys(S):(cur?[cur]:[]);
-  which.forEach(s=>{
-    const gs=items(s,v);if(!gs.length)return;
-    if(which.length>1)html+='<h2 class="s">'+esc(S[s].nome)+'</h2>';
-    gs.forEach(([g,f])=>{shown+=f.length;html+='<h2>'+esc(g)+'</h2>'+ol(f);});
-  });
+  const r=path.length?find(path):null;
+  if(v){
+    const roots=r?[[r.node,path]]:S.map(s=>[s,[s.id]]);
+    roots.forEach(([n,h])=>leaves(n,[],h).forEach(([lf])=>{
+      lf.groups.forEach(([g,its])=>{const f=its.filter(([p,num,t])=>/^\d+$/.test(v)?String(num)===v:norm(t+' '+g+' '+lf.nome).includes(v));
+        if(f.length){shown+=f.length;html+='<h2>'+esc(lf.nome+(lf.groups.length>1?' · '+g:''))+'</h2>'+ol(f);}});
+    }));
+    nav.innerHTML='';
+  } else if(r){
+    let cr='<nav class="crumb"><a href="#">Início</a>';
+    r.trail.forEach((t,i)=>{cr+='<span class="sep">›</span>'+(i<r.trail.length-1?'<a href="#'+path.slice(0,i+1).join('/')+'">'+esc(t.nome)+'</a>':'<span>'+esc(t.nome)+'</span>');});
+    cr+='</nav><h2 class="cur">'+esc(r.node.nome)+'</h2>';
+    if(r.node.kids)cr+='<div class="kids">'+r.node.kids.map(k=>kidCard(k,path.concat(k.id).join('/'))).join('')+'</div>';
+    nav.innerHTML=cr;
+    if(r.node.groups)r.node.groups.forEach(([g,its])=>{html+=(r.node.groups.length>1?'<h2>'+esc(g)+'</h2>':'<div style="height:18px"></div>')+ol(its);});
+  } else nav.innerHTML='';
   list.innerHTML=html;
   empty.style.display=(v&&!shown)?'block':'none';
 }
 function route(){
-  const h=location.hash.slice(1);cur=S[h]?h:(h==='anki'?'vocabulario':'');
-  document.querySelectorAll('#series a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur));
+  let h=decodeURIComponent(location.hash.slice(1));h=ALIAS[h]||h;
+  path=h?h.split('/'):[];if(path.length&&!find(path))path=[];
+  // um nível só com um filho: entra direto
+  document.querySelectorAll('#series a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===path[0]));
   draw();
-  if(cur&&document.activeElement&&document.activeElement.closest('#series'))document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});
+  if(path.length&&document.activeElement&&(document.activeElement.closest('#series')||document.activeElement.closest('.panel')))document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 q.addEventListener('input',draw);
 window.addEventListener('hashchange',route);
