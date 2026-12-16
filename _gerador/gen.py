@@ -18,6 +18,7 @@ SERIES = {
     'correcoes-gramatica': {'nome': 'Top 10 correções de gramática', 'emoji': '🔧', 'letra': 'cg', 'desc': 'As dez correções de gramática que mais ajudam quem já tentou aprender inglês.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
+    'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
@@ -29,6 +30,7 @@ SECOES = [
     ]},
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'kids': [
         {'id': 'anki', 'nome': 'Manual do Anki', 'emoji': '🗂️', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'serie': 'anki'},
+        {'id': 'palavras', 'nome': 'Como o vocabulário funciona', 'emoji': '🧩', 'desc': 'As classes de palavras e o que muda do português para o inglês.', 'serie': 'vocabulario'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes-vocabulario'},
     ]},
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'niveis': ['A1', 'A2', 'B1', 'B2']},

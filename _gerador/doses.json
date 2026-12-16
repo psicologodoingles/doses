@@ -429,6 +429,156 @@
      70,
      "Com fome e com certeza",
      "AVjp6pqJEvw26Z9Vkai8fE"
+    ],
+    [
+     71,
+     "Onde fica e como fica",
+     "9PyW1RHEdPL5cZePAY8Kzb"
+    ],
+    [
+     72,
+     "Perguntar e confirmar",
+     "WRtpz3ay1d2eodwvp4wKTQ"
+    ],
+    [
+     73,
+     "Negar e corrigir",
+     "4dNfc3N8yGnjw6vHdp2d9d"
+    ],
+    [
+     74,
+     "O \"tem\" de existir",
+     "URu8BH1nSFLDbCGJsfskbe"
+    ],
+    [
+     75,
+     "Mais de um",
+     "TFisYeUgKw2izDu6hzmNJV"
+    ],
+    [
+     76,
+     "Ao lado, entre e embaixo",
+     "XiT6ct7gonCodmdcCckmit"
+    ],
+    [
+     77,
+     "Ao telefone",
+     "5UhDFXzLNxT4bizNcjRSo4"
+    ],
+    [
+     78,
+     "O que está fazendo agora",
+     "287zTqjDaMcnBZSY5ijAHJ"
+    ],
+    [
+     79,
+     "Perguntar e negar o agora",
+     "8mwpHqgpt461MZKARLKCsq"
+    ],
+    [
+     80,
+     "A minha rotina",
+     "65zzmo2oVaeBVJTkkx255k"
+    ],
+    [
+     81,
+     "A rotina dos outros",
+     "2Mf74LUwsCrfAuRfoLiK9r"
+    ],
+    [
+     82,
+     "Perguntar e negar hábitos",
+     "BFm7WoFB2koz4LfPFrgXz6"
+    ],
+    [
+     83,
+     "Ação ou estado",
+     "Eg8k9ieQ4mAUoA6aRcxb2G"
+    ],
+    [
+     84,
+     "O que eu tenho",
+     "HighbKXyLn3Y37ArMNrPxj"
+    ],
+    [
+     85,
+     "Have got",
+     "TMi7QgEy7P5ycoo9q9vYZm"
+    ],
+    [
+     86,
+     "Com que frequência",
+     "B3Lpm4yPLAdPQ2aJ4T8qzG"
+    ],
+    [
+     87,
+     "Gosto, adoro e odeio",
+     "NgBcW76ytYSPxYww7EHEuo"
+    ],
+    [
+     88,
+     "Almoçar, jantar e tomar café",
+     "Wed3W7W2efq7dJCFQjtwTC"
+    ],
+    [
+     89,
+     "Sei, consigo e dá: can",
+     "EBt96LqktVFSY7N2p5oQmK"
+    ],
+    [
+     90,
+     "No café e na loja",
+     "V1p3AqjeDB2SaJck33vGa9"
+    ],
+    [
+     91,
+     "Pedir um favor",
+     "1yLnp5zC9q9rFwPgorgbQy"
+    ],
+    [
+     92,
+     "Pedir licença",
+     "Gpe9UzHgPLk1U4daSYDtGo"
+    ],
+    [
+     93,
+     "Dar instruções",
+     "2PVBhrBx9reLTLrfX5biQy"
+    ],
+    [
+     94,
+     "Oferecer e convidar",
+     "626QFWVFeBZtRLxjCsAaSA"
+    ],
+    [
+     95,
+     "Vamos! O let's",
+     "QNRGxp9kJoZkyssLgMAhnB"
+    ],
+    [
+     96,
+     "Ter que",
+     "EwJcEqddpfeHujfK3WAhBF"
+    ],
+    [
+     97,
+     "Quero e preciso",
+     "YWZn2XuSvTmkcfuC5GhFMR"
+    ],
+    [
+     98,
+     "Onde estava e como foi",
+     "E4LMpjER4zH9wujfjqhnsN"
+    ],
+    [
+     99,
+     "Perguntar e negar com was e were",
+     "LeHhx3ekYoG6G1BRDdQ95C"
+    ],
+    [
+     100,
+     "O que eu fiz",
+     "U15Dy7FRCn7KBwrHpRSc11"
     ]
    ]
   }
@@ -610,6 +760,43 @@
      10,
      "Fun e funny, bored e boring",
      ""
+    ]
+   ]
+  }
+ ],
+ "vocabulario": [
+  {
+   "grupo": "Como as palavras trabalham",
+   "doses": [
+    [
+     1,
+     "Os trabalhos das palavras",
+     "GhHvDea6WNVWtJzRGpU51V"
+    ],
+    [
+     2,
+     "Uma palavra, vários trabalhos",
+     "XdAeq8H6x5S9Fvsv5JtSXt"
+    ],
+    [
+     3,
+     "Famílias de palavras",
+     "81JAtx8PuMgUSyhmCB4HzB"
+    ],
+    [
+     4,
+     "O jeito de fazer",
+     "1hiKHKDrDu85CYL2eCCdbt"
+    ]
+   ]
+  },
+  {
+   "grupo": "Além da tradução",
+   "doses": [
+    [
+     5,
+     "Nem tudo se traduz ao pé da letra",
+     "KTYMqDyBMr9CWwvaSvcYr7"
     ]
    ]
   }
