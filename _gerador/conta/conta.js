@@ -1,0 +1,232 @@
+// Login e progresso das doses (fase 1).
+// Carregado em todas as páginas do site. Se config.js não tiver o Firebase, não faz nada.
+import { FIREBASE, EMULADOR } from './config.js';
+import { DOSES, SERIES } from './doses.js';
+
+export const LIGADO = !!FIREBASE;
+export const porId = Object.fromEntries(DOSES.map((d, i) => [d.id, Object.assign({ i }, d)]));
+
+let fb = null, app, auth, db;
+export async function firebase() {
+  if (!LIGADO) return null;
+  if (fb) return fb;
+  fb = await import('./fb.js');
+  app = fb.initializeApp(FIREBASE);
+  auth = fb.getAuth(app);
+  db = fb.getFirestore(app);
+  if (EMULADOR) {
+    fb.connectAuthEmulator(auth, 'http://' + EMULADOR + ':9099', { disableWarnings: true });
+    fb.connectFirestoreEmulator(db, EMULADOR, 8080);
+  }
+  return fb;
+}
+export const getAuthDb = () => ({ auth, db });
+
+// Usuário atual (espera o Firebase decidir se há sessão)
+export async function usuario() {
+  if (!(await firebase())) return null;
+  await auth.authStateReady();
+  return auth.currentUser;
+}
+
+export const refAluno = uid => fb.doc(db, 'alunos', uid);
+export async function lerAluno(uid) {
+  const s = await fb.getDoc(refAluno(uid));
+  return s.exists() ? s.data() : null;
+}
+export async function souAdmin(uid) {
+  try { return (await fb.getDoc(fb.doc(db, 'admins', uid))).exists(); } catch (e) { return false; }
+}
+
+// ---------- utilidades ----------
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const hoje = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+export const data = t => { const d = t?.toDate ? t.toDate() : (t ? new Date(t) : null); return d ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''; };
+export const dataHora = t => { const d = t?.toDate ? t.toDate() : null; return d ? d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; };
+export const nomeDose = id => { const d = porId[id]; return d ? SERIES[d.serie] + ' · Dose ' + d.n : id; };
+export const minutos = s => s >= 60 ? Math.round(s / 60) + ' min' : (s ? s + ' s' : '—');
+const diaDe = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const diasEntre = (a, b) => Math.round((diaDe(b) - diaDe(a)) / 864e5);
+
+// ---------- combinado (meta) ----------
+// meta = { ate: 'g007', prazo: 'AAAA-MM-DD', ritmo: 1, desde: 'AAAA-MM-DD', nota: '' }
+export function situacao(aluno) {
+  const meta = aluno?.meta || {}, marcas = aluno?.marcas || {}, out = [];
+  const feita = id => !!marcas[id]?.c;
+  if (meta.ate && porId[meta.ate]) {
+    const alvo = porId[meta.ate];
+    const faltam = DOSES.filter(d => d.serie === alvo.serie && d.n <= alvo.n && !feita(d.id)).length;
+    let st = 'ok', txt;
+    if (!faltam) txt = 'cumprido ✅';
+    else if (meta.prazo && hoje() > meta.prazo) { st = 'atraso'; txt = 'faltam ' + faltam + ', prazo vencido em ' + data(meta.prazo + 'T12:00'); }
+    else txt = 'faltam ' + faltam + (meta.prazo ? ' até ' + data(meta.prazo + 'T12:00') : '');
+    out.push({ st, txt: 'Até ' + nomeDose(meta.ate) + ': ' + txt });
+  }
+  if (meta.ritmo && meta.desde) {
+    const dias = Math.max(0, diasEntre(meta.desde, hoje())) + 1;
+    const esperado = Math.round(dias * meta.ritmo);
+    const desde = diaDe(meta.desde);
+    const feitas = Object.values(marcas).filter(m => m.c?.toDate && m.c.toDate() >= desde).length;
+    const st = feitas >= esperado ? 'ok' : (feitas >= esperado - Math.max(1, meta.ritmo) ? 'quase' : 'atraso');
+    const r = meta.ritmo === 1 ? '1 dose por dia' : String(meta.ritmo).replace('.', ',') + ' doses por dia';
+    out.push({ st, txt: r + ' desde ' + data(meta.desde + 'T12:00') + ': ' + feitas + ' de ' + esperado });
+  }
+  return out;
+}
+
+// Próxima dose sugerida: a seguinte à última concluída (na mesma série)
+export function proxima(aluno) {
+  const marcas = aluno?.marcas || {};
+  let ult = null;
+  for (const [id, m] of Object.entries(marcas)) if (m.c?.toMillis && porId[id] && (!ult || m.c.toMillis() > ult.t)) ult = { id, t: m.c.toMillis() };
+  if (!ult) return DOSES[0];
+  const d = porId[ult.id];
+  return DOSES.find(x => x.serie === d.serie && x.n > d.n && !marcas[x.id]?.c) || null;
+}
+
+// ---------- selos ✅ em qualquer link para uma dose ----------
+function selos(marcas) {
+  const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
+    if (a.closest('.pdi-nav') || a.dataset.pdiSelo) return;
+    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|anki)\/(\d{3})\/?$/);
+    if (!m) return;
+    const id = Object.keys(porId).find(k => porId[k].serie === m[1] && porId[k].n === +m[2]);
+    if (!id || !marcas[id]?.c) return;
+    a.dataset.pdiSelo = '1';
+    a.classList.add('pdi-feita');
+    const n = a.querySelector('.n');
+    if (n) n.insertAdjacentHTML('beforeend', '<span class="pdi-check" title="Concluída">✓</span>');
+    else a.insertAdjacentHTML('beforeend', ' <span class="pdi-check" title="Concluída">✓</span>');
+  });
+  marcar();
+  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
+}
+
+// ---------- tempo guardado no aparelho até poder enviar ----------
+const chavePend = uid => 'pdi-pend-' + uid;
+function pendente(uid, id, s) {
+  try {
+    const p = JSON.parse(localStorage.getItem(chavePend(uid)) || '{}');
+    p.m = p.m || {}; p.d = p.d || {};
+    p.m[id] = (p.m[id] || 0) + s;
+    p.d[hoje()] = (p.d[hoje()] || 0) + s;
+    localStorage.setItem(chavePend(uid), JSON.stringify(p));
+  } catch (e) {}
+}
+async function enviarPendente(uid) {
+  let p;
+  try { p = JSON.parse(localStorage.getItem(chavePend(uid)) || 'null'); } catch (e) { return; }
+  if (!p) return;
+  const upd = {};
+  for (const [id, s] of Object.entries(p.m || {})) if (/^[a-z]\d{3}$/.test(id)) upd['marcas.' + id + '.s'] = fb.increment(s);
+  for (const [d, s] of Object.entries(p.d || {})) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) upd['dias.' + d] = fb.increment(s);
+  try { if (Object.keys(upd).length) await fb.updateDoc(refAluno(uid), upd); localStorage.removeItem(chavePend(uid)); } catch (e) {}
+}
+
+// ---------- página de dose ----------
+async function paginaDose(box) {
+  const id = box.dataset.dose;
+  const volta = encodeURIComponent(location.pathname);
+  const user = await usuario();
+  if (!user) {
+    box.innerHTML = '<p class="pdi-convite">Quer guardar o que você já leu? <a href="/entrar/?volta=' + volta + '">Entre na sua conta</a> e marque cada dose concluída.</p>';
+    box.hidden = false;
+    return;
+  }
+  let aluno = await lerAluno(user.uid);
+  if (!aluno) { location.href = '/entrar/?volta=' + volta; return; }
+  await enviarPendente(user.uid);
+  const ref = refAluno(user.uid);
+  const agora = fb.serverTimestamp();
+  const upd = { ultimo: agora };
+  if (!aluno.marcas?.[id]?.v) upd['marcas.' + id + '.v'] = agora;
+  fb.updateDoc(ref, upd).catch(() => {});
+  let m = Object.assign({}, aluno.marcas?.[id]);
+
+  const desenhar = () => {
+    box.innerHTML = m.c
+      ? '<div class="pdi-feito"><span>✅ Você concluiu esta dose em ' + data(m.c) + '.</span> <button type="button" class="pdi-desfazer">Desfazer</button></div>'
+      : '<button type="button" class="pdi-conclui">Concluí esta dose ✅</button>';
+    box.hidden = false;
+  };
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    b.disabled = true;
+    try {
+      if (b.classList.contains('pdi-conclui')) {
+        await fb.updateDoc(ref, { ['marcas.' + id + '.c']: fb.serverTimestamp(), ultimo: fb.serverTimestamp() });
+        m.c = fb.Timestamp.now();
+      } else {
+        await fb.updateDoc(ref, { ['marcas.' + id + '.c']: fb.deleteField() });
+        delete m.c;
+      }
+      desenhar();
+    } catch (err) { b.disabled = false; b.insertAdjacentHTML('afterend', '<small class="pdi-erro">Não consegui salvar agora. Confira a internet e tente de novo.</small>'); }
+  });
+  desenhar();
+
+  // chegou ao fim da página
+  if (!m.f && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (es.some(x => x.isIntersecting)) {
+        io.disconnect();
+        m.f = true;
+        fb.updateDoc(ref, { ['marcas.' + id + '.f']: fb.serverTimestamp() }).catch(() => {});
+      }
+    });
+    io.observe(box);
+  }
+  // tempo de leitura (só conta com a aba visível). Durante a leitura, envia a cada 30 s;
+  // ao sair da página, guarda o resto no aparelho e envia na próxima página aberta.
+  let seg = 0, inicio = document.visibilityState === 'visible' ? Date.now() : 0;
+  const somar = () => { if (inicio) { seg += Math.round((Date.now() - inicio) / 1000); inicio = Date.now(); } };
+  const tirar = () => { somar(); const s = Math.min(seg, 1800); seg = 0; return s; };
+  const guardar = () => { const s = tirar(); if (s) pendente(user.uid, id, s); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') inicio = Date.now();
+    else { guardar(); inicio = 0; }
+  });
+  addEventListener('pagehide', guardar);
+  setInterval(() => {
+    somar();
+    if (seg >= 30) { const s = tirar(); fb.updateDoc(ref, { ['marcas.' + id + '.s']: fb.increment(s), ['dias.' + hoje()]: fb.increment(s) }).catch(() => pendente(user.uid, id, s)); }
+  }, 30000);
+  selos(Object.assign({}, aluno.marcas, { [id]: null }));
+}
+
+// ---------- página inicial ----------
+async function paginaInicial(slot) {
+  const user = await usuario();
+  const topo = document.querySelector('.top');
+  if (!user) {
+    if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>');
+    return;
+  }
+  await enviarPendente(user.uid);
+  const aluno = await lerAluno(user.uid);
+  if (!aluno) { if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>'); return; }
+  const admin = await souAdmin(user.uid);
+  if (topo) topo.insertAdjacentHTML('beforeend', (admin ? '<a class="pdi-entrar" href="/painel/">Painel</a>' : '') + '<a class="pdi-entrar" href="/minha-conta/">' + esc((aluno.nome || 'Minha conta').split(' ')[0]) + '</a>');
+  const feitas = Object.values(aluno.marcas || {}).filter(m => m.c).length;
+  const prox = proxima(aluno);
+  const sit = situacao(aluno);
+  slot.innerHTML = '<div class="pdi-faixa"><p><b>Olá, ' + esc((aluno.nome || '').split(' ')[0] || 'tudo bem') + '!</b> ' +
+    (feitas ? 'Você já concluiu ' + feitas + (feitas > 1 ? ' doses.' : ' dose.') : 'Sua primeira marcação aparece aqui.') + '</p>' +
+    (sit.length ? '<ul>' + sit.map(s => '<li class="pdi-' + s.st + '">Combinado: ' + esc(s.txt) + '</li>').join('') + '</ul>' : '') +
+    (prox ? '<a class="pdi-prox" href="' + prox.url + '">Próxima: ' + esc(nomeDose(prox.id)) + ' · ' + esc(prox.t) + ' →</a>' : '') + '</div>';
+  slot.hidden = false;
+  selos(aluno.marcas || {});
+}
+
+// ---------- início automático ----------
+if (LIGADO) {
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '/conta/conta.css';
+  document.head.appendChild(css);
+  const box = document.getElementById('pdi-conta');
+  const faixa = document.getElementById('pdi-faixa');
+  if (box) paginaDose(box);
+  else if (faixa) paginaInicial(faixa);
+}
