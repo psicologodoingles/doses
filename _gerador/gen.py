@@ -23,6 +23,8 @@ SECOES = [
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'series': ['anki']},
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'series': ['gramatica']},
 ]
+# Página inicial nova (prévia em /previa/): só vira a oficial quando o Thiago aprovar
+PAGINA_NOVA = False
 # Título e subtítulo da página inicial (escolha do Thiago)
 TITULO = 'Aprender inglês é dose. 💊'
 SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
@@ -74,7 +76,7 @@ def pagina_dose(serie, i, doses):
     if i > 0:
         p = doses[i - 1][0]
         partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % SERIES[serie].get('secao', serie))
+    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % (SERIES[serie].get('secao', serie) if PAGINA_NOVA else serie))
     if i + 1 < len(doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
@@ -108,6 +110,18 @@ def indice(data):
              .replace('{{TOTAL}}', str(total)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
 
 
+def indice_antigo(data):
+    t = open(os.path.join(AQUI, 'indice-antigo.html'), encoding='utf-8').read()
+    S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
+    cartoes = ''
+    for s in S:
+        k = sum(len(g[1]) for g in S[s]['groups'])
+        cartoes += ('<a href="#%s" data-s="%s"><span class="em">%s</span><b>%s</b><span>%s</span><small>%d doses ›</small></a>'
+                    % (s, s, SERIES[s]['emoji'], esc(SERIES[s]['nome']), esc(SERIES[s]['desc']), k))
+    return (t.replace('{{DADOS}}', json.dumps(S, ensure_ascii=False)).replace('{{CARTOES}}', cartoes)
+             .replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB)))
+
+
 def main(out):
     data, lista = carregar()
     urls = ['https://%s/' % DOMINIO]
@@ -120,7 +134,7 @@ def main(out):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'
