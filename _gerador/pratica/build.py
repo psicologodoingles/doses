@@ -20,22 +20,12 @@ ITENS = [
   'rotulos': ['can', "can't"],
   'audios': [["I can go.", 0], ["She can't swim.", 1], ["We can come.", 0], ["I can't go.", 1], ["She can swim.", 0], ["We can't come.", 1]],
   'erro': 'Ouça de novo os que escaparam: o <b>can\'t</b> tem a vogal aberta e forte.'},
- {'frente': 'Escuta', 'tipo': 'ouvir', 'titulo': "Don't, doesn't ou didn't?",
-  'pede': 'Ouça e escolha o auxiliar que você ouviu.',
-  'rotulos': ["don't", "doesn't", "didn't"],
-  'audios': [["She doesn't work here.", 1], ["I didn't call.", 2], ["We don't know.", 0], ["He doesn't drive.", 1], ["They didn't come.", 2], ["I don't eat meat.", 0]],
-  'erro': 'O <b>doesn\'t</b> tem um /z/ no meio, e o <b>didn\'t</b> tem dois /d/.'},
- {'frente': 'Escrita', 'tipo': 'escrever', 'titulo': 'Negue por escrito',
-  'pede': 'Escreva cada frase no negativo.',
+ {'frente': 'Fala', 'tipo': 'falarvarios', 'titulo': 'Negue em voz alta',
+  'pede': 'Leia cada frase e diga a mesma frase no negativo. Toque em <b>Falar</b> antes de cada uma.',
   'campos': [
      {'de': 'I know.', 'aceitas': ["I don't know.", "I do not know."]},
      {'de': 'She knows.', 'aceitas': ["She doesn't know.", "She does not know."]},
      {'de': "I'm tired.", 'aceitas': ["I'm not tired.", "I am not tired."]}]},
- {'frente': 'Fala', 'tipo': 'falar', 'titulo': 'Diga que não',
-  'pede': 'Ouça a frase e diga a mesma frase no negativo, em voz alta. Comece com <b>I don\'t</b>.',
-  'ouvir': 'I live in London.',
-  'aceitas': ["I don't live in London.", "I do not live in London."],
-  'modelo': "I don't live in London."},
  {'frente': 'Fala', 'tipo': 'falar', 'titulo': 'No restaurante',
   'pede': 'O garçom oferece carne. Diga a ele que você não come carne.',
   'ouvir': 'Would you like some meat?',
@@ -65,7 +55,7 @@ def coletar():
         if it.get('modelo'): ts.append(it['modelo'])
         for a in it.get('audios', []): ts.append(a[0])
         for q in it.get('perguntas', []): ts += [q['ouvir']] + q['opcoes']
-        if it['tipo'] == 'escrever': ts += [c['aceitas'][0] for c in it['campos']]
+        if it['tipo'] in ('escrever','falarvarios'): ts += [c['aceitas'][0] for c in it['campos']]
         if it['tipo'] == 'livre': ts += it['modelos']
     return list(dict.fromkeys(ts))
 
