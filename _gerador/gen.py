@@ -14,12 +14,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
+    'correcoes': {'nome': 'Top 10 correções', 'emoji': '🔧', 'letra': 'c', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Cartões da página inicial, na ordem; cada seção junta uma ou mais séries
 SECOES = [
-    {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'series': ['fonetica']},
+    {'id': 'fonetica', 'nome': 'Fonética básica', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'series': ['fonetica']},
+    {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'series': ['correcoes']},
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o Manual do Anki.', 'series': ['anki']},
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'series': ['gramatica']},
 ]
