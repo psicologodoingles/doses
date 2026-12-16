@@ -15,6 +15,7 @@ DOMINIO = 'doses.psicologodoingles.com.br'
 SERIES = {
     'fonetica': {'nome': 'Fonética', 'emoji': '🗣️', 'letra': 'f', 'desc': 'Os sons do inglês e como ler cada palavra.'},
     'correcoes': {'nome': 'Top 10 correções', 'emoji': '🔧', 'letra': 'c', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.'},
+    'correcoes-gramatica': {'nome': 'Top 10 correções de gramática', 'emoji': '🔧', 'letra': 'cg', 'desc': 'As dez correções de gramática que mais ajudam quem já tentou aprender inglês.'},
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
@@ -34,6 +35,10 @@ SECOES = [
 COLECOES_GRAM = {
     'As 100 palavras': {'nome': 'Top 100', 'emoji': '💯', 'desc': 'As 100 palavras mais usadas do inglês, uma ideia por dose.'},
     'Primeiras conversas': {'nome': 'Primeiras conversas', 'emoji': '💬', 'desc': 'Situações do dia a dia: soletrar, números, horas, apresentações.'},
+}
+# Coleções da Gramática que são séries próprias (numeração 1-10), mostradas dentro de um nível
+EXTRAS_GRAM = {
+    'A1': [{'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'Os dez hábitos de gramática que mais pesam para quem já tentou aprender inglês.', 'serie': 'correcoes-gramatica'}],
 }
 NIVEIS_DESC = {'A1': 'Primeiros passos', 'A2': 'Básico', 'B1': 'Intermediário', 'B2': 'Intermediário avançado'}
 
@@ -71,6 +76,9 @@ def arvore(data):
                     info = COLECOES_GRAM.get(m.group(2), {'nome': m.group(2), 'emoji': '📘', 'desc': ''})
                     k = dict(info, id=slug(info['nome']))
                     cols.append(folha(sec['id'] + '/' + nv.lower(), k, 'gramatica', [g]))
+                for k in EXTRAS_GRAM.get(nv, []):
+                    if data.get(k['serie']):
+                        cols.append(folha(sec['id'] + '/' + nv.lower(), k, k['serie'], data[k['serie']]))
                 kids.append(dict(id=nv.lower(), nome='Nível ' + nv, emoji='', badge=nv, desc=NIVEIS_DESC.get(nv, ''),
                                  kids=cols, count=sum(c['count'] for c in cols)))
         tree.append(dict(id=sec['id'], nome=sec['nome'], emoji=sec['emoji'], desc=sec['desc'], kids=kids,

@@ -556,5 +556,62 @@
     ]
    ]
   }
+ ],
+ "correcoes-gramatica": [
+  {
+   "grupo": "Top 10 correções de gramática mais necessárias para um brasileiro que já tentou aprender inglês",
+   "doses": [
+    [
+     1,
+     "O \"tem\" que não é have",
+     "EhrHEvWzt8C3WmyAoxgeWo"
+    ],
+    [
+     2,
+     "A frase sem sujeito",
+     "UdH7ZCh2WTd82RnZJPEhE2"
+    ],
+    [
+     3,
+     "A pergunta sem o do",
+     "37zHx4h15HRjTt8pJuWxsd"
+    ],
+    [
+     4,
+     "O \"não\" antes do verbo",
+     "DJBxM6nmQMRNgxq2sqD9jE"
+    ],
+    [
+     5,
+     "Ter idade, fome e frio",
+     "ANt2SZ4w8fmQKrwnD6E9Dr"
+    ],
+    [
+     6,
+     "O the das coisas em geral",
+     "Hui8vrXbJMHx72mw9oKDdz"
+    ],
+    [
+     7,
+     "O verbo sem o it",
+     "Pt65mBpp8q67a1AwuwcgKY"
+    ],
+    [
+     8,
+     "O adjetivo antes do nome",
+     "HBkNjs7PT5gj4Jvfu1ham2"
+    ],
+    [
+     9,
+     "O -s do he e da she",
+     "W1dYJoA7v9LCUMSM8FQD5J"
+    ],
+    [
+     10,
+     "A preposição traduzida",
+     "6DhtrNqAmD2LdNeVwF19JV"
+    ]
+   ]
+  }
  ]
 }
