@@ -7,7 +7,7 @@ service cloud.firestore {
     }
     // Campos que o próprio aluno pode gravar (o combinado, "meta", só o Thiago)
     function camposDoAluno() {
-      return ['nome', 'email', 'criado', 'ultimo', 'aceite', 'marcas', 'dias', 'porta'];
+      return ['nome', 'email', 'criado', 'ultimo', 'aceite', 'marcas', 'dias', 'porta', 'treino'];
     }
     match /alunos/{uid} {
       allow read: if logado() && (request.auth.uid == uid || admin());
