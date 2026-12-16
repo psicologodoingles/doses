@@ -24,7 +24,7 @@ SECOES = [
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'series': ['gramatica']},
 ]
 # Página inicial nova (prévia em /previa/): só vira a oficial quando o Thiago aprovar
-PAGINA_NOVA = False
+PAGINA_NOVA = True
 # Título e subtítulo da página inicial (escolha do Thiago)
 TITULO = 'Aprender inglês é dose. 💊'
 SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
