@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function admin() {
+      return logado() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // Campos que o próprio aluno pode gravar (o combinado, "meta", só o Thiago)
+    function camposDoAluno() {
+      return ['nome', 'email', 'criado', 'ultimo', 'aceite', 'marcas', 'dias', 'porta'];
+    }
+    match /alunos/{uid} {
+      allow read: if logado() && (request.auth.uid == uid || admin());
+      allow create: if logado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(camposDoAluno());
+      allow update: if admin() || (logado() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(camposDoAluno()));
+      allow delete: if logado() && (request.auth.uid == uid || admin());
+    }
+    match /admins/{uid} {
+      allow read: if logado() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

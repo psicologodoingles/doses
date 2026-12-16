@@ -706,5 +706,99 @@
     ]
    ]
   }
+ ],
+ "correcoes-vocabulario": [
+  {
+   "grupo": "Top 10 correções de vocabulário mais necessárias para um brasileiro que já tentou aprender inglês",
+   "doses": [
+    [
+     1,
+     "O nosso ter",
+     ""
+    ],
+    [
+     2,
+     "O nosso passar",
+     ""
+    ],
+    [
+     3,
+     "Falsos amigos de todo dia",
+     ""
+    ],
+    [
+     4,
+     "O inglês inventado no Brasil",
+     ""
+    ],
+    [
+     5,
+     "Make e do trocados",
+     ""
+    ],
+    [
+     6,
+     "Uma palavra nossa, duas deles",
+     ""
+    ],
+    [
+     7,
+     "Too não é muito",
+     ""
+    ],
+    [
+     8,
+     "O nosso ficar",
+     ""
+    ],
+    [
+     9,
+     "Palavras sem plural",
+     ""
+    ],
+    [
+     10,
+     "Fun e funny, bored e boring",
+     ""
+    ]
+   ]
+  }
+ ],
+ "vocabulario": [
+  {
+   "grupo": "Como as palavras trabalham",
+   "doses": [
+    [
+     1,
+     "Os trabalhos das palavras",
+     "GhHvDea6WNVWtJzRGpU51V"
+    ],
+    [
+     2,
+     "Uma palavra, vários trabalhos",
+     "XdAeq8H6x5S9Fvsv5JtSXt"
+    ],
+    [
+     3,
+     "Famílias de palavras",
+     "81JAtx8PuMgUSyhmCB4HzB"
+    ],
+    [
+     4,
+     "O jeito de fazer",
+     "1hiKHKDrDu85CYL2eCCdbt"
+    ]
+   ]
+  },
+  {
+   "grupo": "Além da tradução",
+   "doses": [
+    [
+     5,
+     "Nem tudo se traduz ao pé da letra",
+     "KTYMqDyBMr9CWwvaSvcYr7"
+    ]
+   ]
+  }
  ]
 }
