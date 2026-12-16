@@ -18,8 +18,8 @@ SERIES = {
     'anki': {'nome': 'Manual do Anki', 'emoji': '🗂️', 'letra': 'a', 'desc': 'Como estudar com o baralho, do primeiro dia em diante.', 'noindex': True},
 }
 # Título e subtítulo da página inicial (escolha do Thiago)
-TITULO = 'Aprender inglês é dose? 💊'
-SUB = 'Eu também acho. Por isso ele vem aqui em doses pequenas.'
+TITULO = 'Aprender inglês é dose. 💊'
+SUB = 'Eu também acho. Por isso, aqui é uma dose por vez, sem overdose.'
 
 NAV_CSS = """<style id="pdi-nav-css">
 .pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
