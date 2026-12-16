@@ -74,7 +74,7 @@
 <script type="module">
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
-import { responder, filaDeHoje, resumo, dia, NOVOS_POR_DIA } from '/treino/srs.js';
+import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
 const SPEAK_WINDOW = 7;   // como no Anki: 3 s de preparo, 7 s para falar
@@ -96,7 +96,7 @@ function inicio() {
     '<li>Já vistos: ' + r.vistos + ' de ' + r.total + ' · aposentados: ' + r.aposentados + '</li></ul>' +
     ((f.rev.length + f.novos.length) ? '<button class="btn" id="comecar">Começar</button>' : '<p><b>Nada para hoje. 🎉</b> Volte amanhã.</p>') + '</div>';
   const b = $('#comecar');
-  if (b) b.onclick = () => { fila = [...f.rev, ...f.novos]; totalSessao = fila.length; feitos = 0; mostrar(); };
+  if (b) b.onclick = () => { fila = misturar(f.rev, f.novos); totalSessao = fila.length; feitos = 0; mostrar(); };
 }
 
 function topo() {
@@ -191,7 +191,7 @@ async function responde(c, bom) {
   const s = responder(antes, bom, hoje, erradosHoje.has(c.id));
   estados[c.id] = s;
   fila.shift();
-  if (!bom) { erradosHoje.add(c.id); fila.splice(Math.min(3, fila.length), 0, c); }
+  if (!bom) { erradosHoje.add(c.id); fila.push(c); } // como o passo de 10 min do Anki: volta no fim da sessão
   else feitos++;
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
   if (novo) { upd['treino.d.' + hoje + '.n'] = fb.increment(1); hojeD.n = (hojeD.n || 0) + 1; }
