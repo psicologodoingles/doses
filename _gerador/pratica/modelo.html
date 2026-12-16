@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prática da Dose 39: Não, not e o do (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2bb7b8;--teal-l:#75dedf;--teal-xl:#baefef;--teal-xxl:#f1fcfc;--teal-d:#229293;--teal-xd:#1A6E6E;
+--or:#f78a2f;--or-xl:#fcd1ad;--or-xxl:#fef6ef;--or-d:#C66E26;--ink:#404040;--gray:#666;--gray-l:#BFBFBF}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);font-size:19px;line-height:1.6;background:#fafdfd}
+b{font-weight:800;color:#222}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--teal-xl)}
+.bar{height:6px;background:var(--teal-xxl)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--or));transition:width .3s}
+.count{max-width:680px;margin:0 auto;padding:6px 18px;font-size:14px;color:var(--gray);display:flex;justify-content:space-between}
+.count b{color:var(--teal-d)}
+.hero{background:linear-gradient(160deg,var(--teal),var(--teal-d) 60%,var(--teal-xd));color:#fff}
+.hero .wrap{padding:34px 18px 40px}
+.kick{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:99px;font-size:14px;font-style:italic}
+.hero h1{font-size:32px;line-height:1.2;margin:12px 0 8px;font-weight:900;color:#fff}
+.hero p{margin:0;font-size:17px;opacity:.95}
+.hero a{color:#fff;font-weight:800}
+.proto{background:var(--or-xxl);border:2px dashed var(--or);border-radius:14px;padding:12px 16px;margin:22px 0 4px;font-size:16px}
+.card{background:#fff;border:1px solid var(--teal-xl);border-radius:18px;padding:18px 18px 16px;margin:22px 0;box-shadow:0 2px 0 var(--teal-xxl)}
+.card.feito{border-color:var(--teal)}
+.badge{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-d);background:var(--teal-xxl);border-radius:99px;padding:2px 10px}
+.card h2{font-size:22px;margin:8px 0 4px;color:#222}
+.pede{margin:0 0 12px}
+.ok{color:var(--teal-d);font-weight:800}.no{color:var(--or-d);font-weight:800}
+button{font:inherit;cursor:pointer}
+.spk{border:0;background:var(--teal);color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:6px}
+.spk.small{padding:4px 10px;font-size:15px;background:var(--teal-d)}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--teal-xl);background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:800;color:#222}
+.opt.certa{border-color:var(--teal);background:var(--teal-xxl)}.opt.errada{border-color:var(--or);background:var(--or-xxl)}
+.frase{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.w{border:2px solid var(--teal-xl);background:#fff;border-radius:10px;padding:2px 10px;font-weight:700;color:#222}
+.w.certa{border-color:var(--teal);background:var(--teal-xxl)}.w.errada{border-color:var(--or);background:var(--or-xxl)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.cc{border:2px solid var(--teal-xl);background:#fff;border-radius:10px;padding:4px 14px;font-weight:800}
+.cc.certa{border-color:var(--teal);background:var(--teal-xxl)}.cc.errada{border-color:var(--or);background:var(--or-xxl)}
+input[type=text],textarea{font:inherit;width:100%;border:2px solid var(--teal-xl);border-radius:12px;padding:8px 12px;font-weight:700;color:#222}
+textarea{min-height:70px}
+.go{border:0;background:var(--or);color:#fff;border-radius:99px;padding:8px 18px;font-weight:800;margin-top:10px}
+.fb{margin-top:10px;font-size:17px}
+.mic{border:0;background:var(--or);color:#fff;border-radius:99px;padding:12px 22px;font-weight:900;font-size:18px;margin-top:6px}
+.mic.on{background:#d9480f;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(247,138,47,.25)}}
+.ouviu{background:var(--teal-xxl);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:17px}
+.ouviu .x{color:var(--or-d);font-weight:900;text-decoration:underline wavy var(--or)}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.self button{border:2px solid var(--teal-xl);background:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.self button.sel{border-color:var(--teal);background:var(--teal-xxl)}
+.row .dica{flex-basis:100%;margin-top:0}
+.dica{font-size:16px;color:var(--gray);margin-top:8px}
+.modelo{margin-top:8px;font-size:17px}
+.fim{text-align:center;padding:10px 0 40px;color:var(--gray);font-size:16px}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><i id="bar"></i></div><div class="count"><span>Prática da Dose 39</span><span><b id="feitos">0</b> de <b id="total">0</b> feitos</span></div></div>
+<header class="hero"><div class="wrap">
+<span class="kick">Prática · Dose 39</span>
+<h1>Não: not e o do 🙅</h1>
+<p>Doze passos curtos, do mais fácil ao mais livre. Use o celular com o som ligado. Para rever a explicação, abra a <a href="/gramatica/039/">Dose 39</a>.</p>
+</div></header>
+<main class="wrap">
+<div class="proto"><b>Protótipo.</b> Página de teste, fora do índice do site. Na fala, quem ouve é o reconhecimento de voz do próprio navegador (Chrome, Android ou iPhone).</div>
+<div id="itens"></div>
+<div class="fim" id="fim"></div>
+</main>
+<script>
+const ITENS=/*ITENS*/[];
+const AUDIO=/*AUDIO*/{};
+const KEY='pratica-g39';
+let feitos={};try{feitos=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let tocando=null;
+function tocar(t){if(!AUDIO[t])return;if(tocando){tocando.pause()}tocando=new Audio(AUDIO[t]);tocando.play().catch(()=>{})}
+function bSpk(t,small){const b=$('button','spk'+(small?' small':''),'🔊 '+(small?esc(t):'Ouvir'));b.onclick=()=>tocar(t);return b}
+function marcar(i,nota){feitos[i]=nota;try{localStorage.setItem(KEY,JSON.stringify(feitos))}catch(e){};card[i].classList.add('feito');atualizar()}
+function atualizar(){const n=Object.keys(feitos).length;document.getElementById('feitos').textContent=n;document.getElementById('total').textContent=ITENS.length;
+ document.getElementById('bar').style.width=(100*n/ITENS.length)+'%';
+ const f=document.getElementById('fim');if(n===ITENS.length){f.innerHTML='Prática completa. 🎉 Quer repetir? <button class="self" style="border:0;background:none;color:var(--or-d);font-weight:900" onclick="localStorage.removeItem(KEY);location.reload()">Começar de novo</button>'}}
+// ---------- normalização para comparar respostas
+const CONTR={"don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'm":"i am","she's":"she is","he's":"he is","it's":"it is","you're":"you are","we're":"we are","they're":"they are","haven't":"have not","hasn't":"has not","shouldn't":"should not","couldn't":"could not","wouldn't":"would not","thanks":"thank you","dont":"do not","doesnt":"does not","didnt":"did not","cant":"can not","im":"i am","wont":"will not","isnt":"is not","arent":"are not","werent":"were not","wasnt":"was not"};
+const REV=[["do not","don't"],["does not","doesn't"],["did not","didn't"],["can not","can't"],["i am","I'm"],["is not","isn't"],["thank you","thanks"]];
+function contrair(s){REV.forEach(([a,b])=>{s=s.split(a).join(b)});return s}
+function tokens(s){return s.replace(/[’‘`´]/g,"'").split(/\s+/).filter(Boolean).map(o=>({o,n:palavras(o).length}))}
+function palavras(s){s=s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"]/g,' ');let w=[];s.split(/\s+/).filter(Boolean).forEach(x=>{(CONTR[x]||x).split(' ').forEach(y=>w.push(y))});return w}
+const igual=(a,b)=>{const x=palavras(a).join(' '),y=palavras(b).join(' ');return x===y};
+function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const inA=new Set(),inB=new Set();let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){inA.add(i);inB.add(j);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return{len:d[0][0],inA,inB}}
+function maisPerto(dito,aceitas){const a=palavras(dito);let best=null;aceitas.forEach(t=>{const b=palavras(t),r=lcs(a,b),s=2*r.len/(a.length+b.length||1);if(!best||s>best.s)best={t,s,r,a,b}});return best}
+// ---------- tipos de item
+const card=[];
+const R={
+tocar(it,c,i){let acertos=0,feitas=0;it.frases.forEach((f,k)=>{const d=$('div','frase');let resp=false;f.forEach((w,j)=>{const b=$('button','w',esc(w));b.onclick=()=>{if(resp)return;resp=true;feitas++;if(j===it.certas[k]){b.classList.add('certa');acertos++}else{b.classList.add('errada');d.children[it.certas[k]].classList.add('certa')}
+ if(feitas===it.frases.length){c.appendChild($('div','fb',acertos===feitas?'<span class="ok">Tudo certo.</span> O not sempre vem grudado no auxiliar.':'<span class="ok">'+acertos+' de '+feitas+'.</span> Repare: o not vem sempre logo depois do auxiliar.'));marcar(i,acertos===feitas?'certo':'quase')}};d.appendChild(b)});c.appendChild(d)})},
+escolha(it,c,i){c.appendChild(bSpk(it.ouvir));let resp=false;it.opcoes.forEach((o,k)=>{const b=$('button','opt',esc(o));b.onclick=()=>{if(resp)return;resp=true;tocar(o);b.classList.add(k===it.certa?'certa':'errada');if(k!==it.certa)c.querySelectorAll('.opt')[it.certa].classList.add('certa');c.appendChild($('div','fb',(k===it.certa?'<span class="ok">Isso.</span> ':'<span class="no">Quase.</span> ')+it.porque));marcar(i,k===it.certa?'certo':'quase')};c.appendChild(b)})},
+canouno(it,c,i){let feitas=0,acertos=0;const ordem=it.audios;ordem.forEach(([t,r],k)=>{const row=$('div','row');const s=$('button','spk small','🔊 '+(k+1));s.onclick=()=>tocar(t);row.appendChild(s);let resp=false;['can',"can't"].forEach((lab,v)=>{const b=$('button','cc',lab);b.onclick=()=>{if(resp)return;resp=true;feitas++;if(v===r){b.classList.add('certa');acertos++}else{b.classList.add('errada');row.querySelectorAll('.cc')[r].classList.add('certa')}
+ row.appendChild($("span","dica",esc(t)));if(feitas===ordem.length){c.appendChild($('div','fb','<span class="ok">'+acertos+' de '+feitas+'.</span> '+(acertos===feitas?'Ouvido afiado.':'Ouça de novo os que escaparam: o can\'t tem a vogal aberta e forte.')));marcar(i,acertos===feitas?'certo':'quase')}};row.appendChild(b)});c.appendChild(row)})},
+ditado(it,c,i){c.appendChild(bSpk(it.ouvir));const inp=$('input');inp.type='text';inp.placeholder='Escreva aqui';inp.autocapitalize='off';c.appendChild(inp);const go=$('button','go','Conferir');c.appendChild(go);const fb=$('div','fb');c.appendChild(fb);
+ go.onclick=()=>{const ok=it.aceitas.some(a=>igual(inp.value,a));fb.innerHTML=ok?'<span class="ok">Certo:</span> <b>'+esc(it.aceitas[0])+'</b>':'<span class="no">Ainda não.</span> A frase é <b>'+esc(it.aceitas[0])+'</b> Ouça de novo e repare no <b>doesn\'t</b>.';marcar(i,ok?'certo':'quase')}},
+escrever(it,c,i){const ins=it.campos.map(f=>{const l=$('div','row','<span>'+esc(f.de)+'</span>');const inp=$('input');inp.type='text';inp.autocapitalize='off';inp.placeholder='No negativo';c.appendChild(l);c.appendChild(inp);return inp});const go=$('button','go','Conferir');c.appendChild(go);const fb=$('div','fb');c.appendChild(fb);
+ go.onclick=()=>{let ac=0;fb.innerHTML='';it.campos.forEach((f,k)=>{const ok=f.aceitas.some(a=>igual(ins[k].value,a));if(ok)ac++;ins[k].style.borderColor=ok?'var(--teal)':'var(--or)';const r=$('div','row',ok?'<span class="ok">✓</span>':'<span class="no">→</span>');r.appendChild(bSpk(f.aceitas[0],true));fb.appendChild(r)});marcar(i,ac===it.campos.length?'certo':'quase')}},
+livre(it,c,i){const t=$('textarea');t.placeholder='I don\'t ...';c.appendChild(t);const go=$('button','go','Ver modelos');c.appendChild(go);const fb=$('div','fb');c.appendChild(fb);
+ go.onclick=()=>{fb.innerHTML='';it.modelos.forEach(m=>{const r=$('div','row');r.appendChild(bSpk(m,true));fb.appendChild(r)});fb.appendChild($('div','dica',it.confira));fb.appendChild(autoav(i))}},
+falar(it,c,i){c.appendChild(bSpk(it.ouvir));if(it.dica)c.appendChild($('div','dica',it.dica));const area=$('div');c.appendChild(area);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){const mic=$('button','mic','🎤 Falar');area.appendChild(mic);const out=$('div');area.appendChild(out);let rec=null;
+  mic.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;mic.classList.add('on');mic.textContent='Ouvindo... toque para parar';
+   rec.onresult=e=>{const dito=e.results[0][0].transcript;mostrar(dito)};
+   rec.onerror=e=>{out.innerHTML='<div class="ouviu">'+(e.error==='not-allowed'?'O navegador não liberou o microfone. Libere nas configurações e tente de novo.':e.error==='no-speech'?'Não chegou som. Tente de novo, um pouco mais perto do microfone.':'O reconhecimento falhou ('+esc(e.error)+'). Tente de novo.')+'</div>'};
+   rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent='🎤 Falar de novo'};rec.start()};
+  function mostrar(dito){const p=maisPerto(dito,it.aceitas);const ok=it.aceitas.some(a=>igual(dito,a));
+   const ws=dito.split(/\s+/);let pal=[];// marca as palavras ditas que não estão na resposta mais próxima
+   const norm=palavras(dito);const marca=norm.map((w,k)=>p.r.inA.has(k));
+   let k0=0;const tk=tokens(dito).map(t=>{let bom=true;for(let q=0;q<t.n;q++)if(!marca[k0+q])bom=false;k0+=t.n;return bom?esc(t.o):'<span class="x">'+esc(t.o)+'</span>'});
+   let html='<div class="ouviu">O celular entendeu: <b>'+tk.join(' ')+'</b></div>';
+   if(ok){html+='<div class="fb"><span class="ok">Certo.</span> Era isso mesmo.</div>'}
+   else{const falt=p.b.filter((w,k)=>!p.r.inB.has(k));html+='<div class="fb"><span class="no">Quase.</span> A resposta mais parecida é <b>'+esc(p.t)+'</b>'+(falt.length?' (faltou: <b>'+esc(contrair(falt.join(' ')))+'</b>)':'')+'.</div>'}
+   out.innerHTML=html;const m=$('div','modelo');m.appendChild(bSpk(it.modelo,true));out.appendChild(m);
+   if(ok){marcar(i,'certo')}else{const s=$('div','self');[['Eu disse certo, o celular entendeu errado','certo'],['Vou tentar de novo',null]].forEach(([l,v])=>{const b=$('button','',l);b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(v)marcar(i,'autoavaliado')};s.appendChild(b)});out.appendChild(s)}}
+ }else{// sem reconhecimento: gravar e comparar
+  area.appendChild($('div','dica','Este navegador não reconhece voz. Grave a sua resposta, ouça e compare com o modelo.'));
+  const g=$('button','mic','⏺ Gravar');area.appendChild(g);const out=$('div');area.appendChild(out);let mr=null,partes=[];
+  g.onclick=async()=>{if(mr){mr.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);partes=[];mr.ondataavailable=e=>partes.push(e.data);
+   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(partes));out.innerHTML='';out.appendChild(a);const m=$('div','modelo');m.appendChild(bSpk(it.modelo,true));out.appendChild(m);out.appendChild(autoav(i));mr=null;g.classList.remove('on');g.textContent='⏺ Gravar de novo'};
+   mr.start();g.classList.add('on');g.textContent='Gravando... toque para parar'}catch(e){out.innerHTML='<div class="ouviu">Não foi possível usar o microfone.</div>'}}}
+},
+conversa(it,c,i){c.appendChild(bSpk(it.ouvir));const b=$('button','go','Combinado');b.onclick=()=>{marcar(i,'combinado');b.textContent='✓ Combinado'};c.appendChild(b)}
+};
+function autoav(i){const s=$('div','self');[['Acertei','certo'],['Quase','quase'],['Errei','errei']].forEach(([l,v])=>{const b=$('button','',l);b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');marcar(i,v)};s.appendChild(b)});return s}
+const box=document.getElementById('itens');
+ITENS.forEach((it,i)=>{const c=$('section','card'+(feitos[i]?' feito':''));c.appendChild($('span','badge',(i+1)+' · '+it.frente));c.appendChild($('h2','',esc(it.titulo)));c.appendChild($('p','pede',it.pede));R[it.tipo](it,c,i);card.push(c);box.appendChild(c)});
+atualizar();
+</script>
+</body>
+</html>
