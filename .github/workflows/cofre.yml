@@ -1,11 +1,15 @@
 # Cofre das doses pagas: gera o conteúdo das doses dos módulos 2 em diante e envia ao Firestore.
-# Precisa do segredo FIREBASE_SA (JSON da conta de serviço do Firebase) em Settings > Secrets and variables > Actions.
+# Sem chave: o GitHub prova quem é (OIDC) e o Google deixa este repositório agir como a conta de serviço
+# do Firebase (federação de identidade, configurada uma vez no Cloud Shell; ver _gerador/conta/LEIA-ME.md).
 name: Cofre das doses
 on:
   push:
     branches: [main]
     paths: ['_gerador/**']
   workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
 jobs:
   enviar:
     runs-on: ubuntu-latest
@@ -16,10 +20,19 @@ jobs:
           node-version: 20
       - name: Gerar o conteúdo
         run: COFRE_DIR="$RUNNER_TEMP/cofre" python3 _gerador/gen.py "$RUNNER_TEMP/site"
+      - name: Entrar no Google (sem chave)
+        id: auth
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/364813892270/locations/global/workloadIdentityPools/github/providers/doses
+          service_account: firebase-adminsdk-fbsvc@doses-psicologo-do-ingles.iam.gserviceaccount.com
       - name: Enviar ao Firestore
-        env:
-          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        if: steps.auth.outcome == 'success'
         run: |
           cd _gerador/cofre
           npm install --no-save --no-audit --no-fund firebase-admin@13
           node enviar.mjs "$RUNNER_TEMP/cofre"
+      - name: Aviso
+        if: steps.auth.outcome != 'success'
+        run: echo "::warning::A federação de identidade ainda não está configurada no Google Cloud; o cofre não foi atualizado."

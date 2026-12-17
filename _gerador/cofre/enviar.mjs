@@ -1,5 +1,5 @@
 // Envia o conteúdo das doses dos módulos 2 em diante para o cofre do Firestore (coleção "cofre").
-// Uso: FIREBASE_SA='<json da conta de serviço>' node enviar.mjs <pasta com os <id>.json do gen.py>
+// Uso: node enviar.mjs <pasta com os <id>.json do gen.py>
 // Só reenvia a dose cujo conteúdo mudou (campo hash). Sem FIREBASE_SA, avisa e sai sem erro.
 // Teste local com o emulador: FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node enviar.mjs <pasta>
 import { readdirSync, readFileSync } from 'node:fs';
@@ -8,9 +8,12 @@ import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
 const pasta = process.argv[2];
+// Credencial: no GitHub Actions, a federação de identidade (sem chave) deixa GOOGLE_APPLICATION_CREDENTIALS pronta;
+// FIREBASE_SA (JSON de chave) continua aceito se um dia existir.
 const sa = process.env.FIREBASE_SA;
-if (!sa && !process.env.FIRESTORE_EMULATOR_HOST) {
-  console.log('::warning::Segredo FIREBASE_SA não configurado: o cofre não foi atualizado.');
+const adc = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+if (!sa && !adc && !process.env.FIRESTORE_EMULATOR_HOST) {
+  console.log('::warning::Sem credencial do Google: o cofre não foi atualizado.');
   process.exit(0);
 }
 initializeApp(sa ? { credential: cert(JSON.parse(sa)) } : { projectId: 'doses-psicologo-do-ingles' });
