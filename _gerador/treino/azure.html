@@ -180,19 +180,25 @@ $('falar').onclick = async () => {
     // passa só se a nota geral bate o corte E nenhuma palavra foi marcada como errada, faltando ou sobrando,
     // E nenhum som ficou abaixo de 60
     const marcada = palavras.some(w => (w.PronunciationAssessment?.ErrorType || 'None') !== 'None');
-    const somRuim = palavras.some(w => (w.Phonemes || []).some(f => (f.PronunciationAssessment?.AccuracyScore ?? 100) < 60));
-    const passou = p.pronunciationScore >= CORTE && !marcada && !somRuim && !marcas(palavras).length;
+    const ritmo = p.prosodyScore ?? 0, sons = p.accuracyScore, liga = p.fluencyScore;
+    // passa só se ritmo, sons e ligação batem 85, nada faltou ou sobrou e não há marca do brasileiro
+    const passou = ritmo >= CORTE && sons >= CORTE && liga >= CORTE && !marcada && !marcas(palavras).length;
+    let dica = dicaDe(j, p);
+    if (!marcas(palavras).length && !marcada) {
+      const piorCat = [[ritmo, 'Os sons estão bons. Falta a melodia: ouça o nativo e copie onde ele dá mais força.'], [liga, 'Ficou picado. Diga a frase de uma vez, emendando as palavras, sem pausa.'], [sons, dica]].sort((a, b) => a[0] - b[0])[0];
+      if (piorCat[0] < CORTE) dica = piorCat[1];
+    }
     const n = (rot, v) => '<div class="' + cor(v ?? 0) + '">' + rot + '<b>' + (v == null ? '–' : Math.round(v)) + '</b></div>';
+    const fracas = palavras.filter(w => (w.PronunciationAssessment?.AccuracyScore ?? 100) < CORTE);
     $('resultado').innerHTML =
       '<p class="veredito">' + (passou ? '✅ Passou' : '🔁 De novo') + '</p>' +
-      (passou ? '' : '<p class="dica">' + dicaDe(j, p) + '</p>') +
-      '<details><summary>Notas (só para o teste) · resposta ' + espera + ' s depois da fala</summary>' +
-      '<div class="notas">' + n('Geral', p.pronunciationScore) + n('Precisão', p.accuracyScore) + n('Fluência', p.fluencyScore) + n('Completude', p.completenessScore) + n('Prosódia', p.prosodyScore) + '</div>' +
-      '<div class="palavras">' + palavras.map(w => {
-        const a = w.PronunciationAssessment || {}, erro = a.ErrorType && a.ErrorType !== 'None' ? ' (' + a.ErrorType + ')' : '';
-        const fones = (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0) + (topo(f) && topo(f).Phoneme !== f.Phoneme ? '→' + topo(f).Phoneme : '')).join(' · ');
-        return '<span class="' + cor(a.AccuracyScore ?? 0) + '" title="' + fones + '">' + w.Word + '<small>' + Math.round(a.AccuracyScore ?? 0) + erro + '</small></span>';
-      }).join('') + '</div><p class="fones">Ouvido: “' + r.text + '”</p><p class="fones">Sons (esperado→provável): ' + palavras.map(w => w.Word + ': ' + (w.Phonemes || []).map(f => f.Phoneme + (topo(f) && topo(f).Phoneme !== f.Phoneme ? '→' + topo(f).Phoneme : '')).join(' ')).join(' | ') + '</p></details>';
+      (passou ? '' : '<p class="dica">' + dica + '</p>') +
+      '<div class="notas">' + n('Ritmo', ritmo) + n('Sons', sons) + n('Ligação', liga) + '</div>' +
+      (fracas.length ? '<div class="palavras">' + fracas.map(w => '<span class="' + cor(w.PronunciationAssessment.AccuracyScore) + '">' + w.Word + '<small>' + Math.round(w.PronunciationAssessment.AccuracyScore) + '</small></span>').join('') + '</div>' : '') +
+      '<details><summary>Detalhes (só para o teste) · resposta ' + espera + ' s depois da fala</summary>' +
+      '<p class="fones">Geral ' + Math.round(p.pronunciationScore) + ' · Completude ' + Math.round(p.completenessScore) + '</p>' +
+      '<p class="fones">Palavras: ' + palavras.map(w => { const a = w.PronunciationAssessment || {}; return w.Word + ' ' + Math.round(a.AccuracyScore ?? 0) + (a.ErrorType && a.ErrorType !== 'None' ? ' (' + a.ErrorType + ')' : ''); }).join(' · ') + '</p>' +
+      '<p class="fones">Ouvido: “' + r.text + '”</p><p class="fones">Sons (esperado→provável): ' + palavras.map(w => w.Word + ': ' + (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0) + (topo(f) && topo(f).Phoneme !== f.Phoneme ? '→' + topo(f).Phoneme : '')).join(' ')).join(' | ') + '</p></details>';
   }, err => { clearInterval(vigia); $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar'; $('resultado').innerHTML = '<p class="veredito">Erro: ' + err + '</p>'; rec.close(); escolher(); });
 };
 </script>
