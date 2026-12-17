@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do Gemini · Treino</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/conta/conta.css">
+<style>
+.lista-frases{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lista-frases button{font:inherit;font-size:15px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.lista-frases button.sel{border-color:var(--or);color:var(--or);font-weight:800}
+.alvo{font-size:30px;font-weight:900;text-align:center;margin:12px 0}
+.grande{font:inherit;font-weight:900;font-size:18px;min-height:52px;padding:8px 26px;border-radius:99px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.grande.ouvindo{background:var(--or)}
+.veredito{font-size:24px;font-weight:900;text-align:center;margin-top:10px}
+.dica{font-size:18px;text-align:center;max-width:560px;margin:8px auto;line-height:1.45}
+details{margin-top:14px;font-size:14px;opacity:.85}
+input{font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;width:100%;box-sizing:border-box}
+</style>
+</head>
+<body class="pdi-pg">
+<header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
+<main><div class="w">
+<h1>Teste do Gemini 🎯</h1>
+<div class="box">
+  <p style="margin-top:0"><b>Escolha uma frase</b> ou escreva outra:</p>
+  <div class="lista-frases" id="frases"></div>
+  <p><input id="livre" placeholder="Outra frase em inglês"></p>
+  <div class="alvo" id="alvo">—</div>
+  <p style="text-align:center"><button class="btn" id="nativo" style="margin-right:8px">🔊 Nativo</button> <button class="grande" id="falar">🎤 Falar</button></p>
+  <div id="resultado"></div>
+</div>
+<details class="box"><summary>Modelo (só para o teste)</summary><p><input id="modelo" value="gemini-3.5-flash"></p></details>
+</div></main>
+<footer><a href="/treino/">Voltar ao treino</a></footer>
+<script type="module">
+import { initializeApp, getAI, getGenerativeModel, GoogleAIBackend, Schema } from '/treino/gemini/sdk.js';
+import { FIREBASE } from '/conta/config.js';
+import { BARALHOS } from '/treino/baralhos.js';
+const $ = id => document.getElementById(id);
+const erro = m => { $('resultado').innerHTML = '<p class="veredito">Erro</p><p class="dica">' + m + '</p>'; };
+window.addEventListener('unhandledrejection', e => erro(e.reason?.message || e.reason));
+
+const ai = getAI(initializeApp(FIREBASE, 'gemini'), { backend: new GoogleAIBackend() });
+const ESQUEMA = Schema.object({ properties: {
+  ouvido: Schema.string({ description: 'Como a fala soou, palavra por palavra, escrito como um brasileiro leria (ex.: "ai dôn nôu"). Seja fiel ao que ouviu.' }),
+  passou: Schema.boolean(),
+  erro: Schema.string({ description: 'Se não passou: a palavra e o que saiu errado, em português, numa frase curta. Vazio se passou.' }),
+  dica: Schema.string({ description: 'Se não passou: como corrigir, em português, uma frase curta e concreta (posição da boca, o que tirar ou pôr). Vazio se passou.' }),
+}});
+const PEDIDO = alvo => `You are a strict pronunciation judge for adult Brazilian learners of American English.
+The learner tried to say exactly: "${alvo}".
+Listen carefully to the audio. The goal is to sound about 85% close to a native speaker. A light accent is fine, but the attempt FAILS if you hear any of these typical Brazilian-Portuguese features:
+1. An extra vowel added after a consonant, especially at the end of a word (bag -> "bégui", don't -> "dônti", "dontchi").
+2. T or D turned into "tch"/"dj" (the Portuguese "ti"/"di" sound), e.g. don't -> "dontchi", tired -> "taired dji".
+3. A Portuguese vowel replacing the English one in a stressed syllable (bag with Portuguese "á" instead of /æ/; know as "nó"; she as Portuguese "xi" is fine only if the vowel is long).
+4. A missing, extra or wrong word, or a word cut off.
+5. TH said as t, d or f; final M/N not closed; R said as the Portuguese tap or "rr".
+Be strict: if in doubt about one of these features, fail it. Do not fail for speed, volume or a slightly different melody.
+Answer in JSON. "erro" and "dica" must be in Brazilian Portuguese, short, concrete, and about the single most important problem.`;
+
+const frases = [];
+for (const b of BARALHOS) { const vistos = new Set(); for (const c of b.cartoes) { if (vistos.has(c.en)) continue; vistos.add(c.en); frases.push({ en: c.en.replace(/\s+/g, ' ').trim(), audio: c.audio }); if (vistos.size >= (b.modo === 'anki' ? 20 : 10)) break; } }
+let atual = null;
+$('frases').innerHTML = frases.map((f, i) => '<button data-i="' + i + '">' + f.en + '</button>').join('');
+$('frases').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#frases button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); atual = frases[+b.dataset.i]; $('livre').value = ''; $('alvo').textContent = atual.en; $('resultado').innerHTML = ''; ligarMic(); };
+$('livre').oninput = () => { atual = { en: $('livre').value.trim() }; $('alvo').textContent = atual.en || '—'; };
+$('nativo').onclick = () => atual?.audio && new Audio(atual.audio).play();
+
+// microfone ligado o tempo todo, para não comer o começo
+let mic = null, nivel = () => 0;
+async function ligarMic() {
+  if (mic) return mic;
+  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(mic).connect(an);
+  const buf = new Float32Array(an.fftSize);
+  nivel = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
+  return mic;
+}
+
+// grava até 0,6 s de silêncio depois da fala (máximo 7 s)
+function gravar(stream) {
+  return new Promise(ok => {
+    const rec = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' }), partes = [];
+    rec.ondataavailable = e => partes.push(e.data);
+    rec.onstop = () => ok(new Blob(partes, { type: 'audio/webm' }));
+    rec.start();
+    const t0 = performance.now(); let falou = false, ultima = 0;
+    const id = setInterval(() => {
+      const agora = performance.now();
+      if (nivel() > 0.02) { falou = true; ultima = agora; }
+      if ((falou && agora - ultima > 600) || agora - t0 > 7000) { clearInterval(id); rec.stop(); }
+    }, 50);
+  });
+}
+const base64 = blob => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+
+$('falar').onclick = async () => {
+  if (!atual?.en) return alert('Escolha uma frase.');
+  const stream = await ligarMic();
+  $('falar').classList.add('ouvindo'); $('falar').textContent = '🎤 Fale agora'; $('resultado').innerHTML = '';
+  const audio = await gravar(stream);
+  $('falar').classList.remove('ouvindo'); $('falar').textContent = '⏳ Ouvindo…';
+  const t0 = performance.now();
+  try {
+    const model = getGenerativeModel(ai, { model: $('modelo').value.trim(), generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: ESQUEMA } });
+    const r = await model.generateContent([PEDIDO(atual.en), { inlineData: { data: await base64(audio), mimeType: 'audio/webm' } }]);
+    const j = JSON.parse(r.response.text());
+    const seg = ((performance.now() - t0) / 1000).toFixed(1);
+    const url = URL.createObjectURL(audio);
+    $('resultado').innerHTML = '<p class="veredito">' + (j.passou ? '✅ Passou' : '🔁 De novo') + '</p>' +
+      (j.passou ? '' : '<p class="dica"><b>' + (j.erro || '') + '</b><br>' + (j.dica || '') + '</p>') +
+      '<details><summary>Detalhes (só para o teste) · resposta ' + seg + ' s depois da fala</summary><p>Ouvido: “' + (j.ouvido || '') + '”</p><p><audio controls src="' + url + '"></audio></p></details>';
+  } catch (e) { erro(e.message); }
+  $('falar').textContent = '🎤 Falar de novo';
+};
+</script>
+</body>
+</html>

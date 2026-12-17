@@ -87,6 +87,9 @@ def main():
     az = os.path.join(out, 'azure'); os.makedirs(az, exist_ok=True)   # página de teste da nota de pronúncia
     shutil.copy(os.path.join(AQUI, 'azure.html'), os.path.join(az, 'index.html'))
     shutil.copy(os.path.join(AQUI, 'azure-sdk.js'), os.path.join(az, 'sdk.js'))
+    gm = os.path.join(out, 'gemini'); os.makedirs(gm, exist_ok=True)   # teste do Gemini como juiz de pronúncia
+    shutil.copy(os.path.join(AQUI, 'gemini.html'), os.path.join(gm, 'index.html'))
+    shutil.copy(os.path.join(AQUI, 'gemini-sdk.js'), os.path.join(gm, 'sdk.js'))
     print('treino:', sum(len(b['cartoes']) for b in bs), 'cartões')
 
 
