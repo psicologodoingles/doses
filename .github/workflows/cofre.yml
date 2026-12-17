@@ -1,0 +1,25 @@
+# Cofre das doses pagas: gera o conteúdo das doses dos módulos 2 em diante e envia ao Firestore.
+# Precisa do segredo FIREBASE_SA (JSON da conta de serviço do Firebase) em Settings > Secrets and variables > Actions.
+name: Cofre das doses
+on:
+  push:
+    branches: [main]
+    paths: ['_gerador/**']
+  workflow_dispatch:
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gerar o conteúdo
+        run: COFRE_DIR="$RUNNER_TEMP/cofre" python3 _gerador/gen.py "$RUNNER_TEMP/site"
+      - name: Enviar ao Firestore
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: |
+          cd _gerador/cofre
+          npm install --no-save --no-audit --no-fund firebase-admin@13
+          node enviar.mjs "$RUNNER_TEMP/cofre"

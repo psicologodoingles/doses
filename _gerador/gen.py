@@ -125,6 +125,35 @@ def carregar():
     return data, lista
 
 
+# Cofre (etapa 3 dos módulos pagos, 17/12/2026): as doses dos módulos 2 a 6 saem do site público.
+# Com COFRE = True, a página dessas doses vira uma casca e o conteúdo fica no Firebase (coleção cofre),
+# que só entrega a quem tem o módulo liberado (firestore.rules). Com COFRE_DIR no ambiente, o gen.py
+# também grava o conteúdo em COFRE_DIR/<id>.json para o envio (cofre/enviar.mjs, GitHub Actions).
+COFRE = False
+PARTE = 400000   # caracteres por documento do Firestore (limite de 1 MB)
+
+
+def trancadas():
+    """id da dose -> (nível, módulo) para as doses dos módulos 2 em diante."""
+    return {i: (nivel, k + 1) for nivel, mods in modulos().items() for k, ids in enumerate(mods) if k > 0 for i in ids}
+
+
+def casca(pg, did, nivel, m):
+    """Separa a página em casca (vai para o site) e conteúdo (vai para o cofre)."""
+    a = pg.index('>', pg.index('<body')) + 1
+    b = pg.index('<div id="pdi-conta"')             # caixa do login + botões de navegação (ficam na casca)
+    c = pg.index('</nav>', b) + len('</nav>')
+    z = pg.rindex(SCRIPT_CONTA)                       # o script do login (fica na casca)
+    conteudo = pg[a:b] + pg[c:z]                      # tudo o que é da dose, inclusive o rodapé e os scripts dela
+    partes = [conteudo[k:k + PARTE] for k in range(0, len(conteudo), PARTE)] or ['']
+    cab = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*(")',
+                 r'\1Dose do módulo %d do %s. Entre na sua conta para ler.\2' % (m, nivel), pg[:a])
+    miolo = ('\n<div id="pdi-cofre" data-dose="%s" data-partes="%d" data-modulo="%d" data-nivel="%s">'
+             '<p style="text-align:center;font:600 18px/1.5 Nunito,system-ui,sans-serif;color:#6b7b7b;margin:120px 20px">'
+             'Abrindo a dose… 🔒</p></div>\n') % (did, len(partes), m, nivel)
+    return cab + miolo + pg[b:c] + '\n' + pg[z:], partes
+
+
 def pagina_dose(serie, i, doses):
     n, titulo, _ = doses[i]
     letra = SERIES[serie]['letra']
@@ -325,10 +354,24 @@ def main(out):
     data, lista = carregar()
     ONDE.update(arvore(data)[1])
     urls = ['https://%s/' % DOMINIO]
+    tr = trancadas()
+    cofre_dir = os.environ.get('COFRE_DIR')
+    if cofre_dir:
+        os.makedirs(cofre_dir, exist_ok=True)
     for serie in SERIES:
         doses = lista.get(serie, [])
         for i in range(len(doses)):
             pg, url = pagina_dose(serie, i, doses)
+            did = '%s%03d' % (SERIES[serie]['letra'], doses[i][0])
+            if did in tr:
+                cs, partes = casca(pg, did, *tr[did])
+                if COFRE:
+                    pg = cs
+                if cofre_dir:
+                    import hashlib
+                    json.dump({'id': did, 'nivel': tr[did][0], 'm': tr[did][1], 'partes': partes,
+                               'hash': hashlib.sha1(''.join(partes).encode('utf-8')).hexdigest()},
+                              open(os.path.join(cofre_dir, did + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             d = os.path.join(out, serie, '%03d' % doses[i][0])
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
@@ -350,7 +393,9 @@ def main(out):
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'
         '<h1 style="color:#229293">Essa dose não está aqui 🔎</h1><p><a href="/" style="color:#f78a2f;font-weight:800">Ver todas as doses</a></p></body></html>')
     open(os.path.join(out, 'CNAME'), 'w').write(DOMINIO + '\n')
-    open(os.path.join(out, '.nojekyll'), 'w').write('')
+    # Sem .nojekyll: o GitHub Pages (Jekyll) deixa de publicar as pastas que começam com _ (como _gerador/)
+    if os.path.exists(os.path.join(out, '.nojekyll')):
+        os.remove(os.path.join(out, '.nojekyll'))
     open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: https://%s/sitemap.xml\n' % DOMINIO)
     open(os.path.join(out, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

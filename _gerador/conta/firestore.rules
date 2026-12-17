@@ -17,6 +17,13 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(camposDoAluno()));
       allow delete: if logado() && (request.auth.uid == uid || admin());
     }
+    // Cofre: conteúdo das doses dos módulos 2 em diante. Lê quem tem o módulo liberado (meta.mods.<nível>)
+    // ou o Thiago. Quem grava é o envio automático (conta de serviço, que ignora estas regras).
+    match /cofre/{id} {
+      allow read: if admin() || (logado() && resource.data.m <=
+        get(/databases/$(database)/documents/alunos/$(request.auth.uid)).data.get('meta', {}).get('mods', {}).get(resource.data.nivel, 1));
+      allow write: if false;
+    }
     match /admins/{uid} {
       allow read: if logado() && request.auth.uid == uid;
       allow write: if false;

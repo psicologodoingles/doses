@@ -180,14 +180,38 @@ async function enviarPendente(uid) {
   try { if (Object.keys(upd).length) await fb.updateDoc(refAluno(uid), upd); localStorage.removeItem(chavePend(uid)); } catch (e) {}
 }
 
+// ---------- cofre: conteúdo das doses dos módulos pagos, guardado no Firestore (cofre/<id>_<parte>) ----------
+async function abrirCofre(el) {
+  const id = el.dataset.dose, n = +el.dataset.partes || 1;
+  try {
+    const snaps = await Promise.all([...Array(n)].map((_, k) => fb.getDoc(fb.doc(db, 'cofre', id + '_' + k))));
+    if (snaps.some(x => !x.exists())) return false;
+    const t = document.createElement('template');
+    t.innerHTML = snaps.map(x => x.data().h).join('');
+    // scripts vindos do innerHTML não rodam: recria cada um para o navegador executar
+    t.content.querySelectorAll('script').forEach(velho => {
+      const novo = document.createElement('script');
+      for (const at of velho.attributes) novo.setAttribute(at.name, at.value);
+      novo.textContent = velho.textContent;
+      velho.replaceWith(novo);
+    });
+    el.replaceWith(t.content);
+    return true;
+  } catch (e) { console.warn('cofre', e.code || e); return false; }
+}
+
 // ---------- página de dose ----------
 async function paginaDose(box) {
   const id = box.dataset.dose;
   const volta = encodeURIComponent(location.pathname);
   const user = await usuario();
-  if (CADEADO && modDe[id] && modDe[id].m > 1) {
+  const cofre = document.getElementById('pdi-cofre');
+  if ((CADEADO || cofre) && modDe[id] && modDe[id].m > 1) {
     const al = user ? await lerAluno(user.uid) : null;
     if (travada(al, id) && !(user && await souAdmin(user.uid))) { telaTrancada(id, !!user); return; }
+  }
+  if (cofre) {                       // conteúdo guardado no Firebase: só vem para quem tem o módulo
+    if (!user || !(await abrirCofre(cofre))) { telaTrancada(id, !!user); return; }
   }
   if (!user) {
     box.innerHTML = '<p class="pdi-convite">Quer guardar o que você já leu? <a href="/entrar/?volta=' + volta + '">Entre na sua conta</a> e marque cada dose concluída.</p>';
