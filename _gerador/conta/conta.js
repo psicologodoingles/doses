@@ -145,7 +145,7 @@ function telaTrancada(id, logado) {
 function selos(marcas) {
   const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
     if (a.closest('.pdi-nav') || a.dataset.pdiSelo) return;
-    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo)\/(\d{3})\/?$/);
+    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?$/);
     if (!m) return;
     const id = Object.keys(porId).find(k => porId[k].serie === m[1] && porId[k].n === +m[2]);
     if (!id || !marcas[id]?.c) return;
@@ -296,12 +296,15 @@ async function paginaInicial(slot) {
   if (!user) {
     if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>');
     if (CADEADO) cadeados(null);
+    window.dispatchEvent(new CustomEvent('pdi-aluno', { detail: { aluno: null } }));
     return;
   }
   await enviarPendente(user.uid);
   const aluno = await lerAluno(user.uid);
   if (!aluno) { if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>'); return; }
   const admin = await souAdmin(user.uid);
+  // a página inicial por níveis usa isto para mostrar módulos liberados, progresso e a dose de hoje
+  window.dispatchEvent(new CustomEvent('pdi-aluno', { detail: { aluno, admin } }));
   if (topo) topo.insertAdjacentHTML('beforeend', (admin ? '<a class="pdi-entrar" href="/painel/">Painel</a>' : '') + '<a class="pdi-entrar" href="/minha-conta/">' + esc((aluno.nome || 'Minha conta').split(' ')[0]) + '</a>');
   const feitas = Object.values(aluno.marcas || {}).filter(m => m.c).length;
   const prox = proxima(aluno);
