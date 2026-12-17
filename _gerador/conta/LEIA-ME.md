@@ -30,6 +30,6 @@ id da dose = letra da série + 3 dígitos (f005, g015, a007, c003).
 
 - As doses dos módulos 2 em diante (modulos.json) podem sair do site público. Em `gen.py`, `COFRE = True` troca a página dessas doses por uma casca (`#pdi-cofre`); o conteúdo vai para o Firestore, coleção `cofre`, documentos `<id>_<parte>` (até 400 mil caracteres cada) com `m` (módulo) e `nivel`.
 - `firestore.rules`: o cofre só é lido por quem tem `meta.mods.<nível> >= m` ou pelo admin. Ninguém grava pelo site.
-- Envio: `.github/workflows/cofre.yml` roda a cada push no `_gerador/` (ou à mão em Actions), gera o conteúdo com `COFRE_DIR` e roda `_gerador/cofre/enviar.mjs` com o segredo `FIREBASE_SA` (JSON da conta de serviço). Só reenvia o que mudou.
-- Ordem para ligar: (1) segredo FIREBASE_SA no GitHub; (2) regras novas publicadas no console; (3) rodar o workflow e conferir "Cofre: N doses enviadas"; (4) `COFRE = True` e gen.py.
+- Envio: `.github/workflows/cofre.yml` roda a cada push no `_gerador/` (ou à mão em Actions), gera o conteúdo com `COFRE_DIR` e roda `_gerador/cofre/enviar.mjs`. Só reenvia o que mudou. A organização do Google do Thiago proíbe chaves de conta de serviço, então o login é SEM CHAVE: federação de identidade (pool `github`, provedor `doses`, só o repositório psicologodoingles/doses) agindo como firebase-adminsdk-fbsvc@doses-psicologo-do-ingles.iam.gserviceaccount.com.
+- Ordem para ligar: (1) comandos da federação no Cloud Shell (uma vez); (2) regras novas publicadas no console; (3) rodar o workflow e conferir "Cofre: N doses enviadas"; (4) `COFRE = True` e gen.py.
 - Sem `.nojekyll`, o GitHub Pages não publica mais as pastas que começam com `_` (como `_gerador/`). O código continua visível no repositório enquanto ele for público.
