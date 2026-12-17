@@ -105,7 +105,7 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   ''' + cartao(2, CAIXA, 'Experimente um cartão 2. Olhe a pista, espere o “Fale agora!” e diga o bloco inteiro em voz alta.',
                'Aqui não há microfone: quando terminar de falar, toque em Já falei. No treino, o site confere e vira sozinho.')) +
   sec(3, 'Errar faz parte', '🎯', 'Errar faz parte', f'''
-  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e {K('conta como erro')}. Ele volta no fim da sessão e de novo no dia seguinte.</p>
+  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e {K('conta como erro')}. Ele volta uns 3 minutos depois, na mesma sessão, e de novo no dia seguinte.</p>
   <p>Nos primeiros dias com o cartão 2, você vai errar bastante. É esperado, porque {K('falar é mais difícil')} que reconhecer.</p>
   <p>O esforço de tentar lembrar é justamente o que fixa o bloco. O site traz de volta o que você errou, {K('sem você fazer nada')}.</p>
   <aside class="box-tip">
@@ -172,7 +172,7 @@ DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
   <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para {K('perto de meia hora')}.</p>
   <p>Esse é o tamanho normal do treino, {K('não um atraso')}. O primeiro mês é o período em que a sessão mais cresce.</p>''') +
   sec(3, 'Errar o mesmo cartão várias vezes', '🔁', 'Errar de novo', f'''
-  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta no fim da sessão e de novo no dia seguinte, {K('até ficar firme')}.</p>
+  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo no dia seguinte, {K('até ficar firme')}.</p>
   <p>Alguns blocos grudam de primeira e outros pedem muitas voltas. Isso diz mais sobre o bloco do que sobre você: {K('é o sistema funcionando')}.</p>''') +
   sec(4, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. As revisões de um dia pulado não somem: elas {K('se acumulam')} e caem todas no dia seguinte.</p>
