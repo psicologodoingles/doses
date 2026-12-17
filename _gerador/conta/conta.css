@@ -75,3 +75,5 @@ li a.pdi-feita .n .pdi-check{position:absolute;right:-7px;top:-7px;margin:0;bord
 .pdi-cal span{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;color:var(--gray,#6b7280)}
 .pdi-cal span.tem{background:rgba(247,138,47,.14);font-size:18px}
 .pdi-cal span.hj{outline:2px solid #2bb7b8}
+.pdi-retro{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.3)}
+.pdi-retro p{margin:0 0 4px}.pdi-retro ul{margin:0;padding-left:20px}.pdi-retro li{margin:3px 0}

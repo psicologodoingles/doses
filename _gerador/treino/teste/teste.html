@@ -43,7 +43,7 @@
 <script type="module">
 import { DOSES } from '/treino/teste/dados.js';
 import { normal } from '/treino/srs.js';
-import { treino as reforco } from '/conta/reforco.js';
+import { treino as reforco, resumoHtml, animarResumo } from '/conta/reforco.js';
 const ref = reforco();
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
@@ -294,7 +294,8 @@ document.addEventListener('keydown', e => {
 });
 function fim() {
   lado = null;
-  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto! ✅</h2><p>' + esc(nome) + ': ' + acertos + ' de ' + total + ' de primeira.</p><button class="btn" id="voltar">Voltar</button></div>';
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto! ✅</h2><p>' + esc(nome) + ': ' + acertos + ' de ' + total + ' de primeira.</p>' + resumoHtml() + '<button class="btn" id="voltar">Voltar</button></div>';
+  animarResumo(app);
   $('#voltar').onclick = inicio;
 }
 inicio();

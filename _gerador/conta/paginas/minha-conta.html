@@ -3,6 +3,7 @@ Minha conta|
 <div id="conteudo"><p>Carregando…</p></div>
 
 <script type="module">
+import { missoesHtml, albumHtml } from '/conta/reforco.js';
 import { LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno, situacao, proxima, porId, nomeDose, esc, data, minutos } from '/conta/conta.js';
 const $ = id => document.getElementById(id);
 // Calendário do mês: estrelinha nos dias em que a pessoa concluiu uma dose ou treinou. Conta os dias, nunca zera.
@@ -21,7 +22,23 @@ function estrelas(aluno) {
   }
   const nomeMes = d0.toLocaleDateString('pt-BR', { month: 'long' });
   return '<h2>Seu mês ⭐</h2><div class="box"><p style="margin-top:0">' + (n ? '<b>' + n + (n > 1 ? ' dias' : ' dia') + ' com estrela em ' + nomeMes + '.</b> Cada dia em que você concluiu uma dose ou treinou ganha uma.' : 'Cada dia em que você concluir uma dose ou treinar ganha uma estrela aqui.') + '</p>' +
-    '<div class="pdi-cal">' + cel + '</div></div>';
+    '<div class="pdi-cal">' + cel + '</div>' + retro(aluno, ano, mes, true) + retro(aluno, mes ? ano : ano - 1, mes ? mes - 1 : 11, false) + '</div>';
+}
+// Retrospectiva de um mês: o que a pessoa fez (só aparece se houve algo).
+function retro(aluno, ano, mes, atual) {
+  const pref = ano + '-' + String(mes + 1).padStart(2, '0') + '-';
+  const nome = new Date(ano, mes, 1).toLocaleDateString('pt-BR', { month: 'long' });
+  const doses = Object.values(aluno.marcas || {}).filter(m => { const d = m?.c?.toDate && m.c.toDate(); return d && d.getFullYear() === ano && d.getMonth() === mes; }).length;
+  let r = 0, ok = 0, seg = 0;
+  for (const [k, v] of Object.entries(aluno.treino?.d || {})) if (k.startsWith(pref)) { r += v?.r || 0; ok += v?.ok || 0; }
+  for (const [k, v] of Object.entries(aluno.dias || {})) if (k.startsWith(pref)) seg += v || 0;
+  if (!doses && !r && !seg) return '';
+  const it = [];
+  if (doses) it.push('<b>' + doses + '</b> ' + (doses > 1 ? 'doses concluídas' : 'dose concluída'));
+  if (seg >= 60) it.push('<b>' + Math.round(seg / 60) + ' min</b> de leitura');
+  if (r) it.push('<b>' + r + '</b> cartões treinados');
+  if (ok) it.push('<b>' + ok + '</b> frases faladas de primeira');
+  return '<div class="pdi-retro"><p><b>' + (atual ? 'Em ' + nome + ', até agora:' : 'Em ' + nome + ':') + '</b></p><ul>' + it.map(x => '<li>' + x + '</li>').join('') + '</ul></div>';
 }
 const c = $('conteudo');
 if (!LIGADO) c.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
@@ -39,7 +56,9 @@ else {
       (sit.length ? '<h2>Combinado com o Thiago</h2><ul>' + sit.map(s => '<li><span class="tag ' + s.st + '">' + esc(s.txt) + '</span></li>').join('') + '</ul>' : '') +
       (aluno.meta?.nota ? '<p>' + esc(aluno.meta.nota) + '</p>' : '') +
       (prox ? '<a class="btn" href="' + prox.url + '">Próxima: ' + esc(nomeDose(prox.id)) + ' →</a>' : '') + '</div>' +
+      '<h2>Hoje</h2>' + missoesHtml() +
       estrelas(aluno) +
+      '<h2>Seu álbum 🐾</h2><div class="box" id="album"><p>Carregando…</p></div>' +
       '<h2>Doses concluídas (' + feitas.length + ')</h2>' +
       (feitas.length ? '<div class="box"><table><tr><th>Dose</th><th>Concluída</th><th>Leitura</th></tr>' +
         feitas.map(([id, m]) => '<tr><td><a href="' + porId[id].url + '">' + esc(nomeDose(id)) + '</a><br><small>' + esc(porId[id].t) + '</small></td><td>' + data(m.c) + '</td><td>' + minutos(m.s || 0) + '</td></tr>').join('') + '</table></div>'
@@ -48,6 +67,7 @@ else {
       '<p style="margin-top:22px">Apagar a conta remove o seu nome, o seu e-mail e todo o seu progresso. Não dá para desfazer.</p>' +
       '<button class="btn perigo" id="apagar">Apagar minha conta e meus dados</button><p class="msg" id="msg"></p></div>' +
       '<p><a href="/privacidade/">Página de privacidade</a></p>';
+    albumHtml().then(h => { $('album').innerHTML = h; });
     $('sair').onclick = async () => { await fb.signOut(auth); location.replace('/'); };
     let confirmando = false;
     $('apagar').onclick = async () => {
