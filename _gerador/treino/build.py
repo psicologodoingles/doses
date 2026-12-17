@@ -59,7 +59,7 @@ def vocab():
         for k in n['cartoes']:
             cartoes.append(dict(campos, id='%s_%d' % (nota, k), tipo=k, nota=nota))
     nivel = v['nivel'].split('::')[-1]
-    return [{'id': 'voc', 'nome': 'Vocabulário · ' + nivel, 'dose': '/anki/001/', 'modo': 'anki', 'cartoes': cartoes}]
+    return [{'id': 'voc', 'nome': 'Vocabulário · ' + nivel, 'dose': '/academia/001/', 'modo': 'anki', 'cartoes': cartoes}]
 
 
 def main():

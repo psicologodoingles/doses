@@ -235,7 +235,7 @@ DOSES.append(dict(n=6, titulo='Funções úteis do treino', emoji='🛠️',
 
 # ---------------------------------------------------------------- Dose 7
 DOSES.append(dict(n=7, titulo='O microfone que confere', emoji='🎙️',
-  desc='Por que o treino usa o microfone, o que ele confere e o que fazer quando ele erra.',
+  desc='Por que o treino usa o microfone, o que ele confere, a avaliação de sons, ligação e ritmo, e o que fazer quando ele erra.',
   main=
   sec(1, 'Por que o site escuta', '🎙️', 'Por que escuta', f'''
   <p>Numa academia, o treinador conta as repetições com você. Sem ninguém contando, é fácil {K('pular uma série')} sem nem perceber.</p>
@@ -244,6 +244,7 @@ DOSES.append(dict(n=7, titulo='O microfone que confere', emoji='🎙️',
   sec(2, 'O que o microfone faz', '👂', 'O que ele faz', f'''
   <p>No cartão 1, ele só percebe que você falou. É assim que o site sabe {K('a hora de tocar de novo')}.</p>
   <p>No cartão 2, ele confere se entendeu o bloco que você disse. Quando entende, o cartão {K('vira na hora')} e conta como acerto.</p>
+  <p>Em breve, o microfone também vai avaliar a sua fala em três partes: os sons de cada palavra, a ligação entre as palavras e o ritmo da frase. Assim, você vê {K('onde está a diferença')} para o nativo, e não só se acertou.</p>
   <p>O site não guarda a sua voz. No cartão 2, ele guarda só <u>o texto</u> do que entendeu, para {K('melhorar o treino')}.</p>''') +
   sec(3, 'Quando a máquina erra', '🤖', 'Quando ele erra', f'''
   <p>O microfone não é perfeito. Às vezes você diz o bloco certo e ele não entende; às vezes ele {K('deixa passar')} um bloco que não estava tão bom.</p>

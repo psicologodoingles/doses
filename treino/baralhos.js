@@ -291,7 +291,7 @@ export const BARALHOS = [
 {
 "id": "voc",
 "nome": "Vocabulário · A1.1",
-"dose": "/anki/001/",
+"dose": "/academia/001/",
 "modo": "anki",
 "cartoes": [
 {
