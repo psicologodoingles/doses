@@ -3,6 +3,7 @@
 export const INTERVALOS = [1, 3, 7, 21]; // dias depois da 1ª vez e de cada acerto
 export const APOSENTA = 4;                 // acertos para aposentar
 export const NOVOS_POR_DIA = 8;            // cartões novos por dia (1 e 2 somados)
+export const SANGUESSUGA = 5;              // erros (Again) que marcam o cartão como difícil, como o leech do Anki
 
 export const dia = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 export function soma(data, n) { const [y, m, d] = data.split('-').map(Number); return dia(new Date(y, m - 1, d + n)); }
@@ -39,17 +40,32 @@ export function filaDeHoje(cartoes, estados, hoje, novosHoje = 0) {
   return { rev, novos: novos.slice(0, Math.max(0, NOVOS_POR_DIA - novosHoje)) };
 }
 
+// Novos misturados com as revisões, espalhados por igual (como "Mix with reviews" do Anki)
+export function misturar(rev, novos) {
+  if (!rev.length || !novos.length) return [...rev, ...novos];
+  const out = [], passo = (rev.length + novos.length) / novos.length;
+  let r = 0, n = 0;
+  for (let i = 0; i < rev.length + novos.length; i++) {
+    if (n < novos.length && i >= Math.round(n * passo + passo / 2) - 1) out.push(novos[n++]);
+    else if (r < rev.length) out.push(rev[r++]);
+    else out.push(novos[n++]);
+  }
+  return out;
+}
+
 // Resumo para o painel
 export function resumo(cartoes, estados, hoje) {
   let vistos = 0, aposentados = 0, hojeDevidos = 0;
+  const dificeis = [];
   for (const c of cartoes) {
     const s = estados[c.id];
     if (!s) continue;
     vistos++;
+    if ((s.e || 0) >= SANGUESSUGA) dificeis.push(c);
     if (s.x) aposentados++;
     else if (s.p && s.p <= hoje) hojeDevidos++;
   }
-  return { total: cartoes.length, vistos, aposentados, hojeDevidos };
+  return { total: cartoes.length, vistos, aposentados, hojeDevidos, dificeis };
 }
 
 // Conferência da fala: desfaz contrações e compara palavras
