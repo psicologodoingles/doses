@@ -3,8 +3,9 @@ Painel|largo
 <div id="conteudo"><p>Carregando…</p></div>
 
 <script type="module">
-import { LIGADO, firebase, getAuthDb, usuario, souAdmin, refAluno, situacao, porId, nomeDose, esc, data, dataHora, minutos, hoje } from '/conta/conta.js';
-import { DOSES, SERIES } from '/conta/doses.js';
+import { LIGADO, firebase, getAuthDb, usuario, souAdmin, refAluno, situacao, porId, nomeDose, esc, data, dataHora, minutos, hoje, modulo, CADEADO } from '/conta/conta.js';
+import { DOSES, SERIES, MODULOS } from '/conta/doses.js';
+import { PRECO } from '/conta/config.js';
 import { BARALHOS } from '/treino/baralhos.js';
 import { resumo as resumoTreino } from '/treino/srs.js';
 const CARTOES = BARALHOS.flatMap(b => b.cartoes);
@@ -31,16 +32,35 @@ function resumo(a) {
   const d30 = Object.entries(a.dias || {}).filter(([k, s]) => k >= hoje(dia(new Date(), -29)) && s >= 30).length;
   return { feitas, semana: feitas.filter(([, m]) => m.c.toDate() >= sete).length, d30 };
 }
+const NIVEL = 'A1';
+const modTag = a => { const x = modulo(a, NIVEL); if (!x) return '—';
+  return '<b>' + x.nivel + ' · ' + x.m + '</b> <small>(' + x.feitas + '/' + x.n + ')</small>' + (x.lembrete ? '<br><span class="tag ' + (x.fim ? 'atraso' : 'quase') + '">' + (x.fim ? 'fechou o módulo' : 'renovar') + '</span>' : '') + (x.lib > x.m ? '<br><small>liberado até ' + x.lib + '</small>' : ''); };
+function modulosHtml(a) {
+  const lista = MODULOS[NIVEL] || [], x = modulo(a, NIVEL);
+  if (!x) return '<p>Nenhum módulo definido.</p>';
+  const pagos = (a.meta || {}).pagos || {};
+  const linhas = lista.map((ids, k) => { const m = k + 1, f = ids.filter(id => a.marcas?.[id]?.c).length, pg = pagos[NIVEL + '-' + m];
+    return '<tr><td><b>Módulo ' + m + '</b><br><small>' + esc(nomeDose(ids[0])) + ' … ' + esc(nomeDose(ids[ids.length - 1])) + '</small></td><td>' + (m <= x.lib ? (m === 1 ? 'grátis' : '✅ liberado') : '🔒') + '</td><td>' + f + ' de ' + ids.length + '</td><td>' +
+      (pg ? (pg.valor ? 'R$ ' + pg.valor : '') + (pg.em ? ' em ' + data(pg.em + 'T12:00') : '') + (pg.nota ? '<br><small>' + esc(pg.nota) + '</small>' : '') : '—') + '</td></tr>'; }).join('');
+  const prox = x.lib + 1;
+  return '<p>Módulo atual: <b>' + x.m + '</b> de ' + x.total + ' · ' + x.feitas + ' de ' + x.n + ' doses concluídas' + (x.fim ? ' · <b>fechou o módulo</b>' : x.lembrete ? ' · <b>chegou à dose ' + (x.n - 4) + ': hora de renovar</b>' : '') + '.</p>' +
+    (CADEADO ? '' : '<p style="font-size:14px;color:var(--gray)">O cadeado ainda está desligado no site (config.js): os alunos não veem módulos nem lembretes.</p>') +
+    '<div style="overflow-x:auto"><table><tr><th>Módulo</th><th>Situação</th><th>Concluídas</th><th>Pagamento</th></tr>' + linhas + '</table></div>' +
+    (prox <= lista.length ? '<div class="grade" style="margin-top:14px"><div><label for="pvalor">Valor recebido (R$)</label><input id="pvalor" inputmode="decimal" value="' + PRECO + '"></div><div><label for="pdata">Data do pagamento</label><input type="date" id="pdata" value="' + hoje() + '"></div></div>' +
+      '<label for="pnota">Observação (opcional)</label><input id="pnota" placeholder="Pix, cartão, cortesia…">' +
+      '<button class="btn" id="liberar">Liberar módulo ' + prox + '</button>' : '<p><b>Todos os módulos do ' + NIVEL + ' estão liberados.</b></p>') +
+    (x.lib > 1 ? '<p><button class="link" id="travar">Trancar de novo o módulo ' + x.lib + '</button></p>' : '') + '<p class="msg" id="msgmod"></p>';
+}
 const tags = a => { const s = situacao(a); return s.length ? s.map(x => '<span class="tag ' + x.st + '">' + esc(x.txt) + '</span>').join('<br>') : '<span class="tag neutro">sem combinado</span>'; };
 
 function lista() {
   history.replaceState(null, '', '#');
   alunos.sort((x, y) => (y.ultimo?.toMillis?.() || 0) - (x.ultimo?.toMillis?.() || 0));
   c.innerHTML = '<p>' + alunos.length + (alunos.length === 1 ? ' aluno' : ' alunos') + '. Clique numa linha para ver a ficha. <button class="link" id="csv">Baixar planilha (CSV)</button></p>' +
-    '<div class="box" style="overflow-x:auto"><table><tr><th>Aluno</th><th>Último acesso</th><th>Concluídas</th><th class="esconde-cel">Última concluída</th><th class="esconde-cel">Dias com leitura (30)</th><th>Combinado</th></tr>' +
+    '<div class="box" style="overflow-x:auto"><table><tr><th>Aluno</th><th>Último acesso</th><th>Concluídas</th><th class="esconde-cel">Última concluída</th><th class="esconde-cel">Dias com leitura (30)</th><th>Módulo</th><th>Combinado</th></tr>' +
     alunos.map((a, i) => { const r = resumo(a); return '<tr class="clic" data-i="' + i + '"><td><b>' + esc(a.nome || '(sem nome)') + '</b><br><small>' + esc(a.email) + '</small></td><td>' + dataHora(a.ultimo) +
       '</td><td><b>' + r.feitas.length + '</b><br><small>' + r.semana + ' na semana</small></td><td class="esconde-cel">' + (r.feitas[0] ? esc(nomeDose(r.feitas[0][0])) + '<br><small>' + data(r.feitas[0][1].c) + '</small>' : '—') +
-      '</td><td class="esconde-cel">' + r.d30 + '</td><td>' + tags(a) + '</td></tr>'; }).join('') + '</table></div>';
+      '</td><td class="esconde-cel">' + r.d30 + '</td><td>' + modTag(a) + '</td><td>' + tags(a) + '</td></tr>'; }).join('') + '</table></div>';
   c.querySelectorAll('tr.clic').forEach(tr => tr.onclick = () => ficha(alunos[+tr.dataset.i]));
   $('csv').onclick = csv;
 }
@@ -55,6 +75,7 @@ function ficha(a) {
   const opcoes = '<option value="">(nenhuma)</option>' + Object.keys(SERIES).map(s => '<optgroup label="' + esc(SERIES[s]) + '">' + DOSES.filter(d => d.serie === s).map(d => '<option value="' + d.id + '"' + (meta.ate === d.id ? ' selected' : '') + '>Dose ' + d.n + ' · ' + esc(d.t) + '</option>').join('') + '</optgroup>').join('');
   c.innerHTML = '<p><button class="link" id="voltar">← Todos os alunos</button></p>' +
     '<div class="box"><h2 style="margin-top:0">' + esc(a.nome || '(sem nome)') + '</h2><p style="margin:0;color:var(--gray)">' + esc(a.email) + ' · conta criada em ' + data(a.criado) + ' · último acesso ' + dataHora(a.ultimo) + '</p><p>' + tags(a) + '</p></div>' +
+    '<h2>Módulos (' + NIVEL + ')</h2><div class="box">' + modulosHtml(a) + '</div>' +
     '<h2>Combinado</h2><div class="box"><div class="grade">' +
     '<div><label for="ate">Ler até a dose</label><select id="ate">' + opcoes + '</select></div><div><label for="prazo">Até o dia</label><input type="date" id="prazo" value="' + (meta.prazo || '') + '"></div>' +
     '<div><label for="ritmo">Ritmo (doses por dia; 0,5 = uma a cada dois dias)</label><input id="ritmo" inputmode="decimal" value="' + (meta.ritmo ? String(meta.ritmo).replace('.', ',') : '') + '"></div><div><label for="desde">Contando desde</label><input type="date" id="desde" value="' + (meta.desde || hoje()) + '"></div></div>' +
@@ -70,9 +91,29 @@ function ficha(a) {
     const m = { ate: $('ate').value || null, prazo: $('prazo').value || null, ritmo: r > 0 ? r : null, desde: $('desde').value || null, nota: $('nota').value.trim() || null };
     Object.keys(m).forEach(k => m[k] === null && delete m[k]);
     if (!m.ritmo) delete m.desde;
+    if (a.meta?.mods) m.mods = a.meta.mods;
+    if (a.meta?.pagos) m.pagos = a.meta.pagos;
     try { await fb.updateDoc(refAluno(a.id), { meta: m }); a.meta = m; ficha(a); $('msg').className = 'msg ok'; $('msg').textContent = 'Combinado salvo.'; }
     catch (e) { $('msg').className = 'msg erro'; $('msg').textContent = 'Não salvou (' + (e.code || e) + ').'; }
   };
+  const salvarMod = async (lib, pago, msg) => {
+    const upd = { ['meta.mods.' + NIVEL]: lib };
+    if (pago) upd['meta.pagos.' + NIVEL + '-' + lib] = pago;
+    try {
+      await fb.updateDoc(refAluno(a.id), upd);
+      a.meta = Object.assign({}, a.meta); a.meta.mods = Object.assign({}, a.meta.mods, { [NIVEL]: lib });
+      if (pago) a.meta.pagos = Object.assign({}, a.meta.pagos, { [NIVEL + '-' + lib]: pago });
+      ficha(a); $('msgmod').className = 'msg ok'; $('msgmod').textContent = msg;
+    } catch (e) { $('msgmod').className = 'msg erro'; $('msgmod').textContent = 'Não salvou (' + (e.code || e) + ').'; }
+  };
+  if ($('liberar')) $('liberar').onclick = () => {
+    const lib = modulo(a, NIVEL).lib + 1, v = parseFloat($('pvalor').value.replace(',', '.'));
+    const pago = { em: $('pdata').value || hoje() };
+    if (v >= 0) pago.valor = v;
+    if ($('pnota').value.trim()) pago.nota = $('pnota').value.trim();
+    salvarMod(lib, pago, 'Módulo ' + lib + ' liberado para ' + (a.nome || 'o aluno') + '.');
+  };
+  if ($('travar')) $('travar').onclick = () => { const lib = modulo(a, NIVEL).lib; salvarMod(lib - 1, null, 'Módulo ' + lib + ' trancado de novo (o registro do pagamento ficou guardado).'); };
   let conf = false;
   $('apagar').onclick = async () => {
     if (!conf) { conf = true; $('apagar').textContent = 'Clique de novo para apagar o progresso de ' + (a.nome || 'este aluno') + ' (não dá para desfazer)'; return; }
