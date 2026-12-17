@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introdução ao método · Dose 1 · Os níveis e o caminho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2bb7b8; --teal-l:#75dedf; --teal-xl:#baefef; --teal-xxl:#f1fcfc;
+  --teal-d:#229293; --teal-xd:#1A6E6E; --teal-xxd:#11494A;
+  --or:#f78a2f; --or-l:#f9a35b; --or-xl:#fcd1ad; --or-xxl:#fef6ef;
+  --or-d:#C66E26; --or-xd:#94531C;
+  --ink:#404040; --gray:#666666; --gray-l:#BFBFBF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:19px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+/* ---------- Trilha ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--teal-xl)}
+.progress{height:5px;background:var(--teal-xxl)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--or));transition:width .15s linear;border-radius:0 3px 3px 0}
+.trail{display:flex;align-items:center;max-width:720px;margin:0 auto;padding:8px 14px 4px}
+.trail button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--teal-xl);background:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .25s;padding:0}
+.trail .line{flex:1 1 auto;height:3px;background:var(--teal-xl);border-radius:2px;transition:background .25s;min-width:6px}
+.trail button.done{background:var(--teal-xxl);border-color:var(--teal)}
+.trail .line.done{background:var(--teal)}
+.trail button.now{border-color:var(--or);background:var(--or-xxl);transform:scale(1.18);box-shadow:0 0 0 4px rgba(247,138,47,.18)}
+.where{max-width:720px;margin:0 auto;padding:0 16px 8px;font-size:14px;color:var(--gray);display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.where .step{font-weight:800;color:var(--teal-d);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.where .name{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Abertura ---------- */
+.hero{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 60%,var(--teal-xd) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:44px;padding-bottom:52px;position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:99px;font-size:15px;font-style:italic;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.12;margin:0;font-weight:900}
+.hero h1 .dose{display:block;font-size:.5em;font-weight:800;color:var(--or-xl);letter-spacing:.04em;margin-bottom:4px}
+.hero .time{margin-top:14px;font-size:15px;opacity:.9}
+.hero svg.deco{position:absolute;right:-24px;bottom:-40px;width:220px;opacity:.22}
+
+/* ---------- Seções ---------- */
+section{padding:34px 0 8px;scroll-margin-top:96px}
+h2{font-size:clamp(25px,6vw,31px);line-height:1.2;color:var(--teal-xd);margin:0 0 18px;font-weight:900}
+h2 .n{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--or-d);font-weight:800;margin-bottom:6px}
+p{margin:0 0 18px}
+.k{color:var(--or-d);font-weight:800}
+a{color:var(--teal-d);font-weight:800}
+.lab{font-weight:900;color:var(--teal-xd)}
+
+/* ---------- Listas de passos ---------- */
+ol.steps{list-style:none;counter-reset:s;margin:0 0 22px;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:2px 0 12px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+ul.dots{margin:0 0 22px;padding-left:22px}
+ul.dots li{margin-bottom:8px}
+ul.dots li::marker{color:var(--teal)}
+
+/* ---------- Nome de botão da tela ---------- */
+.ui{display:inline-block;font-size:.84em;font-weight:700;color:#333;background:#f3f3f3;border:1px solid #d9d9d9;border-bottom-width:2px;border-radius:8px;padding:0 8px;line-height:1.5;white-space:nowrap}
+
+/* ---------- Aparelhos ---------- */
+.devs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 22px}
+.dev{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:14px 12px;text-align:center}
+.dev .ic{font-size:30px;line-height:1.2}
+.dev .t{display:block;font-weight:900;color:var(--teal-xd);font-size:18px}
+.dev .app{display:block;font-size:16px}
+.dev .pr{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;border-radius:99px;padding:1px 10px;background:#fff;border:1px solid var(--teal-l);color:var(--teal-d)}
+.dev .pr.pago{border-color:var(--or-l);color:var(--or-d)}
+@media(max-width:560px){.devs{grid-template-columns:1fr}.dev{display:flex;align-items:center;gap:12px;text-align:left}.dev .pr{margin-top:0;margin-left:auto}}
+
+/* ---------- Sanfonas ---------- */
+details.acc{border:1.5px solid var(--teal-xl);border-radius:16px;background:#fff;margin:0 0 12px;box-shadow:0 2px 0 var(--teal-xl);overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:900;color:var(--teal-xd);font-size:19px;display:flex;align-items:center;gap:12px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::before{content:"";flex:0 0 auto;width:10px;height:10px;border-right:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg);transition:transform .2s;margin-right:2px}
+details.acc[open] summary::before{transform:rotate(45deg)}
+details.acc[open] summary{background:var(--teal-xxl);border-bottom:1.5px solid var(--teal-xl)}
+details.acc summary .sub{font-weight:600;color:var(--gray);font-size:16px}
+details.acc .body{padding:18px 16px 4px}
+.accs{margin:0 0 24px}
+
+/* ---------- Caixas ---------- */
+.box-tip{margin:10px 0 28px;border-radius:18px;background:var(--or-xxl);border:2px solid var(--or-l);border-left-width:8px;padding:20px 18px 6px}
+.box-tip h3{margin:0 0 12px;font-size:21px;color:var(--or-xd);font-weight:900}
+.next{margin:28px 0 0;background:linear-gradient(160deg,var(--teal-d),var(--teal-xd));color:#fff;border-radius:20px;padding:24px 20px;font-style:italic;font-size:19px}
+footer{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--gray)}
+footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin:0 6px;vertical-align:middle}
+
+/* ---------- Áudio ---------- */
+b.en{color:#222;font-weight:800}
+.say{display:inline-flex;vertical-align:middle;margin-left:5px;border:1.5px solid var(--teal-l);border-radius:99px;overflow:hidden;background:#fff;position:relative;top:-2px}
+.say button{border:0;background:transparent;font-size:15px;line-height:1;padding:6px 8px;cursor:pointer;min-width:34px;min-height:30px}
+.say button.playing{background:var(--or-xl)}
+
+/* ---------- Ordem som, imagem, texto ---------- */
+.order{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 24px}
+.order .o{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:14px;padding:8px 14px;font-weight:800;color:var(--teal-xd);font-size:17px}
+.order .ar{color:var(--or);font-weight:900;font-size:20px}
+
+/* ---------- Cartão que vira ---------- */
+.demo{margin:6px auto 26px;max-width:420px}
+.card{border-radius:20px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);min-height:290px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.card .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.card .play{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d)}
+.card .play.playing{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.card .hint{font-size:16px;color:var(--gray)}
+.card .back{display:none;flex-direction:column;align-items:center;gap:6px;animation:fade .35s}
+.card.open .back{display:flex}
+.card.open .hint{display:none}
+.card .pic{width:120px;height:90px}
+.card .blk{font-size:28px;font-weight:900;color:#333}
+.card .blk .lema{color:var(--or)}
+.card .gl{font-size:17px;color:var(--ink)}
+.card .th{font-size:17px;color:#8c8c8c}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.flip{display:flex;justify-content:center;margin-top:14px}
+.btn{border:1.5px solid var(--or-l);background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:40px}
+.btn:hover{background:var(--or);border-color:var(--or);color:#fff}
+
+/* ---------- Botões ---------- */
+.ui.msg{display:block;white-space:normal;margin:6px 0;padding:4px 10px;width:fit-content;max-width:100%}
+.ui.again{background:#fdecec;border-color:#e9a3a3;color:#b3261e}
+.ui.good{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+.abtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.ab{border-radius:14px;border:1.5px solid #ddd;padding:12px 8px;text-align:center;background:#fff}
+.ab .nm{display:block;font-weight:900;font-size:16px;line-height:1.3}
+.ab .ds{display:block;font-size:14px;line-height:1.4;margin-top:6px;color:var(--gray)}
+.ab.again{border-color:#e9a3a3;background:#fdecec}.ab.again .nm{color:#b3261e}
+.ab.good{border-color:#9fd3ae;background:#e8f6ec}.ab.good .nm{color:#1e7a3a}
+.ab.off{opacity:.45;background:#f6f6f6}.ab.off .nm{text-decoration:line-through;color:#777}
+@media(max-width:560px){.abtns{grid-template-columns:1fr 1fr}}
+
+/* ---------- Fluxo da sessão ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.fl{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:12px;text-align:center}
+.fl .ic{font-size:28px;display:block}
+.fl .t{display:block;font-weight:800;color:var(--teal-xd);font-size:16px;line-height:1.35}
+.fl.end{background:var(--or-xxl);border-color:var(--or-l)}.fl.end .t{color:var(--or-xd)}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+
+
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 24px}
+.sc{border:1.5px solid var(--teal-xl);border-radius:16px;padding:14px;background:#fff}
+.sc .h{display:block;font-weight:900;color:var(--teal-xd);font-size:16px;margin-bottom:10px;line-height:1.35}
+.sc.bad .h{color:var(--or-xd)}
+.stack{display:flex;flex-direction:column;gap:4px;align-items:center}
+.blk2{width:80%;border-radius:8px;padding:6px 0;text-align:center;font-size:14px;font-weight:800;color:#fff;background:var(--teal)}
+.sc.bad .blk2{background:var(--or)}
+.sc .ft{display:block;text-align:center;font-size:14px;color:var(--gray);margin-top:10px}
+@media(max-width:520px){.wk{grid-template-columns:1fr}}
+
+/* ---------- Extras das doses complementares ---------- */
+li .ui{white-space:normal}
+.kb{display:inline-block;font-size:.8em;font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#333;background:#fff;border:1px solid #cfcfcf;border-bottom-width:3px;border-radius:6px;padding:0 7px;line-height:1.5}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.tp{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:12px;text-align:center}
+.tp .ic{font-size:28px;display:block}
+.tp .t{display:block;font-weight:900;color:var(--teal-xd);font-size:16px;line-height:1.3}
+.tp .d{display:block;font-size:15px;line-height:1.4;color:var(--ink);margin-top:4px}
+@media(max-width:560px){.tips{grid-template-columns:1fr}.tp{display:flex;gap:12px;align-items:center;text-align:left}.tp .ic{flex:0 0 auto}}
+.chart{border:1.5px solid var(--teal-xl);border-radius:18px;padding:12px 10px 8px;margin:6px 0 10px;background:#fff}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:14px;color:var(--gray);text-align:center;margin:4px 0 0}
+.chart .lg{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:15px;font-weight:700;margin:4px 0 0}
+.chart .lg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.chart .lg .rv{opacity:.25;transition:opacity .4s}
+.chart.on .lg .rv{opacity:1}
+#rev{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.chart.on #rev{transition:stroke-dashoffset 3.2s ease-in-out;stroke-dashoffset:0}
+.chart .dot{opacity:0;transition:opacity .3s}
+.chart.on .dot{opacity:1}
+.btnrow{display:flex;justify-content:center;margin:0 0 26px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 8px}
+.dd{border-radius:10px;padding:6px 0;text-align:center;font-weight:900;font-size:15px;background:var(--teal-xxl);border:1.5px solid var(--teal-xl);color:var(--teal-xd)}
+.dd span{display:block;font-size:12px;font-weight:700;color:var(--gray)}
+.dd.miss{background:#f6f6f6;border-style:dashed;border-color:#cfcfcf;color:#999}
+.dd.back{background:var(--or-xxl);border-color:var(--or-l);color:var(--or-xd)}
+.daycap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.cm{border-radius:16px;padding:14px;border:1.5px solid var(--teal-xl);background:var(--teal-xxl)}
+.cm.bad{background:#f6f6f6;border-color:#ddd}
+.cm .tag{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gray);margin-bottom:6px}
+.cm .wd{font-size:24px;font-weight:900;color:#222}
+.cm .wd .lema{color:var(--or)}
+.cm .q{display:block;font-size:15px;color:var(--gray);margin-top:6px;line-height:1.45}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+.anat{border:1.5px solid var(--teal-xl);border-radius:18px;padding:18px 16px;margin:6px 0 24px;background:#fff;box-shadow:0 4px 0 var(--teal-xl)}
+.anat .big{text-align:center;font-size:26px;color:#8c8c8c;margin-bottom:12px;letter-spacing:.02em}
+.anat .big .m{color:var(--or);font-weight:900}
+.anat ul{margin:0;padding-left:0;list-style:none}
+.anat li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--teal-xxl);font-size:17px}
+.anat li:first-child{border-top:0}
+.anat .sy{flex:0 0 46px;text-align:center;font-weight:900;color:var(--or);font-size:20px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
+.dy{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .3s,opacity .3s}
+.dy .bar{width:100%;border-radius:8px 8px 4px 4px;background:var(--teal-xl)}
+.dy .ty{width:100%;text-align:center;border-radius:8px;font-weight:900;font-size:14px;padding:4px 0;color:#fff}
+.dy.c1 .ty{background:var(--teal)}
+.dy.c2 .ty{background:var(--or)}
+.dy .n{font-size:12px;color:var(--gray);font-weight:700}
+.tl.run .dy{opacity:.35}
+.tl.run .dy.lit{opacity:1;transform:translateY(-4px)}
+.seqbar{display:flex;justify-content:center;margin:6px 0 24px}
+@media(max-width:560px){.tl{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+main a{overflow-wrap:anywhere}
+u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
+.ivs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 6px}
+.iv{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:99px;padding:4px 12px;font-weight:800;color:var(--teal-xd);font-size:16px}
+.ivs .ar{color:var(--or);font-weight:900}
+.ivcap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:15px;margin:4px 0 6px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ui.go{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+
+/* ---------- Cartão do treino (demonstração) ---------- */
+.tr{margin:6px auto 10px;max-width:440px;border-radius:22px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);padding:20px 16px 18px;text-align:center}
+.tr .tg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.1px;color:var(--or-d);background:var(--or-xxl);border-radius:99px;padding:5px 12px}
+.tr .tg.tl2{color:var(--teal-d);background:var(--teal-xxl)}
+.tr .pl{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d);margin:18px auto 8px;display:grid;place-items:center}
+.tr .pl.on{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.tr .pl.sm{width:56px;height:56px;font-size:22px;margin:10px auto 4px}
+.tr .vz{display:flex;gap:10px;justify-content:center;margin:2px 0 6px}
+.tr .vz i{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal-xl);transition:all .25s}
+.tr .vz i.ok{background:var(--teal);border-color:var(--teal)}
+.tr .st{font-size:17px;font-weight:800;color:var(--teal-xd);min-height:28px}
+.tr .bk{font-size:30px;font-weight:900;color:#333;line-height:1.2;margin-top:14px}
+.tr .bk .nv{color:var(--or)}
+.tr .gp{display:inline-block;min-width:2.2em;height:.85em;border-bottom:3px solid var(--or);margin:0 .12em;vertical-align:baseline}
+.tr .th{font-size:19px;color:#8c8c8c;margin-top:4px}
+.tr .gl{font-size:19px;font-weight:700;margin-top:10px}
+.tr .cx{font-size:16px;font-style:italic;color:var(--gray)}
+.tr .mn{margin:12px 0 0;font-size:16px;line-height:1.45;text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px}
+.tr details.mn{background:none;padding:0;text-align:center}
+.tr details.mn summary{list-style:none;cursor:pointer;font-size:24px}
+.tr details.mn summary::-webkit-details-marker{display:none}
+.tr details.mn div{text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px;margin-top:6px}
+.tr img{display:block;max-width:220px;width:70%;border-radius:14px;margin:12px auto 0}
+.tr .hint{opacity:0;transition:opacity .6s}
+.tr .hint.show{opacity:1}
+.tr .tres{display:flex;align-items:center;justify-content:center;margin:14px auto 2px;max-width:240px}
+.tr .tres i{width:32px;height:32px;border-radius:50%;border:2px solid var(--teal-xl);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;flex:none;transition:all .25s}
+.tr .tres i.ok{background:var(--or);border-color:var(--or)}
+.tr .tres span{flex:1;border-top:3px dotted var(--teal-xl);margin:0 6px}
+.tr .tres span.ok{border-color:var(--or)}
+.tr .ct{font-size:18px;font-weight:900;color:var(--or-d);min-height:28px}
+.tr .rg{width:64px;height:64px;border-radius:50%;border:4px solid var(--teal-xl);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--teal-xd);margin:16px auto 4px}
+.tr .rg.go{border-color:var(--or);color:var(--or-d)}
+.tr .dv{height:1px;background:var(--teal-xl);margin:14px 0 4px}
+.tr .bb{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.tr .bt{border:0;border-radius:14px;padding:10px 26px;font-family:inherit;font-weight:900;font-size:18px;color:#fff;cursor:pointer;min-width:180px}
+.tr .bt small{display:block;font-size:13px;font-weight:700;opacity:.9}
+.tr .bt.g{background:#1e9e4a}.tr .bt.r{background:#d64541}.tr .bt.t{background:var(--teal)}
+.tr .lk{font-size:15px;color:var(--teal-d);font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}
+.tr .fim{font-size:17px;color:var(--ink);margin-top:12px}
+.trnote{font-size:14px;color:var(--gray);text-align:center;margin:0 auto 26px;max-width:440px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
+</style>
+
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://doses.psicologodoingles.com.br/metodo/001/">
+<meta name="description" content="Os seis níveis do inglês, o caminho do A1 ao B2 em dois anos e por que o avançado pede um professor nativo.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Psicólogo do Inglês">
+<meta property="og:title" content="Introdução ao método · Dose 1: Os níveis e o caminho">
+<meta property="og:description" content="Os seis níveis do inglês, o caminho do A1 ao B2 em dois anos e por que o avançado pede um professor nativo.">
+<meta property="og:url" content="https://doses.psicologodoingles.com.br/metodo/001/">
+<style id="pdi-nav-css">
+.pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
+.pdi-nav a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-align:center;border:2px solid #2bb7b8;color:#1A6E6E;background:transparent}
+.pdi-nav a small{display:block;font-weight:600;font-size:14px;opacity:.85}
+.pdi-nav a.pdi-next{background:#f78a2f;border-color:#f78a2f;color:#fff}
+.pdi-nav a:hover,.pdi-nav a:focus-visible{filter:brightness(.95);outline:none;transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){.pdi-nav a{color:#baefef}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<div class="topbar" aria-label="Trilha da dose">
+  <div class="progress"><i id="bar"></i></div>
+  <nav class="trail" id="trail"></nav>
+  <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dose 1</span></div>
+</div>
+
+<header class="hero">
+<svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="64"/><path d="M100 52 l18 48 l-18 48 l-18 -48 z"/>
+  </svg>
+  <div class="wrap">
+    <span class="kicker">Introdução ao método · Antes de começar</span>
+    <h1><span class="dose">DOSE 1</span>Os níveis e o caminho 🗺️</h1>
+    <div class="time">Leitura de uns 4 minutos</div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="s1" data-title="Um mapa" data-emoji="🗺️">
+  <h2><span class="n">Etapa 1</span>Um mapa antes da viagem 🗺️</h2>
+
+  <p>Quem começa uma viagem longa quer saber duas coisas: onde está e quanto falta. Com o inglês é igual, e <span class="k">um mapa claro</span> tira muita ansiedade do caminho.</p>
+  <p>Esta introdução tem seis doses curtas, e cada uma mostra <span class="k">uma peça do método</span>. Quase tudo aqui vem em grupos de três, o que ajuda a guardar.</p>
+  <p>Nesta primeira, o mapa é o dos níveis. Você vai ver de onde parte, <span class="k">até onde vamos juntos</span> e o que vem depois.</p>
+</section>
+<section id="s2" data-title="Os seis níveis" data-emoji="📶">
+  <h2><span class="n">Etapa 2</span>Os seis níveis 📶</h2>
+
+  <p>Para medir o inglês, boa parte do mundo usa a mesma régua, criada pelo Conselho da Europa. Ela tem <span class="k">seis níveis</span>, organizados em três pares.</p>
+  <div class="tips">
+    <div class="tp"><span class="ic">🌱</span><span><span class="t">Básico · A1 e A2</span><span class="d">o dia a dia simples: apresentar-se, pedir, perguntar</span></span></div>
+    <div class="tp"><span class="ic">🌿</span><span><span class="t">Intermediário · B1 e B2</span><span class="d">conversar sobre quase tudo, com segurança</span></span></div>
+    <div class="tp"><span class="ic">🌳</span><span><span class="t">Avançado · C1 e C2</span><span class="d">refinar: naturalidade, nuances, humor</span></span></div>
+  </div>
+  <p>Cada escola dá nomes próprios para essas etapas, como "pré-intermediário" ou "upper". A régua por trás, porém, é a mesma, e <span class="k">o site segue essa régua</span>.</p>
+  <p>Os níveis funcionam como os andares de um prédio. Cada um <span class="k">se apoia no anterior</span>, e ninguém chega ao terceiro andar sem passar pelo primeiro.</p>
+</section>
+<section id="s3" data-title="O caminho" data-emoji="🛤️">
+  <h2><span class="n">Etapa 3</span>O caminho: do A1 ao B2 🛤️</h2>
+
+  <p>O programa cobre <span class="k">quatro níveis</span>: A1, A2, B1 e B2. É um nível por semestre, e o caminho inteiro leva <u>dois anos</u>.</p>
+  <div class="ivs"><span class="iv">A1</span><span class="ar">→</span><span class="iv">A2</span><span class="ar">→</span><span class="iv">B1</span><span class="ar">→</span><span class="iv">B2</span></div>
+  <p class="ivcap">um nível por semestre</p>
+  <p>Cada nível tem 24 semanas, divididas em <span class="k">seis módulos de quatro semanas</span>. Um módulo tem 28 doses, uma por dia. No fim, o nível fecha com 168 doses, e sobram duas semanas no semestre para descansar.</p>
+  <div class="tips">
+    <div class="tp"><span class="ic">📅</span><span><span class="t">1 dose</span><span class="d">por dia, com o treino do dia</span></span></div>
+    <div class="tp"><span class="ic">🧩</span><span><span class="t">28 doses</span><span class="d">formam um módulo de quatro semanas</span></span></div>
+    <div class="tp"><span class="ic">🏁</span><span><span class="t">6 módulos</span><span class="d">formam um nível, em um semestre</span></span></div>
+  </div>
+  <p>Uma dose por dia parece pouco, e é de propósito. A memória precisa de <span class="k">intervalos entre as visitas</span>, e por isso sete dias com um pouco rendem mais que um domingo inteiro.</p>
+</section>
+<section id="s4" data-title="A porta do avançado" data-emoji="🚪">
+  <h2><span class="n">Etapa 4</span>A porta do avançado 🚪</h2>
+
+  <p>Quem chega ao fim do B2 já <span class="k">conversa sobre quase tudo</span>. Trabalha, viaja, assiste a séries e se vira numa reunião, com sotaque e alguns tropeços.</p>
+  <p>O avançado é outro tipo de trabalho. Ele pede <span class="k">refinamento</span>: a palavra exata, a expressão natural, o humor e o jeito de dizer de quem vive a língua.</p>
+  <p>Para isso, o professor certo é <span class="k">um nativo muito bom</span>, que perceba nuances que nem eu percebo. O meu inglês é avançado, mas não é nativo. Ele tem <u>buracos</u>, como o de todo brasileiro que aprendeu inglês adulto.</p>
+  <p>E aqui está a parte boa: mesmo com esses buracos, <span class="k">eu sou entendido</span> em inglês. É exatamente isso que o método oferece a você.</p>
+</section>
+<section id="s5" data-title="O destino" data-emoji="🎯">
+  <h2><span class="n">Etapa 5</span>O destino: ser entendido 🎯</h2>
+
+  <p>A meta de cada nível não é falar sem sotaque. É <span class="k">chegar perto</span>, uns 85% do caminho até o nativo, e ser entendido.</p>
+  <p>O que atrapalha a compreensão raramente é um erro isolado. É a <span class="k">soma de pequenas diferenças</span>: o ritmo, as vogais, as palavras que se emendam. Cada nível diminui um pouco essa conta.</p>
+  <div class="next">Na próxima dose: os três ingredientes do inglês, fonética, vocabulário e gramática.</div>
+</section>
+</main>
+<div id="pdi-conta" data-dose="m001" hidden></div>
+<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-all" href="../../#metodo">Todas as doses</a><a class="pdi-next" href="../002/"><span>Dose 2 →<small>Os três ingredientes</small></span></a></nav>
+<footer>Psicólogo do Inglês<span class="dot"></span>Introdução ao método · Dose 1</footer>
+
+<script>
+(function(){
+  var AUDIO = {};
+  var player=null, current=null;
+  function speak(text, el, fim){
+    if(current) current.classList.remove('playing');
+    if(player){ try{player.onended=player.onerror=null; player.pause()}catch(e){} }
+    var src=AUDIO[text]||text; if(!src){ if(fim) fim(); return; }
+    player=new Audio(src); current=el; if(el) el.classList.add('playing');
+    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); if(fim) fim(); };
+    player.play().catch(function(){ if(el) el.classList.remove('playing'); if(fim) fim(); });
+  }
+  window.falar=speak;
+  document.querySelectorAll('b.en').forEach(function(el){
+    var t=el.getAttribute('data-say'); if(!AUDIO[t]) return;
+    var s=document.createElement('span'); s.className='say';
+    var a=document.createElement('button'); a.type='button'; a.textContent='🔊'; a.setAttribute('aria-label','Ouvir '+t);
+    a.onclick=function(){ speak(t,a); }; s.appendChild(a); el.insertAdjacentElement('afterend',s);
+  });
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  var trail=document.getElementById('trail'), dots=[], lines=[];
+  secs.forEach(function(s,i){
+    if(i){ var l=document.createElement('span'); l.className='line'; trail.appendChild(l); lines.push(l); }
+    var b=document.createElement('button'); b.type='button'; b.textContent=s.dataset.emoji;
+    b.setAttribute('aria-label','Ir para a etapa '+(i+1)+': '+s.dataset.title);
+    b.onclick=function(){ s.scrollIntoView({behavior:'smooth'}); };
+    trail.appendChild(b); dots.push(b);
+  });
+  var bar=document.getElementById('bar'), step=document.getElementById('step'), sname=document.getElementById('sname');
+  function update(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+    var idx=-1, y=scrollY+innerHeight*0.35;
+    secs.forEach(function(s,i){ if(s.offsetTop<=y) idx=i; });
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=secs.length-1;
+    dots.forEach(function(d,i){ d.classList.toggle('now',i===idx); d.classList.toggle('done',i<idx); });
+    lines.forEach(function(l,i){ l.classList.toggle('done',i<idx); });
+    if(idx<0){ step.textContent='Início'; sname.textContent="Dose 1 · Os níveis e o caminho"; }
+    else { step.textContent='Etapa '+(idx+1)+' de '+secs.length; sname.textContent=secs[idx].dataset.title; }
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
+
+</script>
+<script type="module" src="/conta/conta.js"></script>
+</body>
+</html>

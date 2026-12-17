@@ -34,24 +34,13 @@ CONTATO = '<a href="https://www.psicologodoingles.com.br/contato" target="_top">
 DOSES = []
 
 # ---------------------------------------------------------------- Dose 1
-DOSES.append(dict(n=1, titulo='O método, o site e a primeira sessão', emoji='🧭',
-  desc='Como o método e o site funcionam como um todo, como entrar na academia do vocabulário e como fazer a primeira sessão.',
+DOSES.append(dict(n=1, titulo='A academia e a primeira sessão', emoji='🧭',
+  desc='O que é a academia do vocabulário, como entrar na academia do vocabulário e como fazer a primeira sessão.',
   main=
-  sec(1, 'Um método em três partes', '🧭', 'Três partes', f'''
-  <p>Aprender inglês se parece com aprender a dirigir: saber a teoria do volante não basta. O método junta três partes, e cada uma tem {K('a sua série de doses')} aqui no site.</p>
-  <div class="tips">
-    <div class="tp"><span class="ic">🗣️</span><span><span class="t">Sons</span><span class="d">a fonética: como o inglês soa e como ler cada palavra</span></span></div>
-    <div class="tp"><span class="ic">🧩</span><span><span class="t">Palavras</span><span class="d">o vocabulário: os blocos que você leva para a vida</span></span></div>
-    <div class="tp"><span class="ic">🧱</span><span><span class="t">Frases</span><span class="d">a gramática: como as palavras se juntam</span></span></div>
-  </div>
-  <p>O que mais atrapalha quem fala inglês não é um erro isolado. É a {K('soma de pequenas diferenças')}: o ritmo, as vogais, as palavras que se emendam. Por isso as três partes andam juntas.</p>
-  <p>O objetivo é <u>chegar perto</u> do nativo e {K('ser entendido')}, e não soar como nativo. Sotaque brasileiro não é defeito a corrigir.</p>''') +
-  sec(2, 'Entender, ensaiar e encarar', '🪜', 'Os três passos', f'''
-  <p>Cada coisa nova passa por três passos. Primeiro você entende, depois ensaia sozinho e, por fim, {K('encara uma conversa')} de verdade.</p>
-  <div class="order"><span class="o">📖 Entender</span><span class="ar">→</span><span class="o">🏋️ Ensaiar</span><span class="ar">→</span><span class="o">💬 Encarar</span></div>
-  <p>As doses servem para entender: são leituras curtas, com áudio em cada exemplo. A academia do vocabulário serve para ensaiar, com cartões {K('em voz alta')}, todos os dias. Encarar é usar o inglês com outra pessoa, nas conversas e nos encontros comigo.</p>
-  <p>Entender, sozinho, não muda a fala. O que muda a fala é {K('repetir muitas vezes')}, e por isso a maior parte do seu tempo vai para o ensaio.</p>''') +
-  sec(3, 'O seu dia', '📅', 'O seu dia', f'''
+  sec(1, 'Antes de começar', '🧭', 'Antes de começar', f'''
+  <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em seis doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
+  <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia, numa página do site chamada academia do vocabulário.</p>''') +
+  sec(2, 'O seu dia', '📅', 'O seu dia', f'''
   <div class="flow">
     <div class="fl"><span class="ic">📖</span><span class="t">uma dose: poucos minutos de leitura</span></div>
     <div class="fl"><span class="ic">🏋️</span><span class="t">a academia: cartões novos e revisões</span></div>
@@ -59,11 +48,11 @@ DOSES.append(dict(n=1, titulo='O método, o site e a primeira sessão', emoji='�
   </div>
   <p>Todo dia tem a mesma forma: uma dose e uma sessão na academia. É {K('pouco e todo dia')}, como escovar os dentes.</p>
   <p>Uma dose por dia rende mais que dez num domingo. A memória precisa de tempo entre uma visita e outra, e o site {K('cuida desse tempo')} por você.</p>''') +
-  sec(4, 'A academia do vocabulário', '🏋️', 'A academia', f'''
+  sec(3, 'A academia do vocabulário', '🏋️', 'A academia', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
   <p>A academia do vocabulário é a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
   <p>Este manual tem dez doses curtas sobre a academia. Esta primeira é a mais longa, porque {K('prepara tudo')} para o seu primeiro treino.</p>''') +
-  sec(5, 'Entre na academia', '🔑', 'Entrar', f'''
+  sec(4, 'Entre na academia', '🔑', 'Entrar', f'''
   <ol class="steps">
     <li>Abra o navegador Chrome, no computador ou no celular.</li>
     <li>Entre em {TREINO}.</li>
@@ -76,12 +65,12 @@ DOSES.append(dict(n=1, titulo='O método, o site e a primeira sessão', emoji='�
     <p>Todo cartão é feito em voz alta, porque {K('é a boca que trava')} na hora de falar. Repetir só de cabeça não treina a boca.</p>
     <p>Escolha um lugar quieto, onde dê para falar. Num lugar onde você não pode falar em voz alta, {K('não é hora de treinar')}.</p>
   </aside>''') +
-  sec(6, 'Como cada palavra chega', '🧱', 'Os blocos', f'''
+  sec(5, 'Como cada palavra chega', '🧱', 'Os blocos', f'''
   <p>Cada cartão ensina uma palavra nova. Ela não vem sozinha: vem dentro de um {K('bloco curto')}, de 2 a 4 palavras que andam juntas no inglês, como <b class="en" data-say="take a break.">take a break</b>.</p>
   <p>No cartão, a palavra nova aparece <u>em laranja</u>. As outras palavras do bloco são conhecidas ou fáceis de adivinhar, e assim {K('só uma coisa é nova')} de cada vez.</p>
   <p>A ordem é sempre a mesma: primeiro o som, depois o sentido e só no fim o texto. O ouvido vem antes do olho porque quem lê antes de ouvir {K('tende a ler em português')}.</p>
   <div class="order" aria-label="Ordem do método"><span class="o">🎧 Som</span><span class="ar">→</span><span class="o">🖼️ Sentido</span><span class="ar">→</span><span class="o">📝 Texto</span></div>''') +
-  sec(7, 'O cartão 1: ouvir e repetir', '🎧', 'O cartão 1', f'''
+  sec(6, 'O cartão 1: ouvir e repetir', '🎧', 'O cartão 1', f'''
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de {K('ouvir e repetir')}, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em {ui('▶ Começar')}. Depois de uma contagem curta, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
@@ -92,13 +81,13 @@ DOSES.append(dict(n=1, titulo='O método, o site e a primeira sessão', emoji='�
   <p>Quase todo cartão traz, embaixo, uma explicação de uma ou duas linhas. Leia antes de seguir: ela mostra {K('por que o bloco é assim')}.</p>
   ''' + cartao(1, BANHO, 'Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso.',
                'Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.')) +
-  sec(8, 'A primeira sessão e o combinado', '🤝', 'A primeira sessão', f'''
+  sec(7, 'A primeira sessão e o combinado', '🤝', 'A primeira sessão', f'''
   <div class="flow">
-    <div class="fl"><span class="ic">🆕</span><span class="t">15 blocos novos</span></div>
+    <div class="fl"><span class="ic">🆕</span><span class="t">15 cartões novos</span></div>
     <div class="fl"><span class="ic">🗣️</span><span class="t">cada um: 3 vezes na frente, 3 no verso</span></div>
     <div class="fl end"><span class="ic">🎉</span><span class="t">Pronto por hoje!</span></div>
   </div>
-  <p>Hoje entram 15 blocos novos, quase todos no cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
+  <p>Hoje entram 15 cartões novos, todos do cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
   <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em meia hora')} por dia, mais ou menos.</p>  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}: o site já calcula a dose de cada dia, como um treinador que monta a sua série.</p>
   <div class="next">Na próxima dose: as revisões e o cartão 2, o cartão em que você fala primeiro.</div>''')))
 
@@ -184,6 +173,7 @@ DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
     <div class="tp"><span class="ic">🎧</span><span><span class="t">Blocos de ontem</span><span class="d">cartão 1, pela segunda vez</span></span></div>
     <div class="tp"><span class="ic">🗣️</span><span><span class="t">Blocos de anteontem</span><span class="d">cartão 2, pela primeira vez</span></span></div>
   </div>
+  <p>Os cartões novos são {K('15 por dia, no total')}: a primeira vez de um cartão 1 conta como novo, e a estreia de um cartão 2 também. Do terceiro dia em diante, a conta fica mais ou menos <u>meio a meio</u>, uns 7 de um e 8 do outro.</p>
   <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com {K('uns 90% de chance')}.</p>
   <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>''') +
   sec(2, 'O tempo vai crescer', '⏱️', 'O tempo cresce', f'''
