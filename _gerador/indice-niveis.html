@@ -382,6 +382,10 @@ function busca(){
 }
 function route(){
   path=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+  // endereços antigos (botão "Todas as doses" das doses, links salvos): levam para a Biblioteca
+  const ALIAS={anki:'vocabulario/academia',academia:'vocabulario/academia','vocabulario/anki':'vocabulario/academia',correcoes:'fonetica/correcoes'};
+  const hh=path.join('/');if(ALIAS[hh])path=ALIAS[hh].split('/');
+  if(path.length&&path[0]!=='metodo'&&D.biblioteca.some(s=>s.id===path[0]))path=['biblioteca'].concat(path);
   document.body.classList.toggle('dentro',path.length>0);
   draw();
   window.scrollTo(0,0);

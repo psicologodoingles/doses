@@ -214,7 +214,7 @@ def indice(data):
 # Página inicial por níveis (pedido do Thiago, 17/12): Comece por aqui (Introdução ao método),
 # Sua jornada (A1, A2, B1, B2; cada nível com 6 módulos de 28 doses, em modulos.json) e Biblioteca
 # (a árvore antiga, por assunto). Enquanto PAGINA_NIVEIS = False, ela só aparece em /previa/ (noindex).
-PAGINA_NIVEIS = False
+PAGINA_NIVEIS = True
 NIVEIS = [('A1', 'Primeiros passos'), ('A2', 'Básico'), ('B1', 'Intermediário'), ('B2', 'Intermediário avançado')]
 # Nomes PROVISÓRIOS dos módulos (seguem as 4 fases da jornada; mudam quando a ordem do A1 fechar)
 NOMES_MODULOS = {'A1': ['A partida', 'As 100 palavras (1)', 'As 100 palavras (2)', 'Primeiras conversas',
