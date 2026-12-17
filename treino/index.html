@@ -89,6 +89,15 @@
 @media (max-width:480px){.ak .cardbox{padding:22px 18px 24px;border-radius:18px}.ak .tag{font-size:12px;padding:6px 12px}}
 .ak .box{text-align:left}
 .lista li{margin:4px 0}
+.nota{margin-top:14px;text-align:center}
+.nota-veredito{font-size:22px;font-weight:900;margin:6px 0}
+.nota-dica{font-size:16px;margin:4px 0}
+.nota-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.nota-tres div{border-radius:12px;padding:6px;font-size:14px}
+.nota-tres b{display:block;font-size:24px}
+.nota-palavras span{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;font-size:18px}
+.nota-palavras small{display:block;font-size:11px;opacity:.8}
+.nota .bom{background:rgba(22,163,74,.18)}.nota .medio{background:rgba(247,138,47,.22)}.nota .ruim{background:rgba(220,38,38,.22)}
 </style>
 </head>
 <body class="pdi-pg">
@@ -101,6 +110,7 @@
 <script type="module">
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
+import { temChave, preparar, html as notaHtml } from '/treino/nota.js';
 import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
@@ -111,6 +121,8 @@ const VEZES = 3;          // cartão 1: ouve e repete 3 vezes
 const BOTAO = { nao: 'De novo', sim: 'Seguir', nao1: 'ficou longe do nativo', sim1: 'ficou perto do nativo (85%)',
   proximo: 'Próximo', contesto: 'Acredito que acertei' };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const AZ = temChave();          // nota de pronúncia da Azure (só com chave salva neste navegador)
+const MIC2 = !!(SR || AZ);      // cartão 2 conferido pelo microfone
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 let fb, user, estados = {}, hoje = dia();
 let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
@@ -118,6 +130,7 @@ let mic = null, chao = 0.005;   // microfone e nível de ruído da sala
 let escuta = null;         // detector de voz do cartão 1 em andamento
 let gravacao = null;       // URL da 3ª tentativa
 let rec = null, ouvido = null, acertou = false;   // reconhecimento do cartão 2
+let az = null, nota = null, azPend = null;        // Azure: reconhecedor pronto, resultado, espera
 
 const esperar = ms => new Promise(r => timers.push(setTimeout(r, ms)));
 function limpar() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; if (escuta) { escuta.cancelar(); escuta = null; } }
@@ -220,7 +233,7 @@ function frente2(c) {
   else pista = '<div class="bloco">' + c.glosa + '</div>';
   return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' + pista +
     '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div>' +
-    (SR ? '<div class="mic" id="mic"></div>' : '') + '</div>';
+    (MIC2 ? '<div class="mic" id="mic"></div>' : '') + '</div>';
 }
 function verso(c) {
   const t1 = c.tipo === 1;
@@ -232,7 +245,7 @@ function verso(c) {
     '<div class="glosa">' + c.glosa + '</div>' + ctx(c) +
     (c.mini ? (t1 ? '<div class="mini"><div>' + c.mini + '</div></div>' : '<details class="mini"><summary>gramática</summary><div>' + c.mini + '</div></details>') : '') +
     (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') +
-    (!t1 && SR ? ouviHtml() : '') + '</div>';
+    (nota ? notaHtml(nota) : !t1 && SR ? ouviHtml() : '') + '</div>';
 }
 function ouviHtml() {
   if (acertou) return '<div class="ouvi ok">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ✓</div>';
@@ -248,15 +261,17 @@ function mostrar() {
   limpar(); pararSR();
   if (!fila.length) return fim();
   const c = atual = fila[0];
-  lado = 'frente'; ouvido = null; acertou = false;
+  lado = 'frente'; ouvido = null; acertou = false; nota = null; azPend = null;
+  if (az) { az.then(x => x.fechar()).catch(() => {}); az = null; }
+  if (AZ && mic) { az = preparar(semTags(c.en || c.bloco).replace(/\s+/g, ' ').trim(), mic.stream); az.catch(() => {}); }
   if (gravacao) { URL.revokeObjectURL(gravacao); gravacao = null; }
   if (c.tipo === 1) {
     app.innerHTML = topo() + frente1(c);
     ligar(c); sombra(c);
   } else {
-    app.innerHTML = topo() + frente2(c) + (SR ? '' : '<div class="barra"><button id="virar">Mostrar resposta</button></div>');
+    app.innerHTML = topo() + frente2(c) + (MIC2 ? '' : '<div class="barra"><button id="virar">Mostrar resposta</button></div>');
     ligar(c);
-    if (!SR) $('#virar').onclick = () => mostrarVerso();
+    if (!MIC2) $('#virar').onclick = () => mostrarVerso();
     contagem(c);
   }
 }
@@ -272,7 +287,10 @@ async function sombra(c) {
     await esperar(250);
     const st2 = $('#status1'); if (!st2) return;
     st2.textContent = 'Sua vez: repita em voz alta 🗣️';
-    const r = await esperarFala(k === VEZES - 1);
+    const ultima = k === VEZES - 1;
+    const pn = ultima && az ? az.then(x => x.ouvir()).catch(e => ({ erro: String(e) })) : null;
+    const r = await esperarFala(ultima);
+    if (pn) { const st3 = $('#status1'); if (st3) st3.textContent = 'Conferindo…'; nota = await Promise.race([pn, new Promise(ok => setTimeout(() => ok({ erro: 'demorou demais' }), 5000))]); }
     escuta = null;
     if (atual !== eu || lado !== 'frente') return;
     if (typeof r === 'string') gravacao = r;
@@ -293,7 +311,7 @@ function contagem(c) {
     clearInterval(t);
     $('#status').textContent = 'FALE AGORA! 🗣️'; $('#status').classList.add('go'); ring.classList.add('go');
     let left = SPEAK_WINDOW; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
-    if (SR) reconhecer(c);
+    if (AZ && az) avaliar(c); else if (SR) reconhecer(c);
     const t2 = setInterval(() => {
       const r = $('#ring'); if (!r) return clearInterval(t2);
       left--;
@@ -301,7 +319,7 @@ function contagem(c) {
       clearInterval(t2);
       r.textContent = '–'; r.classList.remove('go'); r.classList.add('end');
       $('#status').textContent = 'TEMPO ESGOTADO'; $('#status').classList.remove('go'); $('#status').classList.add('end');
-      if (SR) fimDoTempo(c);
+      if (MIC2) fimDoTempo(c);
       else $('#sub').textContent = matchMedia('(pointer:fine)').matches ? 'Aperte espaço para conferir.' : 'Toque em Mostrar resposta.';
     }, 1000);
     timers.push(t2);
@@ -324,7 +342,18 @@ function reconhecer(c) {
   rec.onend = () => { if (rec && lado === 'frente') { try { rec.start(); } catch (e) {} } };   // reinicia se o Chrome parar antes do tempo
   try { rec.start(); } catch (e) {}
 }
+function avaliar(c) {
+  const m = $('#mic'), eu = c; if (m) m.textContent = '🎤 ouvindo…';
+  azPend = az.then(x => x.ouvir()).catch(e => ({ erro: String(e) })).then(a => {
+    azPend = null;
+    if (atual !== eu || (lado !== 'frente' && lado !== 'esperando')) return;
+    nota = a; ouvido = a.texto || ''; acertou = !!a.passou;
+    if (a.nada && lado === 'frente') return;   // não ouviu: espera o tempo acabar
+    mostrarVerso();
+  });
+}
 function fimDoTempo(c) {
+  if (AZ && az) { if (!azPend) return mostrarVerso(); lado = 'esperando'; timers.push(setTimeout(() => { if (lado === 'esperando') mostrarVerso(); }, 4000)); return; }
   if (!rec) return mostrarVerso();
   const r = rec; rec = null; lado = 'esperando';
   let feito = false; const segue = () => { if (feito) return; feito = true; mostrarVerso(); };
@@ -343,7 +372,7 @@ function mostrarVerso() {
   limpar();
   const c = atual; lado = 'verso';
   let barra;
-  if (c.tipo === 1 || !SR) {
+  if (c.tipo === 1 || !MIC2) {
     barra = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + (c.tipo === 1 ? '<small>' + BOTAO.nao1 + '</small>' : '') + '</button><span class="tecla">tecla Z</span></div>' +
       '<div class="col"><button class="good" id="bom">' + BOTAO.sim + (c.tipo === 1 ? '<small>' + BOTAO.sim1 + '</small>' : '') + '</button><span class="tecla">espaço</span></div></div>';
   } else {
@@ -367,7 +396,7 @@ function mostrarVerso() {
 document.addEventListener('keydown', e => {
   if (e.target.closest('input, textarea') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (lado === 'frente' && !SR && atual?.tipo === 2 && (k === ' ' || k === 'enter')) { e.preventDefault(); mostrarVerso(); }
+  if (lado === 'frente' && !MIC2 && atual?.tipo === 2 && (k === ' ' || k === 'enter')) { e.preventDefault(); mostrarVerso(); }
   else if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
   else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
   else if (lado === 'verso' && k === '1') { e.preventDefault(); tocar(atual.audio); }          // nativo
@@ -381,7 +410,7 @@ function responde(c, bom, contestou = false) {
   let s, volta;
   if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje); volta = !!s.d; }
   else { s = responder(antes, bom, hoje, erradosHoje.has(c.id)); volta = !bom; }
-  if (c.tipo === 2 && SR) { s.o = (ouvido || '').slice(0, 120); if (contestou) s.ct = (s.ct || 0) + 1; }   // o que o site ouviu
+  if (c.tipo === 2 && MIC2) { s.o = (ouvido || '').slice(0, 120); if (contestou) s.ct = (s.ct || 0) + 1; }   // o que o site ouviu
   estados[c.id] = s;
   fila.shift();
   if (!bom) erradosHoje.add(c.id);
@@ -390,7 +419,7 @@ function responde(c, bom, contestou = false) {
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
-  if (c.tipo === 2 && SR) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
+  if (c.tipo === 2 && MIC2) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   mostrar();
 }

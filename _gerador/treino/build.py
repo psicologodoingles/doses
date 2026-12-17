@@ -84,6 +84,7 @@ def main():
         '// Gerado por _gerador/treino/build.py\nexport const BARALHOS = %s;\n' % json.dumps(bs, ensure_ascii=False, indent=0))
     shutil.copy(os.path.join(AQUI, 'treino.html'), os.path.join(out, 'index.html'))
     shutil.copy(os.path.join(AQUI, 'srs.js'), os.path.join(out, 'srs.js'))
+    shutil.copy(os.path.join(AQUI, 'nota.js'), os.path.join(out, 'nota.js'))
     az = os.path.join(out, 'azure'); os.makedirs(az, exist_ok=True)   # página de teste da nota de pronúncia
     shutil.copy(os.path.join(AQUI, 'azure.html'), os.path.join(az, 'index.html'))
     shutil.copy(os.path.join(AQUI, 'azure-sdk.js'), os.path.join(az, 'sdk.js'))
