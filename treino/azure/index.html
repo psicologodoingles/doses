@@ -83,8 +83,30 @@ const SONS = {
   k:['/k/','solte um sopro curto'], p:['/p/','solte um sopro curto'], b:['/b/','feche e abra os lábios com voz'], g:['/g/','é um g firme'],
   f:['/f/','dentes de cima no lábio de baixo'], v:['/v/','dentes de cima no lábio de baixo, com voz'], w:['/w/','lábios em bico, como u rápido'], y:['/j/','é um i rápido']
 };
+// Marcas do brasileiro: o som que a Azure achou mais provável no lugar do esperado
+const VOGAL = new Set(['iy','ih','eh','ae','aa','ao','ah','ax','uh','uw','er','ey','ay','ow','aw','oy']);
+const TROCAS = {
+  t:{ch:'virou tchi (como em "tia" no Rio)'}, d:{jh:'virou dji (como em "dia" no Rio)'},
+  ae:{aa:'ficou um a de "pá"', eh:'ficou um é de "pé"', ah:'ficou um a fechado'},
+  ow:{ao:'ficou um ó de "nó"', aa:'ficou um ó aberto'}, ih:{iy:'ficou um i de "vi", comprido'},
+  th:{t:'virou t', f:'virou f', s:'virou s', d:'virou d'}, dh:{d:'virou d', z:'virou z', v:'virou v'},
+  uh:{uw:'ficou um u de "tu", comprido'}, ah:{aa:'ficou um a de "pá"', ao:'ficou um ó'}, ax:{aa:'ficou um a cheio', ow:'ficou um ô cheio'}
+};
+const topo = f => (f.PronunciationAssessment?.NBestPhonemes || [])[0];
+function marcas(ws) {
+  const achadas = [];
+  ws.forEach(w => (w.Phonemes || []).forEach((f, i, fs) => {
+    const t = topo(f); if (!t || t.Phoneme === f.Phoneme) return;
+    const troca = TROCAS[f.Phoneme]?.[t.Phoneme];
+    const fim = i === fs.length - 1 && !VOGAL.has(f.Phoneme) && VOGAL.has(t.Phoneme);
+    if (troca) achadas.push({ w: w.Word, f: f.Phoneme, txt: 'em <b>' + w.Word + '</b>, o som ' + (SONS[f.Phoneme]?.[0] || f.Phoneme) + ' ' + troca + '. ' + (SONS[f.Phoneme] ? 'Ele ' + SONS[f.Phoneme][1] + '.' : '') });
+    else if (fim) achadas.push({ w: w.Word, f: f.Phoneme, txt: 'em <b>' + w.Word + '</b>, saiu uma vogal depois do ' + (SONS[f.Phoneme]?.[0] || f.Phoneme) + '. Pare no som, sem soltar vogal.' });
+  }));
+  return achadas;
+}
 function dicaDe(j, p) {
   const ws = j.NBest?.[0]?.Words || [];
+  const m = marcas(ws); if (m.length) return m[0].txt.charAt(0).toUpperCase() + m[0].txt.slice(1);
   const falta = ws.filter(w => w.PronunciationAssessment?.ErrorType === 'Omission').map(w => w.Word);
   const sobra = ws.filter(w => w.PronunciationAssessment?.ErrorType === 'Insertion').map(w => w.Word);
   if (sobra.length) return 'Sobrou <b>' + sobra.join(', ') + '</b>. Diga só a frase, sem nada antes ou depois.';
@@ -126,7 +148,7 @@ async function preparar() {
   cfg.setProperty(sdk.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs, '6000');
   const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromStreamInput(stream.clone()));
   const pa = new sdk.PronunciationAssessmentConfig(atual.en, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
-  pa.enableProsodyAssessment = true; pa.applyTo(rec);
+  pa.enableProsodyAssessment = true; pa.nbestPhonemeCount = 5; pa.applyTo(rec);
   const con = sdk.Connection.fromRecognizer(rec); con.openConnection();
   pronto = { rec, frase: atual.en };
 }
@@ -159,7 +181,7 @@ $('falar').onclick = async () => {
     // E nenhum som ficou abaixo de 60
     const marcada = palavras.some(w => (w.PronunciationAssessment?.ErrorType || 'None') !== 'None');
     const somRuim = palavras.some(w => (w.Phonemes || []).some(f => (f.PronunciationAssessment?.AccuracyScore ?? 100) < 60));
-    const passou = p.pronunciationScore >= CORTE && !marcada && !somRuim;
+    const passou = p.pronunciationScore >= CORTE && !marcada && !somRuim && !marcas(palavras).length;
     const n = (rot, v) => '<div class="' + cor(v ?? 0) + '">' + rot + '<b>' + (v == null ? '–' : Math.round(v)) + '</b></div>';
     $('resultado').innerHTML =
       '<p class="veredito">' + (passou ? '✅ Passou' : '🔁 De novo') + '</p>' +
@@ -168,9 +190,9 @@ $('falar').onclick = async () => {
       '<div class="notas">' + n('Geral', p.pronunciationScore) + n('Precisão', p.accuracyScore) + n('Fluência', p.fluencyScore) + n('Completude', p.completenessScore) + n('Prosódia', p.prosodyScore) + '</div>' +
       '<div class="palavras">' + palavras.map(w => {
         const a = w.PronunciationAssessment || {}, erro = a.ErrorType && a.ErrorType !== 'None' ? ' (' + a.ErrorType + ')' : '';
-        const fones = (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0)).join(' · ');
+        const fones = (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0) + (topo(f) && topo(f).Phoneme !== f.Phoneme ? '→' + topo(f).Phoneme : '')).join(' · ');
         return '<span class="' + cor(a.AccuracyScore ?? 0) + '" title="' + fones + '">' + w.Word + '<small>' + Math.round(a.AccuracyScore ?? 0) + erro + '</small></span>';
-      }).join('') + '</div><p class="fones">Ouvido: “' + r.text + '”</p></details>';
+      }).join('') + '</div><p class="fones">Ouvido: “' + r.text + '”</p><p class="fones">Sons (esperado→provável): ' + palavras.map(w => w.Word + ': ' + (w.Phonemes || []).map(f => f.Phoneme + (topo(f) && topo(f).Phoneme !== f.Phoneme ? '→' + topo(f).Phoneme : '')).join(' ')).join(' | ') + '</p></details>';
   }, err => { clearInterval(vigia); $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar'; $('resultado').innerHTML = '<p class="veredito">Erro: ' + err + '</p>'; rec.close(); escolher(); });
 };
 </script>
