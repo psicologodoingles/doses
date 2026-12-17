@@ -37,16 +37,27 @@ def main():
     todas = [s[0] for d in DOSES for s in d.get('S', [])] + [t[2] for d in DOSES for t in d.get('T', [])]
     thg = thiagues(todas)
     saida = []
+    FRACAS = {  # palavras com pronúncia forte e fraca (Thiaguês)
+        'a': ('/êi/', '/ã/'), 'an': ('/één/', '/ãn/'), 'the': ('/dhíí/', '/dhã/'),
+        'and': ('/éénᵈ/', '/ãnᵈ/ ou /ãn/'), 'you': ('/yúú/', '/yã/'), 'your': ('/yór/', '/yãr/'),
+        'her': ('/rrâr/', '/ãr/ ou /rrãr/'), 'his': ('/rrîz/', '/îz/'), 'our': ('/\'áu ãr/', '/ár/'),
+        'are': ('/áár/', '/ãr/')}
+    def mini_mais(en, mini):
+        ps = [w for w in dict.fromkeys(re.findall(r"[a-z]+", en.lower())) if w in FRACAS]
+        for w in ps:
+            f, fr = FRACAS[w]
+            mini += ('<br>' if mini else '') + '🔊 <b>' + w + '</b> tem duas pronúncias: forte ' + f + ' e fraca ' + fr + '. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.'
+        return mini
     for d in DOSES:
         b = {'n': d['n'], 'nome': d['nome'], 'S': [], 'T': [], 'D': []}
         modelos = list(d.get('S', [])) + [(t[2], t[3], t[4]) for t in d.get('T', [])]
         for en, glosa, mini in modelos:
-            b['S'].append({'en': en, 'thg': thg.get(en, ''), 'glosa': glosa, 'mini': mini, 'audio': audio(en)})
+            b['S'].append({'en': en, 'thg': thg.get(en, ''), 'glosa': glosa, 'mini': mini_mais(en, mini), 'audio': audio(en)})
         for pista, extra, resp, glosa, mini in d.get('T', []):
             op = d['op']
             instr = {'add': 'Complete e diga a frase inteira.'}.get(op) or extra or d.get('instr', '')
             b['T'].append({'op': op, 'instr': instr, 'pista': pista, 'opcoes': '',
-                           'en': resp, 'thg': thg.get(resp, ''), 'glosa': glosa, 'mini': mini, 'audio': audio(resp)})
+                           'en': resp, 'thg': thg.get(resp, ''), 'glosa': glosa, 'mini': mini_mais(resp, mini), 'audio': audio(resp)})
         for perg, ops, certa, expl in d.get('D', []):
             b['D'].append({'perg': perg, 'ops': ops, 'certa': certa, 'expl': expl,
                            'audio': audio(certa) if re.fullmatch(r'[a-zA-Z]+', certa) else ''})
