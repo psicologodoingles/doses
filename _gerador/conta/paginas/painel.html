@@ -6,9 +6,76 @@ Painel|largo
 import { LIGADO, firebase, getAuthDb, usuario, souAdmin, refAluno, situacao, porId, nomeDose, esc, data, dataHora, minutos, hoje, modulo, CADEADO } from '/conta/conta.js';
 import { DOSES, SERIES, MODULOS } from '/conta/doses.js';
 import { PRECO } from '/conta/config.js';
+import * as E from '/conta/estatisticas.js';
 import { BARALHOS } from '/treino/baralhos.js';
 import { resumo as resumoTreino } from '/treino/srs.js';
 const CARTOES = BARALHOS.flatMap(b => b.cartoes);
+const CARTAO = Object.fromEntries(BARALHOS.flatMap(b => b.cartoes.map(c => [c.id, Object.assign({ baralho: b.nome, modo: b.modo }, c)])));
+
+// ---------- estatísticas ----------
+const pct = x => x == null ? '—' : Math.round(100 * x) + '%';
+const dataCurta = d => d ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '—';
+const dEx = s => s.split('-').reverse().slice(0, 2).join('/');
+function barraAc(nome, ac, extra = '') {
+  const w = ac.taxa == null ? 0 : Math.round(100 * ac.taxa);
+  return '<div class="ac-linha"><b>' + nome + ': ' + pct(ac.taxa) + '</b> <small>(' + ac.ok + ' de ' + ac.r + ' cartões 2' + extra + ')</small>' +
+    '<div class="barra-ac" title="A linha é a meta de 85%"><i class="' + (ac.taxa != null && ac.taxa < E.META ? 'baixo' : '') + '" style="width:' + w + '%"></i><em style="left:85%"></em></div></div>';
+}
+const kpi = (n, rot, sub = '') => '<div class="kpi"><b>' + n + '</b><span>' + rot + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+const diasDesde = t => { const x = t?.toDate ? t.toDate() : null; return x ? Math.floor((Date.now() - x) / 864e5) : null; };
+function geral() {
+  const d30 = E.ultimosDias(30), d7 = E.ultimosDias(7), mesAtual = hoje().slice(0, 7);
+  const ref = new Date(); ref.setMonth(ref.getMonth() - 1); const mesAnt = hoje(ref).slice(0, 7);
+  const ativos = alunos.filter(a => d7.some(d => E.ativo(a, d)));
+  const novos30 = alunos.filter(a => (diasDesde(a.criado) ?? 999) < 30);
+  const novosMes = alunos.filter(a => a.criado?.toDate && hoje(a.criado.toDate()).startsWith(mesAtual)).length;
+  const novosAnt = alunos.filter(a => a.criado?.toDate && hoje(a.criado.toDate()).startsWith(mesAnt)).length;
+  const par3 = alunos.filter(a => { const n = diasDesde(a.ultimo); return n != null && n >= 3 && n < 7; });
+  const par7 = alunos.filter(a => { const n = diasDesde(a.ultimo); return n != null && n >= 7; });
+  let r = 0, ok = 0; alunos.forEach(a => { const x = E.acerto(a, d30); r += x.r; ok += x.ok; });
+  const acs = alunos.map(a => E.acerto(a, d30)).filter(x => x.r >= 20).map(x => x.taxa);
+  const perto = acs.filter(t => t >= 0.8 && t <= 0.9).length;
+  let pagoMes = 0, nPago = 0; alunos.forEach(a => Object.values(a.meta?.pagos || {}).forEach(p => { if ((p.em || '').startsWith(mesAtual)) { pagoMes += +p.valor || 0; nPago++; } }));
+  const renov = alunos.map(a => ({ a, p: E.previsao(a) })).filter(x => x.p && x.p.x.temProx && x.p.x.m === x.p.x.lib && (x.p.x.lembrete || (x.p.fimMod && x.p.fimMod - Date.now() < 7 * 864e5)));
+  const nomes = l => l.map(a => esc((a.nome || a.email || '').split(' ')[0])).join(', ');
+  return '<div class="kpis">' + kpi(ativos.length, 'ativos nos últimos 7 dias', 'de ' + alunos.length + ' contas') +
+    kpi(novosMes, 'contas novas neste mês', novosAnt + ' no mês passado · ' + novos30.length + ' nos últimos 30 dias') +
+    kpi(pct(r ? ok / r : null), 'acerto geral (30 dias)', 'cartão 2 · meta 85%' + (acs.length ? ' · ' + perto + ' de ' + acs.length + ' alunos entre 80 e 90%' : '')) +
+    kpi(par3.length + ' · ' + par7.length, 'parados 3 a 6 dias · 7 ou mais', (par3.length || par7.length) ? nomes(par3.concat(par7)) : 'ninguém parado') +
+    kpi(renov.length, 'renovações à vista', renov.length ? renov.map(x => esc((x.a.nome || '').split(' ')[0]) + ' (' + (x.p.x.fim ? 'fechou' : dataCurta(x.p.fimMod)) + ')').join(', ') : 'dose 24 ou fim em 7 dias') +
+    kpi('R$ ' + pagoMes.toLocaleString('pt-BR'), 'recebido neste mês', nPago + (nPago === 1 ? ' módulo liberado' : ' módulos liberados')) + '</div>';
+}
+function estatAluno(a) {
+  const d7 = E.ultimosDias(7), d30 = E.ultimosDias(30), tudo = E.todosOsDias(a), p = E.previsao(a);
+  const sem = E.porSemana(a, 8), mes = E.porMes(a, 6), ses = E.sessoes(a, 15);
+  const dias30 = d30.filter(d => E.ativo(a, d)).length, seg30 = d30.reduce((s, d) => s + E.segDia(a, d), 0);
+  const durMedia = ses.length ? ses.reduce((s, x) => s + x.t, 0) / ses.length : 0;
+  let h = '<div class="kpis">' + kpi(pct(E.acerto(a, d7).taxa), 'acerto (7 dias)', 'meta 85%') + kpi(pct(E.acerto(a, d30).taxa), 'acerto (30 dias)', E.acerto(a, d30).r + ' cartões 2') +
+    kpi(sem[7].dias + ' de 7', 'dias de estudo nesta semana', 'média ' + (sem.slice(3, 7).reduce((s, x) => s + x.dias, 0) / 4).toFixed(1).replace('.', ',') + ' nas 4 anteriores') +
+    kpi(dias30 + ' de 30', 'dias de estudo (30 dias)', minutos(Math.round(seg30 / Math.max(1, dias30))) + ' por dia de estudo') +
+    kpi(minutos(Math.round(durMedia)), 'sessão média de treino', ses.length + ' sessões recentes') +
+    kpi(p ? (p.r * 7).toFixed(1).replace('.', ',') : '—', 'doses por semana (ritmo)', 'meta: 7') + '</div>';
+  if (p) h += '<p>Módulo ' + p.x.m + ' do ' + p.x.nivel + ': faltam <b>' + p.faltaMod + '</b> doses' + (p.x.fim ? ' (fechou)' : p.fimMod ? ' · previsão de fim: <b>' + dataCurta(p.fimMod) + '</b>' : ' · sem ritmo para prever') +
+    '. Nível ' + p.x.nivel + ': faltam ' + p.faltaNivel + ' doses' + (p.fimNivel ? ' · previsão: <b>' + p.fimNivel.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }) + '</b>' : '') + '.</p>';
+  h += '<h3>Taxa de acerto do cartão 2</h3>' + barraAc('Geral, 30 dias', E.acerto(a, d30)) + barraAc('Vocabulário, 30 dias', E.acerto(a, d30, ['v2'])) + barraAc('Gramática, 30 dias', E.acerto(a, d30, ['g2'])) + barraAc('Desde o início', E.acerto(a, tudo)) +
+    '<p style="font-size:13px;color:var(--gray)">O cartão 1 não entra: ele é só exposição e sempre segue. A linha preta é a meta de 85%. Dias de antes de 17/12 não têm a divisão por tipo.</p>';
+  // mapa de 16 semanas, como o do Anki
+  const hojeD = new Date(), ini = E.somaDias(hojeD, -hojeD.getDay() - 7 * 15);
+  let mapa = '';
+  for (let k = 0; k < 16 * 7; k++) { const dd = E.somaDias(ini, k), d = hoje(dd); if (d > hoje()) { mapa += '<span class="vazio"></span>'; continue; }
+    const s = E.segDia(a, d), at = E.ativo(a, d); mapa += '<span class="' + (!at ? '' : s >= 1200 ? 'l3' : s >= 480 ? 'l2' : 'l1') + '" title="' + dd.toLocaleDateString('pt-BR') + ': ' + (at ? minutos(s) + ', ' + (E.treinoDia(a, d)?.r || 0) + ' cartões, ' + E.dosesNoDia(a, d) + ' doses' : 'sem estudo') + '"></span>'; }
+  h += '<h3>Dias de estudo (16 semanas)</h3><div class="mapa">' + mapa + '</div><p style="font-size:13px;color:var(--gray)">Cada quadrado é um dia (domingo em cima). Mais escuro = mais tempo (leitura + treino). Passe o mouse para ver.</p>';
+  const tab = (cab, linhas) => '<div style="overflow-x:auto"><table><tr>' + cab.map((c, i) => '<th' + (i ? ' class="num"' : '') + '>' + c + '</th>').join('') + '</tr>' + linhas.map(l => '<tr>' + l.map((c, i) => '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>').join('') + '</tr>').join('') + '</table></div>';
+  h += '<h3>Por semana</h3>' + tab(['Semana de', 'Dias', 'Tempo', 'Doses', 'Acerto'], sem.slice().reverse().map(x => [dEx(x.de), x.dias + ' de 7', minutos(x.seg), x.doses, pct(x.ac.taxa)]));
+  h += '<h3>Por mês</h3>' + tab(['Mês', 'Dias', 'Tempo', 'Doses', 'Acerto'], mes.slice().reverse().map(x => [x.mes, x.dias + ' de ' + x.de, minutos(x.seg), x.doses, pct(x.ac.taxa)]));
+  h += '<h3>Sessões de treino</h3>' + (ses.length ? tab(['Dia', 'Duração', 'Cartões', 'Por cartão'], ses.map(x => [dEx(x.d) + ' · ' + x.hora, minutos(x.t), x.n, Math.round(x.t / Math.max(1, x.n)) + ' s'])) : '<p>Nenhuma sessão registrada ainda (a duração começou a ser gravada em 17/12).</p>');
+  const hist = d30.slice().reverse().filter(d => E.ativo(a, d));
+  h += '<h3>Histórico (30 dias)</h3>' + (hist.length ? tab(['Dia', 'Leitura', 'Treino', 'Cartões', 'Novos', 'Acerto', 'Doses'], hist.map(d => { const t = E.treinoDia(a, d) || {};
+    return [dEx(d), minutos(E.segLeitura(a, d)), minutos(E.segTreino(a, d)), t.r || 0, t.n || 0, pct(E.acerto(a, [d]).taxa), E.dosesNoDia(a, d)]; })) : '<p>Sem estudo nos últimos 30 dias.</p>');
+  const err = E.maisErrados(a, CARTAO);
+  h += '<h3>O que mais erra</h3>' + (err.length ? tab(['Cartão', 'Erros', 'O site ouviu'], err.map(x => [x.c ? '<b>' + esc(x.c.en || x.c.bloco.replace(/<[^>]+>/g, '')) + '</b><br><small>' + esc(x.c.glosa || '') + ' · cartão ' + x.c.tipo + ' · ' + esc(x.c.baralho) + '</small>' : esc(x.id), x.e, x.o ? '“' + esc(x.o) + '”' : '—'])) : '<p>Nenhum erro registrado.</p>');
+  return h;
+}
 function treinoHtml(a) {
   const t = a.treino || {}, est = t.c || {};
   const rs = BARALHOS.map(b => [b, resumoTreino(b.cartoes, est, hoje())]);
@@ -56,7 +123,7 @@ const tags = a => { const s = situacao(a); return s.length ? s.map(x => '<span c
 function lista() {
   history.replaceState(null, '', '#');
   alunos.sort((x, y) => (y.ultimo?.toMillis?.() || 0) - (x.ultimo?.toMillis?.() || 0));
-  c.innerHTML = '<p>' + alunos.length + (alunos.length === 1 ? ' aluno' : ' alunos') + '. Clique numa linha para ver a ficha. <button class="link" id="csv">Baixar planilha (CSV)</button></p>' +
+  c.innerHTML = '<h2 style="margin-top:0">Visão geral</h2>' + geral() + '<h2>Alunos</h2><p>' + alunos.length + (alunos.length === 1 ? ' aluno' : ' alunos') + '. Clique numa linha para ver a ficha. <button class="link" id="csv">Baixar planilha (CSV)</button></p>' +
     '<div class="box" style="overflow-x:auto"><table><tr><th>Aluno</th><th>Último acesso</th><th>Concluídas</th><th class="esconde-cel">Última concluída</th><th class="esconde-cel">Dias com leitura (30)</th><th>Módulo</th><th>Combinado</th></tr>' +
     alunos.map((a, i) => { const r = resumo(a); return '<tr class="clic" data-i="' + i + '"><td><b>' + esc(a.nome || '(sem nome)') + '</b><br><small>' + esc(a.email) + '</small></td><td>' + dataHora(a.ultimo) +
       '</td><td><b>' + r.feitas.length + '</b><br><small>' + r.semana + ' na semana</small></td><td class="esconde-cel">' + (r.feitas[0] ? esc(nomeDose(r.feitas[0][0])) + '<br><small>' + data(r.feitas[0][1].c) + '</small>' : '—') +
@@ -68,21 +135,20 @@ function lista() {
 function ficha(a) {
   history.replaceState(null, '', '#' + a.id);
   const meta = a.meta || {};
-  const cal = [...Array(30)].map((_, k) => { const d = dia(new Date(), k - 29), s = (a.dias || {})[hoje(d)] || 0;
-    return '<span class="' + (s >= 900 ? 'l3' : s >= 300 ? 'l2' : s >= 30 ? 'l1' : '') + '" title="' + d.toLocaleDateString('pt-BR') + ': ' + minutos(s) + '">' + d.getDate() + '</span>'; }).join('');
   const linhas = DOSES.filter(d => a.marcas?.[d.id]).map(d => { const m = a.marcas[d.id];
     return '<tr><td>' + esc(nomeDose(d.id)) + '<br><small>' + esc(d.t) + '</small></td><td>' + data(m.v) + '</td><td>' + (m.f ? data(m.f) : '—') + '</td><td>' + (m.c ? '<b>' + data(m.c) + '</b>' : '—') + '</td><td>' + minutos(m.s || 0) + '</td></tr>'; }).join('');
   const opcoes = '<option value="">(nenhuma)</option>' + Object.keys(SERIES).map(s => '<optgroup label="' + esc(SERIES[s]) + '">' + DOSES.filter(d => d.serie === s).map(d => '<option value="' + d.id + '"' + (meta.ate === d.id ? ' selected' : '') + '>Dose ' + d.n + ' · ' + esc(d.t) + '</option>').join('') + '</optgroup>').join('');
   c.innerHTML = '<p><button class="link" id="voltar">← Todos os alunos</button></p>' +
     '<div class="box"><h2 style="margin-top:0">' + esc(a.nome || '(sem nome)') + '</h2><p style="margin:0;color:var(--gray)">' + esc(a.email) + ' · conta criada em ' + data(a.criado) + ' · último acesso ' + dataHora(a.ultimo) + '</p><p>' + tags(a) + '</p></div>' +
+    '<h2>Estatísticas</h2><div class="box">' + estatAluno(a) + '</div>' +
     '<h2>Módulos (' + NIVEL + ')</h2><div class="box">' + modulosHtml(a) + '</div>' +
     '<h2>Combinado</h2><div class="box"><div class="grade">' +
     '<div><label for="ate">Ler até a dose</label><select id="ate">' + opcoes + '</select></div><div><label for="prazo">Até o dia</label><input type="date" id="prazo" value="' + (meta.prazo || '') + '"></div>' +
     '<div><label for="ritmo">Ritmo (doses por dia; 0,5 = uma a cada dois dias)</label><input id="ritmo" inputmode="decimal" value="' + (meta.ritmo ? String(meta.ritmo).replace('.', ',') : '') + '"></div><div><label for="desde">Contando desde</label><input type="date" id="desde" value="' + (meta.desde || hoje()) + '"></div></div>' +
     '<label for="nota">Recado para o aluno (aparece na conta dele)</label><textarea id="nota" rows="2">' + esc(meta.nota || '') + '</textarea>' +
     '<button class="btn" id="salvar">Salvar combinado</button><p class="msg" id="msg"></p></div>' +
-    '<h2>Treino (cartões)</h2><div class="box">' + treinoHtml(a) + '</div>' +
-    '<h2>Dias com leitura (últimos 30)</h2><div class="box"><div class="cal">' + cal + '</div><p style="font-size:14px;color:var(--gray);margin-bottom:0">Mais escuro = mais tempo lendo. Passe o mouse para ver os minutos.</p></div>' +
+    '<h2>Treino por baralho</h2><div class="box">' + treinoHtml(a) + '</div>' +
+
     '<h2>Doses abertas</h2><div class="box" style="overflow-x:auto">' + (linhas ? '<table><tr><th>Dose</th><th>1ª visita</th><th>Chegou ao fim</th><th>Concluiu</th><th>Tempo</th></tr>' + linhas + '</table>' : '<p>Nenhuma dose aberta com a conta ainda.</p>') + '</div>' +
     '<p style="margin-top:30px"><button class="link" id="apagar" style="color:#c0392b">Apagar os dados deste aluno</button></p>';
   $('voltar').onclick = lista;

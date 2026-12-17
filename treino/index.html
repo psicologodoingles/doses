@@ -139,6 +139,7 @@ const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="
 let fb, user, estados = {}, hoje = dia();
 const ref = reforco();
 let pend = [];   // cartões errados que voltam em alguns minutos: { c, at }
+let sessao = null, inicioSessao = 0;   // sessão atual (para o painel medir a duração)
 let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005;   // microfone e nível de ruído da sala
 let escuta = null;         // detector de voz do cartão 1 em andamento
@@ -228,7 +229,7 @@ function inicio() {
       app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>');
       return;
     }
-    bar = BARALHOS[+btn.dataset.bar]; fila = filaDo(bar).lista; pend = []; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
+    bar = BARALHOS[+btn.dataset.bar]; if (!sessao) inicioSessao = Date.now(); fila = filaDo(bar).lista; pend = []; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
   });
 }
 
@@ -457,6 +458,18 @@ function responde(c, bom, contestou = false) {
   if (volta) pend.push({ c, at: s.d || Date.now() }); else feitos++;
   totalSessao = Math.max(totalSessao, feitos + fila.length + pend.length);
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
+  // estatísticas do painel: respostas e acertos por tipo (v = vocabulário, g = gramática; 1 ou 2 = cartão)
+  // e tempo de cada sessão (segundos entre respostas, no máximo 2 min por cartão)
+  const k = (bar.modo === 'anki' ? 'v' : 'g') + c.tipo, agoraMs = Date.now();
+  upd['treino.d.' + hoje + '.k.' + k + '.r'] = fb.increment(1);
+  if (bom) upd['treino.d.' + hoje + '.k.' + k + '.ok'] = fb.increment(1);
+  if (!sessao || agoraMs - sessao.ult > 10 * 60e3) {   // mais de 10 min parado = sessão nova
+    const d0 = new Date(); sessao = { id: String(d0.getHours()).padStart(2, '0') + String(d0.getMinutes()).padStart(2, '0') + String(d0.getSeconds()).padStart(2, '0'), ult: sessao ? agoraMs - 5000 : (inicioSessao || agoraMs) };
+  }
+  const dt = Math.max(1, Math.min(120, Math.round((agoraMs - sessao.ult) / 1000)));
+  sessao.ult = agoraMs;
+  upd['treino.d.' + hoje + '.ses.' + sessao.id + '.t'] = fb.increment(dt);
+  upd['treino.d.' + hoje + '.ses.' + sessao.id + '.n'] = fb.increment(1);
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
   if (c.tipo === 2 && MIC2) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
