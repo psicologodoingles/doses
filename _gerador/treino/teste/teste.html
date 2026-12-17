@@ -23,6 +23,9 @@
 .ak .dose{display:flex;flex-direction:column;gap:8px}
 .ak .dose .btns{display:flex;gap:8px;flex-wrap:wrap}
 .ak .dose .btn{margin-top:0}
+.ak .auto{margin:14px auto 0;text-align:center;font-size:16px;color:var(--fg2);display:flex;gap:14px;justify-content:center;align-items:center}
+.ak .auto b{color:var(--teal);font-size:18px}
+.ak .auto a{color:var(--fg2);font-weight:700}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -82,7 +85,7 @@ function esperarFala(gravar) {
       const v = volume();
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);
       const limiar = Math.max(0.012, 4 * chao);
-      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; } }
+      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; const au = $('#auto'); if (au && lado === 'verso') au.firstChild.textContent = 'Ouvindo… 🎙️'; } }
       else { calado = v > limiar ? 0 : calado + 1;
         if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
           if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true); } }
@@ -231,10 +234,35 @@ function verso() {
   app.innerHTML = topo() + '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'CONFIRA O QUE VOCÊ REPETIU' : 'COMPARE COM O NATIVO') + '</div>' +
     '<div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios + '<div class="divider"></div>' +
     '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? '<div class="mini"><div>' + c.mini + '</div></div>' : '') + ouvi + '</div>' + barra;
+  app.insertAdjacentHTML('beforeend', '<div class="auto" id="auto"></div>');
   ligar(c);
-  tocar(c.audio);
+  automatico(c, t1);
   if ($('#proximo')) { $('#proximo').onclick = () => responde(acertou); if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); }; }
   else { if ($('#denovo')) $('#denovo').onclick = () => responde(false); $('#bom').onclick = () => responde(true); }
+}
+const AUTO = 5;
+async function automatico(c, t1) {
+  let pausado = false;
+  const vivo = () => atual === c && lado === 'verso' && !pausado;
+  const auto = $('#auto');
+  const pausar = () => { if (pausado) return; pausado = true; limpar(); const a = $('#auto'); if (a) a.innerHTML = 'Pausado. ' + (t1 ? 'Toque em Seguir quando quiser.' : 'Toque em Próximo quando quiser.'); };
+  app.querySelector('.cardbox').addEventListener('click', pausar);
+  if (!SR && !t1) { auto.remove(); return tocar(c.audio); }
+  await tocar(c.audio);
+  if (!vivo()) return;
+  for (let n = AUTO; n > 0; n--) {
+    const a = $('#auto'); if (!a || !vivo()) return;
+    a.innerHTML = (t1 ? 'Repita mais uma vez para seguir em <b>' + n + '</b>' : 'Seguindo em <b>' + n + '</b>') + '<a href="#" id="pausa">⏸ Pausar</a>';
+    $('#pausa').onclick = e => { e.preventDefault(); pausar(); };
+    await esperar(1000);
+  }
+  if (!vivo()) return;
+  if (!t1) return responde(acertou);
+  const a = $('#auto'); a.innerHTML = 'Repita agora 🗣️<a href="#" id="pausa">⏸ Pausar</a>';
+  $('#pausa').onclick = e => { e.preventDefault(); pausar(); };
+  await esperarFala(false);
+  escuta = null;
+  if (vivo()) responde(true);
 }
 function escolher(c, o) {
   const certo = o === c.certa;
