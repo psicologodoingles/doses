@@ -122,7 +122,7 @@
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
 import { temChave, preparar, html as notaHtml } from '/treino/nota.js';
-import { treino as reforco } from '/conta/reforco.js';
+import { treino as reforco, missoesHtml, resumoHtml, animarResumo, doseJaFeita } from '/conta/reforco.js';
 import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
@@ -221,6 +221,7 @@ function inicio() {
       '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev + '</b></li><li>Cartões novos: <b>' + f.novos + '</b> (até ' + lim + ' por dia)</li>' +
       '<li>Já vistos: ' + r.vistos + ' de ' + r.total + (b.modo === 'anki' ? '' : ' · aposentados: ' + r.aposentados) + '</li></ul></div>';
   }).join('') +
+  missoesHtml() +
   '<div class="box"><p style="margin:0">🎙️ O treino é falado. Faça num lugar quieto, onde dê para falar em voz alta, e permita o microfone quando o navegador pedir.</p></div>';
   app.querySelectorAll('[data-bar]').forEach(btn => btn.onclick = async () => {
     try { await ligarMic(); } catch (e) {
@@ -483,8 +484,11 @@ function aguardar() {
 function fim() {
   lado = null;
   const prox = bar.cartoes.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
+  const novos = bar.cartoes.filter(c => estados[c.id]?.v === hoje).length;
   app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': você fez ' + feitos + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' para revisar' : '') + '.</p>' +
+    resumoHtml({ novos }) +
     (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<button class="btn" id="voltar">Voltar ao treino</button></div>';
+  animarResumo(app);
   $('#voltar').onclick = inicio;
 }
 
@@ -494,7 +498,11 @@ else {
   user = await usuario();
   const aluno = user && await lerAluno(user.uid);
   if (!aluno) location.replace('/entrar/?volta=/treino/');
-  else { estados = aluno.treino?.c || {}; inicio(); }
+  else {
+    estados = aluno.treino?.c || {};
+    if (Object.values(aluno.marcas || {}).some(m => m?.c?.toDate && dia(m.c.toDate()) === hoje)) doseJaFeita();
+    inicio();
+  }
 }
 </script>
 </body>
