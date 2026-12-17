@@ -25,3 +25,11 @@ id da dose = letra da série + 3 dígitos (f005, g015, a007, c003).
 - `estatisticas.js`: contas do painel (acerto do cartão 2 com meta de 85%, dias ativos, tempo, sessões, ritmo, previsão de fim do módulo e do nível, cartões com mais erros).
 - O treino passou a gravar, por dia, `treino.d.<data>.k.<v1|v2|g1|g2>.{r,ok}` (respostas e acertos por tipo) e `treino.d.<data>.ses.<HHMMSS>.{t,n}` (segundos e cartões de cada sessão; 10 min parado abre outra sessão). Dias antigos não têm essa divisão.
 - Dia de estudo = 30 s ou mais de leitura, ou pelo menos um cartão respondido.
+
+## Cofre (etapa 3, 17/12/2026)
+
+- As doses dos módulos 2 em diante (modulos.json) podem sair do site público. Em `gen.py`, `COFRE = True` troca a página dessas doses por uma casca (`#pdi-cofre`); o conteúdo vai para o Firestore, coleção `cofre`, documentos `<id>_<parte>` (até 400 mil caracteres cada) com `m` (módulo) e `nivel`.
+- `firestore.rules`: o cofre só é lido por quem tem `meta.mods.<nível> >= m` ou pelo admin. Ninguém grava pelo site.
+- Envio: `.github/workflows/cofre.yml` roda a cada push no `_gerador/` (ou à mão em Actions), gera o conteúdo com `COFRE_DIR` e roda `_gerador/cofre/enviar.mjs` com o segredo `FIREBASE_SA` (JSON da conta de serviço). Só reenvia o que mudou.
+- Ordem para ligar: (1) segredo FIREBASE_SA no GitHub; (2) regras novas publicadas no console; (3) rodar o workflow e conferir "Cofre: N doses enviadas"; (4) `COFRE = True` e gen.py.
+- Sem `.nojekyll`, o GitHub Pages não publica mais as pastas que começam com `_` (como `_gerador/`). O código continua visível no repositório enquanto ele for público.
