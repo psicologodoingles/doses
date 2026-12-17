@@ -20,6 +20,7 @@ SERIES = {
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
     'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
+    'metodo': {'nome': 'Introdução ao método', 'emoji': '🧭', 'letra': 'm', 'desc': 'Como o método funciona: níveis, ingredientes, habilidades, passos, pressão e dimensões.', 'noindex': True},
     'academia': {'nome': 'Manual da academia do vocabulário', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar o vocabulário no site, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;

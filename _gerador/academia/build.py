@@ -13,6 +13,11 @@ sys.path.insert(0, AQUI)
 from doses import DOSES
 
 SERIE = 'Manual da academia do vocabulário'
+RODAPE = 'Manual da academia'
+LETRA = 'a'
+DECO = '''<svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
+  </svg>'''
 GRUPO = {1: 'Introdução', 2: 'Informações essenciais', 3: 'Informações essenciais', 4: 'Informações essenciais',
          5: 'Informações essenciais'}
 
@@ -78,9 +83,7 @@ TOPO = """<div class="topbar" aria-label="Trilha da dose">
 </div>
 
 <header class="hero">
-  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
-    <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
-  </svg>
+%(deco)s
   <div class="wrap">
     <span class="kicker">%(serie)s · %(grupo)s</span>
     <h1><span class="dose">DOSE %(n)d</span>%(titulo)s %(emoji)s</h1>
@@ -258,9 +261,9 @@ def montar(d):
            '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
            '<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">\n'
            '<style>%s</style>\n</head>\n<body>\n') % (SERIE, nome, desc.replace('"', '&quot;'), css)
-    out += TOPO % dict(n=n, serie=SERIE, grupo=grupo, titulo=d['titulo'], emoji=d['emoji'], min=minutos)
+    out += TOPO % dict(deco=DECO, n=n, serie=SERIE, grupo=grupo, titulo=d['titulo'], emoji=d['emoji'], min=minutos)
     out += '\n<main class="wrap">\n%s\n</main>\n' % main.strip()
-    out += '<footer>Psicólogo do Inglês<span class="dot"></span>Manual da academia · Dose %d</footer>\n' % n
+    out += '<footer>Psicólogo do Inglês<span class="dot"></span>%s · Dose %d</footer>\n' % (RODAPE, n)
     out += JS % dict(audio=json.dumps(audio), nome=json.dumps(nome, ensure_ascii=False), extra=extra)
     out += '</body>\n</html>\n'
     return out, minutos

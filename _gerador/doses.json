@@ -1,4 +1,41 @@
 {
+ "metodo": [
+  {
+   "grupo": "Antes de começar",
+   "doses": [
+    [
+     1,
+     "Os níveis e o caminho",
+     ""
+    ],
+    [
+     2,
+     "Os três ingredientes",
+     ""
+    ],
+    [
+     3,
+     "As três habilidades",
+     ""
+    ],
+    [
+     4,
+     "Entender, ensaiar e encarar",
+     ""
+    ],
+    [
+     5,
+     "A pressão: previsibilidade, plateia e peso",
+     ""
+    ],
+    [
+     6,
+     "As três dimensões",
+     ""
+    ]
+   ]
+  }
+ ],
  "fonetica": [
   {
    "grupo": "Antes de tudo",
@@ -649,7 +686,7 @@
    "doses": [
     [
      1,
-     "O método, o site e a primeira sessão",
+     "A academia e a primeira sessão",
      ""
     ]
    ]
