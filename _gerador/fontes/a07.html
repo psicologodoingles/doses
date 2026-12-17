@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual do Anki · Dose 7 · Funções úteis do aplicativo</title>
+<title>Manual da academia do vocabulário · Dose 7 · O microfone que confere</title>
+<meta name="claude:search" content="Por que o treino usa o microfone, o que ele confere e o que fazer quando ele erra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
@@ -122,7 +123,7 @@ b.en{color:#222;font-weight:800}
 .btn{border:1.5px solid var(--or-l);background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:40px}
 .btn:hover{background:var(--or);border-color:var(--or);color:#fff}
 
-/* ---------- Botões do Anki ---------- */
+/* ---------- Botões ---------- */
 .ui.msg{display:block;white-space:normal;margin:6px 0;padding:4px 10px;width:fit-content;max-width:100%}
 .ui.again{background:#fdecec;border-color:#e9a3a3;color:#b3261e}
 .ui.good{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
@@ -143,14 +144,6 @@ b.en{color:#222;font-weight:800}
 .fl.end{background:var(--or-xxl);border-color:var(--or-l)}.fl.end .t{color:var(--or-xd)}
 @media(max-width:560px){.flow{grid-template-columns:1fr}}
 
-/* ---------- Dentro do site (Wix) ---------- */
-nav.dnav{display:none}
-html.embed .topbar{display:none}
-html.embed{scrollbar-width:none}
-html.embed::-webkit-scrollbar{display:none}
-html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
-.nb{border:1.5px solid var(--teal-l);border-radius:99px;padding:8px 18px;font-weight:800;font-size:16px;text-decoration:none;color:var(--teal-xd);background:#fff}
-.nb.main{background:var(--or);border-color:var(--or);color:#fff}
 
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 24px}
 .sc{border:1.5px solid var(--teal-xl);border-radius:16px;padding:14px;background:#fff}
@@ -189,6 +182,85 @@ li .ui{white-space:normal}
 .dd.miss{background:#f6f6f6;border-style:dashed;border-color:#cfcfcf;color:#999}
 .dd.back{background:var(--or-xxl);border-color:var(--or-l);color:var(--or-xd)}
 .daycap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.cm{border-radius:16px;padding:14px;border:1.5px solid var(--teal-xl);background:var(--teal-xxl)}
+.cm.bad{background:#f6f6f6;border-color:#ddd}
+.cm .tag{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gray);margin-bottom:6px}
+.cm .wd{font-size:24px;font-weight:900;color:#222}
+.cm .wd .lema{color:var(--or)}
+.cm .q{display:block;font-size:15px;color:var(--gray);margin-top:6px;line-height:1.45}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+.anat{border:1.5px solid var(--teal-xl);border-radius:18px;padding:18px 16px;margin:6px 0 24px;background:#fff;box-shadow:0 4px 0 var(--teal-xl)}
+.anat .big{text-align:center;font-size:26px;color:#8c8c8c;margin-bottom:12px;letter-spacing:.02em}
+.anat .big .m{color:var(--or);font-weight:900}
+.anat ul{margin:0;padding-left:0;list-style:none}
+.anat li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--teal-xxl);font-size:17px}
+.anat li:first-child{border-top:0}
+.anat .sy{flex:0 0 46px;text-align:center;font-weight:900;color:var(--or);font-size:20px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
+.dy{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .3s,opacity .3s}
+.dy .bar{width:100%;border-radius:8px 8px 4px 4px;background:var(--teal-xl)}
+.dy .ty{width:100%;text-align:center;border-radius:8px;font-weight:900;font-size:14px;padding:4px 0;color:#fff}
+.dy.c1 .ty{background:var(--teal)}
+.dy.c2 .ty{background:var(--or)}
+.dy .n{font-size:12px;color:var(--gray);font-weight:700}
+.tl.run .dy{opacity:.35}
+.tl.run .dy.lit{opacity:1;transform:translateY(-4px)}
+.seqbar{display:flex;justify-content:center;margin:6px 0 24px}
+@media(max-width:560px){.tl{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+main a{overflow-wrap:anywhere}
+u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
+.ivs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 6px}
+.iv{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:99px;padding:4px 12px;font-weight:800;color:var(--teal-xd);font-size:16px}
+.ivs .ar{color:var(--or);font-weight:900}
+.ivcap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:15px;margin:4px 0 6px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ui.go{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+
+/* ---------- Cartão do treino (demonstração) ---------- */
+.tr{margin:6px auto 10px;max-width:440px;border-radius:22px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);padding:20px 16px 18px;text-align:center}
+.tr .tg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.1px;color:var(--or-d);background:var(--or-xxl);border-radius:99px;padding:5px 12px}
+.tr .tg.tl2{color:var(--teal-d);background:var(--teal-xxl)}
+.tr .pl{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d);margin:18px auto 8px;display:grid;place-items:center}
+.tr .pl.on{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.tr .pl.sm{width:56px;height:56px;font-size:22px;margin:10px auto 4px}
+.tr .vz{display:flex;gap:10px;justify-content:center;margin:2px 0 6px}
+.tr .vz i{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal-xl);transition:all .25s}
+.tr .vz i.ok{background:var(--teal);border-color:var(--teal)}
+.tr .st{font-size:17px;font-weight:800;color:var(--teal-xd);min-height:28px}
+.tr .bk{font-size:30px;font-weight:900;color:#333;line-height:1.2;margin-top:14px}
+.tr .bk .nv{color:var(--or)}
+.tr .gp{display:inline-block;min-width:2.2em;height:.85em;border-bottom:3px solid var(--or);margin:0 .12em;vertical-align:baseline}
+.tr .th{font-size:19px;color:#8c8c8c;margin-top:4px}
+.tr .gl{font-size:19px;font-weight:700;margin-top:10px}
+.tr .cx{font-size:16px;font-style:italic;color:var(--gray)}
+.tr .mn{margin:12px 0 0;font-size:16px;line-height:1.45;text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px}
+.tr details.mn{background:none;padding:0;text-align:center}
+.tr details.mn summary{list-style:none;cursor:pointer;font-size:24px}
+.tr details.mn summary::-webkit-details-marker{display:none}
+.tr details.mn div{text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px;margin-top:6px}
+.tr img{display:block;max-width:220px;width:70%;border-radius:14px;margin:12px auto 0}
+.tr .hint{opacity:0;transition:opacity .6s}
+.tr .hint.show{opacity:1}
+.tr .tres{display:flex;align-items:center;justify-content:center;margin:14px auto 2px;max-width:240px}
+.tr .tres i{width:32px;height:32px;border-radius:50%;border:2px solid var(--teal-xl);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;flex:none;transition:all .25s}
+.tr .tres i.ok{background:var(--or);border-color:var(--or)}
+.tr .tres span{flex:1;border-top:3px dotted var(--teal-xl);margin:0 6px}
+.tr .tres span.ok{border-color:var(--or)}
+.tr .ct{font-size:18px;font-weight:900;color:var(--or-d);min-height:28px}
+.tr .rg{width:64px;height:64px;border-radius:50%;border:4px solid var(--teal-xl);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--teal-xd);margin:16px auto 4px}
+.tr .rg.go{border-color:var(--or);color:var(--or-d)}
+.tr .dv{height:1px;background:var(--teal-xl);margin:14px 0 4px}
+.tr .bb{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.tr .bt{border:0;border-radius:14px;padding:10px 26px;font-family:inherit;font-weight:900;font-size:18px;color:#fff;cursor:pointer;min-width:180px}
+.tr .bt small{display:block;font-size:13px;font-weight:700;opacity:.9}
+.tr .bt.g{background:#1e9e4a}.tr .bt.r{background:#d64541}.tr .bt.t{background:var(--teal)}
+.tr .lk{font-size:15px;color:var(--teal-d);font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}
+.tr .fim{font-size:17px;color:var(--ink);margin-top:12px}
+.trnote{font-size:14px;color:var(--gray);text-align:center;margin:0 auto 26px;max-width:440px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
 </style>
 </head>
 <body>
@@ -197,89 +269,77 @@ li .ui{white-space:normal}
   <nav class="trail" id="trail"></nav>
   <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dose 7</span></div>
 </div>
+
 <header class="hero">
-  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M128 40a36 36 0 0 0-44 46l-46 46a14 14 0 0 0 20 20l46-46a36 36 0 0 0 46-44l-22 22-18-4-4-18z"/></svg>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
+  </svg>
   <div class="wrap">
-    <span class="kicker">Manual do Anki · Informações complementares</span>
-    <h1><span class="dose">DOSE 7</span>Funções úteis do aplicativo 🛠️</h1>
-    <div class="time">Leitura de uns 3 minutos</div>
+    <span class="kicker">Manual da academia do vocabulário · Informações complementares</span>
+    <h1><span class="dose">DOSE 7</span>O microfone que confere 🎙️</h1>
+    <div class="time">Leitura de uns 2 minutos</div>
   </div>
 </header>
+
 <main class="wrap">
+<section id="s1" data-title="Por que escuta" data-emoji="🎙️">
+  <h2><span class="n">Etapa 1</span>Por que o site escuta 🎙️</h2>
 
-<section id="s1" data-title="Desfazer uma resposta" data-emoji="↩️">
-  <h2><span class="n">Etapa 1</span>Desfazer uma resposta ↩️</h2>
-  <p>O dedo escorrega, e o Bom sai no lugar do De novo. Acontece com todo mundo, e <span class="k">tem conserto</span>.</p>
-  <ul class="dots">
-    <li><span class="lab">No celular:</span> toque na seta curva, no alto da tela.</li>
-    <li><span class="lab">No computador:</span> aperte <span class="kb">Ctrl+Z</span> (no Mac, <span class="kb">Cmd+Z</span>).</li>
-  </ul>
-  <p>O cartão volta para a tela como estava antes da resposta. Agora é só <span class="k">escolher o botão certo</span>.</p>
+  <p>Numa academia, o treinador conta as repetições com você. Sem ninguém contando, é fácil <span class="k">pular uma série</span> sem nem perceber.</p>
+  <p>Com o inglês acontece o mesmo. Muita gente estuda calada, lendo os cartões no ônibus, e a leitura parece estudo; só que <span class="k">a boca não treina</span>.</p>
+  <p>O microfone faz o papel do treinador. Ele garante que o treino aconteça <span class="k">em voz alta</span>, do jeito que o método pede.</p>
 </section>
+<section id="s2" data-title="O que ele faz" data-emoji="👂">
+  <h2><span class="n">Etapa 2</span>O que o microfone faz 👂</h2>
 
-<section id="s2" data-title="Ouvir de novo" data-emoji="🔊">
-  <h2><span class="n">Etapa 2</span>Ouvir o áudio de novo 🔊</h2>
-  <p>Às vezes o áudio passa rápido e um pedaço do bloco escapa. Você pode ouvir <span class="k">quantas vezes quiser</span> antes de responder.</p>
-  <ul class="dots">
-    <li><span class="lab">No celular:</span> toque no botão de play que aparece no cartão.</li>
-    <li><span class="lab">No computador:</span> clique no botão de play ou aperte a tecla <span class="kb">R</span>.</li>
-  </ul>
-  <p>Ouvir de novo não é trapaça. Repita em voz alta a cada vez, <span class="k">imitando o ritmo</span> de quem fala.</p>
+  <p>No cartão 1, ele só percebe que você falou. É assim que o site sabe <span class="k">a hora de tocar de novo</span>.</p>
+  <p>No cartão 2, ele confere se entendeu o bloco que você disse. Quando entende, o cartão <span class="k">vira na hora</span> e conta como acerto.</p>
+  <p>O site não guarda a sua voz. No cartão 2, ele guarda só <u>o texto</u> do que entendeu, para <span class="k">melhorar o treino</span>.</p>
 </section>
+<section id="s3" data-title="Quando ele erra" data-emoji="🤖">
+  <h2><span class="n">Etapa 3</span>Quando a máquina erra 🤖</h2>
 
-<section id="s3" data-title="Parar no meio" data-emoji="⏸️">
-  <h2><span class="n">Etapa 3</span>Parar no meio da sessão ⏸️</h2>
-  <p>O telefone tocou ou o ônibus chegou ao ponto. Pode fechar o aplicativo no meio: <span class="k">nada se perde</span>.</p>
-  <p>O que você já respondeu fica salvo, e os cartões que faltam esperam por você. Volte no mesmo dia para <span class="k">terminar a sessão</span>.</p>
-  <p>Num dia corrido, dividir a sessão em duas partes também vale. Meia sessão de manhã e meia à noite ainda é <span class="k">um dia completo</span>.</p>
-</section>
-
-<section id="s4" data-title="Mais de um aparelho" data-emoji="🔄">
-  <h2><span class="n">Etapa 4</span>Estudar em mais de um aparelho 🔄</h2>
-  <p>Com a sincronização automática ligada, dá para estudar no celular e no computador. A conta do AnkiWeb deixa os dois aparelhos <span class="k">no mesmo ponto</span>.</p>
-  <p>Antes de trocar de aparelho, confira se o último sincronizou. O botão de sincronizar <span class="k">não pode ter aviso</span>, como uma bolinha ou uma cor diferente.</p>
-  <p>Se tiver aviso, toque nele e espere terminar. Só depois abra o outro aparelho, que vai <span class="k">puxar o seu progresso</span>.</p>
-</section>
-
-<section id="s5" data-title="Já sei esse cartão" data-emoji="✋">
-  <h2><span class="n">Etapa 5</span>Já sei esse cartão ✋</h2>
-  <p>Alguns blocos você já domina desde antes do baralho. Você entende o áudio e fala o bloco <span class="k">sem pensar</span>.</p>
-  <p>Nesse caso, dá para suspender a nota. A nota é o bloco inteiro, com <span class="k">os dois cartões</span>: o do áudio e o da imagem.</p>
-  <p>Os dois saem da fila e <span class="k">não voltam mais</span>, a não ser que você mesmo os traga de volta.</p>
-  <ul class="dots">
-    <li><span class="lab">No computador:</span> durante o cartão, aperte <span class="kb">!</span> (<span class="kb">Shift+1</span>). Também dá para clicar em <span class="ui">More / Mais</span>, no canto de baixo, e escolher <span class="ui">Suspend Note / Suspender nota</span>.</li>
-    <li><span class="lab">No celular:</span> durante o cartão, toque nos três pontinhos e escolha <span class="ui">Suspend note / Suspender nota</span>.</li>
-  </ul>
+  <p>O microfone não é perfeito. Às vezes você diz o bloco certo e ele não entende; às vezes ele <span class="k">deixa passar</span> um bloco que não estava tão bom.</p>
+  <p>Quando tiver certeza de que disse o bloco inteiro, toque em <span class="ui">Acredito que acertei</span>. O cartão conta como acerto, porque <span class="k">a decisão é sua</span>.</p>
+  <p>Na dúvida, aceite o erro. O cartão só volta um pouco antes, e isso custa <span class="k">poucos segundos</span>.</p>
   <aside class="box-tip">
-    <h3>🤔 Na dúvida, aperte Bom</h3>
-    <p>Suspenda só quando tiver certeza. Um cartão fácil leva <span class="k">uns 2 segundos</span>, e o aplicativo já espaça cada vez mais as voltas dele.</p>
+    <h3>🎯 Chegar perto e ser entendido</h3>
+    <p>O objetivo do treino é chegar perto do nativo e ser entendido. Sotaque brasileiro não conta como erro: <span class="k">ser entendido é o que vale</span>.</p>
   </aside>
-  <div class="next">Na próxima dose: o que a ciência descobriu sobre esquecer e lembrar, e por que o Anki traz cada cartão no dia certo.</div>
 </section>
+<section id="s4" data-title="Para ele entender" data-emoji="🎧">
+  <h2><span class="n">Etapa 4</span>Para o microfone entender 🎧</h2>
 
+  <div class="tips">
+    <div class="tp"><span class="ic">🤫</span><span><span class="t">Lugar quieto</span><span class="d">sem TV nem conversa em volta</span></span></div>
+    <div class="tp"><span class="ic">🎧</span><span><span class="t">Fone com microfone</span><span class="d">a voz chega mais limpa</span></span></div>
+    <div class="tp"><span class="ic">🗣️</span><span><span class="t">Voz normal</span><span class="d">nem sussurro, nem grito</span></span></div>
+  </div>
+  <p>No cartão 2, comece a falar quando aparecer <b>Fale agora!</b>, e não antes. Quem começa cedo <span class="k">perde o começo</span> do bloco.</p>
+  <div class="next">Na próxima dose: o que a ciência descobriu sobre esquecer e lembrar, e por que cada cartão volta no dia certo.</div>
+</section>
 </main>
-<footer>Psicólogo do Inglês<span class="dot"></span>Manual do Anki · Dose 7</footer>
+<footer>Psicólogo do Inglês<span class="dot"></span>Manual da academia · Dose 7</footer>
+
 <script>
 (function(){
-  try{ if(window.self!==window.top) document.documentElement.classList.add('embed'); }catch(e){ document.documentElement.classList.add('embed'); }
   var AUDIO = {};
   var player=null, current=null;
-  function speak(text, el){
+  function speak(text, el, fim){
     if(current) current.classList.remove('playing');
-    if(player){ try{player.pause()}catch(e){} }
-    if(!AUDIO[text]) return;
-    player=new Audio(AUDIO[text]); current=el; if(el) el.classList.add('playing');
-    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); };
-    player.play().catch(function(){ if(el) el.classList.remove('playing'); });
+    if(player){ try{player.onended=player.onerror=null; player.pause()}catch(e){} }
+    var src=AUDIO[text]||text; if(!src){ if(fim) fim(); return; }
+    player=new Audio(src); current=el; if(el) el.classList.add('playing');
+    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); if(fim) fim(); };
+    player.play().catch(function(){ if(el) el.classList.remove('playing'); if(fim) fim(); });
   }
-  window.speakAnki=speak;
+  window.falar=speak;
   document.querySelectorAll('b.en').forEach(function(el){
     var t=el.getAttribute('data-say'); if(!AUDIO[t]) return;
     var s=document.createElement('span'); s.className='say';
     var a=document.createElement('button'); a.type='button'; a.textContent='🔊'; a.setAttribute('aria-label','Ouvir '+t);
     a.onclick=function(){ speak(t,a); }; s.appendChild(a); el.insertAdjacentElement('afterend',s);
   });
-  
   var secs=[].slice.call(document.querySelectorAll('main section'));
   var trail=document.getElementById('trail'), dots=[], lines=[];
   secs.forEach(function(s,i){
@@ -298,11 +358,12 @@ li .ui{white-space:normal}
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=secs.length-1;
     dots.forEach(function(d,i){ d.classList.toggle('now',i===idx); d.classList.toggle('done',i<idx); });
     lines.forEach(function(l,i){ l.classList.toggle('done',i<idx); });
-    if(idx<0){ step.textContent='Início'; sname.textContent='Dose 7 · Funções úteis do aplicativo'; }
+    if(idx<0){ step.textContent='Início'; sname.textContent="Dose 7 · O microfone que confere"; }
     else { step.textContent='Etapa '+(idx+1)+' de '+secs.length; sname.textContent=secs[idx].dataset.title; }
   }
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
 })();
+
 </script>
 </body>
 </html>

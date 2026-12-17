@@ -649,8 +649,8 @@
    "doses": [
     [
      1,
-     "Instalação",
-     "QDACocRR4wRFNvKrWKtvVB"
+     "Entrar e fazer a primeira sessão",
+     ""
     ]
    ]
   },
@@ -659,28 +659,23 @@
    "doses": [
     [
      2,
-     "A primeira sessão",
-     "SD72juFRNjdjBGWdMQmNdT"
+     "Revisões e o cartão 2",
+     ""
     ],
     [
      3,
-     "Revisões e o cartão 2",
-     "XKwJujZqJaskYL5rC6jU4X"
+     "Por que o método é assim",
+     ""
     ],
     [
      4,
-     "Por que o método é assim",
-     "2k77UhFry6KGtb7PmCryHE"
+     "O ritmo das semanas",
+     ""
     ],
     [
      5,
-     "O ritmo das semanas",
-     "JfgF1Cu5K9XTq6Gjanunyt"
-    ],
-    [
-     6,
      "Dias perdidos e fim de semana",
-     "NwQcsPLAc1wB12gpDJzzzn"
+     ""
     ]
    ]
   },
@@ -688,8 +683,13 @@
    "grupo": "Complementares",
    "doses": [
     [
+     6,
+     "Funções úteis do treino",
+     ""
+    ],
+    [
      7,
-     "Funções úteis do aplicativo",
+     "O microfone que confere",
      ""
     ],
     [

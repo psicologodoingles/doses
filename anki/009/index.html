@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual do Anki · Dose 9 · Hábito</title>
+<title>Manual da academia do vocabulário · Dose 9 · Hábito: o treino no piloto automático</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
@@ -122,7 +122,7 @@ b.en{color:#222;font-weight:800}
 .btn{border:1.5px solid var(--or-l);background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:40px}
 .btn:hover{background:var(--or);border-color:var(--or);color:#fff}
 
-/* ---------- Botões do Anki ---------- */
+/* ---------- Botões ---------- */
 .ui.msg{display:block;white-space:normal;margin:6px 0;padding:4px 10px;width:fit-content;max-width:100%}
 .ui.again{background:#fdecec;border-color:#e9a3a3;color:#b3261e}
 .ui.good{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
@@ -143,14 +143,6 @@ b.en{color:#222;font-weight:800}
 .fl.end{background:var(--or-xxl);border-color:var(--or-l)}.fl.end .t{color:var(--or-xd)}
 @media(max-width:560px){.flow{grid-template-columns:1fr}}
 
-/* ---------- Dentro do site (Wix) ---------- */
-nav.dnav{display:none}
-html.embed .topbar{display:none}
-html.embed{scrollbar-width:none}
-html.embed::-webkit-scrollbar{display:none}
-html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
-.nb{border:1.5px solid var(--teal-l);border-radius:99px;padding:8px 18px;font-weight:800;font-size:16px;text-decoration:none;color:var(--teal-xd);background:#fff}
-.nb.main{background:var(--or);border-color:var(--or);color:#fff}
 
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 24px}
 .sc{border:1.5px solid var(--teal-xl);border-radius:16px;padding:14px;background:#fff}
@@ -189,15 +181,94 @@ li .ui{white-space:normal}
 .dd.miss{background:#f6f6f6;border-style:dashed;border-color:#cfcfcf;color:#999}
 .dd.back{background:var(--or-xxl);border-color:var(--or-l);color:var(--or-xd)}
 .daycap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.cm{border-radius:16px;padding:14px;border:1.5px solid var(--teal-xl);background:var(--teal-xxl)}
+.cm.bad{background:#f6f6f6;border-color:#ddd}
+.cm .tag{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gray);margin-bottom:6px}
+.cm .wd{font-size:24px;font-weight:900;color:#222}
+.cm .wd .lema{color:var(--or)}
+.cm .q{display:block;font-size:15px;color:var(--gray);margin-top:6px;line-height:1.45}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+.anat{border:1.5px solid var(--teal-xl);border-radius:18px;padding:18px 16px;margin:6px 0 24px;background:#fff;box-shadow:0 4px 0 var(--teal-xl)}
+.anat .big{text-align:center;font-size:26px;color:#8c8c8c;margin-bottom:12px;letter-spacing:.02em}
+.anat .big .m{color:var(--or);font-weight:900}
+.anat ul{margin:0;padding-left:0;list-style:none}
+.anat li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--teal-xxl);font-size:17px}
+.anat li:first-child{border-top:0}
+.anat .sy{flex:0 0 46px;text-align:center;font-weight:900;color:var(--or);font-size:20px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
+.dy{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .3s,opacity .3s}
+.dy .bar{width:100%;border-radius:8px 8px 4px 4px;background:var(--teal-xl)}
+.dy .ty{width:100%;text-align:center;border-radius:8px;font-weight:900;font-size:14px;padding:4px 0;color:#fff}
+.dy.c1 .ty{background:var(--teal)}
+.dy.c2 .ty{background:var(--or)}
+.dy .n{font-size:12px;color:var(--gray);font-weight:700}
+.tl.run .dy{opacity:.35}
+.tl.run .dy.lit{opacity:1;transform:translateY(-4px)}
+.seqbar{display:flex;justify-content:center;margin:6px 0 24px}
+@media(max-width:560px){.tl{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+main a{overflow-wrap:anywhere}
+u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
+.ivs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 6px}
+.iv{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:99px;padding:4px 12px;font-weight:800;color:var(--teal-xd);font-size:16px}
+.ivs .ar{color:var(--or);font-weight:900}
+.ivcap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:15px;margin:4px 0 6px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ui.go{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+
+/* ---------- Cartão do treino (demonstração) ---------- */
+.tr{margin:6px auto 10px;max-width:440px;border-radius:22px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);padding:20px 16px 18px;text-align:center}
+.tr .tg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.1px;color:var(--or-d);background:var(--or-xxl);border-radius:99px;padding:5px 12px}
+.tr .tg.tl2{color:var(--teal-d);background:var(--teal-xxl)}
+.tr .pl{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d);margin:18px auto 8px;display:grid;place-items:center}
+.tr .pl.on{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.tr .pl.sm{width:56px;height:56px;font-size:22px;margin:10px auto 4px}
+.tr .vz{display:flex;gap:10px;justify-content:center;margin:2px 0 6px}
+.tr .vz i{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal-xl);transition:all .25s}
+.tr .vz i.ok{background:var(--teal);border-color:var(--teal)}
+.tr .st{font-size:17px;font-weight:800;color:var(--teal-xd);min-height:28px}
+.tr .bk{font-size:30px;font-weight:900;color:#333;line-height:1.2;margin-top:14px}
+.tr .bk .nv{color:var(--or)}
+.tr .gp{display:inline-block;min-width:2.2em;height:.85em;border-bottom:3px solid var(--or);margin:0 .12em;vertical-align:baseline}
+.tr .th{font-size:19px;color:#8c8c8c;margin-top:4px}
+.tr .gl{font-size:19px;font-weight:700;margin-top:10px}
+.tr .cx{font-size:16px;font-style:italic;color:var(--gray)}
+.tr .mn{margin:12px 0 0;font-size:16px;line-height:1.45;text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px}
+.tr details.mn{background:none;padding:0;text-align:center}
+.tr details.mn summary{list-style:none;cursor:pointer;font-size:24px}
+.tr details.mn summary::-webkit-details-marker{display:none}
+.tr details.mn div{text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px;margin-top:6px}
+.tr img{display:block;max-width:220px;width:70%;border-radius:14px;margin:12px auto 0}
+.tr .hint{opacity:0;transition:opacity .6s}
+.tr .hint.show{opacity:1}
+.tr .tres{display:flex;align-items:center;justify-content:center;margin:14px auto 2px;max-width:240px}
+.tr .tres i{width:32px;height:32px;border-radius:50%;border:2px solid var(--teal-xl);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;flex:none;transition:all .25s}
+.tr .tres i.ok{background:var(--or);border-color:var(--or)}
+.tr .tres span{flex:1;border-top:3px dotted var(--teal-xl);margin:0 6px}
+.tr .tres span.ok{border-color:var(--or)}
+.tr .ct{font-size:18px;font-weight:900;color:var(--or-d);min-height:28px}
+.tr .rg{width:64px;height:64px;border-radius:50%;border:4px solid var(--teal-xl);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--teal-xd);margin:16px auto 4px}
+.tr .rg.go{border-color:var(--or);color:var(--or-d)}
+.tr .dv{height:1px;background:var(--teal-xl);margin:14px 0 4px}
+.tr .bb{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.tr .bt{border:0;border-radius:14px;padding:10px 26px;font-family:inherit;font-weight:900;font-size:18px;color:#fff;cursor:pointer;min-width:180px}
+.tr .bt small{display:block;font-size:13px;font-weight:700;opacity:.9}
+.tr .bt.g{background:#1e9e4a}.tr .bt.r{background:#d64541}.tr .bt.t{background:var(--teal)}
+.tr .lk{font-size:15px;color:var(--teal-d);font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}
+.tr .fim{font-size:17px;color:var(--ink);margin-top:12px}
+.trnote{font-size:14px;color:var(--gray);text-align:center;margin:0 auto 26px;max-width:440px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
 </style>
 
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://doses.psicologodoingles.com.br/anki/009/">
-<meta name="description" content="Hábito">
+<meta name="description" content="Como transformar o treino de vocabulário num hábito: gatilho fixo, começo fácil e nunca dois dias seguidos sem treinar.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Psicólogo do Inglês">
-<meta property="og:title" content="Manual do Anki · Dose 9: Hábito">
-<meta property="og:description" content="Hábito">
+<meta property="og:title" content="Manual da academia do vocabulário · Dose 9: Hábito">
+<meta property="og:description" content="Como transformar o treino de vocabulário num hábito: gatilho fixo, começo fácil e nunca dois dias seguidos sem treinar.">
 <meta property="og:url" content="https://doses.psicologodoingles.com.br/anki/009/">
 <style id="pdi-nav-css">
 .pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
@@ -214,81 +285,83 @@ li .ui{white-space:normal}
   <nav class="trail" id="trail"></nav>
   <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dose 9</span></div>
 </div>
+
 <header class="hero">
-  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M100 175V95"/><path d="M100 110c-40 0-55-25-55-55 30 0 55 15 55 55zM100 95c0-35 20-55 55-55 0 35-20 55-55 55z"/></svg>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
+  </svg>
   <div class="wrap">
-    <span class="kicker">Manual do Anki · Informações complementares</span>
-    <h1><span class="dose">DOSE 9</span>Hábito: o Anki no piloto automático 🌱</h1>
-    <div class="time">Leitura de uns 4 minutos</div>
+    <span class="kicker">Manual da academia do vocabulário · Informações complementares</span>
+    <h1><span class="dose">DOSE 9</span>Hábito: o treino no piloto automático 🌱</h1>
+    <div class="time">Leitura de uns 3 minutos</div>
   </div>
 </header>
-<main class="wrap">
 
+<main class="wrap">
 <section id="s1" data-title="Por que hábito" data-emoji="🪥">
   <h2><span class="n">Etapa 1</span>Por que hábito, e não força de vontade 🪥</h2>
+
   <p>Ninguém acorda e decide se hoje vai escovar os dentes. A escova está na pia, e a mão vai <span class="k">sozinha</span>.</p>
   <p>A vontade de estudar sobe e desce com o cansaço, o humor e a semana. Quem depende dela tem que <span class="k">vencer uma discussão</span> consigo mesmo todo dia.</p>
-  <p>O hábito tira essa discussão do caminho. A pergunta deixa de ser se você vai estudar e passa a ser <span class="k">só a hora</span>.</p>
+  <p>O hábito tira essa discussão do caminho. A pergunta deixa de ser se você vai treinar e passa a ser <span class="k">só a hora</span>.</p>
 </section>
-
 <section id="s2" data-title="Um gatilho fixo" data-emoji="☕">
   <h2><span class="n">Etapa 2</span>Um gatilho fixo ☕</h2>
-  <p>Hábito novo pega mais fácil quando se pendura num hábito antigo. O antigo vira o gatilho, o sinal de que <span class="k">chegou a hora</span>.</p>
-  <div class="order"><span class="o">☕ Depois do café</span><span class="ar">→</span><span class="o">🃏 Anki em voz alta</span><span class="ar">→</span><span class="o">✅ Dia marcado</span></div>
-  <p>Escreva a sua versão numa frase só: "Depois do almoço, eu abro o Anki." Frase com momento definido funciona melhor que <span class="k">uma intenção vaga</span>, como "vou estudar mais".</p>
-  <p>O alarme diário entra como reforço. Ele cobre os dias em que a rotina muda e o gatilho <span class="k">não acontece</span>.</p>
-</section>
 
+  <p>Hábito novo pega mais fácil quando se pendura num hábito antigo. O antigo vira o gatilho, o sinal de que <span class="k">chegou a hora</span>.</p>
+  <div class="order"><span class="o">☕ Depois do café</span><span class="ar">→</span><span class="o">🗣️ Treino em voz alta</span><span class="ar">→</span><span class="o">✅ Dia marcado</span></div>
+  <p>Escreva a sua versão numa frase só: "Depois do almoço, eu abro o treino." Frase com momento definido funciona melhor que <span class="k">uma intenção vaga</span>, como "vou estudar mais".</p>
+  <p>Um alarme diário no celular entra como reforço. Ele cobre os dias em que a rotina muda e o gatilho <span class="k">não acontece</span>.</p>
+</section>
 <section id="s3" data-title="Fácil de começar" data-emoji="🚪">
   <h2><span class="n">Etapa 3</span>Fácil de começar 🚪</h2>
+
   <p>A parte mais difícil de uma sessão é o primeiro cartão. Depois dele, <span class="k">o resto vem</span>.</p>
   <div class="tips">
-    <div class="tp"><span class="ic">📱</span><span><span class="t">Na tela inicial</span><span class="d">o ícone do Anki à vista, fora de pastas</span></span></div>
-    <div class="tp"><span class="ic">🎧</span><span><span class="t">Fone à mão</span><span class="d">o áudio nítido, mesmo com barulho em volta</span></span></div>
+    <div class="tp"><span class="ic">📱</span><span><span class="t">Atalho à vista</span><span class="d">o treino nos favoritos ou na tela inicial do celular</span></span></div>
+    <div class="tp"><span class="ic">🎧</span><span><span class="t">Fone à mão</span><span class="d">o áudio nítido e o microfone perto da boca</span></span></div>
     <div class="tp"><span class="ic">🗣️</span><span><span class="t">Um lugar para falar</span><span class="d">onde você pode repetir em voz alta</span></span></div>
   </div>
-  <p>Cada obstáculo pequeno, como procurar o aplicativo ou o fone, é uma desculpa pronta. Tirar esses obstáculos antes deixa o começo <span class="k">quase automático</span>.</p>
-  <p>Num dia ruim, comece pequeno: abra o aplicativo e responda só o primeiro cartão. Quase sempre <span class="k">a sessão inteira</span> vem atrás.</p>
+  <p>Cada obstáculo pequeno, como procurar a página ou o fone, é uma desculpa pronta. Tirar esses obstáculos antes deixa o começo <span class="k">quase automático</span>.</p>
+  <p>Num dia ruim, comece pequeno: abra o treino e faça só o primeiro cartão. Quase sempre <span class="k">a sessão inteira</span> vem atrás.</p>
 </section>
-
 <section id="s4" data-title="Nunca dois seguidos" data-emoji="📆">
   <h2><span class="n">Etapa 4</span>Falhou um dia? Nunca dois seguidos 📆</h2>
+
   <p>Um estudo da University College London, publicado em 2010, acompanhou pessoas criando hábitos novos. Em média, o hábito levou <span class="k">uns dois meses</span> para ficar automático.</p>
   <p>O mesmo estudo trouxe uma boa notícia. Perder um dia isolado <span class="k">não desmanchou</span> o hábito que estava se formando.</p>
   <div class="days">
     <div class="dd">✓<span>seg</span></div><div class="dd">✓<span>ter</span></div><div class="dd">✓<span>qua</span></div><div class="dd miss">✗<span>qui</span></div><div class="dd back">✓<span>sex</span></div><div class="dd">✓<span>sáb</span></div><div class="dd">✓<span>dom</span></div>
   </div>
   <p class="daycap">Um dia perdido é um tropeço. O que importa é a sexta-feira.</p>
-  <p>O perigo está no segundo dia seguido. Ele pesa a sessão com revisões acumuladas e começa a formar <span class="k">o hábito contrário</span>, o de não estudar.</p>
-  <p>Marque os dias estudados num calendário de papel, perto de onde você estuda. Uma fileira de marcas dá vontade de <span class="k">não quebrar a sequência</span>.</p>
-  <div class="next">Na próxima dose: os problemas mais comuns com o aplicativo e o que fazer em cada um.</div>
+  <p>O perigo está no segundo dia seguido. Ele pesa a sessão com revisões acumuladas e começa a formar <span class="k">o hábito contrário</span>, o de não treinar.</p>
+  <p>Marque os dias treinados num calendário de papel, perto de onde você treina. Uma fileira de marcas dá vontade de <span class="k">não quebrar a sequência</span>.</p>
+  <div class="next">Na próxima dose: os problemas mais comuns no treino e o que fazer em cada um.</div>
 </section>
-
 </main>
 <div id="pdi-conta" data-dose="a009" hidden></div>
 <nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-prev" href="../008/">← Dose 8</a><a class="pdi-all" href="../../#vocabulario/anki">Todas as doses</a><a class="pdi-next" href="../010/"><span>Dose 10 →<small>Problemas comuns</small></span></a></nav>
-<footer>Psicólogo do Inglês<span class="dot"></span>Manual do Anki · Dose 9</footer>
+<footer>Psicólogo do Inglês<span class="dot"></span>Manual da academia · Dose 9</footer>
+
 <script>
 (function(){
-  try{ if(window.self!==window.top) document.documentElement.classList.add('embed'); }catch(e){ document.documentElement.classList.add('embed'); }
   var AUDIO = {};
   var player=null, current=null;
-  function speak(text, el){
+  function speak(text, el, fim){
     if(current) current.classList.remove('playing');
-    if(player){ try{player.pause()}catch(e){} }
-    if(!AUDIO[text]) return;
-    player=new Audio(AUDIO[text]); current=el; if(el) el.classList.add('playing');
-    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); };
-    player.play().catch(function(){ if(el) el.classList.remove('playing'); });
+    if(player){ try{player.onended=player.onerror=null; player.pause()}catch(e){} }
+    var src=AUDIO[text]||text; if(!src){ if(fim) fim(); return; }
+    player=new Audio(src); current=el; if(el) el.classList.add('playing');
+    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); if(fim) fim(); };
+    player.play().catch(function(){ if(el) el.classList.remove('playing'); if(fim) fim(); });
   }
-  window.speakAnki=speak;
+  window.falar=speak;
   document.querySelectorAll('b.en').forEach(function(el){
     var t=el.getAttribute('data-say'); if(!AUDIO[t]) return;
     var s=document.createElement('span'); s.className='say';
     var a=document.createElement('button'); a.type='button'; a.textContent='🔊'; a.setAttribute('aria-label','Ouvir '+t);
     a.onclick=function(){ speak(t,a); }; s.appendChild(a); el.insertAdjacentElement('afterend',s);
   });
-  
   var secs=[].slice.call(document.querySelectorAll('main section'));
   var trail=document.getElementById('trail'), dots=[], lines=[];
   secs.forEach(function(s,i){
@@ -307,11 +380,12 @@ li .ui{white-space:normal}
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=secs.length-1;
     dots.forEach(function(d,i){ d.classList.toggle('now',i===idx); d.classList.toggle('done',i<idx); });
     lines.forEach(function(l,i){ l.classList.toggle('done',i<idx); });
-    if(idx<0){ step.textContent='Início'; sname.textContent='Dose 9 · Hábito'; }
+    if(idx<0){ step.textContent='Início'; sname.textContent="Dose 9 · Hábito: o treino no piloto automático"; }
     else { step.textContent='Etapa '+(idx+1)+' de '+secs.length; sname.textContent=secs[idx].dataset.title; }
   }
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
 })();
+
 </script>
 <script type="module" src="/conta/conta.js"></script>
 </body>

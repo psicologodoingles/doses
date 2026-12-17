@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual do Anki · Dose 1 · Instalação</title>
+<title>Manual da academia do vocabulário · Dose 1 · Entrar e fazer a primeira sessão</title>
+<meta name="claude:search" content="Como entrar na academia do vocabulário, fazer o cartão 1 e terminar a primeira sessão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
@@ -91,14 +92,175 @@ details.acc .body{padding:18px 16px 4px}
 footer{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--gray)}
 footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin:0 6px;vertical-align:middle}
 
-/* ---------- Dentro do site (Wix) ---------- */
-nav.dnav{display:none}
-html.embed .topbar{display:none}
-html.embed{scrollbar-width:none}
-html.embed::-webkit-scrollbar{display:none}
-html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
-.nb{border:1.5px solid var(--teal-l);border-radius:99px;padding:8px 18px;font-weight:800;font-size:16px;text-decoration:none;color:var(--teal-xd);background:#fff}
-.nb.main{background:var(--or);border-color:var(--or);color:#fff}
+/* ---------- Áudio ---------- */
+b.en{color:#222;font-weight:800}
+.say{display:inline-flex;vertical-align:middle;margin-left:5px;border:1.5px solid var(--teal-l);border-radius:99px;overflow:hidden;background:#fff;position:relative;top:-2px}
+.say button{border:0;background:transparent;font-size:15px;line-height:1;padding:6px 8px;cursor:pointer;min-width:34px;min-height:30px}
+.say button.playing{background:var(--or-xl)}
+
+/* ---------- Ordem som, imagem, texto ---------- */
+.order{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 24px}
+.order .o{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:14px;padding:8px 14px;font-weight:800;color:var(--teal-xd);font-size:17px}
+.order .ar{color:var(--or);font-weight:900;font-size:20px}
+
+/* ---------- Cartão que vira ---------- */
+.demo{margin:6px auto 26px;max-width:420px}
+.card{border-radius:20px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);min-height:290px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.card .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.card .play{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d)}
+.card .play.playing{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.card .hint{font-size:16px;color:var(--gray)}
+.card .back{display:none;flex-direction:column;align-items:center;gap:6px;animation:fade .35s}
+.card.open .back{display:flex}
+.card.open .hint{display:none}
+.card .pic{width:120px;height:90px}
+.card .blk{font-size:28px;font-weight:900;color:#333}
+.card .blk .lema{color:var(--or)}
+.card .gl{font-size:17px;color:var(--ink)}
+.card .th{font-size:17px;color:#8c8c8c}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.flip{display:flex;justify-content:center;margin-top:14px}
+.btn{border:1.5px solid var(--or-l);background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:40px}
+.btn:hover{background:var(--or);border-color:var(--or);color:#fff}
+
+/* ---------- Botões ---------- */
+.ui.msg{display:block;white-space:normal;margin:6px 0;padding:4px 10px;width:fit-content;max-width:100%}
+.ui.again{background:#fdecec;border-color:#e9a3a3;color:#b3261e}
+.ui.good{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+.abtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.ab{border-radius:14px;border:1.5px solid #ddd;padding:12px 8px;text-align:center;background:#fff}
+.ab .nm{display:block;font-weight:900;font-size:16px;line-height:1.3}
+.ab .ds{display:block;font-size:14px;line-height:1.4;margin-top:6px;color:var(--gray)}
+.ab.again{border-color:#e9a3a3;background:#fdecec}.ab.again .nm{color:#b3261e}
+.ab.good{border-color:#9fd3ae;background:#e8f6ec}.ab.good .nm{color:#1e7a3a}
+.ab.off{opacity:.45;background:#f6f6f6}.ab.off .nm{text-decoration:line-through;color:#777}
+@media(max-width:560px){.abtns{grid-template-columns:1fr 1fr}}
+
+/* ---------- Fluxo da sessão ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.fl{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:12px;text-align:center}
+.fl .ic{font-size:28px;display:block}
+.fl .t{display:block;font-weight:800;color:var(--teal-xd);font-size:16px;line-height:1.35}
+.fl.end{background:var(--or-xxl);border-color:var(--or-l)}.fl.end .t{color:var(--or-xd)}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+
+
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 24px}
+.sc{border:1.5px solid var(--teal-xl);border-radius:16px;padding:14px;background:#fff}
+.sc .h{display:block;font-weight:900;color:var(--teal-xd);font-size:16px;margin-bottom:10px;line-height:1.35}
+.sc.bad .h{color:var(--or-xd)}
+.stack{display:flex;flex-direction:column;gap:4px;align-items:center}
+.blk2{width:80%;border-radius:8px;padding:6px 0;text-align:center;font-size:14px;font-weight:800;color:#fff;background:var(--teal)}
+.sc.bad .blk2{background:var(--or)}
+.sc .ft{display:block;text-align:center;font-size:14px;color:var(--gray);margin-top:10px}
+@media(max-width:520px){.wk{grid-template-columns:1fr}}
+
+/* ---------- Extras das doses complementares ---------- */
+li .ui{white-space:normal}
+.kb{display:inline-block;font-size:.8em;font-weight:800;font-family:ui-monospace,Menlo,monospace;color:#333;background:#fff;border:1px solid #cfcfcf;border-bottom-width:3px;border-radius:6px;padding:0 7px;line-height:1.5}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.tp{border:1.5px solid var(--teal-xl);border-radius:16px;background:var(--teal-xxl);padding:12px;text-align:center}
+.tp .ic{font-size:28px;display:block}
+.tp .t{display:block;font-weight:900;color:var(--teal-xd);font-size:16px;line-height:1.3}
+.tp .d{display:block;font-size:15px;line-height:1.4;color:var(--ink);margin-top:4px}
+@media(max-width:560px){.tips{grid-template-columns:1fr}.tp{display:flex;gap:12px;align-items:center;text-align:left}.tp .ic{flex:0 0 auto}}
+.chart{border:1.5px solid var(--teal-xl);border-radius:18px;padding:12px 10px 8px;margin:6px 0 10px;background:#fff}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:14px;color:var(--gray);text-align:center;margin:4px 0 0}
+.chart .lg{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:15px;font-weight:700;margin:4px 0 0}
+.chart .lg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.chart .lg .rv{opacity:.25;transition:opacity .4s}
+.chart.on .lg .rv{opacity:1}
+#rev{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.chart.on #rev{transition:stroke-dashoffset 3.2s ease-in-out;stroke-dashoffset:0}
+.chart .dot{opacity:0;transition:opacity .3s}
+.chart.on .dot{opacity:1}
+.btnrow{display:flex;justify-content:center;margin:0 0 26px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 8px}
+.dd{border-radius:10px;padding:6px 0;text-align:center;font-weight:900;font-size:15px;background:var(--teal-xxl);border:1.5px solid var(--teal-xl);color:var(--teal-xd)}
+.dd span{display:block;font-size:12px;font-weight:700;color:var(--gray)}
+.dd.miss{background:#f6f6f6;border-style:dashed;border-color:#cfcfcf;color:#999}
+.dd.back{background:var(--or-xxl);border-color:var(--or-l);color:var(--or-xd)}
+.daycap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.cm{border-radius:16px;padding:14px;border:1.5px solid var(--teal-xl);background:var(--teal-xxl)}
+.cm.bad{background:#f6f6f6;border-color:#ddd}
+.cm .tag{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gray);margin-bottom:6px}
+.cm .wd{font-size:24px;font-weight:900;color:#222}
+.cm .wd .lema{color:var(--or)}
+.cm .q{display:block;font-size:15px;color:var(--gray);margin-top:6px;line-height:1.45}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+.anat{border:1.5px solid var(--teal-xl);border-radius:18px;padding:18px 16px;margin:6px 0 24px;background:#fff;box-shadow:0 4px 0 var(--teal-xl)}
+.anat .big{text-align:center;font-size:26px;color:#8c8c8c;margin-bottom:12px;letter-spacing:.02em}
+.anat .big .m{color:var(--or);font-weight:900}
+.anat ul{margin:0;padding-left:0;list-style:none}
+.anat li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--teal-xxl);font-size:17px}
+.anat li:first-child{border-top:0}
+.anat .sy{flex:0 0 46px;text-align:center;font-weight:900;color:var(--or);font-size:20px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
+.dy{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .3s,opacity .3s}
+.dy .bar{width:100%;border-radius:8px 8px 4px 4px;background:var(--teal-xl)}
+.dy .ty{width:100%;text-align:center;border-radius:8px;font-weight:900;font-size:14px;padding:4px 0;color:#fff}
+.dy.c1 .ty{background:var(--teal)}
+.dy.c2 .ty{background:var(--or)}
+.dy .n{font-size:12px;color:var(--gray);font-weight:700}
+.tl.run .dy{opacity:.35}
+.tl.run .dy.lit{opacity:1;transform:translateY(-4px)}
+.seqbar{display:flex;justify-content:center;margin:6px 0 24px}
+@media(max-width:560px){.tl{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+main a{overflow-wrap:anywhere}
+u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
+.ivs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 6px}
+.iv{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:99px;padding:4px 12px;font-weight:800;color:var(--teal-xd);font-size:16px}
+.ivs .ar{color:var(--or);font-weight:900}
+.ivcap{font-size:14px;color:var(--gray);text-align:center;margin:0 0 24px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:15px;margin:4px 0 6px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ui.go{background:#e8f6ec;border-color:#9fd3ae;color:#1e7a3a}
+
+/* ---------- Cartão do treino (demonstração) ---------- */
+.tr{margin:6px auto 10px;max-width:440px;border-radius:22px;border:2px solid var(--teal-xl);background:#fff;box-shadow:0 6px 0 var(--teal-xl);padding:20px 16px 18px;text-align:center}
+.tr .tg{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.1px;color:var(--or-d);background:var(--or-xxl);border-radius:99px;padding:5px 12px}
+.tr .tg.tl2{color:var(--teal-d);background:var(--teal-xxl)}
+.tr .pl{width:84px;height:84px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 4px 0 var(--teal-d);margin:18px auto 8px;display:grid;place-items:center}
+.tr .pl.on{background:var(--or);box-shadow:0 4px 0 var(--or-d)}
+.tr .pl.sm{width:56px;height:56px;font-size:22px;margin:10px auto 4px}
+.tr .vz{display:flex;gap:10px;justify-content:center;margin:2px 0 6px}
+.tr .vz i{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal-xl);transition:all .25s}
+.tr .vz i.ok{background:var(--teal);border-color:var(--teal)}
+.tr .st{font-size:17px;font-weight:800;color:var(--teal-xd);min-height:28px}
+.tr .bk{font-size:30px;font-weight:900;color:#333;line-height:1.2;margin-top:14px}
+.tr .bk .nv{color:var(--or)}
+.tr .gp{display:inline-block;min-width:2.2em;height:.85em;border-bottom:3px solid var(--or);margin:0 .12em;vertical-align:baseline}
+.tr .th{font-size:19px;color:#8c8c8c;margin-top:4px}
+.tr .gl{font-size:19px;font-weight:700;margin-top:10px}
+.tr .cx{font-size:16px;font-style:italic;color:var(--gray)}
+.tr .mn{margin:12px 0 0;font-size:16px;line-height:1.45;text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px}
+.tr details.mn{background:none;padding:0;text-align:center}
+.tr details.mn summary{list-style:none;cursor:pointer;font-size:24px}
+.tr details.mn summary::-webkit-details-marker{display:none}
+.tr details.mn div{text-align:left;background:#f6f6f6;border-radius:12px;padding:10px 12px;margin-top:6px}
+.tr img{display:block;max-width:220px;width:70%;border-radius:14px;margin:12px auto 0}
+.tr .hint{opacity:0;transition:opacity .6s}
+.tr .hint.show{opacity:1}
+.tr .tres{display:flex;align-items:center;justify-content:center;margin:14px auto 2px;max-width:240px}
+.tr .tres i{width:32px;height:32px;border-radius:50%;border:2px solid var(--teal-xl);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;flex:none;transition:all .25s}
+.tr .tres i.ok{background:var(--or);border-color:var(--or)}
+.tr .tres span{flex:1;border-top:3px dotted var(--teal-xl);margin:0 6px}
+.tr .tres span.ok{border-color:var(--or)}
+.tr .ct{font-size:18px;font-weight:900;color:var(--or-d);min-height:28px}
+.tr .rg{width:64px;height:64px;border-radius:50%;border:4px solid var(--teal-xl);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--teal-xd);margin:16px auto 4px}
+.tr .rg.go{border-color:var(--or);color:var(--or-d)}
+.tr .dv{height:1px;background:var(--teal-xl);margin:14px 0 4px}
+.tr .bb{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.tr .bt{border:0;border-radius:14px;padding:10px 26px;font-family:inherit;font-weight:900;font-size:18px;color:#fff;cursor:pointer;min-width:180px}
+.tr .bt small{display:block;font-size:13px;font-weight:700;opacity:.9}
+.tr .bt.g{background:#1e9e4a}.tr .bt.r{background:#d64541}.tr .bt.t{background:var(--teal)}
+.tr .lk{font-size:15px;color:var(--teal-d);font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}
+.tr .fim{font-size:17px;color:var(--ink);margin-top:12px}
+.trnote{font-size:14px;color:var(--gray);text-align:center;margin:0 auto 26px;max-width:440px}
+.tl{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 8px;align-items:end}
 </style>
 </head>
 <body>
@@ -109,136 +271,105 @@ html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
 </div>
 
 <header class="hero">
-  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round">
-    <rect x="40" y="30" width="110" height="140" rx="16" transform="rotate(-10 95 100)"/>
-    <rect x="60" y="40" width="110" height="140" rx="16" transform="rotate(8 115 110)"/>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
   </svg>
   <div class="wrap">
-    <span class="kicker">Manual do Anki · Introdução</span>
-    <h1><span class="dose">DOSE 1</span>Instalação 🧰</h1>
-    <div class="time">Leitura de uns 3 minutos · preparação de uns 15</div>
+    <span class="kicker">Manual da academia do vocabulário · Introdução</span>
+    <h1><span class="dose">DOSE 1</span>Entrar e fazer a primeira sessão 🎧</h1>
+    <div class="time">Leitura de uns 5 minutos</div>
   </div>
 </header>
 
 <main class="wrap">
+<section id="s1" data-title="A academia" data-emoji="🏋️">
+  <h2><span class="n">Etapa 1</span>A academia do vocabulário 🏋️</h2>
 
-<section id="s1" data-title="O que é o Anki" data-emoji="🃏">
-  <h2><span class="n">Etapa 1</span>O que é o Anki 🃏</h2>
-  <p>O Anki é um aplicativo de cartões de memória. A cada dia, ele decide <span class="k">quais cartões você precisa ver</span> com base em quanto você lembra de cada um. Você não escolhe o que estudar: o aplicativo escolhe e você faz.</p>
-  <p>Este manual tem dez doses curtas. A sugestão é ler <span class="k">uma dose por dia</span> no começo do estudo. Quem preferir ler tudo de uma vez pode ler; depois, vale voltar a cada dose quando a situação dela aparecer.</p>
-  <p>Esta primeira dose prepara tudo em cinco passos. Ela é feita <span class="k">uma vez só</span>, antes do primeiro cartão.</p>
+  <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com <span class="k">repetição, um pouco por dia</span>. Com as palavras de uma língua acontece algo parecido.</p>
+  <p>A academia do vocabulário é uma página do site com cartões de memória. A cada dia, ela decide <span class="k">quais cartões você vê</span>, com base em quanto você lembra de cada um. Você não escolhe o que estudar: o site escolhe, e você faz.</p>
+  <p>Este manual tem dez doses curtas. A sugestão é <span class="k">ler uma dose por dia</span> no começo; depois, vale voltar a cada uma quando a situação dela aparecer.</p>
 </section>
+<section id="s2" data-title="Entrar" data-emoji="🔑">
+  <h2><span class="n">Etapa 2</span>Entre na academia 🔑</h2>
 
-<section id="s2" data-title="Crie sua conta" data-emoji="🔑">
-  <h2><span class="n">Etapa 2 · Passo 1</span>Crie sua conta 🔑</h2>
-  <p>A conta no AnkiWeb é gratuita e é <span class="k">o passo mais importante</span>. Ela guarda o seu progresso e deixa todos os seus aparelhos no mesmo ponto.</p>
   <ol class="steps">
-    <li>Entre no site <a href="https://ankiweb.net" target="_blank" rel="noopener">ankiweb.net</a> e toque em <span class="ui">Sign Up / Inscrever-se</span>.</li>
-    <li>Coloque o seu e-mail e crie uma senha.</li>
-    <li>Abra o seu e-mail e clique no link de confirmação. A conta só funciona depois disso.</li>
+    <li>Abra o navegador Chrome, no computador ou no celular.</li>
+    <li>Entre em <a href="/treino/">doses.psicologodoingles.com.br/treino</a>.</li>
+    <li>Entre com a sua conta Google, ou com e-mail e senha.</li>
+    <li>Toque em <span class="ui">Começar</span>, ao lado do baralho de vocabulário. Quando o navegador pedir, permita o microfone.</li>
   </ol>
-</section>
-
-<section id="s3" data-title="Instale o aplicativo" data-emoji="📲">
-  <h2><span class="n">Etapa 3 · Passo 2</span>Instale o aplicativo 📲</h2>
-  <p>Instale o Anki no aparelho em que você vai estudar e <span class="k">entre com a sua conta</span>. Existe uma versão para cada tipo de aparelho:</p>
-  <div class="devs">
-    <div class="dev"><span class="ic">🤖</span><span><span class="t">Android</span><span class="app">AnkiDroid</span></span><span class="pr">gratuito</span></div>
-    <div class="dev"><span class="ic">🍎</span><span><span class="t">iPhone</span><span class="app">AnkiMobile</span></span><span class="pr pago">pago</span></div>
-    <div class="dev"><span class="ic">💻</span><span><span class="t">Computador</span><span class="app">Anki</span></span><span class="pr">gratuito</span></div>
-  </div>
+  <p>O seu progresso fica guardado <span class="k">na sua conta</span>, e não no aparelho. Por isso, dá para começar no computador e continuar no celular, sempre do mesmo ponto.</p>
   <aside class="box-tip">
-    <h3>⚠️ Só no Android</h3>
-    <p>Depois de entrar na conta, ligue a sincronização automática. No AnkiDroid, ela <span class="k">vem desligada de fábrica</span>, e sem ela os aparelhos não conversam.</p>
+    <h3>🗣️ O treino é falado</h3>
+    <p>Todo cartão é feito em voz alta, porque <span class="k">é a boca que trava</span> na hora de falar. Repetir só de cabeça não treina a boca.</p>
+    <p>Escolha um lugar quieto, onde dê para falar. Num lugar onde você não pode falar em voz alta, <span class="k">não é hora de treinar</span>.</p>
   </aside>
-  <p>Se você já sabe instalar aplicativos, isso basta. Para ver o passo a passo, <span class="k">abra só a sua opção</span>:</p>
+</section>
+<section id="s3" data-title="O método" data-emoji="🧱">
+  <h2><span class="n">Etapa 3</span>O método em poucas linhas 🧱</h2>
 
-  <div class="accs">
-    <details class="acc">
-      <summary>🤖 Android <span class="sub">AnkiDroid</span></summary>
-      <div class="body">
-        <ol class="steps">
-          <li>Instale o AnkiDroid pela Play Store e abra o aplicativo.</li>
-          <li>Na primeira tela, toque em <span class="ui">Sync from AnkiWeb / Sincronizar do AnkiWeb</span>.</li>
-          <li>Coloque o e-mail e a senha da sua conta.</li>
-          <li>Abra o menu lateral (as três linhas no canto de cima) e toque em <span class="ui">Settings / Configurações</span>. Depois toque em <span class="ui">Sync / Sincronização</span>.</li>
-          <li>Ligue <span class="ui">Automatic synchronization / Sincronização automática</span>.</li>
-        </ol>
-      </div>
-    </details>
-    <details class="acc">
-      <summary>🍎 iPhone <span class="sub">AnkiMobile</span></summary>
-      <div class="body">
-        <ol class="steps">
-          <li>Instale o AnkiMobile pela App Store e abra o aplicativo.</li>
-          <li>Toque no botão de sincronizar e coloque o e-mail e a senha da sua conta.</li>
-        </ol>
-        <p>Quem não quiser pagar pode estudar pelo AnkiWeb, no navegador do celular. Nesse caso, a primeira importação do baralho <span class="k">precisa de um computador</span>.</p>
-      </div>
-    </details>
-    <details class="acc">
-      <summary>💻 Computador <span class="sub">Anki</span></summary>
-      <div class="body">
-        <ol class="steps">
-          <li>Entre no site <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">apps.ankiweb.net</a> e clique em <span class="ui">Download Anki</span>.</li>
-          <li>A página desce sozinha. Clique no botão grande de download, que já mostra o seu sistema (por exemplo, <span class="ui">Download for Windows 10+</span>).</li>
-          <li>Abra o arquivo baixado. Ele aparece na barra de downloads do navegador ou na pasta Downloads.</li>
-          <li>Na instalação, clique em <span class="ui">Next</span>. Marque <span class="ui">I accept the terms in the License Agreement</span> e clique em <span class="ui">Next</span> mais duas vezes. No fim, clique em <span class="ui">Install</span> e depois em <span class="ui">Finish</span>.</li>
-          <li>Abra o Anki pelo atalho que apareceu na área de trabalho.</li>
-          <li>Clique em <span class="ui">Sync / Sincronizar</span>, no alto da tela, e coloque o e-mail e a senha da sua conta.</li>
-        </ol>
-        <p>No computador, a sincronização automática <span class="k">já vem ligada</span>.</p>
-        <p>Se o Anki não abrir e o Windows mostrar um erro sobre política de Controle de Aplicativo, <span class="k">o bloqueio vem do Windows</span>. A solução está na Dose 10.</p>
-      </div>
-    </details>
+  <p>Cada cartão ensina uma palavra nova. Ela não vem sozinha: vem dentro de um <span class="k">bloco curto</span>, de 2 a 4 palavras que andam juntas no inglês, como <b class="en" data-say="take a break.">take a break</b>.</p>
+  <p>No cartão, a palavra nova aparece <u>em laranja</u>. As outras palavras do bloco são conhecidas ou fáceis de adivinhar, e assim <span class="k">só uma coisa é nova</span> de cada vez.</p>
+  <p>A ordem é sempre a mesma: primeiro o som, depois o sentido e só no fim o texto. O ouvido vem antes do olho porque quem lê antes de ouvir <span class="k">tende a ler em português</span>.</p>
+  <div class="order" aria-label="Ordem do método"><span class="o">🎧 Som</span><span class="ar">→</span><span class="o">🖼️ Sentido</span><span class="ar">→</span><span class="o">📝 Texto</span></div>
+</section>
+<section id="s4" data-title="O cartão 1" data-emoji="🎧">
+  <h2><span class="n">Etapa 4</span>O cartão 1: ouvir e repetir 🎧</h2>
+
+  <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de <span class="k">ouvir e repetir</span>, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
+  <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site <span class="k">espera a sua voz</span> para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
+  <p>No verso, toque em <span class="ui">▶ Começar</span>. Depois de uma contagem curta, o nativo fala, e você <span class="k">fala junto com ele</span>, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
+  <p>Depois da terceira bolinha, aparece o botão <span class="ui go">Seguir</span>. O cartão 1 não tem certo nem errado: ele <span class="k">apresenta o bloco</span>, e o site traz esse bloco de volta nos próximos dias.</p>
+  <div class="tr" data-tipo="1" data-nota="{&quot;bloco&quot;: &quot;&lt;span class=\&quot;nv\&quot;&gt;take&lt;/span&gt; a bath&quot;, &quot;th&quot;: &quot;/têiᵏ · ã · béth/&quot;, &quot;glosa&quot;: &quot;tomar banho&quot;, &quot;cx&quot;: &quot;&quot;, &quot;mini&quot;: &quot;\&quot;Tomar banho\&quot; = &lt;b&gt;take a bath&lt;/b&gt; (banheira) ou &lt;b&gt;take a shower&lt;/b&gt; (chuveiro).&quot;, &quot;img&quot;: &quot;/treino/vocab/take-A1-verbo.jpg&quot;, &quot;lacuna&quot;: &quot;&quot;, &quot;audio&quot;: &quot;/treino/vocab/hypertts-6e52230634bbc58f4f5e47a4e24ba68bc49364ba0f234960e9d411c5.mp3&quot;}" data-convite="Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso."></div>
+<p class="trnote">Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.</p>
+</section>
+<section id="s5" data-title="O verso" data-emoji="🔍">
+  <h2><span class="n">Etapa 5</span>O que fazer no verso 🔍</h2>
+
+  <p>Enquanto fala junto com o nativo, use também os olhos. O trabalho do verso é <span class="k">cruzar o som com o resto</span>: o bloco escrito, a tradução e a pronúncia escrita.</p>
+  <p>Quando o cartão tem imagem, ligue o som à cena. Quando não tem, uma pista curta, como <u>"dentro"</u>, mostra <span class="k">em que sentido</span> o bloco é usado.</p>
+  <p>Quase todo cartão traz, embaixo, uma explicação de uma ou duas linhas. Leia antes de seguir: ela mostra <span class="k">por que o bloco é assim</span>.</p>
+</section>
+<section id="s6" data-title="A primeira sessão" data-emoji="📅">
+  <h2><span class="n">Etapa 6</span>A primeira sessão 📅</h2>
+
+  <div class="flow">
+    <div class="fl"><span class="ic">🆕</span><span class="t">15 cartões novos</span></div>
+    <div class="fl"><span class="ic">🗣️</span><span class="t">cada um: 3 vezes na frente, 3 no verso</span></div>
+    <div class="fl end"><span class="ic">🎉</span><span class="t">Pronto por hoje!</span></div>
   </div>
+  <p>Hoje entram 15 cartões novos, todos do tipo 1. No fim aparece a mensagem <span class="ui msg">Pronto por hoje! ✅</span>Nesse momento, <span class="k">acabou por hoje</span>: volte amanhã.</p>
+  <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e <span class="k">fica em meia hora</span> por dia, mais ou menos.</p>
 </section>
+<section id="s7" data-title="O combinado" data-emoji="🤝">
+  <h2><span class="n">Etapa 7</span>O combinado 🤝</h2>
 
-<section id="s4" data-title="Importe o baralho" data-emoji="📥">
-  <h2><span class="n">Etapa 4 · Passo 3</span>Importe o baralho 📥</h2>
-  <p>Você recebeu um arquivo que termina em .apkg. Esse arquivo é <span class="k">o baralho</span> com todos os cartões.</p>
-  <ul class="dots">
-    <li><span class="lab">No celular:</span> toque no arquivo e escolha abrir com o AnkiDroid ou com o AnkiMobile.</li>
-    <li><span class="lab">No computador:</span> dê dois cliques no arquivo.</li>
-  </ul>
-  <aside class="box-tip">
-    <h3>⚠️ Antes de confirmar</h3>
-    <p>Abre uma tela com as opções de importação. Ligue a opção <span class="ui">Import any deck presets</span> e só depois toque em <span class="ui">Import</span>.</p>
-    <p>Esse passo é <span class="k">essencial</span>. É ele que traz as configurações do baralho, como a quantidade de cartões novos por dia e o tempo até cada cartão voltar. Sem ele, o aplicativo usa as configurações de fábrica, e o ritmo descrito nestas doses não acontece.</p>
-  </aside>
-  <p>Importe <span class="k">uma vez só</span>, num aparelho só. Depois sincronize, e o baralho aparece sozinho nos outros aparelhos.</p>
+  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e <span class="k">nada além disso</span>.</p>
+  <p>Quando a sessão acaba cedo, dá vontade de treinar mais. Só que o site já calcula a dose de cada dia, como um treinador que <span class="k">monta a sua série</span>.</p>
+  <div class="next">Na próxima dose: as revisões e o cartão 2, o cartão em que você fala primeiro.</div>
 </section>
-
-<section id="s5" data-title="Horário e alarme" data-emoji="⏰">
-  <h2><span class="n">Etapa 5 · Passo 4</span>Horário e alarme ⏰</h2>
-  <p>Estudar no mesmo horário ajuda a transformar o Anki <span class="k">em hábito</span>. Escolha um horário realista e ligado a algo que você já faz, como o café da manhã.</p>
-  <ol class="steps">
-    <li>Crie no celular um alarme diário nesse horário.</li>
-    <li>Deixe as notificações do Anki ligadas. Elas avisam quando há cartões pendentes, mas não deixam escolher o horário.</li>
-  </ol>
-  <p>O horário é um apoio e pode mudar num dia corrido. <span class="k">Pular o dia</span> é a única coisa que não pode.</p>
-</section>
-
-<section id="s6" data-title="Comece a estudar" data-emoji="▶️">
-  <h2><span class="n">Etapa 6 · Passo 5</span>Comece a estudar ▶️</h2>
-  <p>Na lista de baralhos, toque no nome do baralho. Se aparecer o botão <span class="ui">Study Now / Estudar agora</span>, toque nele. O primeiro cartão <span class="k">aparece em seguida</span>.</p>
-  <p>Antes de responder o primeiro cartão, <span class="k">leia a Dose 2</span>. Ela explica como fazer cada cartão e quais botões usar.</p>
-  <div class="next">Na próxima dose: a primeira sessão, o cartão de áudio e os dois botões que você vai usar.</div>
-  <nav class="dnav" aria-label="Navegação entre doses">
-    <a class="nb" href="https://www.psicologodoingles.com.br/doses/anki" target="_top">Todas as doses</a>
-    <a class="nb main" href="https://www.psicologodoingles.com.br/doses/anki/dose-002" target="_top">Dose 2 →</a>
-  </nav>
-</section>
-
 </main>
-<footer>Psicólogo do Inglês<span class="dot"></span>Manual do Anki · Dose 1</footer>
+<footer>Psicólogo do Inglês<span class="dot"></span>Manual da academia · Dose 1</footer>
+
 <script>
 (function(){
-  try{ if(window.self!==window.top) document.documentElement.classList.add('embed'); }catch(e){ document.documentElement.classList.add('embed'); }
-  /* uma sanfona aberta por vez */
-  var accs=[].slice.call(document.querySelectorAll('details.acc'));
-  accs.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) accs.forEach(function(o){ if(o!==d) o.open=false; }); }); });
-  /* trilha e progresso */
+  var AUDIO = {"take a break.": "data:audio/mpeg;base64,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AAqIx1+9g4ARN6ItJPY1HrRuBwmNKh/MyddgLyalVavtpkjs6/+3/7r0/////6zA8JOSBLByiTGFDuPonQ4S6WjGVWs0//3c6g6b3c2schIDB4jZd/dVqBDRMuroIKcZFjlzkynaTNcQspiIeLjU2JdUKxHru55yFI4GiE1n1c7zuggW3////pRocKDFHcGBjCGdX///y6Eal1Y6ehiuAHFX0o7UxZRmEotAGWuAtuZTBMLGaKCGFSN2x/8h8wVYqAzgEDDNX+42vjuy//tSxDqAChkrc6ekR3Ezmi209gjyh2a9TvtzsgXMEGHf////pneRznhRg4GBFCGlf97NYdaiQkt57+9FCEKQAAMAAF9JACcoYeaXxu6zeDospLAEV38EW7aVaQQoRFlNAiJPOxx/nHlFeoCnIGSeyry2elzoiMR1f////851EKzhQ4gWHTxv//UztzBOzmPv15tS2Fa10FJSx6r2T302HCqEMc2N1lVQl1L41m5x0t0COJwuDdBYTYMUOFuFcjcgigxycUAQRk////25dVeQYxz/+1LESYAKXMVj7BhUQUSacHTxlpZMwkx3//dzIQs/0WGxe5Rd664ZLEFGWACntEF5wTSOvTos/ep2yqqsduZjR7MD68WhIRP1Wjo1S7zqtTSXU/hBRGX////RLGKqXbMDOK//+NVQEUAQWTclwRYfJnCCHtCK3mVj645K2Ddir1RSP2U2CiwOc8oaqsCgzwjEmfuiBgqAxlY7/+k22CiE+YGGBqjAQxFIv////WlFSaGYHChD//ZmHC0/17plIiKIePWtjSda6okTG0AiFU0ngf/7UsRVgApozX2nsEtxOBkwMPMJfiMpslJ0XkjcyhPIu4YQ8epeKXzpszHkx4MkBYxrFaFZ1ZRZTMTKJODBIMCCsTf/Qxjf9brSynEi7TH//7l539JotFUloqEmzJibwgAET3fBGzqIAqW8hTebFBqiXQGogNKNWzX8chQpsRuSzP6OdjogCq7EMhlZGYx1////9dncwfMSen////pT++idX7OhHnevQckRVgwzi9WWxXWwElNNKWKkpB7EPICPAnhNbBTAWrCDxl51KHwZS9HU//tSxGKACgTJc6ekS1FILC309JUweAoPeW9rXQjh2SEOHIEODeOtP///1ZKyDkGvd/d6FjVRQNSjOcbIF1hYOuDxZZsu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", "shadowing.": "data:audio/mpeg;base64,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"};
+  var player=null, current=null;
+  function speak(text, el, fim){
+    if(current) current.classList.remove('playing');
+    if(player){ try{player.onended=player.onerror=null; player.pause()}catch(e){} }
+    var src=AUDIO[text]||text; if(!src){ if(fim) fim(); return; }
+    player=new Audio(src); current=el; if(el) el.classList.add('playing');
+    player.onended=player.onerror=function(){ if(el) el.classList.remove('playing'); if(fim) fim(); };
+    player.play().catch(function(){ if(el) el.classList.remove('playing'); if(fim) fim(); });
+  }
+  window.falar=speak;
+  document.querySelectorAll('b.en').forEach(function(el){
+    var t=el.getAttribute('data-say'); if(!AUDIO[t]) return;
+    var s=document.createElement('span'); s.className='say';
+    var a=document.createElement('button'); a.type='button'; a.textContent='🔊'; a.setAttribute('aria-label','Ouvir '+t);
+    a.onclick=function(){ speak(t,a); }; s.appendChild(a); el.insertAdjacentElement('afterend',s);
+  });
   var secs=[].slice.call(document.querySelectorAll('main section'));
   var trail=document.getElementById('trail'), dots=[], lines=[];
   secs.forEach(function(s,i){
@@ -257,11 +388,92 @@ html.embed nav.dnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) idx=secs.length-1;
     dots.forEach(function(d,i){ d.classList.toggle('now',i===idx); d.classList.toggle('done',i<idx); });
     lines.forEach(function(l,i){ l.classList.toggle('done',i<idx); });
-    if(idx<0){ step.textContent='Início'; sname.textContent='Dose 1 · Instalação'; }
+    if(idx<0){ step.textContent='Início'; sname.textContent="Dose 1 · Entrar e fazer a primeira sessão"; }
     else { step.textContent='Etapa '+(idx+1)+' de '+secs.length; sname.textContent=secs[idx].dataset.title; }
   }
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
 })();
+
+(function(){
+  function esp(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  function tocar(url,el){ return new Promise(function(r){ window.falar(url,el,r); }); }
+  function q(c,s){ return c.querySelector(s); }
+  document.querySelectorAll('.tr').forEach(function(c){
+    var d=JSON.parse(c.dataset.nota), tipo=+c.dataset.tipo, vez=0;
+    function verso(){
+      var h='<span class="tg'+(tipo===2?' tl2':'')+'">'+(tipo===1?'OUÇA E REPITA JUNTO · 3X':'COMPARE COM O NATIVO')+'</span>'+
+        '<div class="bk">'+d.bloco+'</div><div class="th">'+d.th+'</div>'+
+        (tipo===1?'<div class="tres"><i></i><span></span><i></i><span></span><i></i></div><div class="ct"></div>':'<button class="pl sm" type="button" aria-label="Ouvir">▶</button>')+
+        '<div class="dv"></div><div class="gl">'+d.glosa+'</div>'+(d.cx?'<div class="cx">'+d.cx+'</div>':'')+
+        (d.mini?(tipo===1?'<div class="mn">'+d.mini+'</div>':'<details class="mn"><summary>📖</summary><div>'+d.mini+'</div></details>'):'')+
+        (d.img?'<img src="'+d.img+'" alt="">':'')+'<div class="bb"></div>';
+      c.innerHTML=h;
+      var bb=q(c,'.bb');
+      if(tipo===1){
+        bb.innerHTML='<button class="bt g" type="button">▶ Começar<small>ouça e repita junto · 3x</small></button>';
+        q(bb,'button').onclick=junto;
+      } else {
+        var pl=q(c,'.pl'); pl.onclick=function(){ tocar(d.audio,pl); };
+        tocar(d.audio,pl);
+        bb.innerHTML='<button class="bt g" type="button">Próximo<small>conta como acerto</small></button><button class="lk" type="button">Acredito que acertei</button>';
+        bb.querySelectorAll('button').forEach(function(b){ b.onclick=fim; });
+        q(bb,'.lk').style.display='none';
+      }
+    }
+    async function junto(){
+      var eu=++vez, bb=q(c,'.bb'); bb.style.visibility='hidden';
+      for(var k=0;k<3;k++){
+        for(var n=2;n>0;n--){ if(eu!==vez) return; q(c,'.ct').textContent=n; await esp(1000); }
+        if(eu!==vez) return; q(c,'.ct').textContent='Repita junto 🗣️';
+        await tocar(d.audio);
+        if(eu!==vez) return;
+        var bo=c.querySelectorAll('.tres i'), li=c.querySelectorAll('.tres span');
+        bo[k].classList.add('ok'); bo[k].textContent='✓'; if(li[k]) li[k].classList.add('ok');
+      }
+      q(c,'.ct').textContent='';
+      bb.innerHTML='<button class="bt g" type="button">Seguir</button>'; bb.style.visibility='visible';
+      q(bb,'button').onclick=fim;
+    }
+    function fim(){
+      vez++;
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta nos próximos dias, primeiro no cartão 1 e depois no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+        '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
+      q(c,'.bt').onclick=comecar;
+    }
+    async function frente1(){
+      var eu=++vez;
+      c.innerHTML='<span class="tg">OUÇA E REPITA EM SEQUÊNCIA · 3X</span><button class="pl" type="button" aria-label="Ouvir">▶</button>'+
+        '<div class="vz"><i></i><i></i><i></i></div><div class="st">Ouça…</div>';
+      var pl=q(c,'.pl'), st=q(c,'.st');
+      for(var k=0;k<3;k++){
+        if(eu!==vez) return; st.textContent='Ouça…';
+        await tocar(d.audio,pl);
+        if(eu!==vez) return; st.textContent='Sua vez: repita em voz alta 🗣️';
+        await esp(2800);
+        if(eu!==vez) return; c.querySelectorAll('.vz i')[k].classList.add('ok');
+      }
+      await esp(400); if(eu===vez) verso();
+    }
+    async function frente2(){
+      var eu=++vez;
+      var pista=d.lacuna?'<div class="bk">'+d.lacuna+'</div><div class="gl">'+d.glosa+'</div>'+(d.cx?'<div class="cx">'+d.cx+'</div>':'')
+                       :'<img src="'+d.img+'" alt=""><div class="gl hint">'+d.glosa+'</div>';
+      c.innerHTML='<span class="tg">OLHE A PISTA E FALE</span>'+pista+'<div class="rg">3</div><div class="st">PREPARE-SE...</div>'+
+        '<div class="bb"><button class="bt t" type="button">Já falei</button></div>';
+      var rg=q(c,'.rg'), st=q(c,'.st'), ja=false;
+      q(c,'.bt').onclick=function(){ ja=true; vez++; verso(); };
+      if(!d.lacuna) setTimeout(function(){ var g=q(c,'.hint'); if(g) g.classList.add('show'); },3000);
+      for(var n=3;n>0;n--){ if(eu!==vez) return; rg.textContent=n; await esp(1000); }
+      if(eu!==vez) return; rg.classList.add('go'); st.textContent='FALE AGORA! 🗣️';
+      for(var m=7;m>0;m--){ if(eu!==vez) return; rg.textContent=m; await esp(1000); }
+      if(eu!==vez) return; vez++; verso();
+    }
+    function comecar(){ if(tipo===1) frente1(); else frente2(); }
+    c.innerHTML='<div class="fim">'+c.dataset.convite+'</div><div class="bb"><button class="bt t" type="button">▶ Experimentar</button></div>';
+    q(c,'.bt').onclick=comecar;
+  });
+})();
+
 </script>
 </body>
 </html>
