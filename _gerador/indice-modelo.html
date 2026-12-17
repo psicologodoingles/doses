@@ -192,7 +192,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pad=n=>String(n).padStart(3,'0');
 const list=document.getElementById('list'),nav=document.getElementById('nav'),q=document.getElementById('q'),empty=document.getElementById('empty');
-const ALIAS={anki:'vocabulario/anki',correcoes:'fonetica/correcoes'};
+const ALIAS={anki:'vocabulario/academia',academia:'vocabulario/academia','vocabulario/anki':'vocabulario/academia',correcoes:'fonetica/correcoes'};
 let path=[];
 function find(p){let n={kids:S},trail=[];for(const id of p){const k=(n.kids||[]).find(x=>x.id===id);if(!k)return null;trail.push(k);n=k;}return {node:n,trail};}
 function leaves(n,acc,h){if(n.groups)acc.push([n,h]);(n.kids||[]).forEach(k=>leaves(k,acc,h.concat(k.id)));return acc;}

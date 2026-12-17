@@ -20,7 +20,7 @@ SERIES = {
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
     'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
-    'anki': {'nome': 'Manual da academia do vocabulário', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar o vocabulário no site, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
+    'academia': {'nome': 'Manual da academia do vocabulário', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar o vocabulário no site, do primeiro dia em diante.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
 # dentro de cada um, cartões menores (coleções); na Gramática, primeiro os níveis.
@@ -30,7 +30,7 @@ SECOES = [
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes'},
     ]},
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com a academia do vocabulário.', 'kids': [
-        {'id': 'anki', 'nome': 'Manual da academia do vocabulário', 'emoji': '🏋️', 'desc': 'Como treinar o vocabulário no site, do primeiro dia em diante.', 'serie': 'anki'},
+        {'id': 'academia', 'nome': 'Manual da academia do vocabulário', 'emoji': '🏋️', 'desc': 'Como treinar o vocabulário no site, do primeiro dia em diante.', 'serie': 'academia'},
         {'id': 'palavras', 'nome': 'Como o vocabulário funciona', 'emoji': '🧩', 'desc': 'As classes de palavras e o que muda do português para o inglês.', 'serie': 'vocabulario'},
         {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.', 'serie': 'verbos'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes-vocabulario'},
@@ -253,6 +253,15 @@ def main(out):
                 urls.append(url)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
     conta(out, lista)
+    # endereços antigos: /anki/NNN/ (Manual do Anki) leva para /academia/NNN/ (pedido do Thiago, 17/12)
+    for n, _, _ in lista.get('academia', []):
+        d = os.path.join(out, 'anki', '%03d' % n)
+        os.makedirs(d, exist_ok=True)
+        novo = '/academia/%03d/' % n
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
+            '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="https://%s%s">'
+            '<script>location.replace(%r+location.hash)</script><a href="%s">Manual da academia do vocabulário</a></html>' % (novo, DOMINIO, novo, novo, novo))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'

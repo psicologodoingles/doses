@@ -88,7 +88,7 @@ export function proxima(aluno) {
 function selos(marcas) {
   const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
     if (a.closest('.pdi-nav') || a.dataset.pdiSelo) return;
-    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|anki)\/(\d{3})\/?$/);
+    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki)\/(\d{3})\/?$/);
     if (!m) return;
     const id = Object.keys(porId).find(k => porId[k].serie === m[1] && porId[k].n === +m[2]);
     if (!id || !marcas[id]?.c) return;
