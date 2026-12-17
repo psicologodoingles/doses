@@ -138,6 +138,8 @@
 <script type="module">
 import { DOSES } from '/treino/teste/dados.js?v=c530a632';
 import { normal } from '/treino/srs.js';
+import { treino as reforco } from '/conta/reforco.js';
+const ref = reforco();
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -376,7 +378,9 @@ function responde(bom, semVolta = false) {
   else if (semVolta) feitos++;
   else fila.splice(Math.min(VOLTA, fila.length), 0, c);
   total = Math.max(total, feitos + fila.length);
-  mostrar();
+  // reforço positivo: filhote a cada 7-13 cartões e pausa de cuidado aos 25 min
+  ref.cartao(bom, c.f !== 'S');
+  ref.entre(app).then(r => r === 'parar' ? inicio() : mostrar());
 }
 document.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;

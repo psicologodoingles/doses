@@ -5,6 +5,24 @@ Minha conta|
 <script type="module">
 import { LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno, situacao, proxima, porId, nomeDose, esc, data, minutos } from '/conta/conta.js';
 const $ = id => document.getElementById(id);
+// Calendário do mês: estrelinha nos dias em que a pessoa concluiu uma dose ou treinou. Conta os dias, nunca zera.
+function estrelas(aluno) {
+  const dias = new Set(), d0 = new Date(), ano = d0.getFullYear(), mes = d0.getMonth();
+  const chave = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  for (const m of Object.values(aluno.marcas || {})) if (m?.c?.toDate) dias.add(chave(m.c.toDate()));
+  for (const [k, v] of Object.entries(aluno.treino?.d || {})) if (v?.r) dias.add(k);
+  const pref = ano + '-' + String(mes + 1).padStart(2, '0') + '-';
+  const n = [...dias].filter(k => k.startsWith(pref)).length;
+  const ult = new Date(ano, mes + 1, 0).getDate(), pula = (new Date(ano, mes, 1).getDay() + 6) % 7;
+  let cel = '<b>S</b><b>T</b><b>Q</b><b>Q</b><b>S</b><b>S</b><b>D</b>' + '<span></span>'.repeat(pula);
+  for (let i = 1; i <= ult; i++) {
+    const k = pref + String(i).padStart(2, '0'), tem = dias.has(k), hj = i === d0.getDate();
+    cel += '<span class="' + (tem ? 'tem' : '') + (hj ? ' hj' : '') + '">' + (tem ? '⭐' : i) + '</span>';
+  }
+  const nomeMes = d0.toLocaleDateString('pt-BR', { month: 'long' });
+  return '<h2>Seu mês ⭐</h2><div class="box"><p style="margin-top:0">' + (n ? '<b>' + n + (n > 1 ? ' dias' : ' dia') + ' com estrela em ' + nomeMes + '.</b> Cada dia em que você concluiu uma dose ou treinou ganha uma.' : 'Cada dia em que você concluir uma dose ou treinar ganha uma estrela aqui.') + '</p>' +
+    '<div class="pdi-cal">' + cel + '</div></div>';
+}
 const c = $('conteudo');
 if (!LIGADO) c.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
 else {
@@ -21,6 +39,7 @@ else {
       (sit.length ? '<h2>Combinado com o Thiago</h2><ul>' + sit.map(s => '<li><span class="tag ' + s.st + '">' + esc(s.txt) + '</span></li>').join('') + '</ul>' : '') +
       (aluno.meta?.nota ? '<p>' + esc(aluno.meta.nota) + '</p>' : '') +
       (prox ? '<a class="btn" href="' + prox.url + '">Próxima: ' + esc(nomeDose(prox.id)) + ' →</a>' : '') + '</div>' +
+      estrelas(aluno) +
       '<h2>Doses concluídas (' + feitas.length + ')</h2>' +
       (feitas.length ? '<div class="box"><table><tr><th>Dose</th><th>Concluída</th><th>Leitura</th></tr>' +
         feitas.map(([id, m]) => '<tr><td><a href="' + porId[id].url + '">' + esc(nomeDose(id)) + '</a><br><small>' + esc(porId[id].t) + '</small></td><td>' + data(m.c) + '</td><td>' + minutos(m.s || 0) + '</td></tr>').join('') + '</table></div>'

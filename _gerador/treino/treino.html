@@ -122,6 +122,7 @@
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
 import { temChave, preparar, html as notaHtml } from '/treino/nota.js';
+import { treino as reforco } from '/conta/reforco.js';
 import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
@@ -136,6 +137,7 @@ const AZ = temChave();          // nota de pronúncia da Azure (só com chave sa
 const MIC2 = !!(SR || AZ);      // cartão 2 conferido pelo microfone
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 let fb, user, estados = {}, hoje = dia();
+const ref = reforco();
 let pend = [];   // cartões errados que voltam em alguns minutos: { c, at }
 let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005;   // microfone e nível de ruído da sala
@@ -458,7 +460,9 @@ function responde(c, bom, contestou = false) {
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
   if (c.tipo === 2 && MIC2) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
-  mostrar();
+  // reforço positivo: filhote a cada 7-13 cartões e pausa de cuidado aos 25 min, sempre entre um cartão e outro
+  ref.cartao(bom && !contestou, c.tipo === 2);
+  ref.entre(app).then(r => r === 'parar' ? inicio() : mostrar());
 }
 
 // Só faltam cartões que voltam daqui a pouco: mostra a contagem e retoma sozinho.

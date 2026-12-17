@@ -220,8 +220,15 @@ def conta(out, lista):
     orig = os.path.join(AQUI, 'conta')
     d = os.path.join(out, 'conta')
     os.makedirs(d, exist_ok=True)
-    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js'):
+    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js', 'reforco.js'):
         shutil.copy(os.path.join(orig, f), os.path.join(d, f))
+    # fotos do reforço positivo (filhotes): tudo o que estiver em conta/fofos/ vai para o site, com a lista
+    ff, fd = os.path.join(orig, 'fofos'), os.path.join(d, 'fofos')
+    os.makedirs(fd, exist_ok=True)
+    fotos = sorted(f for f in os.listdir(ff) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))) if os.path.isdir(ff) else []
+    for f in fotos:
+        shutil.copy(os.path.join(ff, f), os.path.join(fd, f))
+    open(os.path.join(fd, 'lista.json'), 'w', encoding='utf-8').write(json.dumps(fotos))
     doses = [dict(id='%s%03d' % (SERIES[s]['letra'], x[0]), serie=s, n=x[0], t=x[1], url='/%s/%03d/' % (s, x[0]))
              for s in SERIES for x in lista.get(s, [])]
     open(os.path.join(d, 'doses.js'), 'w', encoding='utf-8').write(
