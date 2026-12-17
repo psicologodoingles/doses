@@ -48,7 +48,7 @@ COLECOES_GRAM = {
 EXTRAS_GRAM = {
     'A1': [{'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'Os dez hábitos de gramática que mais pesam para quem já tentou aprender inglês.', 'serie': 'correcoes-gramatica'}],
 }
-NIVEIS_DESC = {'A1': 'Primeiros passos', 'A2': 'Básico', 'B1': 'Intermediário', 'B2': 'Intermediário avançado'}
+NIVEIS_DESC = {'A1': 'Básico inicial', 'A2': 'Básico final', 'B1': 'Intermediário inicial', 'B2': 'Intermediário final'}
 
 
 def slug(t):
@@ -215,7 +215,7 @@ def indice(data):
 # Sua jornada (A1, A2, B1, B2; cada nível com 6 módulos de 28 doses, em modulos.json) e Biblioteca
 # (a árvore antiga, por assunto). Enquanto PAGINA_NIVEIS = False, ela só aparece em /previa/ (noindex).
 PAGINA_NIVEIS = True
-NIVEIS = [('A1', 'Primeiros passos'), ('A2', 'Básico'), ('B1', 'Intermediário'), ('B2', 'Intermediário avançado')]
+NIVEIS = [('A1', 'Básico inicial'), ('A2', 'Básico final'), ('B1', 'Intermediário inicial'), ('B2', 'Intermediário final')]
 # Nomes PROVISÓRIOS dos módulos (seguem as 4 fases da jornada; mudam quando a ordem do A1 fechar)
 NOMES_MODULOS = {'A1': ['A partida', 'As 100 palavras (1)', 'As 100 palavras (2)', 'Primeiras conversas',
                         'Pedidos e passado', 'Planos e descrições']}
