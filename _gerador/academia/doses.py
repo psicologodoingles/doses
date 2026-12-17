@@ -165,7 +165,7 @@ DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
     <div class="tp"><span class="ic">🎧</span><span><span class="t">Blocos de ontem</span><span class="d">cartão 1, pela segunda vez</span></span></div>
     <div class="tp"><span class="ic">🗣️</span><span><span class="t">Blocos de anteontem</span><span class="d">cartão 2, pela primeira vez</span></span></div>
   </div>
-  <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco, {K('mas com algum esforço')}.</p>
+  <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com {K('uns 90% de chance')}.</p>
   <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>''') +
   sec(2, 'O tempo vai crescer', '⏱️', 'O tempo cresce', f'''
   <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para {K('perto de meia hora')}.</p>
@@ -275,7 +275,7 @@ DOSES.append(dict(n=8, titulo='A ciência da repetição espaçada', emoji='🧪
   {{{{CURVA}}}}
   <div class="btnrow"><button class="btn" type="button" id="showrev">▶ Mostrar as revisões</button></div>
   <p>Repare nos espaços entre as bolinhas. Cada um é maior que o anterior, porque a memória aguenta {K('cada vez mais tempo')} sozinha.</p>
-  <p>Esse é o nome do método: repetição espaçada. O site calcula o espaço certo para cada bloco: ele marca a volta para quando a lembrança começa a enfraquecer. Assim, o intervalo cresce de dias para {K('semanas e meses')}.</p>''') +
+  <p>Esse é o nome do método: repetição espaçada. O site calcula o espaço certo para cada bloco: ele marca a volta para quando a chance de lembrar cai para uns 90%. Assim, o intervalo cresce de dias para {K('semanas e meses')}.</p>''') +
   sec(3, 'Lembrar com esforço fixa mais', '💪', 'Lembrar com esforço', f'''
   <p>Na academia, um peso leve demais não fortalece o braço. Com a memória acontece algo parecido: {K('o esforço conta')}.</p>
   <p>Num estudo de 2006, nos Estados Unidos, um grupo de alunos releu um texto e outro grupo tentou lembrar o texto sem olhar. Uma semana depois, quem tentou lembrar {K('guardou mais')}.</p>
