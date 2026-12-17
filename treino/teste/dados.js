@@ -8,14 +8,14 @@ export const DOSES = [
 "en": "I know.",
 "thg": "/ái · nôu/",
 "glosa": "Eu sei.",
-"mini": "<b>I</b> e <b>know</b> estão entre as 100 mais usadas.",
+"mini": "<b>I</b> é sempre maiúsculo, mesmo no meio da frase.",
 "audio": "/treino/teste/audio/5cd2dd0e8c7a.mp3"
 },
 {
 "en": "And you?",
 "thg": "/ãnᵈ · yúú/",
 "glosa": "E você?",
-"mini": "<b>and</b> e <b>you</b> estão entre as 100 mais usadas.<br>🔊 <b>and</b>: forte /éénᵈ/, fraca /ãnᵈ/ ou /ãn/ (a mais comum na frase).<br>🔊 <b>you</b>: forte /yúú/, fraca /yã/ (a mais comum na frase).",
+"mini": "<b>And you?</b> devolve a pergunta. Serve depois de quase qualquer resposta.",
 "audio": "/treino/teste/audio/806cb5c59527.mp3"
 }
 ],
@@ -97,21 +97,21 @@ export const DOSES = [
 "en": "The dog eats.",
 "thg": "/dhã · dóᵍ · íts/",
 "glosa": "O cachorro come.",
-"mini": "<b>The</b> apresenta o nome; <b>dog</b> é o nome; <b>eats</b> é a ação.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
+"mini": "<b>the</b> tem duas pronúncias: forte /dhíí/ e fraca /dhã/. Na frase, quase sempre sai a fraca.",
 "audio": "/treino/teste/audio/06ac90da3c2d.mp3"
 },
 {
 "en": "My car is red.",
 "thg": "/mái · káár · îz · ɹéᵈ/",
 "glosa": "O meu carro é vermelho.",
-"mini": "<b>My</b> apresenta o nome <b>car</b>.",
+"mini": "<b>My</b> apresenta o nome <b>car</b>, e <b>red</b> descreve.",
 "audio": "/treino/teste/audio/3a99c8cfb95c.mp3"
 },
 {
 "en": "This book.",
 "thg": "/dhîs · bôᵏ/",
 "glosa": "Este livro.",
-"mini": "<b>this</b> apresenta o nome <b>book</b>.",
+"mini": "<b>book</b> tem o /ô/ curto, e não o /u/ de \"bu\".",
 "audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 }
 ],
@@ -195,42 +195,42 @@ export const DOSES = [
 "en": "An apple.",
 "thg": "/ãn · 'é pãl/",
 "glosa": "Uma maçã.",
-"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "<b>an</b> evita duas vogais coladas: /ã 'né pãl/ sai sem tropeço.",
 "audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
 "en": "A banana.",
 "thg": "/ã · bã 'né nã/",
 "glosa": "Uma banana.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
+"mini": "<b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. Na frase, quase sempre sai a fraca, e não o \"a\" do português.",
 "audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
 "en": "Open the door.",
 "thg": "/'ôu pãn · dhã · dór/",
 "glosa": "Abra a porta.",
-"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
+"mini": "<b>the</b>: a coisa que os dois já sabem qual é, a porta daqui.",
 "audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
 "en": "An idea.",
 "thg": "/ãn · ai 'dí ã/",
 "glosa": "Uma ideia.",
-"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "Quem decide é o som, não a letra: <b>an hour</b>, mas <b>a university</b>.",
 "audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
 "en": "A book.",
 "thg": "/ã · bôᵏ/",
 "glosa": "Um livro.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
+"mini": "Um livro qualquer: <b>a book</b>. Um livro que os dois conhecem: <b>the book</b>.",
 "audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
 "en": "An egg.",
 "thg": "/ãn · éᵍ/",
 "glosa": "Um ovo.",
-"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "<b>an egg</b> soa quase como uma palavra só: /ã 'néᵍ/.",
 "audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
@@ -243,7 +243,7 @@ export const DOSES = [
 "en": "An apple.",
 "thg": "/ãn · 'é pãl/",
 "glosa": "Uma maçã.",
-"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "<b>an</b> evita duas vogais coladas: /ã 'né pãl/ sai sem tropeço.",
 "audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
@@ -254,7 +254,7 @@ export const DOSES = [
 "en": "A banana.",
 "thg": "/ã · bã 'né nã/",
 "glosa": "Uma banana.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
+"mini": "<b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. Na frase, quase sempre sai a fraca, e não o \"a\" do português.",
 "audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
@@ -265,7 +265,7 @@ export const DOSES = [
 "en": "Open the door.",
 "thg": "/'ôu pãn · dhã · dór/",
 "glosa": "Abra a porta.",
-"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
+"mini": "<b>the</b>: a coisa que os dois já sabem qual é, a porta daqui.",
 "audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
@@ -276,7 +276,7 @@ export const DOSES = [
 "en": "An idea.",
 "thg": "/ãn · ai 'dí ã/",
 "glosa": "Uma ideia.",
-"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "Quem decide é o som, não a letra: <b>an hour</b>, mas <b>a university</b>.",
 "audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
@@ -287,7 +287,7 @@ export const DOSES = [
 "en": "A book.",
 "thg": "/ã · bôᵏ/",
 "glosa": "Um livro.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
+"mini": "Um livro qualquer: <b>a book</b>. Um livro que os dois conhecem: <b>the book</b>.",
 "audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
@@ -298,7 +298,7 @@ export const DOSES = [
 "en": "An egg.",
 "thg": "/ãn · éᵍ/",
 "glosa": "Um ovo.",
-"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
+"mini": "<b>an egg</b> soa quase como uma palavra só: /ã 'néᵍ/.",
 "audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
@@ -312,42 +312,42 @@ export const DOSES = [
 "en": "These cakes.",
 "thg": "/dhííz · kêiks/",
 "glosa": "Estes bolos.",
-"mini": "<b>this</b> com mais de um vira <b>these</b>.",
+"mini": "<b>these</b> tem /íí/ longo; <b>this</b> tem /î/ curto. Essa diferença muda a palavra.",
 "audio": "/treino/teste/audio/67bbcd6029d7.mp3"
 },
 {
 "en": "Those cars.",
 "thg": "/dhôuz · káárz/",
 "glosa": "Aqueles carros.",
-"mini": "<b>that</b> com mais de um vira <b>those</b>.",
+"mini": "<b>that</b> e <b>those</b>: longe de quem fala.",
 "audio": "/treino/teste/audio/3a79048049c6.mp3"
 },
 {
 "en": "This book.",
 "thg": "/dhîs · bôᵏ/",
 "glosa": "Este livro.",
-"mini": "Perto, um só: <b>this</b>.",
+"mini": "O português usa este e esse quase igual. O inglês decide pela distância: perto é <b>this</b>.",
 "audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 },
 {
 "en": "That dog.",
 "thg": "/dhéᵗ · dóᵍ/",
 "glosa": "Aquele cachorro.",
-"mini": "Longe, um só: <b>that</b>.",
+"mini": "O inglês marca o plural nas duas palavras: <b>those dogs</b>, <b>that dog</b>.",
 "audio": "/treino/teste/audio/632e6d428953.mp3"
 },
 {
 "en": "These songs.",
 "thg": "/dhííz · sónʰz/",
 "glosa": "Estas músicas.",
-"mini": "Perto, mais de um: <b>these</b>.",
+"mini": "O -s de <b>songs</b> soa /z/: /sónʰz/.",
 "audio": "/treino/teste/audio/58bb7d041576.mp3"
 },
 {
 "en": "That shirt.",
 "thg": "/dhéᵗ · shârᵗ/",
 "glosa": "Aquela camisa.",
-"mini": "Longe, um só: <b>that</b>.",
+"mini": "<b>that</b> tem o /é/ aberto, como em \"pé\" bem aberto: /dhéᵗ/.",
 "audio": "/treino/teste/audio/e260520cc2e6.mp3"
 }
 ],
@@ -360,7 +360,7 @@ export const DOSES = [
 "en": "These cakes.",
 "thg": "/dhííz · kêiks/",
 "glosa": "Estes bolos.",
-"mini": "<b>this</b> com mais de um vira <b>these</b>.",
+"mini": "<b>these</b> tem /íí/ longo; <b>this</b> tem /î/ curto. Essa diferença muda a palavra.",
 "audio": "/treino/teste/audio/67bbcd6029d7.mp3"
 },
 {
@@ -371,7 +371,7 @@ export const DOSES = [
 "en": "Those cars.",
 "thg": "/dhôuz · káárz/",
 "glosa": "Aqueles carros.",
-"mini": "<b>that</b> com mais de um vira <b>those</b>.",
+"mini": "<b>that</b> e <b>those</b>: longe de quem fala.",
 "audio": "/treino/teste/audio/3a79048049c6.mp3"
 },
 {
@@ -382,7 +382,7 @@ export const DOSES = [
 "en": "This book.",
 "thg": "/dhîs · bôᵏ/",
 "glosa": "Este livro.",
-"mini": "Perto, um só: <b>this</b>.",
+"mini": "O português usa este e esse quase igual. O inglês decide pela distância: perto é <b>this</b>.",
 "audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 },
 {
@@ -393,7 +393,7 @@ export const DOSES = [
 "en": "That dog.",
 "thg": "/dhéᵗ · dóᵍ/",
 "glosa": "Aquele cachorro.",
-"mini": "Longe, um só: <b>that</b>.",
+"mini": "O inglês marca o plural nas duas palavras: <b>those dogs</b>, <b>that dog</b>.",
 "audio": "/treino/teste/audio/632e6d428953.mp3"
 },
 {
@@ -404,7 +404,7 @@ export const DOSES = [
 "en": "These songs.",
 "thg": "/dhííz · sónʰz/",
 "glosa": "Estas músicas.",
-"mini": "Perto, mais de um: <b>these</b>.",
+"mini": "O -s de <b>songs</b> soa /z/: /sónʰz/.",
 "audio": "/treino/teste/audio/58bb7d041576.mp3"
 },
 {
@@ -415,7 +415,7 @@ export const DOSES = [
 "en": "That shirt.",
 "thg": "/dhéᵗ · shârᵗ/",
 "glosa": "Aquela camisa.",
-"mini": "Longe, um só: <b>that</b>.",
+"mini": "<b>that</b> tem o /é/ aberto, como em \"pé\" bem aberto: /dhéᵗ/.",
 "audio": "/treino/teste/audio/e260520cc2e6.mp3"
 }
 ],
@@ -429,42 +429,42 @@ export const DOSES = [
 "en": "Your car.",
 "thg": "/yór · káár/",
 "glosa": "O seu carro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. Na frase, quase sempre sai a fraca.",
 "audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
 "en": "Your book.",
 "thg": "/yór · bôᵏ/",
 "glosa": "O seu livro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> não muda com a coisa: your book, your car, your books.",
 "audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
 "en": "Your mother.",
 "thg": "/yór · 'mâ dhãr/",
 "glosa": "A sua mãe.",
-"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "\"A sua mãe\" tem artigo em português. Em inglês, nunca: <b>your mother</b>, sem the.",
 "audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
 "en": "My dog.",
 "thg": "/mái · dóᵍ/",
 "glosa": "O meu cachorro.",
-"mini": "Meu: <b>my</b>.",
+"mini": "<b>my</b> soa /mái/, como em bye.",
 "audio": "/treino/teste/audio/7a1d96f05b31.mp3"
 },
 {
 "en": "My house.",
 "thg": "/mái · rráus/",
 "glosa": "A minha casa.",
-"mini": "<b>my</b> serve para meu e minha.",
+"mini": "<b>my</b> serve para meu e minha: o inglês não marca masculino e feminino.",
 "audio": "/treino/teste/audio/721f9d91e3cb.mp3"
 },
 {
 "en": "My friends.",
 "thg": "/mái · fɹéndz/",
 "glosa": "Os meus amigos.",
-"mini": "<b>my</b> não muda com mais de um.",
+"mini": "Só o nome ganha -s: <b>my friends</b>. O my não muda.",
 "audio": "/treino/teste/audio/1bebba267d62.mp3"
 }
 ],
@@ -477,7 +477,7 @@ export const DOSES = [
 "en": "Your car.",
 "thg": "/yór · káár/",
 "glosa": "O seu carro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. Na frase, quase sempre sai a fraca.",
 "audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
@@ -488,7 +488,7 @@ export const DOSES = [
 "en": "Your book.",
 "thg": "/yór · bôᵏ/",
 "glosa": "O seu livro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> não muda com a coisa: your book, your car, your books.",
 "audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
@@ -499,7 +499,7 @@ export const DOSES = [
 "en": "Your mother.",
 "thg": "/yór · 'mâ dhãr/",
 "glosa": "A sua mãe.",
-"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "\"A sua mãe\" tem artigo em português. Em inglês, nunca: <b>your mother</b>, sem the.",
 "audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
@@ -510,7 +510,7 @@ export const DOSES = [
 "en": "My dog.",
 "thg": "/mái · dóᵍ/",
 "glosa": "O meu cachorro.",
-"mini": "Meu: <b>my</b>.",
+"mini": "<b>my</b> soa /mái/, como em bye.",
 "audio": "/treino/teste/audio/7a1d96f05b31.mp3"
 },
 {
@@ -521,7 +521,7 @@ export const DOSES = [
 "en": "My house.",
 "thg": "/mái · rráus/",
 "glosa": "A minha casa.",
-"mini": "<b>my</b> serve para meu e minha.",
+"mini": "<b>my</b> serve para meu e minha: o inglês não marca masculino e feminino.",
 "audio": "/treino/teste/audio/721f9d91e3cb.mp3"
 },
 {
@@ -532,7 +532,7 @@ export const DOSES = [
 "en": "My friends.",
 "thg": "/mái · fɹéndz/",
 "glosa": "Os meus amigos.",
-"mini": "<b>my</b> não muda com mais de um.",
+"mini": "Só o nome ganha -s: <b>my friends</b>. O my não muda.",
 "audio": "/treino/teste/audio/1bebba267d62.mp3"
 }
 ],
@@ -546,42 +546,42 @@ export const DOSES = [
 "en": "His car.",
 "thg": "/rrîz · káár/",
 "glosa": "O carro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "\"O seu carro\" pode ser de qualquer um. Com <b>his</b>, não fica dúvida: é dele.",
 "audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
 "en": "Her house.",
 "thg": "/rrãr · rráus/",
 "glosa": "A casa dela.",
-"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "<b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/. Na frase, o /rr/ muitas vezes some.",
 "audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
 "en": "Her dog.",
 "thg": "/rrãr · dóᵍ/",
 "glosa": "O cachorro dela.",
-"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "Quem decide é o dono, não a coisa: o cachorro dela = <b>her dog</b>.",
 "audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
 "en": "His sister.",
 "thg": "/rrîz · 'sîs tãr/",
 "glosa": "A irmã dele.",
-"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "Erro clássico: dizer <b>her sister</b> porque irmã é feminino. Quem decide é o dono: <b>his</b>.",
 "audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
 "en": "His book.",
 "thg": "/rrîz · bôᵏ/",
 "glosa": "O livro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "<b>his</b>: o H se fala e o S soa /z/: /rrîz/.",
 "audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
 "en": "Her brother.",
 "thg": "/rrãr · 'bɹâ dhãr/",
 "glosa": "O irmão dela.",
-"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "A mesma armadilha ao contrário: irmão é masculino, mas a dona é ela: <b>her</b>.",
 "audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
@@ -594,7 +594,7 @@ export const DOSES = [
 "en": "His car.",
 "thg": "/rrîz · káár/",
 "glosa": "O carro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "\"O seu carro\" pode ser de qualquer um. Com <b>his</b>, não fica dúvida: é dele.",
 "audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
@@ -605,7 +605,7 @@ export const DOSES = [
 "en": "Her house.",
 "thg": "/rrãr · rráus/",
 "glosa": "A casa dela.",
-"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "<b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/. Na frase, o /rr/ muitas vezes some.",
 "audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
@@ -616,7 +616,7 @@ export const DOSES = [
 "en": "Her dog.",
 "thg": "/rrãr · dóᵍ/",
 "glosa": "O cachorro dela.",
-"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "Quem decide é o dono, não a coisa: o cachorro dela = <b>her dog</b>.",
 "audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
@@ -627,7 +627,7 @@ export const DOSES = [
 "en": "His sister.",
 "thg": "/rrîz · 'sîs tãr/",
 "glosa": "A irmã dele.",
-"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "Erro clássico: dizer <b>her sister</b> porque irmã é feminino. Quem decide é o dono: <b>his</b>.",
 "audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
@@ -638,7 +638,7 @@ export const DOSES = [
 "en": "His book.",
 "thg": "/rrîz · bôᵏ/",
 "glosa": "O livro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
+"mini": "<b>his</b>: o H se fala e o S soa /z/: /rrîz/.",
 "audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
@@ -649,7 +649,7 @@ export const DOSES = [
 "en": "Her brother.",
 "thg": "/rrãr · 'bɹâ dhãr/",
 "glosa": "O irmão dela.",
-"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
+"mini": "A mesma armadilha ao contrário: irmão é masculino, mas a dona é ela: <b>her</b>.",
 "audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
@@ -663,42 +663,42 @@ export const DOSES = [
 "en": "Their house.",
 "thg": "/dhér · rráus/",
 "glosa": "A casa deles.",
-"mini": "Deles, delas: <b>their</b>.",
+"mini": "<b>their</b> soa igual a <b>there</b> (lá): /dhér/.",
 "audio": "/treino/teste/audio/3c3b6dd6a09a.mp3"
 },
 {
 "en": "Their car.",
 "thg": "/dhér · káár/",
 "glosa": "O carro deles.",
-"mini": "Deles, delas: <b>their</b>.",
+"mini": "Deles e delas viram uma palavra só: <b>their</b>.",
 "audio": "/treino/teste/audio/80347fe27fdc.mp3"
 },
 {
 "en": "Our friends.",
 "thg": "/'áu ãr · fɹéndz/",
 "glosa": "Os nossos amigos.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "<b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. Muita gente usa a fraca.",
 "audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
 "en": "Our dog.",
 "thg": "/'áu ãr · dóᵍ/",
 "glosa": "O nosso cachorro.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "<b>our</b> não muda com o número: our dog, our dogs.",
 "audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
 "en": "Your teacher.",
 "thg": "/yór · 'tí tchãr/",
 "glosa": "O professor de vocês.",
-"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> serve para você e vocês. Quem decide é o contexto.",
 "audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
 },
 {
 "en": "Our city.",
 "thg": "/'áu ãr · 'sî ɾi/",
 "glosa": "A nossa cidade.",
-"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "\"A nossa cidade\" tem artigo em português. Em inglês, não: <b>our city</b>.",
 "audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],
@@ -711,7 +711,7 @@ export const DOSES = [
 "en": "Their house.",
 "thg": "/dhér · rráus/",
 "glosa": "A casa deles.",
-"mini": "Deles, delas: <b>their</b>.",
+"mini": "<b>their</b> soa igual a <b>there</b> (lá): /dhér/.",
 "audio": "/treino/teste/audio/3c3b6dd6a09a.mp3"
 },
 {
@@ -722,7 +722,7 @@ export const DOSES = [
 "en": "Their car.",
 "thg": "/dhér · káár/",
 "glosa": "O carro deles.",
-"mini": "Deles, delas: <b>their</b>.",
+"mini": "Deles e delas viram uma palavra só: <b>their</b>.",
 "audio": "/treino/teste/audio/80347fe27fdc.mp3"
 },
 {
@@ -733,7 +733,7 @@ export const DOSES = [
 "en": "Our friends.",
 "thg": "/'áu ãr · fɹéndz/",
 "glosa": "Os nossos amigos.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "<b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. Muita gente usa a fraca.",
 "audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
@@ -744,7 +744,7 @@ export const DOSES = [
 "en": "Our dog.",
 "thg": "/'áu ãr · dóᵍ/",
 "glosa": "O nosso cachorro.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "<b>our</b> não muda com o número: our dog, our dogs.",
 "audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
@@ -755,7 +755,7 @@ export const DOSES = [
 "en": "Your teacher.",
 "thg": "/yór · 'tí tchãr/",
 "glosa": "O professor de vocês.",
-"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
+"mini": "<b>your</b> serve para você e vocês. Quem decide é o contexto.",
 "audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
 },
 {
@@ -766,7 +766,7 @@ export const DOSES = [
 "en": "Our city.",
 "thg": "/'áu ãr · 'sî ɾi/",
 "glosa": "A nossa cidade.",
-"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
+"mini": "\"A nossa cidade\" tem artigo em português. Em inglês, não: <b>our city</b>.",
 "audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],

@@ -43,6 +43,7 @@ def main():
         'her': ('/rrâr/', '/ãr/ ou /rrãr/'), 'his': ('/rrîz/', '/îz/'), 'our': ('/\'áu ãr/', '/ár/'),
         'are': ('/áár/', '/ãr/')}
     def mini_mais(en, mini):
+        return mini  # comentários escritos à mão em dados.py (um por cartão)
         ps = [w for w in dict.fromkeys(re.findall(r"[a-z]+", en.lower())) if w in FRACAS]
         for w in ps:
             f, fr = FRACAS[w]

@@ -25,8 +25,12 @@
 .ak .dose .btn{margin-top:0}
 body.sessao main h1{display:none}
 body.sessao .w{max-width:1100px}
-.ak .cardbox.largo{max-width:1000px}
-.ak .topo.largo{max-width:1000px}
+.ak .cardbox.largo{max-width:640px}
+.ak .coment div{font-size:16px;color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.ak .coment .rot{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ak details.coment summary::before{content:"💡"}
+.ak details.coment summary{font-size:0}
+.ak .topo.largo{max-width:640px}
 .ak .tag-ok{color:var(--good);background:rgba(22,163,74,.13)}
 .ak .tag-erro{color:var(--again);background:rgba(220,38,38,.13)}
 .ak .cardbox.erro{box-shadow:0 0 0 3px var(--again)}
@@ -37,9 +41,7 @@ body.sessao .w{max-width:1100px}
 .ak .vgrid .mini{margin-top:12px}
 .ak .vgrid .timer{margin-top:18px}
 @media (min-width:760px){
- .ak .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:10px}
- .ak .vgrid .divider{display:none}
- .ak .vgrid .vdir .glosa{margin-top:0}
+
 }
 @media (max-width:759px){.ak .vgrid .ring{width:56px;height:56px;font-size:22px}.ak .vgrid .audio{margin-top:10px}}
 .ak .auto{margin:14px auto 0;text-align:center;font-size:16px;color:var(--fg2);display:flex;gap:14px;justify-content:center;align-items:center}
@@ -95,7 +97,7 @@ async function ligarMic() {
   return mic = { stream, ctx, analisador };
 }
 function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
-function esperarFala(gravar) {
+function esperarFala(gravar, aoComecar) {
   let cancelado = false, it, gr = null, pedacos = [];
   const p = new Promise(res => {
     if (mic.ctx.state === 'suspended') mic.ctx.resume();
@@ -106,7 +108,7 @@ function esperarFala(gravar) {
       const v = volume();
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);
       const limiar = Math.max(0.012, 4 * chao);
-      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
+      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
       else { calado = v > limiar ? 0 : calado + 1;
         if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
           if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true); } }
@@ -254,14 +256,13 @@ function verso() {
     : '<div class="tag tag-ok">✓ ACERTOU · COMPARE COM O NATIVO</div>';
   app.innerHTML = topo(true) + '<div class="cardbox largo' + (erro ? ' erro' : '') + '">' + tag +
     '<div class="vgrid"><div class="vesq"><div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios + '</div>' +
-    '<div class="vdir"><div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? '<div class="mini"><div>' + c.mini + '</div></div>' : '') + ouvi + timer + '</div></div></div>' + contesto;
+    '<div class="vdir"><div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? (t1 ? '<div class="mini coment"><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></div>' : '<details class="mini coment" id="coment"><summary>💡</summary><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></details>') : '') + ouvi + timer + '</div></div></div>' + contesto;
   ligar(c);
   if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
 }
 function tempoLeitura(c) {
-  const palavras = (c.mini || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-  return Math.min(10, 5 + Math.max(0, Math.ceil((palavras - 12) / 8)));
+  return 3;
 }
 async function automatico(c, t1) {
   let pausado = false;
@@ -275,6 +276,7 @@ async function automatico(c, t1) {
     $('#seguir').onclick = () => responde(bom);
   };
   app.querySelector('.cardbox').addEventListener('click', pausar);
+  const cm = $('#coment'); if (cm) cm.addEventListener('toggle', () => { if (cm.open) pausar(); });
   await tocar(c.audio);
   for (let n = tempoLeitura(c); n > 0; n--) {
     if (!vivo()) return;
@@ -284,7 +286,9 @@ async function automatico(c, t1) {
   if (!vivo()) return;
   const r = $('#ring'); r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
   $('#status').textContent = bom ? 'REPITA PARA SEGUIR' : 'REPITA O CERTO PARA SEGUIR'; $('#status').classList.add(bom ? 'go' : 'erro');
-  await esperarFala(false);
+  let falou = false;
+  timers.push(setTimeout(() => { if (!falou && vivo()) pausar(); }, 7000));
+  await esperarFala(false, () => { falou = true; });
   escuta = null;
   if (vivo()) responde(bom);
 }
