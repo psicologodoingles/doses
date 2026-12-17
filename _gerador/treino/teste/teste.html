@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do treino de gramática · Doses 1 a 7</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3436">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/conta/conta.css">
+{{CSS}}
+<style>
+.ak .instr{font-size:clamp(20px,4.8vw,24px);font-weight:800;color:var(--teal);margin-top:22px}
+.ak .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ak .chips span{background:var(--chip);border-radius:999px;padding:4px 14px;font-weight:700;font-size:18px}
+.ak .ops{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:26px auto 0}
+.ak .ops button{font:inherit;font-weight:800;font-size:22px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.ak .ops button.certa{border-color:var(--good);color:var(--good)}
+.ak .ops button.errada{border-color:var(--again);color:var(--again)}
+.ak .perg{font-size:clamp(21px,5vw,26px);font-weight:800;color:var(--fg2);margin-top:22px;line-height:1.3}
+.ak .expl{margin-top:22px;font-size:18px;line-height:1.45;background:var(--chip);border-radius:12px;padding:12px 14px;text-align:left}
+.ak .dose{display:flex;flex-direction:column;gap:8px}
+.ak .dose .btns{display:flex;gap:8px;flex-wrap:wrap}
+.ak .dose .btn{margin-top:0}
+</style>
+</head>
+<body class="pdi-pg">
+<header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
+<main><div class="w">
+<h1>Teste do treino de gramática 🧪</h1>
+<div id="app" class="ak"><p>Carregando…</p></div>
+</div></main>
+<footer><a href="/">Todas as doses</a> · <a href="/treino/">Treino</a></footer>
+<script type="module">
+import { DOSES } from '/treino/teste/dados.js';
+import { normal } from '/treino/srs.js';
+const app = document.getElementById('app');
+const $ = s => app.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado volta 3 cartões depois (no site, 3 minutos)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
+const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE' };
+let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
+let mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
+
+const esperar = ms => new Promise(r => timers.push(setTimeout(r, ms)));
+function limpar() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; if (escuta) { escuta.cancelar(); escuta = null; } }
+function pararSR() { if (rec) { rec.onend = rec.onresult = null; try { rec.abort(); } catch (e) {} rec = null; } }
+const botaoAudio = (id = '') => '<button class="replay-button" data-play' + (id ? ' id="' + id + '"' : '') + ' aria-label="Ouvir">' + PLAY + '</button>';
+function tocar(url) {
+  return new Promise(res => {
+    if (!url) return res();
+    if (som) { som.onended = som.onerror = null; som.pause(); }
+    som = new Audio(url); som.onended = som.onerror = () => res();
+    som.play().catch(() => res());
+  });
+}
+async function ligarMic() {
+  if (mic) return mic;
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
+  ctx.createMediaStreamSource(stream).connect(analisador);
+  return mic = { stream, ctx, analisador };
+}
+function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
+function esperarFala(gravar) {
+  let cancelado = false, it, gr = null, pedacos = [];
+  const p = new Promise(res => {
+    if (mic.ctx.state === 'suspended') mic.ctx.resume();
+    if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
+    let falando = 0, calado = 0, comecou = false, inicioFala = 0;
+    it = setInterval(() => {
+      if (cancelado) return;
+      const v = volume();
+      chao = v < chao ? v : Math.min(0.05, chao * 1.003);
+      const limiar = Math.max(0.012, 4 * chao);
+      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; } }
+      else { calado = v > limiar ? 0 : calado + 1;
+        if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
+          if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true); } }
+    }, 50);
+  });
+  escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); } };
+  return p;
+}
+
+function inicio() {
+  limpar(); pararSR(); lado = null;
+  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste: nada fica salvo e não há agenda. Em cada dose, escolha a fase. <b>Dias 1 e 2</b> = ouvir e repetir as frases-modelo. <b>Dia 3 em diante</b> = o cartão de treino da dose. Use o Chrome, num lugar quieto, e permita o microfone.</p></div>' +
+    DOSES.map((d, i) => '<div class="box dose"><b>Dose ' + d.n + ' · ' + esc(d.nome) + '</b><div class="btns">' +
+      (d.S.length ? '<button class="btn" data-i="' + i + '" data-f="S">Dias 1 e 2 · ouvir e repetir (' + d.S.length + ')</button>' : '') +
+      (d.T.length ? '<button class="btn" data-i="' + i + '" data-f="T">Dia 3 em diante · treino (' + d.T.length + ')</button>' : '') +
+      (d.D.length ? '<button class="btn" data-i="' + i + '" data-f="D">Diagnóstico (' + d.D.length + ')</button>' : '') + '</div></div>').join('');
+  app.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
+    const d = DOSES[+b.dataset.i], f = b.dataset.f;
+    if (f !== 'D') { try { await ligarMic(); } catch (e) { alertaMic(); return; } }
+    nome = 'Dose ' + d.n; fila = d[f].map(c => ({ ...c, f })); if (f === 'T' || f === 'D') fila.sort(() => Math.random() - .5);
+    total = fila.length; feitos = 0; acertos = 0; mostrar();
+  });
+}
+function alertaMic() { app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>'); }
+const topo = () => '<div class="topo"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><a href="#" id="parar">Parar</a></div>';
+function ligar(c) {
+  $('#parar').onclick = e => { e.preventDefault(); inicio(); };
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(b.id === 'voce' ? gravacao : c.audio));
+}
+
+function mostrar() {
+  limpar(); pararSR();
+  if (!fila.length) return fim();
+  const c = atual = fila[0];
+  lado = 'frente'; ouvido = null; acertou = false;
+  if (gravacao) { URL.revokeObjectURL(gravacao); gravacao = null; }
+  if (c.f === 'S') {
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
+      '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div></div>';
+    ligar(c); sombra(c);
+  } else if (c.f === 'D') {
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag tag-teal">O QUE VOCÊ ACHA?</div><div class="perg">' + esc(c.perg) + '</div><div class="ops">' +
+      c.ops.map(o => '<button data-op="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div><div id="res"></div></div>';
+    ligar(c);
+    app.querySelectorAll('[data-op]').forEach(b => b.onclick = () => escolher(c, b.dataset.op));
+  } else {
+    const pista = c.op === 'add' ? c.pista.replace('___', '<span class="gap"></span>') : esc(c.pista);
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">' + TAG[c.op] + '</div><div class="instr">' + esc(c.instr) + '</div>' +
+      '<div class="bloco">' + pista + '</div>' +
+      (c.opcoes ? '<div class="chips">' + c.opcoes.split('·').map(o => '<span>' + esc(o.trim()) + '</span>').join('') + '</div>' : '') +
+      (c.op === 'add' ? '<div class="glosa">' + esc(c.glosa) + '</div>' : '') +
+      '<div class="timer"><div id="ring" class="ring">' + PREP + '</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div>' +
+      (SR ? '<div class="mic" id="mic"></div>' : '') + '</div>' + (SR ? '' : '<div class="barra"><button id="virar">Mostrar resposta</button></div>');
+    ligar(c);
+    if (!SR) $('#virar').onclick = () => verso();
+    contagem(c);
+  }
+}
+
+async function sombra(c) {
+  const eu = c;
+  for (let k = 0; k < VEZES; k++) {
+    const st = $('#status1'); if (!st || atual !== eu) return;
+    st.textContent = 'Ouça…';
+    await tocar(c.audio);
+    if (atual !== eu || lado !== 'frente') return;
+    await esperar(250);
+    const st2 = $('#status1'); if (!st2) return;
+    st2.textContent = 'Sua vez: repita em voz alta 🗣️';
+    const r = await esperarFala(false);
+    escuta = null;
+    if (atual !== eu || lado !== 'frente') return;
+    if (typeof r === 'string') gravacao = r;
+    const v = app.querySelectorAll('#vezes i'); if (v[k]) v[k].classList.add('ok');
+  }
+  verso();
+}
+
+function contagem(c) {
+  let n = PREP;
+  const t = setInterval(() => {
+    const ring = $('#ring'); if (!ring) return clearInterval(t);
+    n--;
+    if (n > 0) { ring.textContent = n; return; }
+    clearInterval(t);
+    $('#status').textContent = 'FALE AGORA! 🗣️'; $('#status').classList.add('go'); ring.classList.add('go');
+    let left = FALA; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
+    if (SR) reconhecer(c);
+    const t2 = setInterval(() => {
+      const r = $('#ring'); if (!r) return clearInterval(t2);
+      left--;
+      if (left > 0) { r.textContent = left; return; }
+      clearInterval(t2);
+      r.textContent = '–'; r.classList.remove('go'); r.classList.add('end');
+      $('#status').textContent = 'TEMPO ESGOTADO'; $('#status').classList.remove('go');
+      if (SR) fimDoTempo(c); else $('#sub').textContent = 'Toque em Mostrar resposta.';
+    }, 1000);
+    timers.push(t2);
+  }, 1000);
+  timers.push(t);
+}
+function reconhecer(c) {
+  const alvo = normal(c.en), m = $('#mic');
+  rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = true;
+  if (m) m.textContent = '🎤 ouvindo…';
+  rec.onresult = ev => {
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const alts = [...ev.results[i]].map(x => x.transcript.trim());
+      const certo = alts.find(a => normal(a) === alvo);
+      if (certo) { ouvido = certo; acertou = true; pararSR(); return verso(); }
+      if (ev.results[i].isFinal || !ouvido) ouvido = alts[0];
+    }
+    if (m && ouvido) m.textContent = '🎤 ' + ouvido;
+  };
+  rec.onend = () => { if (rec && lado === 'frente') { try { rec.start(); } catch (e) {} } };
+  try { rec.start(); } catch (e) {}
+}
+function fimDoTempo(c) {
+  if (!rec) return verso();
+  const r = rec; rec = null; lado = 'esperando';
+  let feito = false; const segue = () => { if (feito) return; feito = true; verso(); };
+  r.onend = segue; r.onresult = ev => {
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const alts = [...ev.results[i]].map(x => x.transcript.trim());
+      const certo = alts.find(a => normal(a) === normal(c.en));
+      if (certo) { ouvido = certo; acertou = true; } else if (ev.results[i].isFinal) ouvido = alts[0];
+    }
+  };
+  try { r.stop(); } catch (e) { segue(); }
+  timers.push(setTimeout(segue, 1500));
+}
+
+function verso() {
+  limpar();
+  const c = atual; lado = 'verso';
+  const t1 = c.f === 'S';
+  const audios = '<div class="audio">' + botaoAudio() + '</div>';
+  const ouvi = !t1 && SR ? (acertou ? '<div class="ouvi ok">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ✓</div>'
+    : '<div class="ouvi nao">🎤 ' + (ouvido ? 'Ouvi: <b>' + esc(ouvido) + '</b> ✗' : 'Não ouvi a frase.') + '</div>') : '';
+  const barra = t1
+    ? '<div class="barra"><div class="col"><button class="good" id="bom">Seguir</button></div></div>'
+    : !SR
+    ? '<div class="barra"><div class="col"><button class="again" id="denovo">De novo<small>errei</small></button></div><div class="col"><button class="good" id="bom">Seguir<small>acertei</small></button></div></div>'
+    : '<div class="barra"><div class="col"><button class="' + (acertou ? 'good' : 'again') + '" id="proximo">Próximo<small>' + (acertou ? 'conta como acerto' : 'conta como erro: volta daqui a pouco') + '</small></button></div></div>' +
+      (acertou ? '' : '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>');
+  app.innerHTML = topo() + '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'CONFIRA O QUE VOCÊ REPETIU' : 'COMPARE COM O NATIVO') + '</div>' +
+    '<div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios + '<div class="divider"></div>' +
+    '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? '<div class="mini"><div>' + c.mini + '</div></div>' : '') + ouvi + '</div>' + barra;
+  ligar(c);
+  tocar(c.audio);
+  if ($('#proximo')) { $('#proximo').onclick = () => responde(acertou); if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); }; }
+  else { if ($('#denovo')) $('#denovo').onclick = () => responde(false); $('#bom').onclick = () => responde(true); }
+}
+function escolher(c, o) {
+  const certo = o === c.certa;
+  app.querySelectorAll('[data-op]').forEach(b => { b.disabled = true; if (b.dataset.op === c.certa) b.classList.add('certa'); else if (b.dataset.op === o) b.classList.add('errada'); });
+  $('#res').innerHTML = '<div class="expl">' + (certo ? '✓ Isso mesmo. ' : '✗ Quase todo mundo erra esta. ') + c.expl + '</div>' +
+    (c.audio ? '<div class="audio">' + botaoAudio() + '</div>' : '');
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(c.audio));
+  if (c.audio) tocar(c.audio);
+  app.insertAdjacentHTML('beforeend', '<div class="barra"><div class="col"><button class="good" id="proximo">Próximo</button></div></div>');
+  lado = 'verso';
+  $('#proximo').onclick = () => responde(certo, true);
+}
+function responde(bom, semVolta = false) {
+  lado = null; limpar(); pararSR();
+  const c = fila.shift();
+  if (bom) { feitos++; if (c.f !== 'S' || true) acertos++; }
+  else if (semVolta) feitos++;
+  else fila.splice(Math.min(VOLTA, fila.length), 0, c);
+  total = Math.max(total, feitos + fila.length);
+  mostrar();
+}
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
+  else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
+});
+function fim() {
+  lado = null;
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto! ✅</h2><p>' + esc(nome) + ': ' + acertos + ' de ' + total + ' de primeira.</p><button class="btn" id="voltar">Voltar</button></div>';
+  $('#voltar').onclick = inicio;
+}
+inicio();
+</script>
+</body>
+</html>
