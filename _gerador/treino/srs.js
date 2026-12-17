@@ -91,7 +91,7 @@ export function confere(dito, aceitas) {
 // cartão 2 estreia no dia 3 e daí em diante quem marca os dias é o FSRS (meta de 85%, máximo de 1 ano).
 // No erro, volta 3 minutos depois na sessão; o dia seguinte o FSRS decide.
 import { fsrs, generatorParameters, createEmptyCard, Rating } from './fsrs.js';
-export const ANKI = { novosPorDia: 15, revisoesPorDia: 200, meta: 0.85, maximo: 365, retornoMin: 3, versao: 2 };
+export const ANKI = { novosPorDia: 15, revisoesPorDia: 200, meta: 0.90, maximo: 365, retornoMin: 3, versao: 2 };
 const FS = fsrs(generatorParameters({ request_retention: ANKI.meta, maximum_interval: ANKI.maximo, enable_fuzz: true, enable_short_term: false }));
 const dataDe = ms => dia(new Date(ms));
 const atual = s => s && s.k === ANKI.versao ? s : null;   // estados de antes de 17/12 são descartados (Thiago)
