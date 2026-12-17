@@ -182,6 +182,39 @@ def indice(data):
              .replace('</body>', SCRIPT_CONTA + '</body>', 1))
 
 
+# Página inicial por níveis (pedido do Thiago, 17/12): Comece por aqui (Introdução ao método),
+# Sua jornada (A1, A2, B1, B2; cada nível com 6 módulos de 28 doses, em modulos.json) e Biblioteca
+# (a árvore antiga, por assunto). Enquanto PAGINA_NIVEIS = False, ela só aparece em /previa/ (noindex).
+PAGINA_NIVEIS = False
+NIVEIS = [('A1', 'Primeiros passos'), ('A2', 'Básico'), ('B1', 'Intermediário'), ('B2', 'Intermediário avançado')]
+# Nomes PROVISÓRIOS dos módulos (seguem as 4 fases da jornada; mudam quando a ordem do A1 fechar)
+NOMES_MODULOS = {'A1': ['A partida', 'As 100 palavras (1)', 'As 100 palavras (2)', 'Primeiras conversas',
+                        'Pedidos e passado', 'Planos e descrições']}
+
+
+def indice_niveis(data, lista):
+    t = open(os.path.join(AQUI, 'indice-niveis.html'), encoding='utf-8').read()
+    tree, _ = arvore(data)
+    porid = {}
+    for s in SERIES:
+        for n, titulo, _ in lista.get(s, []):
+            porid['%s%03d' % (SERIES[s]['letra'], n)] = [ '%s%03d' % (SERIES[s]['letra'], n), s, n, titulo]
+    mods = modulos()
+    niveis = []
+    for nv, desc in NIVEIS:
+        ms = []
+        for k, ids in enumerate(mods.get(nv, [])):
+            nomes = NOMES_MODULOS.get(nv, [])
+            ms.append(dict(nome=nomes[k] if k < len(nomes) else 'Módulo %d' % (k + 1), ids=[porid[i] for i in ids if i in porid]))
+        niveis.append(dict(id=nv.lower(), nivel=nv, desc=desc, mods=ms, dias=28 * len(ms)))
+    renovar = re.search(r"RENOVAR = '([^']*)'", open(os.path.join(AQUI, 'conta', 'config.js'), encoding='utf-8').read())
+    dados = dict(metodo=[porid[k] for k in porid if k.startswith('m') and porid[k][1] == 'metodo'],
+                 niveis=niveis, biblioteca=tree, soltas=list(porid.values()),
+                 series={s: SERIES[s]['nome'] for s in SERIES}, renovar=renovar.group(1) if renovar else '')
+    return (t.replace('{{DADOS}}', json.dumps(dados, ensure_ascii=False)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB))
+             .replace('</body>', SCRIPT_CONTA + '</body>', 1))
+
+
 def indice_antigo(data):
     t = open(os.path.join(AQUI, 'indice-antigo.html'), encoding='utf-8').read()
     S = {s: {'nome': SERIES[s]['nome'], 'groups': [[g['grupo'], [d[:2] for d in g['doses']]] for g in data[s]]} for s in SERIES if s in data}
@@ -315,7 +348,7 @@ def icones(out):
                 c = os.path.join(raiz, f)
                 src = open(c, encoding='utf-8').read()
                 novo = com_icones(src)
-                if os.path.abspath(c) != os.path.abspath(os.path.join(out, 'index.html')):
+                if os.path.abspath(c) not in (os.path.abspath(os.path.join(out, 'index.html')), os.path.abspath(os.path.join(out, 'previa', 'index.html'))):
                     novo = com_inicio(novo)
                 if novo != src:
                     open(c, 'w', encoding='utf-8').write(novo)
@@ -334,7 +367,15 @@ def main(out):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
+    if PAGINA_NIVEIS:
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice_niveis(data, lista))
+    else:
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice(data) if PAGINA_NOVA else indice_antigo(data))
+        # prévia da página por níveis, fora do Google, para o Thiago aprovar
+        os.makedirs(os.path.join(out, 'previa'), exist_ok=True)
+        open(os.path.join(out, 'previa', 'index.html'), 'w', encoding='utf-8').write(
+            indice_niveis(data, lista).replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
+            .replace('<link rel="canonical" href="https://doses.psicologodoingles.com.br/">\n', ''))
     conta(out, lista)
     # endereços antigos: /anki/NNN/ (Manual do Anki) leva para /academia/NNN/ (pedido do Thiago, 17/12)
     for n, _, _ in lista.get('academia', []):
