@@ -440,7 +440,7 @@ function responde(c, bom, contestou = false) {
   const antes = estados[c.id];
   const novo = !antes;
   let s, volta;
-  if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje); volta = !!s.d; }
+  if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje, c.tipo); volta = !!s.d; }
   else { s = responder(antes, bom, hoje, c.tipo); volta = !!s.d; }
   if (c.tipo === 2 && MIC2) { s.o = (ouvido || '').slice(0, 120); if (contestou) s.ct = (s.ct || 0) + 1; }   // o que o site ouviu
   estados[c.id] = s;
