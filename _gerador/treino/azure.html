@@ -21,7 +21,9 @@
 .fones{font-size:14px;opacity:.8;text-align:center}
 .grande{font:inherit;font-weight:900;font-size:18px;min-height:52px;padding:8px 26px;border-radius:99px;border:0;background:var(--teal);color:#fff;cursor:pointer}
 .grande.ouvindo{background:var(--or)}
-.veredito{font-size:20px;font-weight:900;text-align:center;margin-top:10px}
+.veredito{font-size:24px;font-weight:900;text-align:center;margin-top:10px}
+.dica{font-size:18px;text-align:center;max-width:560px;margin:8px auto;line-height:1.45}
+details{margin-top:14px;font-size:14px;opacity:.85}
 input{font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;width:100%;box-sizing:border-box}
 </style>
 </head>
@@ -40,10 +42,9 @@ input{font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);
   <div class="lista-frases" id="frases"></div>
   <p><input id="livre" placeholder="Outra frase em inglês"></p>
   <div class="alvo" id="alvo">—</div>
-  <p style="text-align:center"><button class="grande" id="falar">🎤 Falar</button> <button class="btn" id="nativo" style="margin-left:8px">🔊 Nativo</button></p>
+  <p style="text-align:center"><button class="btn" id="nativo" style="margin-right:8px">🔊 Nativo</button> <button class="grande" id="falar">🎤 Falar</button></p>
   <div id="resultado"></div>
 </div>
-<div class="box"><p style="margin:0;font-size:15px">Notas de 0 a 100. <b>Precisão</b>: quão perto cada som ficou do esperado. <b>Fluência</b>: pausas e ritmo. <b>Completude</b>: quanto da frase foi dito. <b>Prosódia</b>: entonação e acento. <b>Geral</b>: a combinação das quatro. Cada palavra mostra a sua nota; passe o mouse para ver os sons.</p></div>
 </div></main>
 <footer><a href="/treino/">Voltar ao treino</a></footer>
 <script type="module">
@@ -65,39 +66,103 @@ $('salvar').onclick = () => { localStorage.setItem('az-chave', $('chave').value.
 $('esquecer').onclick = e => { e.preventDefault(); localStorage.removeItem('az-chave'); $('chave').value = ''; };
 const cor = n => n >= CORTE ? 'bom' : n >= 60 ? 'medio' : 'ruim';
 
-$('falar').onclick = () => {
+// Dicas por som (nomes de fonema da Azure, en-US)
+const SONS = {
+  iy:['/i/','é um i comprido: estique e sorria'], ih:['/ɪ/','é um i curto e frouxo, quase ê'], eh:['/ɛ/','é um é curto'],
+  ae:['/æ/','abra bem a boca, entre o a e o é'], aa:['/ɑ/','é um a aberto, lá no fundo da boca'], ao:['/ɔ/','é um ó aberto'],
+  ah:['/ʌ/','é um a curto e relaxado, boca meio fechada'], ax:['/ə/','é o schwa: som fraco e rápido, boca relaxada'],
+  uh:['/ʊ/','é um u curto e frouxo'], uw:['/u/','é um u comprido, lábios em bico'], er:['/ɝ/','é a vogal com R: puxe a língua para trás, sem tocar em nada'],
+  ey:['/eɪ/','é um ê que escorrega para i: êi'], ay:['/aɪ/','é um a que escorrega para i: ai'], ow:['/oʊ/','é um ô que escorrega para u: ôu'],
+  aw:['/aʊ/','é um a que escorrega para u: au'], oy:['/ɔɪ/','é um ó que escorrega para i: ói'],
+  r:['/r/','é o R americano: língua para trás, sem encostar no céu da boca'], l:['/l/','no fim da palavra, encoste a língua atrás dos dentes e não troque por u'],
+  th:['/θ/','ponta da língua entre os dentes e sopre'], dh:['/ð/','ponta da língua entre os dentes, com voz'],
+  t:['/t/','não ponha vogal depois nem troque por tchi'], d:['/d/','não ponha vogal depois nem troque por dji'],
+  sh:['/ʃ/','é o som do x de "xícara", lábios para a frente'], zh:['/ʒ/','é o som do j de "já"'], ch:['/tʃ/','é tchi bem curto'], jh:['/dʒ/','é dji bem curto'],
+  hh:['/h/','é um sopro, como o r de "rato" bem leve'], s:['/s/','é um s limpo, sem vogal depois'], z:['/z/','é um s com zumbido'],
+  n:['/n/','feche de verdade com a língua no céu da boca'], m:['/m/','feche os lábios de verdade no fim'], ng:['/ŋ/','termine no fundo da boca, sem soltar g'],
+  k:['/k/','solte um sopro curto'], p:['/p/','solte um sopro curto'], b:['/b/','feche e abra os lábios com voz'], g:['/g/','é um g firme'],
+  f:['/f/','dentes de cima no lábio de baixo'], v:['/v/','dentes de cima no lábio de baixo, com voz'], w:['/w/','lábios em bico, como u rápido'], y:['/j/','é um i rápido']
+};
+function dicaDe(j, p) {
+  const ws = j.NBest?.[0]?.Words || [];
+  const falta = ws.filter(w => w.PronunciationAssessment?.ErrorType === 'Omission').map(w => w.Word);
+  if (falta.length) return 'Faltou <b>' + falta.join(', ') + '</b>. Espere o botão ficar laranja e diga a frase inteira, sem pressa.';
+  const pior = ws.filter(w => w.PronunciationAssessment).sort((a, b) => a.PronunciationAssessment.AccuracyScore - b.PronunciationAssessment.AccuracyScore)[0];
+  if (pior && pior.PronunciationAssessment.AccuracyScore < 80) {
+    const f = (pior.Phonemes || []).filter(x => x.PronunciationAssessment).sort((a, b) => a.PronunciationAssessment.AccuracyScore - b.PronunciationAssessment.AccuracyScore)[0];
+    const som = f && SONS[f.Phoneme];
+    return 'O ponto fraco foi <b>' + pior.Word + '</b>.' + (som ? ' O som ' + som[0] + ' ' + som[1] + '.' : ' Ouça o nativo e copie essa palavra.');
+  }
+  if (p.fluencyScore < 80) return 'Ficou picado. Diga a frase de uma vez, sem pausa entre as palavras.';
+  if ((p.prosodyScore ?? 100) < 80) return 'Os sons estão bons. Falta a melodia: ouça o nativo e copie onde ele dá mais força.';
+  return 'Quase lá. Ouça o nativo e repita com a voz um pouco mais alta.';
+}
+
+// Microfone ligado o tempo todo (não come o começo da fala)
+let mic = null, nivel = () => 0;
+async function ligarMic() {
+  if (mic) return mic;
+  mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(mic).connect(an);
+  const buf = new Float32Array(an.fftSize);
+  nivel = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
+  return mic;
+}
+
+// Reconhecedor preparado antes do clique (conexão já aberta)
+let pronto = null;
+async function preparar() {
+  if (pronto) { try { pronto.rec.close(); } catch (e) {} pronto = null; }
   const chave = localStorage.getItem('az-chave'), regiao = localStorage.getItem('az-regiao') || 'eastus';
-  if (!chave) return alert('Cole e salve a chave primeiro.');
-  if (!atual?.en) return alert('Escolha uma frase.');
+  if (!chave || !atual?.en) return;
+  const stream = await ligarMic();
   const cfg = sdk.SpeechConfig.fromSubscription(chave, regiao); cfg.speechRecognitionLanguage = 'en-US';
-  const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromDefaultMicrophoneInput());
+  cfg.setProperty(sdk.PropertyId.Speech_SegmentationSilenceTimeoutMs, '500');
+  cfg.setProperty(sdk.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs, '6000');
+  const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromStreamInput(stream.clone()));
   const pa = new sdk.PronunciationAssessmentConfig(atual.en, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
-  pa.enableProsodyAssessment = true;
-  pa.applyTo(rec);
-  $('falar').classList.add('ouvindo'); $('falar').textContent = '🎤 Ouvindo…'; $('resultado').innerHTML = '';
-  const t0 = performance.now();
+  pa.enableProsodyAssessment = true; pa.applyTo(rec);
+  const con = sdk.Connection.fromRecognizer(rec); con.openConnection();
+  pronto = { rec, frase: atual.en };
+}
+const escolher = () => preparar().catch(e => $('resultado').innerHTML = '<p class="veredito">Erro: ' + e.message + '</p>');
+$('frases').addEventListener('click', () => setTimeout(escolher, 0));
+$('livre').addEventListener('change', escolher);
+$('salvar').addEventListener('click', escolher);
+
+$('falar').onclick = async () => {
+  if (!localStorage.getItem('az-chave')) return alert('Cole e salve a chave primeiro.');
+  if (!atual?.en) return alert('Escolha uma frase.');
+  if (!pronto || pronto.frase !== atual.en) await preparar();
+  const { rec } = pronto; pronto = null;
+  $('falar').classList.add('ouvindo'); $('falar').textContent = '🎤 Fale agora'; $('resultado').innerHTML = '';
+  // mede quando a fala termina, para saber quanto a Azure demora depois
+  let ultimaVoz = 0, vigia = setInterval(() => { if (nivel() > 0.02) ultimaVoz = performance.now(); }, 50);
   rec.recognizeOnceAsync(r => {
+    clearInterval(vigia);
+    const espera = ultimaVoz ? ((performance.now() - ultimaVoz) / 1000).toFixed(1) : '?';
     $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar de novo';
-    const ms = Math.round(performance.now() - t0);
+    rec.close(); escolher();
     if (r.reason !== sdk.ResultReason.RecognizedSpeech) {
-      const det = r.reason === sdk.ResultReason.Canceled ? sdk.CancellationDetails.fromResult(r).errorDetails : 'não reconheci fala';
-      $('resultado').innerHTML = '<p class="veredito">Não deu: ' + det + '</p>'; rec.close(); return;
+      const det = r.reason === sdk.ResultReason.Canceled ? sdk.CancellationDetails.fromResult(r).errorDetails : '';
+      $('resultado').innerHTML = '<p class="veredito">🔁 Não ouvi</p><p class="dica">' + (det ? 'Erro: ' + det : 'Fale mais alto e mais perto do microfone, logo que o botão ficar laranja.') + '</p>'; return;
     }
     const p = sdk.PronunciationAssessmentResult.fromResult(r);
     const j = JSON.parse(r.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult));
+    const passou = p.pronunciationScore >= CORTE;
     const palavras = j.NBest?.[0]?.Words || [];
     const n = (rot, v) => '<div class="' + cor(v ?? 0) + '">' + rot + '<b>' + (v == null ? '–' : Math.round(v)) + '</b></div>';
     $('resultado').innerHTML =
-      '<p class="veredito">' + (p.pronunciationScore >= CORTE ? '✅ Perto do nativo' : '🔁 Longe do nativo') + ' · geral ' + Math.round(p.pronunciationScore) + '</p>' +
+      '<p class="veredito">' + (passou ? '✅ Passou' : '🔁 De novo') + '</p>' +
+      (passou ? '' : '<p class="dica">' + dicaDe(j, p) + '</p>') +
+      '<details><summary>Notas (só para o teste) · resposta ' + espera + ' s depois da fala</summary>' +
       '<div class="notas">' + n('Geral', p.pronunciationScore) + n('Precisão', p.accuracyScore) + n('Fluência', p.fluencyScore) + n('Completude', p.completenessScore) + n('Prosódia', p.prosodyScore) + '</div>' +
       '<div class="palavras">' + palavras.map(w => {
         const a = w.PronunciationAssessment || {}, erro = a.ErrorType && a.ErrorType !== 'None' ? ' (' + a.ErrorType + ')' : '';
         const fones = (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0)).join(' · ');
         return '<span class="' + cor(a.AccuracyScore ?? 0) + '" title="' + fones + '">' + w.Word + '<small>' + Math.round(a.AccuracyScore ?? 0) + erro + '</small></span>';
-      }).join('') + '</div>' +
-      '<p class="fones">Ouvido: “' + r.text + '” · resposta em ' + (ms / 1000).toFixed(1) + ' s</p>';
-    rec.close();
-  }, err => { $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar'; $('resultado').innerHTML = '<p class="veredito">Erro: ' + err + '</p>'; rec.close(); });
+      }).join('') + '</div><p class="fones">Ouvido: “' + r.text + '”</p></details>';
+  }, err => { clearInterval(vigia); $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar'; $('resultado').innerHTML = '<p class="veredito">Erro: ' + err + '</p>'; rec.close(); escolher(); });
 };
 </script>
 </body>
