@@ -118,8 +118,9 @@ export function responderAnki(estado, bom, hoje, tipo = 2, agora = Date.now()) {
 // Fila do dia: voltas de 3 min e revisões vencidas (até 200), cartões 2 que estreiam e notas novas (até 15),
 // misturados; o cartão 2 só estreia no dia seguinte à aposentadoria do cartão 1.
 export function filaAnki(cartoes, estados, hoje) {
-  const A = ANKI, aprend = [], rev = [], novos = [];
-  const novosHoje = cartoes.filter(c => !c.irmao && atual(estados[c.id])?.v === hoje).length;   // notas novas (cartão 1, ou 2 sem áudio)
+  const A = ANKI, aprend = [], rev = [], estreias = [], notas = [];
+  // 15 cartões NOVOS por dia no total (Thiago, 17/12): estreias do cartão 2 e notas novas intercaladas
+  const novosHoje = cartoes.filter(c => atual(estados[c.id])?.v === hoje).length;
   for (const c of cartoes) {
     const s = atual(estados[c.id]);
     if (s) {
@@ -128,9 +129,12 @@ export function filaAnki(cartoes, estados, hoje) {
       else if (s.p && s.p <= hoje && s.u !== hoje) rev.push(c);
       continue;
     }
-    if (c.irmao) { const si = atual(estados[c.irmao]); if (si && si.x && si.u < hoje) rev.push(c); continue; }
-    if (novos.length < Math.max(0, A.novosPorDia - novosHoje)) novos.push(c);
+    if (c.irmao) { const si = atual(estados[c.irmao]); if (si && si.x && si.u < hoje) estreias.push(c); continue; }
+    notas.push(c);
   }
+  const vez = [], n = Math.max(estreias.length, notas.length);
+  for (let i = 0; i < n; i++) { if (i < estreias.length) vez.push(estreias[i]); if (i < notas.length) vez.push(notas[i]); }
+  const novos = vez.slice(0, Math.max(0, A.novosPorDia - novosHoje));
   rev.sort((x, y) => ((atual(estados[x.id])?.p || '') < (atual(estados[y.id])?.p || '') ? -1 : 1));
   aprend.sort((x, y) => (estados[x.id].d || 0) - (estados[y.id].d || 0));
   return { aprend, rev: rev.slice(0, A.revisoesPorDia), novos };
