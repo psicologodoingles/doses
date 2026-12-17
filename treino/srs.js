@@ -119,7 +119,7 @@ export function responderAnki(estado, bom, hoje, tipo = 2, agora = Date.now()) {
 // misturados; o cartão 2 só estreia no dia seguinte à aposentadoria do cartão 1.
 export function filaAnki(cartoes, estados, hoje) {
   const A = ANKI, aprend = [], rev = [], novos = [];
-  const novosHoje = cartoes.filter(c => c.tipo === 1 && atual(estados[c.id])?.v === hoje).length;
+  const novosHoje = cartoes.filter(c => !c.irmao && atual(estados[c.id])?.v === hoje).length;   // notas novas (cartão 1, ou 2 sem áudio)
   for (const c of cartoes) {
     const s = atual(estados[c.id]);
     if (s) {

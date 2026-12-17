@@ -57,7 +57,9 @@ def vocab():
         campos = {k: n[k] for k in ('bloco', 'thiagues', 'glosa', 'contexto', 'mini', 'imagem', 'lacuna', 'audio')}
         campos['en'] = re.sub(r'<[^>]+>', '', n['bloco'])
         for k in n['cartoes']:
-            cartoes.append(dict(campos, id='%s_%d' % (nota, k), tipo=k, nota=nota))
+            c = dict(campos, id='%s_%d' % (nota, k), tipo=k, nota=nota)
+            if k == 2 and 1 in n['cartoes']: c['irmao'] = nota + '_1'   # cartão 2 só estreia depois do shadowing
+            cartoes.append(c)
     nivel = v['nivel'].split('::')[-1]
     return [{'id': 'voc', 'nome': 'Vocabulário · ' + nivel, 'dose': '/academia/001/', 'modo': 'anki', 'cartoes': cartoes}]
 
