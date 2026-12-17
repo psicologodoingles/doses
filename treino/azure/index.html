@@ -76,7 +76,7 @@ const SONS = {
   aw:['/aʊ/','é um a que escorrega para u: au'], oy:['/ɔɪ/','é um ó que escorrega para i: ói'],
   r:['/r/','é o R americano: língua para trás, sem encostar no céu da boca'], l:['/l/','no fim da palavra, encoste a língua atrás dos dentes e não troque por u'],
   th:['/θ/','ponta da língua entre os dentes e sopre'], dh:['/ð/','ponta da língua entre os dentes, com voz'],
-  t:['/t/','não ponha vogal depois nem troque por tchi'], d:['/d/','não ponha vogal depois nem troque por dji'],
+  t:['/t/','é t de "tatu", nunca tchi'], d:['/d/','é d de "dado", nunca dji'],
   sh:['/ʃ/','é o som do x de "xícara", lábios para a frente'], zh:['/ʒ/','é o som do j de "já"'], ch:['/tʃ/','é tchi bem curto'], jh:['/dʒ/','é dji bem curto'],
   hh:['/h/','é um sopro, como o r de "rato" bem leve'], s:['/s/','é um s limpo, sem vogal depois'], z:['/z/','é um s com zumbido'],
   n:['/n/','feche de verdade com a língua no céu da boca'], m:['/m/','feche os lábios de verdade no fim'], ng:['/ŋ/','termine no fundo da boca, sem soltar g'],
@@ -86,12 +86,17 @@ const SONS = {
 function dicaDe(j, p) {
   const ws = j.NBest?.[0]?.Words || [];
   const falta = ws.filter(w => w.PronunciationAssessment?.ErrorType === 'Omission').map(w => w.Word);
+  const sobra = ws.filter(w => w.PronunciationAssessment?.ErrorType === 'Insertion').map(w => w.Word);
+  if (sobra.length) return 'Sobrou <b>' + sobra.join(', ') + '</b>. Diga só a frase, sem nada antes ou depois.';
   if (falta.length) return 'Faltou <b>' + falta.join(', ') + '</b>. Espere o botão ficar laranja e diga a frase inteira, sem pressa.';
-  const pior = ws.filter(w => w.PronunciationAssessment).sort((a, b) => a.PronunciationAssessment.AccuracyScore - b.PronunciationAssessment.AccuracyScore)[0];
-  if (pior && pior.PronunciationAssessment.AccuracyScore < 80) {
+  const baixo = w => Math.min(w.PronunciationAssessment.AccuracyScore, ...(w.Phonemes || []).map(x => (x.PronunciationAssessment?.AccuracyScore ?? 100) + 20));
+  const pior = ws.filter(w => w.PronunciationAssessment).sort((a, b) => baixo(a) - baixo(b))[0];
+  if (pior && (pior.PronunciationAssessment.AccuracyScore < 80 || (pior.Phonemes || []).some(x => (x.PronunciationAssessment?.AccuracyScore ?? 100) < 60))) {
     const f = (pior.Phonemes || []).filter(x => x.PronunciationAssessment).sort((a, b) => a.PronunciationAssessment.AccuracyScore - b.PronunciationAssessment.AccuracyScore)[0];
     const som = f && SONS[f.Phoneme];
-    return 'O ponto fraco foi <b>' + pior.Word + '</b>.' + (som ? ' O som ' + som[0] + ' ' + som[1] + '.' : ' Ouça o nativo e copie essa palavra.');
+    const fones = (pior.Phonemes || []), fim = f && fones[fones.length - 1] === f && !'aeiou'.includes(f.Phoneme[0]);
+    const extra = fim ? ' No fim da palavra, pare no som, sem soltar vogal depois.' : '';
+    return 'O ponto fraco foi <b>' + pior.Word + '</b>.' + (som ? ' O som ' + som[0] + ' ' + som[1] + '.' + extra : ' Ouça o nativo e copie essa palavra.');
   }
   if (p.fluencyScore < 80) return 'Ficou picado. Diga a frase de uma vez, sem pausa entre as palavras.';
   if ((p.prosodyScore ?? 100) < 80) return 'Os sons estão bons. Falta a melodia: ouça o nativo e copie onde ele dá mais força.';
@@ -149,8 +154,12 @@ $('falar').onclick = async () => {
     }
     const p = sdk.PronunciationAssessmentResult.fromResult(r);
     const j = JSON.parse(r.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult));
-    const passou = p.pronunciationScore >= CORTE;
     const palavras = j.NBest?.[0]?.Words || [];
+    // passa só se a nota geral bate o corte E nenhuma palavra foi marcada como errada, faltando ou sobrando,
+    // E nenhum som ficou abaixo de 60
+    const marcada = palavras.some(w => (w.PronunciationAssessment?.ErrorType || 'None') !== 'None');
+    const somRuim = palavras.some(w => (w.Phonemes || []).some(f => (f.PronunciationAssessment?.AccuracyScore ?? 100) < 60));
+    const passou = p.pronunciationScore >= CORTE && !marcada && !somRuim;
     const n = (rot, v) => '<div class="' + cor(v ?? 0) + '">' + rot + '<b>' + (v == null ? '–' : Math.round(v)) + '</b></div>';
     $('resultado').innerHTML =
       '<p class="veredito">' + (passou ? '✅ Passou' : '🔁 De novo') + '</p>' +
