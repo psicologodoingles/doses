@@ -93,3 +93,20 @@ html.pdi-tranca body{overflow:hidden}
 .pdi-trancada-tela .pdi-cad-grande{font-size:46px;margin:0;line-height:1.1}
 .pdi-renovar{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(247,138,47,.12);border:2px solid #f78a2f;font-size:16px;line-height:1.5;text-align:left}
 .pdi-faixa .pdi-mod{font-size:16px}
+
+/* painel de estatísticas */
+.pdi-pg .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0}
+.pdi-pg .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pdi-pg .kpi b{display:block;font-size:28px;line-height:1.1;color:var(--strong);font-variant-numeric:tabular-nums}
+.pdi-pg .kpi span{font-size:13px;font-weight:700;color:var(--gray)}
+.pdi-pg .kpi small{display:block;font-size:13px;color:var(--gray);margin-top:4px}
+.pdi-pg .barra-ac{position:relative;height:12px;border-radius:99px;background:var(--line);margin:6px 0 2px;max-width:420px}
+.pdi-pg .barra-ac i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#2bb7b8}
+.pdi-pg .barra-ac i.baixo{background:#f78a2f}
+.pdi-pg .barra-ac em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--strong)}
+.pdi-pg .ac-linha{margin:10px 0}
+.pdi-pg .ac-linha small{color:var(--gray)}
+.pdi-pg .mapa{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;overflow-x:auto;padding-bottom:4px}
+.pdi-pg .mapa span{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.pdi-pg .mapa span.l1{background:#bfe9e9}.pdi-pg .mapa span.l2{background:#6fd0d1}.pdi-pg .mapa span.l3{background:#229293}.pdi-pg .mapa span.vazio{background:transparent}
+.pdi-pg td.num,.pdi-pg th.num{text-align:right;font-variant-numeric:tabular-nums}

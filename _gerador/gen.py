@@ -231,7 +231,7 @@ def conta(out, lista):
     orig = os.path.join(AQUI, 'conta')
     d = os.path.join(out, 'conta')
     os.makedirs(d, exist_ok=True)
-    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js', 'reforco.js'):
+    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js', 'reforco.js', 'estatisticas.js'):
         shutil.copy(os.path.join(orig, f), os.path.join(d, f))
     # fotos do reforço positivo (filhotes): tudo o que estiver em conta/fofos/ vai para o site, com a lista
     ff, fd = os.path.join(orig, 'fofos'), os.path.join(d, 'fofos')
