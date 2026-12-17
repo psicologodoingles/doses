@@ -68,3 +68,10 @@ li a.pdi-feita .n .pdi-check{position:absolute;right:-7px;top:-7px;margin:0;bord
 @media (max-width:640px){.pdi-pg .grade{grid-template-columns:1fr}.pdi-pg .esconde-cel{display:none}}
 .pdi-pg footer{color:var(--gray);font-size:14px;text-align:center;padding:30px 0}
 .pdi-pg footer a{color:inherit}
+
+/* Minha conta: calendário de estrelas do mês */
+.pdi-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:360px;margin:10px auto 0;text-align:center}
+.pdi-cal b{font-size:12px;color:var(--gray,#6b7280)}
+.pdi-cal span{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;color:var(--gray,#6b7280)}
+.pdi-cal span.tem{background:rgba(247,138,47,.14);font-size:18px}
+.pdi-cal span.hj{outline:2px solid #2bb7b8}

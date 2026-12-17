@@ -157,6 +157,9 @@ async function paginaDose(box) {
       if (b.classList.contains('pdi-conclui')) {
         await fb.updateDoc(ref, { ['marcas.' + id + '.c']: fb.serverTimestamp(), ultimo: fb.serverTimestamp() });
         m.c = fb.Timestamp.now();
+        // marco a cada 15 doses concluídas (reforço positivo)
+        const total = Object.entries(aluno.marcas || {}).filter(([k, x]) => k !== id && x?.c).length + 1;
+        import('/conta/reforco.js').then(r => r.marcoDoses(total)).catch(() => {});
       } else {
         await fb.updateDoc(ref, { ['marcas.' + id + '.c']: fb.deleteField() });
         delete m.c;
