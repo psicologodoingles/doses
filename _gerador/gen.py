@@ -26,6 +26,7 @@ SERIES = {
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
 # dentro de cada um, cartões menores (coleções); na Gramática, primeiro os níveis.
 SECOES = [
+    {'id': 'metodo', 'nome': 'Introdução ao método', 'emoji': '🧭', 'desc': 'Comece por aqui: como o método funciona, em seis doses curtas.', 'serie': 'metodo'},
     {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'kids': [
         {'id': 'basica', 'nome': 'Fonética básica', 'emoji': '🗣️', 'desc': 'Os sons do inglês, do ritmo às vogais, em ordem.', 'serie': 'fonetica'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes'},
@@ -61,7 +62,7 @@ def arvore(data):
     onde = {}
     def folha(base, k, serie, grupos):
         gs = [[g['grupo'], [[serie, d[0], d[1]] for d in g['doses']]] for g in grupos]
-        h = base + '/' + k['id']
+        h = (base + '/' if base else '') + k['id']
         for g in grupos:
             for d in g['doses']:
                 onde[(serie, d[0])] = h
@@ -69,6 +70,9 @@ def arvore(data):
                     count=sum(len(x[1]) for x in gs))
     tree = []
     for sec in SECOES:
+        if 'serie' in sec:
+            tree.append(folha('', sec, sec['serie'], data.get(sec['serie'], [])))
+            continue
         kids = []
         if 'kids' in sec:
             for k in sec['kids']:
