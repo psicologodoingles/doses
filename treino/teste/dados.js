@@ -35,13 +35,13 @@ export const DOSES = [
 {
 "perg": "Qual destas aparece mais?",
 "ops": [
-"time",
-"of",
-"money"
+"sun",
+"people",
+"cat"
 ],
-"certa": "of",
-"expl": "O <b>of</b> está entre as 5 primeiras. O <b>time</b> vem bem depois, e o <b>money</b> fica fora das 100.",
-"audio": "/treino/teste/audio/8bf8854bebe1.mp3"
+"certa": "people",
+"expl": "O <b>people</b> está entre as 100. Palavra curta nem sempre é a mais usada: <b>sun</b> e <b>cat</b> ficam bem longe.",
+"audio": "/treino/teste/audio/12a032ce9179.mp3"
 },
 {
 "perg": "Qual destas aparece mais?",
@@ -57,20 +57,20 @@ export const DOSES = [
 {
 "perg": "Qual destas aparece mais?",
 "ops": [
-"love",
-"it",
-"work"
+"egg",
+"about",
+"red"
 ],
-"certa": "it",
-"expl": "O <b>it</b> aparece mais do que qualquer verbo de ação.",
-"audio": "/treino/teste/audio/0d149b90e739.mp3"
+"certa": "about",
+"expl": "O <b>about</b> está entre as 100. O <b>egg</b> e o <b>red</b>, apesar de curtos, ficam de fora.",
+"audio": "/treino/teste/audio/46b3931b9959.mp3"
 },
 {
 "perg": "Quantas palavras formam cerca de metade de tudo o que se lê em inglês?",
 "ops": [
+"50",
 "100",
-"1.000",
-"10.000"
+"300"
 ],
 "certa": "100",
 "expl": "Com as 100 mais usadas, você reconhece cerca de metade das palavras de um texto comum.",
@@ -118,17 +118,6 @@ export const DOSES = [
 "T": [],
 "D": [
 {
-"perg": "Em The dog eats, qual palavra apresenta o nome?",
-"ops": [
-"the",
-"dog",
-"eats"
-],
-"certa": "the",
-"expl": "O <b>the</b> vem antes e apresenta o nome <b>dog</b>.",
-"audio": "/treino/teste/audio/8fc42c6ddf99.mp3"
-},
-{
 "perg": "Em My car is red, qual palavra é o nome?",
 "ops": [
 "my",
@@ -140,26 +129,38 @@ export const DOSES = [
 "audio": "/treino/teste/audio/e6d96502596d.mp3"
 },
 {
-"perg": "Em I want this book, qual palavra é a ação?",
+"perg": "Em I love this city, qual palavra apresenta o nome?",
 "ops": [
 "I",
-"want",
-"book"
+"love",
+"this",
+"city"
 ],
-"certa": "want",
-"expl": "A ação é <b>want</b> (querer).",
-"audio": "/treino/teste/audio/a3186a309d94.mp3"
+"certa": "this",
+"expl": "O <b>this</b> apresenta o nome <b>city</b>.",
+"audio": "/treino/teste/audio/9e925e9341b4.mp3"
 },
 {
-"perg": "Em Your mother cooks, qual palavra apresenta o nome?",
+"perg": "Em Your old dog, qual palavra é o nome?",
 "ops": [
 "your",
-"mother",
-"cooks"
+"old",
+"dog"
 ],
-"certa": "your",
-"expl": "O <b>your</b> apresenta o nome <b>mother</b>.",
-"audio": "/treino/teste/audio/62cc0b4ebb0b.mp3"
+"certa": "dog",
+"expl": "O nome é <b>dog</b>. O <b>your</b> apresenta, e o <b>old</b> descreve.",
+"audio": "/treino/teste/audio/06d80eb0c50b.mp3"
+},
+{
+"perg": "Em This big house, qual palavra apresenta o nome?",
+"ops": [
+"this",
+"big",
+"house"
+],
+"certa": "this",
+"expl": "O <b>this</b> apresenta o nome <b>house</b>. O <b>big</b> descreve.",
+"audio": "/treino/teste/audio/9e925e9341b4.mp3"
 },
 {
 "perg": "Em The kids play, qual palavra é a ação?",
@@ -173,15 +174,16 @@ export const DOSES = [
 "audio": "/treino/teste/audio/a3b34c0871dc.mp3"
 },
 {
-"perg": "Em I love this city, qual palavra apresenta o nome?",
+"perg": "Em My dog runs fast, qual palavra é a ação?",
 "ops": [
-"love",
-"this",
-"city"
+"my",
+"dog",
+"runs",
+"fast"
 ],
-"certa": "this",
-"expl": "O <b>this</b> apresenta o nome <b>city</b>.",
-"audio": "/treino/teste/audio/9e925e9341b4.mp3"
+"certa": "runs",
+"expl": "A ação é <b>runs</b> (corre). O <b>fast</b> diz como.",
+"audio": "/treino/teste/audio/878983117a23.mp3"
 }
 ]
 },
@@ -237,7 +239,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "___ apple.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "An apple.",
 "thg": "/ãn · 'é pãl/",
 "glosa": "Uma maçã.",
@@ -248,7 +250,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "___ banana.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "A banana.",
 "thg": "/ã · bã 'né nã/",
 "glosa": "Uma banana.",
@@ -259,7 +261,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "Open ___ door.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "Open the door.",
 "thg": "/'ôu pãn · dhã · dór/",
 "glosa": "Abra a porta.",
@@ -270,7 +272,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "___ idea.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "An idea.",
 "thg": "/ãn · ai 'dí ã/",
 "glosa": "Uma ideia.",
@@ -281,7 +283,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "___ book.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "A book.",
 "thg": "/ã · bôᵏ/",
 "glosa": "Um livro.",
@@ -292,7 +294,7 @@ export const DOSES = [
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
 "pista": "___ egg.",
-"opcoes": "a · an · the",
+"opcoes": "",
 "en": "An egg.",
 "thg": "/ãn · éᵍ/",
 "glosa": "Um ovo.",
@@ -321,18 +323,18 @@ export const DOSES = [
 "audio": "/treino/teste/audio/3a79048049c6.mp3"
 },
 {
-"en": "These books.",
-"thg": "/dhííz · bôks/",
-"glosa": "Estes livros.",
-"mini": "Perto, mais de um: <b>these</b>.",
-"audio": "/treino/teste/audio/b9f114b0c75b.mp3"
+"en": "This book.",
+"thg": "/dhîs · bôᵏ/",
+"glosa": "Este livro.",
+"mini": "Perto, um só: <b>this</b>.",
+"audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 },
 {
-"en": "Those dogs.",
-"thg": "/dhôuz · dógz/",
-"glosa": "Aqueles cachorros.",
-"mini": "Longe, mais de um: <b>those</b>.",
-"audio": "/treino/teste/audio/f585ec0826bb.mp3"
+"en": "That dog.",
+"thg": "/dhéᵗ · dóᵍ/",
+"glosa": "Aquele cachorro.",
+"mini": "Longe, um só: <b>that</b>.",
+"audio": "/treino/teste/audio/632e6d428953.mp3"
 },
 {
 "en": "These songs.",
@@ -342,11 +344,11 @@ export const DOSES = [
 "audio": "/treino/teste/audio/58bb7d041576.mp3"
 },
 {
-"en": "Those shirts.",
-"thg": "/dhôuz · shârts/",
-"glosa": "Aquelas camisas.",
-"mini": "Longe, mais de um: <b>those</b>.",
-"audio": "/treino/teste/audio/da6d19900b30.mp3"
+"en": "That shirt.",
+"thg": "/dhéᵗ · shârᵗ/",
+"glosa": "Aquela camisa.",
+"mini": "Longe, um só: <b>that</b>.",
+"audio": "/treino/teste/audio/e260520cc2e6.mp3"
 }
 ],
 "T": [
@@ -374,25 +376,25 @@ export const DOSES = [
 },
 {
 "op": "mod",
-"instr": "Mude para mais de um.",
-"pista": "This book.",
+"instr": "Mude para um só.",
+"pista": "These books.",
 "opcoes": "",
-"en": "These books.",
-"thg": "/dhííz · bôks/",
-"glosa": "Estes livros.",
-"mini": "Perto, mais de um: <b>these</b>.",
-"audio": "/treino/teste/audio/b9f114b0c75b.mp3"
+"en": "This book.",
+"thg": "/dhîs · bôᵏ/",
+"glosa": "Este livro.",
+"mini": "Perto, um só: <b>this</b>.",
+"audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 },
 {
 "op": "mod",
-"instr": "Mude para mais de um.",
-"pista": "That dog.",
+"instr": "Mude para um só.",
+"pista": "Those dogs.",
 "opcoes": "",
-"en": "Those dogs.",
-"thg": "/dhôuz · dógz/",
-"glosa": "Aqueles cachorros.",
-"mini": "Longe, mais de um: <b>those</b>.",
-"audio": "/treino/teste/audio/f585ec0826bb.mp3"
+"en": "That dog.",
+"thg": "/dhéᵗ · dóᵍ/",
+"glosa": "Aquele cachorro.",
+"mini": "Longe, um só: <b>that</b>.",
+"audio": "/treino/teste/audio/632e6d428953.mp3"
 },
 {
 "op": "mod",
@@ -407,14 +409,14 @@ export const DOSES = [
 },
 {
 "op": "mod",
-"instr": "Mude para mais de um.",
-"pista": "That shirt.",
+"instr": "Mude para um só.",
+"pista": "Those shirts.",
 "opcoes": "",
-"en": "Those shirts.",
-"thg": "/dhôuz · shârts/",
-"glosa": "Aquelas camisas.",
-"mini": "Longe, mais de um: <b>those</b>.",
-"audio": "/treino/teste/audio/da6d19900b30.mp3"
+"en": "That shirt.",
+"thg": "/dhéᵗ · shârᵗ/",
+"glosa": "Aquela camisa.",
+"mini": "Longe, um só: <b>that</b>.",
+"audio": "/treino/teste/audio/e260520cc2e6.mp3"
 }
 ],
 "D": []

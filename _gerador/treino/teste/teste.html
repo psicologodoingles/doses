@@ -239,7 +239,7 @@ function verso() {
 function escolher(c, o) {
   const certo = o === c.certa;
   app.querySelectorAll('[data-op]').forEach(b => { b.disabled = true; if (b.dataset.op === c.certa) b.classList.add('certa'); else if (b.dataset.op === o) b.classList.add('errada'); });
-  $('#res').innerHTML = '<div class="expl">' + (certo ? '✓ Isso mesmo. ' : '✗ Quase todo mundo erra esta. ') + c.expl + '</div>' +
+  $('#res').innerHTML = '<div class="expl">' + (certo ? '✓ Isso mesmo. ' : '✗ Não é essa. ') + c.expl + '</div>' +
     (c.audio ? '<div class="audio">' + botaoAudio() + '</div>' : '');
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(c.audio));
   if (c.audio) tocar(c.audio);

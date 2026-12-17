@@ -45,7 +45,7 @@ def main():
         for pista, extra, resp, glosa, mini in d.get('T', []):
             op = d['op']
             instr = {'add': 'Complete e diga a frase inteira.'}.get(op) or extra or d.get('instr', '')
-            b['T'].append({'op': op, 'instr': instr, 'pista': pista, 'opcoes': extra if op == 'add' else '',
+            b['T'].append({'op': op, 'instr': instr, 'pista': pista, 'opcoes': '',
                            'en': resp, 'thg': thg.get(resp, ''), 'glosa': glosa, 'mini': mini, 'audio': audio(resp)})
         for perg, ops, certa, expl in d.get('D', []):
             b['D'].append({'perg': perg, 'ops': ops, 'certa': certa, 'expl': expl,
