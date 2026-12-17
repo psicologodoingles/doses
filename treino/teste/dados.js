@@ -15,7 +15,7 @@ export const DOSES = [
 "en": "And you?",
 "thg": "/ãnᵈ · yúú/",
 "glosa": "E você?",
-"mini": "<b>and</b> e <b>you</b> estão entre as 100 mais usadas.<br>🔊 <b>and</b> tem duas pronúncias: forte /éénᵈ/ e fraca /ãnᵈ/ ou /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.<br>🔊 <b>you</b> tem duas pronúncias: forte /yúú/ e fraca /yã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>and</b> e <b>you</b> estão entre as 100 mais usadas.<br>🔊 <b>and</b>: forte /éénᵈ/, fraca /ãnᵈ/ ou /ãn/ (a mais comum na frase).<br>🔊 <b>you</b>: forte /yúú/, fraca /yã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/806cb5c59527.mp3"
 }
 ],
@@ -97,7 +97,7 @@ export const DOSES = [
 "en": "The dog eats.",
 "thg": "/dhã · dóᵍ · íts/",
 "glosa": "O cachorro come.",
-"mini": "<b>The</b> apresenta o nome; <b>dog</b> é o nome; <b>eats</b> é a ação.<br>🔊 <b>the</b> tem duas pronúncias: forte /dhíí/ e fraca /dhã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>The</b> apresenta o nome; <b>dog</b> é o nome; <b>eats</b> é a ação.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/06ac90da3c2d.mp3"
 },
 {
@@ -195,42 +195,42 @@ export const DOSES = [
 "en": "An apple.",
 "thg": "/ãn · 'é pãl/",
 "glosa": "Uma maçã.",
-"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
 "en": "A banana.",
 "thg": "/ã · bã 'né nã/",
 "glosa": "Uma banana.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
 "en": "Open the door.",
 "thg": "/'ôu pãn · dhã · dór/",
 "glosa": "Abra a porta.",
-"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b> tem duas pronúncias: forte /dhíí/ e fraca /dhã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
 "en": "An idea.",
 "thg": "/ãn · ai 'dí ã/",
 "glosa": "Uma ideia.",
-"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
 "en": "A book.",
 "thg": "/ã · bôᵏ/",
 "glosa": "Um livro.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
 "en": "An egg.",
 "thg": "/ãn · éᵍ/",
 "glosa": "Um ovo.",
-"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
@@ -243,7 +243,7 @@ export const DOSES = [
 "en": "An apple.",
 "thg": "/ãn · 'é pãl/",
 "glosa": "Uma maçã.",
-"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
@@ -254,7 +254,7 @@ export const DOSES = [
 "en": "A banana.",
 "thg": "/ã · bã 'né nã/",
 "glosa": "Uma banana.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
@@ -265,7 +265,7 @@ export const DOSES = [
 "en": "Open the door.",
 "thg": "/'ôu pãn · dhã · dór/",
 "glosa": "Abra a porta.",
-"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b> tem duas pronúncias: forte /dhíí/ e fraca /dhã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A porta que os dois conhecem: <b>the</b>.<br>🔊 <b>the</b>: forte /dhíí/, fraca /dhã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
@@ -276,7 +276,7 @@ export const DOSES = [
 "en": "An idea.",
 "thg": "/ãn · ai 'dí ã/",
 "glosa": "Uma ideia.",
-"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>idea</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
@@ -287,7 +287,7 @@ export const DOSES = [
 "en": "A book.",
 "thg": "/ã · bôᵏ/",
 "glosa": "Um livro.",
-"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b> tem duas pronúncias: forte /êi/ e fraca /ã/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.<br>🔊 <b>a</b>: forte /êi/, fraca /ã/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
@@ -298,7 +298,7 @@ export const DOSES = [
 "en": "An egg.",
 "thg": "/ãn · éᵍ/",
 "glosa": "Um ovo.",
-"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b> tem duas pronúncias: forte /één/ e fraca /ãn/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.<br>🔊 <b>an</b>: forte /één/, fraca /ãn/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
@@ -429,21 +429,21 @@ export const DOSES = [
 "en": "Your car.",
 "thg": "/yór · káár/",
 "glosa": "O seu carro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
 "en": "Your book.",
 "thg": "/yór · bôᵏ/",
 "glosa": "O seu livro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
 "en": "Your mother.",
 "thg": "/yór · 'mâ dhãr/",
 "glosa": "A sua mãe.",
-"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
@@ -477,7 +477,7 @@ export const DOSES = [
 "en": "Your car.",
 "thg": "/yór · káár/",
 "glosa": "O seu carro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
@@ -488,7 +488,7 @@ export const DOSES = [
 "en": "Your book.",
 "thg": "/yór · bôᵏ/",
 "glosa": "O seu livro.",
-"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Seu, de você: <b>your</b>.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
@@ -499,7 +499,7 @@ export const DOSES = [
 "en": "Your mother.",
 "thg": "/yór · 'mâ dhãr/",
 "glosa": "A sua mãe.",
-"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>your</b> serve para seu e sua.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
@@ -546,42 +546,42 @@ export const DOSES = [
 "en": "His car.",
 "thg": "/rrîz · káár/",
 "glosa": "O carro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
 "en": "Her house.",
 "thg": "/rrãr · rráus/",
 "glosa": "A casa dela.",
-"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
 "en": "Her dog.",
 "thg": "/rrãr · dóᵍ/",
 "glosa": "O cachorro dela.",
-"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
 "en": "His sister.",
 "thg": "/rrîz · 'sîs tãr/",
 "glosa": "A irmã dele.",
-"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
 "en": "His book.",
 "thg": "/rrîz · bôᵏ/",
 "glosa": "O livro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
 "en": "Her brother.",
 "thg": "/rrãr · 'bɹâ dhãr/",
 "glosa": "O irmão dela.",
-"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
@@ -594,7 +594,7 @@ export const DOSES = [
 "en": "His car.",
 "thg": "/rrîz · káár/",
 "glosa": "O carro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
@@ -605,7 +605,7 @@ export const DOSES = [
 "en": "Her house.",
 "thg": "/rrãr · rráus/",
 "glosa": "A casa dela.",
-"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A dona é ela: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
@@ -616,7 +616,7 @@ export const DOSES = [
 "en": "Her dog.",
 "thg": "/rrãr · dóᵍ/",
 "glosa": "O cachorro dela.",
-"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Quem decide é o dono, não o cachorro: <b>her</b>.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
@@ -627,7 +627,7 @@ export const DOSES = [
 "en": "His sister.",
 "thg": "/rrîz · 'sîs tãr/",
 "glosa": "A irmã dele.",
-"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>, mesmo com irmã.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
@@ -638,7 +638,7 @@ export const DOSES = [
 "en": "His book.",
 "thg": "/rrîz · bôᵏ/",
 "glosa": "O livro dele.",
-"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b> tem duas pronúncias: forte /rrîz/ e fraca /îz/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "O dono é ele: <b>his</b>.<br>🔊 <b>his</b>: forte /rrîz/, fraca /îz/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
@@ -649,7 +649,7 @@ export const DOSES = [
 "en": "Her brother.",
 "thg": "/rrãr · 'bɹâ dhãr/",
 "glosa": "O irmão dela.",
-"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b> tem duas pronúncias: forte /rrâr/ e fraca /ãr/ ou /rrãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "A dona é ela: <b>her</b>, mesmo com irmão.<br>🔊 <b>her</b>: forte /rrâr/, fraca /ãr/ ou /rrãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
@@ -677,28 +677,28 @@ export const DOSES = [
 "en": "Our friends.",
 "thg": "/'áu ãr · fɹéndz/",
 "glosa": "Os nossos amigos.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
 "en": "Our dog.",
 "thg": "/'áu ãr · dóᵍ/",
 "glosa": "O nosso cachorro.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
 "en": "Your teacher.",
 "thg": "/yór · 'tí tchãr/",
 "glosa": "O professor de vocês.",
-"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
 },
 {
 "en": "Our city.",
 "thg": "/'áu ãr · 'sî ɾi/",
 "glosa": "A nossa cidade.",
-"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],
@@ -733,7 +733,7 @@ export const DOSES = [
 "en": "Our friends.",
 "thg": "/'áu ãr · fɹéndz/",
 "glosa": "Os nossos amigos.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
@@ -744,7 +744,7 @@ export const DOSES = [
 "en": "Our dog.",
 "thg": "/'áu ãr · dóᵍ/",
 "glosa": "O nosso cachorro.",
-"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "Nosso, nossa: <b>our</b>.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
@@ -755,7 +755,7 @@ export const DOSES = [
 "en": "Your teacher.",
 "thg": "/yór · 'tí tchãr/",
 "glosa": "O professor de vocês.",
-"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b> tem duas pronúncias: forte /yór/ e fraca /yãr/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "De vocês: <b>your</b>, igual ao de você.<br>🔊 <b>your</b>: forte /yór/, fraca /yãr/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
 },
 {
@@ -766,7 +766,7 @@ export const DOSES = [
 "en": "Our city.",
 "thg": "/'áu ãr · 'sî ɾi/",
 "glosa": "A nossa cidade.",
-"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b> tem duas pronúncias: forte /'áu ãr/ e fraca /ár/. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.",
+"mini": "<b>our</b> serve para nosso e nossa.<br>🔊 <b>our</b>: forte /'áu ãr/, fraca /ár/ (a mais comum na frase).",
 "audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],

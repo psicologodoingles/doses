@@ -85,7 +85,7 @@ function esperarFala(gravar) {
       const v = volume();
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);
       const limiar = Math.max(0.012, 4 * chao);
-      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; const au = $('#auto'); if (au && lado === 'verso') au.firstChild.textContent = 'Ouvindo… 🎙️'; } }
+      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
       else { calado = v > limiar ? 0 : calado + 1;
         if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
           if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true); } }
@@ -225,44 +225,43 @@ function verso() {
   const audios = '<div class="audio">' + botaoAudio() + '</div>';
   const ouvi = !t1 && SR ? (acertou ? '<div class="ouvi ok">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ✓</div>'
     : '<div class="ouvi nao">🎤 ' + (ouvido ? 'Ouvi: <b>' + esc(ouvido) + '</b> ✗' : 'Não ouvi a frase.') + '</div>') : '';
-  const barra = t1
-    ? '<div class="barra"><div class="col"><button class="good" id="bom">Seguir</button></div></div>'
-    : !SR
-    ? '<div class="barra"><div class="col"><button class="again" id="denovo">De novo<small>errei</small></button></div><div class="col"><button class="good" id="bom">Seguir<small>acertei</small></button></div></div>'
-    : '<div class="barra"><div class="col"><button class="' + (acertou ? 'good' : 'again') + '" id="proximo">Próximo<small>' + (acertou ? 'conta como acerto' : 'conta como erro: volta daqui a pouco') + '</small></button></div></div>' +
-      (acertou ? '' : '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>');
+  const contesto = !t1 && SR && !acertou ? '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>' : '';
+  const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">LEIA E OUÇA</div><div id="sub" class="sub">toque no cartão para pausar</div></div></div>';
   app.innerHTML = topo() + '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'CONFIRA O QUE VOCÊ REPETIU' : 'COMPARE COM O NATIVO') + '</div>' +
     '<div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios + '<div class="divider"></div>' +
-    '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? '<div class="mini"><div>' + c.mini + '</div></div>' : '') + ouvi + '</div>' + barra;
-  app.insertAdjacentHTML('beforeend', '<div class="auto" id="auto"></div>');
+    '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? '<div class="mini"><div>' + c.mini + '</div></div>' : '') + ouvi + timer + '</div>' + contesto;
   ligar(c);
+  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
-  if ($('#proximo')) { $('#proximo').onclick = () => responde(acertou); if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); }; }
-  else { if ($('#denovo')) $('#denovo').onclick = () => responde(false); $('#bom').onclick = () => responde(true); }
 }
-const AUTO = 5;
+function tempoLeitura(c) {
+  const palavras = (c.mini || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  return Math.min(10, 5 + Math.max(0, Math.ceil((palavras - 12) / 8)));
+}
 async function automatico(c, t1) {
   let pausado = false;
+  const bom = t1 || acertou;
   const vivo = () => atual === c && lado === 'verso' && !pausado;
-  const auto = $('#auto');
-  const pausar = () => { if (pausado) return; pausado = true; limpar(); const a = $('#auto'); if (a) a.innerHTML = 'Pausado. ' + (t1 ? 'Toque em Seguir quando quiser.' : 'Toque em Próximo quando quiser.'); };
+  const pausar = () => {
+    if (pausado) return; pausado = true; limpar();
+    const r = $('#ring'); if (r) { r.textContent = '❚❚'; r.className = 'ring end'; r.style.fontSize = '18px'; }
+    $('#status').textContent = 'PAUSADO'; $('#status').classList.remove('go'); $('#sub').textContent = '';
+    app.insertAdjacentHTML('beforeend', '<div class="barra"><div class="col"><button class="' + (bom ? 'good' : 'again') + '" id="seguir">Seguir</button></div></div>');
+    $('#seguir').onclick = () => responde(bom);
+  };
   app.querySelector('.cardbox').addEventListener('click', pausar);
-  if (!SR && !t1) { auto.remove(); return tocar(c.audio); }
   await tocar(c.audio);
-  if (!vivo()) return;
-  for (let n = AUTO; n > 0; n--) {
-    const a = $('#auto'); if (!a || !vivo()) return;
-    a.innerHTML = (t1 ? 'Repita mais uma vez para seguir em <b>' + n + '</b>' : 'Seguindo em <b>' + n + '</b>') + '<a href="#" id="pausa">⏸ Pausar</a>';
-    $('#pausa').onclick = e => { e.preventDefault(); pausar(); };
+  for (let n = tempoLeitura(c); n > 0; n--) {
+    if (!vivo()) return;
+    $('#ring').textContent = n;
     await esperar(1000);
   }
   if (!vivo()) return;
-  if (!t1) return responde(acertou);
-  const a = $('#auto'); a.innerHTML = 'Repita agora 🗣️<a href="#" id="pausa">⏸ Pausar</a>';
-  $('#pausa').onclick = e => { e.preventDefault(); pausar(); };
+  const r = $('#ring'); r.textContent = '🎙'; r.classList.add('go');
+  $('#status').textContent = 'REPITA PARA SEGUIR'; $('#status').classList.add('go');
   await esperarFala(false);
   escuta = null;
-  if (vivo()) responde(true);
+  if (vivo()) responde(bom);
 }
 function escolher(c, o) {
   const certo = o === c.certa;
@@ -287,8 +286,7 @@ function responde(bom, semVolta = false) {
 document.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
-  else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
+  if (lado === 'verso' && (k === ' ' || k === 'enter')) { const b = $('#seguir') || $('#proximo'); if (b) { e.preventDefault(); b.click(); } }
 });
 function fim() {
   lado = null;
