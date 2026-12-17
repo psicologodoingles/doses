@@ -21,6 +21,16 @@
 .ak .bloco{font-size:clamp(30px,7vw,40px);font-weight:800;line-height:1.15;color:var(--fg2);margin-top:26px}
 .ak .thiagues{font-size:clamp(19px,4.5vw,23px);font-weight:500;color:var(--thg);margin-top:8px}
 .ak .lacuna{margin-top:30px}
+.ak .bloco span[style*="404040"],.ak .bloco span[style*="2bb7b8"]{color:var(--fg2)!important}
+.ak .thiagues *{font-weight:500!important}
+.ak .img{margin-top:20px}
+.ak .img img{max-width:100%;max-height:260px;border-radius:14px;object-fit:contain}
+.ak .img-big{margin-top:22px}
+.ak .img-big img{max-height:380px}
+.ak .glosa-hint{opacity:0;transition:opacity .6s ease;min-height:32px}
+.ak .glosa-hint.show{opacity:1}
+.ak .baralho{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ak .baralho + .baralho{margin-top:6px}
 .ak .gap{display:inline-block;min-width:2.4em;height:.9em;border-bottom:3px solid var(--orange);margin:0 .12em;vertical-align:baseline}
 .ak .audio{margin-top:18px}
 .ak .audio-big{margin:44px 0 34px}
@@ -74,51 +84,65 @@
 <script type="module">
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
-import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA } from '/treino/srs.js';
+import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
 const SPEAK_WINDOW = 7;   // como no Anki: 3 s de preparo, 7 s para falar
+const GLOSA_DELAY = 3;    // glosa aparece depois de 3 s no cartão 2 com imagem
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
-let fb, user, estados = {}, hojeD = {}, hoje = dia();
-let fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
+let fb, user, estados = {}, hoje = dia();
+let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 
-function tocar(url) { if (som) som.pause(); som = new Audio(url); som.play().catch(() => {}); }
+function tocar(url) { if (!url) return; if (som) som.pause(); som = new Audio(url); som.play().catch(() => {}); }
 function limpar() { timers.forEach(clearInterval); timers = []; }
 const botaoAudio = () => '<button class="replay-button" data-play aria-label="Ouvir">' + PLAY + '</button>';
 
+function filaDo(b) {
+  if (b.modo === 'anki') { const f = filaAnki(b.cartoes, estados, hoje); return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...misturar(f.rev, f.novos)] }; }
+  const novosHoje = b.cartoes.filter(c => estados[c.id]?.v === hoje).length;
+  const f = filaDeHoje(b.cartoes, estados, hoje, novosHoje);
+  return { rev: f.rev.length, novos: f.novos.length, lista: misturar(f.rev, f.novos) };
+}
+
 function inicio() {
   limpar(); lado = null;
-  const todos = BARALHOS.flatMap(b => b.cartoes);
-  const f = filaDeHoje(todos, estados, hoje, hojeD.n || 0);
-  const r = resumo(todos, estados, hoje);
-  app.innerHTML = '<div class="box"><p style="margin-top:0"><b>' + esc(BARALHOS.map(b => b.nome).join(', ')) + '</b></p>' +
-    '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev.length + '</b></li><li>Cartões novos: <b>' + f.novos.length + '</b> (até ' + NOVOS_POR_DIA + ' por dia)</li>' +
-    '<li>Já vistos: ' + r.vistos + ' de ' + r.total + ' · aposentados: ' + r.aposentados + '</li></ul>' +
-    ((f.rev.length + f.novos.length) ? '<button class="btn" id="comecar">Começar</button>' : '<p><b>Nada para hoje. 🎉</b> Volte amanhã.</p>') + '</div>';
-  const b = $('#comecar');
-  if (b) b.onclick = () => { fila = misturar(f.rev, f.novos); totalSessao = fila.length; feitos = 0; mostrar(); };
+  app.innerHTML = BARALHOS.map((b, i) => {
+    const f = filaDo(b), r = resumo(b.cartoes, estados, hoje);
+    const lim = b.modo === 'anki' ? ANKI.novosPorDia : NOVOS_POR_DIA;
+    return '<div class="box"><div class="baralho"><b>' + esc(b.nome) + '</b>' +
+      ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">Começar</button>' : '<span>Nada para hoje. 🎉</span>') + '</div>' +
+      '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev + '</b></li><li>Cartões novos: <b>' + f.novos + '</b> (até ' + lim + ' por dia)</li>' +
+      '<li>Já vistos: ' + r.vistos + ' de ' + r.total + (b.modo === 'anki' ? '' : ' · aposentados: ' + r.aposentados) + '</li></ul></div>';
+  }).join('');
+  app.querySelectorAll('[data-bar]').forEach(btn => btn.onclick = () => {
+    bar = BARALHOS[+btn.dataset.bar]; fila = filaDo(bar).lista; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
+  });
 }
 
 function topo() {
-  return '<div class="topo"><span>' + (feitos + 1) + ' de ' + totalSessao + '</span><a href="#" id="parar">Parar</a></div>';
+  return '<div class="topo"><span>' + esc(bar.nome) + ' · ' + Math.min(feitos + 1, totalSessao) + ' de ' + totalSessao + '</span><a href="#" id="parar">Parar</a></div>';
 }
+const ctx = c => c.contexto ? '<div class="contexto">' + c.contexto + '</div>' : '';
 
 function frente1(c) {
   return '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div></div>';
 }
 function frente2(c) {
-  return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' +
-    '<div class="bloco lacuna">' + c.lacuna + '</div><div class="glosa">' + esc(c.glosa) + '</div>' +
-    (c.contexto ? '<div class="contexto">' + esc(c.contexto) + '</div>' : '') +
+  let pista;
+  if (c.lacuna) pista = '<div class="bloco lacuna">' + c.lacuna + '</div><div class="glosa">' + c.glosa + '</div>' + ctx(c);
+  else if (c.imagem) pista = '<div class="img img-big">' + c.imagem + '</div><div id="glosaHint" class="glosa glosa-hint">' + c.glosa + '</div>';
+  else pista = '<div class="bloco">' + c.glosa + '</div>';
+  return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' + pista +
     '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div></div>';
 }
 function verso(c) {
   const t1 = c.tipo === 1;
   return '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'OUÇA E REPITA JUNTO · 3X' : 'COMPARE COM O NATIVO') + '</div>' +
-    '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + esc(c.thiagues) + '</div>' +
+    '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + c.thiagues + '</div>' +
     '<div class="audio">' + botaoAudio() + '</div><div class="divider"></div>' +
-    '<div class="glosa">' + esc(c.glosa) + '</div>' + (c.contexto ? '<div class="contexto">' + esc(c.contexto) + '</div>' : '') +
+    '<div class="glosa">' + c.glosa + '</div>' + ctx(c) +
     (c.mini ? (t1 ? '<div class="mini"><div>' + c.mini + '</div></div>' : '<details class="mini"><summary>gramática</summary><div>' + c.mini + '</div></details>') : '') +
+    (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') +
     '<div class="foot">' + (t1
       ? '<div><span class="btn-ak good">Good</span> para seguir</div><div><span class="btn-ak again">Again</span> se não conseguiu repetir nada</div>'
       : '<div><span class="btn-ak again">Again</span> se errou o bloco ou a pronúncia</div><div><span class="btn-ak good">Good</span> se acertou o bloco e a pronúncia</div>') +
@@ -144,6 +168,8 @@ function mostrar() {
 }
 
 function contagem() {
+  const g = $('#glosaHint');
+  if (g) timers.push(setTimeout(() => g.classList.add('show'), GLOSA_DELAY * 1000));
   let n = 3;
   const t = setInterval(() => {
     const ring = $('#ring'); if (!ring) return clearInterval(t);
@@ -184,17 +210,20 @@ document.addEventListener('keydown', e => {
   else if (lado === 'verso' && e.key === '1') { e.preventDefault(); responde(atual, false); }
 });
 
-async function responde(c, bom) {
+function responde(c, bom) {
   lado = null;
   const antes = estados[c.id];
   const novo = !antes;
-  const s = responder(antes, bom, hoje, erradosHoje.has(c.id));
+  let s, volta;
+  if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje); volta = !!s.d; }   // passo de 10 min: volta nesta sessão
+  else { s = responder(antes, bom, hoje, erradosHoje.has(c.id)); volta = !bom; }
   estados[c.id] = s;
   fila.shift();
-  if (!bom) { erradosHoje.add(c.id); fila.push(c); } // como o passo de 10 min do Anki: volta no fim da sessão
-  else feitos++;
+  if (!bom) erradosHoje.add(c.id);
+  if (volta) fila.push(c); else feitos++;
+  totalSessao = Math.max(totalSessao, feitos + fila.length);
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
-  if (novo) { upd['treino.d.' + hoje + '.n'] = fb.increment(1); hojeD.n = (hojeD.n || 0) + 1; }
+  if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   mostrar();
@@ -202,10 +231,10 @@ async function responde(c, bom) {
 
 function fim() {
   lado = null;
-  const todos = BARALHOS.flatMap(b => b.cartoes);
-  const prox = todos.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
-  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>Você fez ' + totalSessao + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com Again' : '') + '.</p>' +
-    (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<a class="btn" href="/">Voltar às doses</a></div>';
+  const prox = bar.cartoes.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': você fez ' + feitos + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com Again' : '') + '.</p>' +
+    (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<button class="btn" id="voltar">Voltar ao treino</button></div>';
+  $('#voltar').onclick = inicio;
 }
 
 if (!LIGADO) app.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
@@ -214,7 +243,7 @@ else {
   user = await usuario();
   const aluno = user && await lerAluno(user.uid);
   if (!aluno) location.replace('/entrar/?volta=/treino/');
-  else { estados = aluno.treino?.c || {}; hojeD = aluno.treino?.d?.[hoje] || {}; inicio(); }
+  else { estados = aluno.treino?.c || {}; inicio(); }
 }
 </script>
 </body>

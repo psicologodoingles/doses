@@ -1,0 +1,3064 @@
+{
+"nivel": "Nivel::A1::A1.1",
+"notas": [
+{
+"uid": "the | T100 | artigo",
+"lema": "the",
+"ipa": "/ðə kɑːr/",
+"thiagues": "/dhã · káár/",
+"bloco": "<span style=\"color:#f78a2f\">the</span> <span style=\"color:#404040\">car</span>",
+"glosa": "o carro",
+"audio": "/treino/vocab/hypertts-a57129a908cbfdd9e87726cbfde5279ba1634dfbec5ea33c83c79b4e.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> car",
+"contexto": "",
+"mini": "<b>the</b> serve para masculino, feminino, singular e plural: <b>the car</b>, <b>the cars</b>. Antes de som de vogal, soa /dhi/.",
+"nid": 1797359564447,
+"pos": 1,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "and | T100 | conjunção",
+"lema": "and",
+"ipa": "/bɔɪz ənd ɡɜːrlz/",
+"thiagues": "/bóiz · ãnᵈ · gârlz/",
+"bloco": "<span style=\"color:#404040\">boys</span> <span style=\"color:#f78a2f\">and</span> <span style=\"color:#404040\">girls</span>",
+"glosa": "meninos e meninas",
+"audio": "/treino/vocab/hypertts-22cf419c17f5e9fe6e66e58643b4abdddc0393357da7401e1e3655e3.mp3",
+"imagem": "",
+"lacuna": "boys <span class=\"gap\"></span> girls",
+"contexto": "",
+"mini": "<b>and</b> liga palavras ou frases do mesmo tipo: <b>boys and girls</b>.",
+"nid": 1797359564448,
+"pos": 3,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "a | T100 | artigo",
+"lema": "a",
+"ipa": "/ə bɔɪ/",
+"thiagues": "/ã · bói/",
+"bloco": "<span style=\"color:#f78a2f\">a</span> <span style=\"color:#404040\">boy</span>",
+"glosa": "um menino",
+"audio": "/treino/vocab/hypertts-e04bfe88c2803641c07169ea3ae0e1d4474f18687bebef464456e446.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> boy",
+"contexto": "um qualquer, sem contar",
+"mini": "<b>a</b> vem antes de som de consoante: <b>a boy</b>, <b>a car</b>. Vale o som, não a letra: <b>a university</b> <i>(uma universidade)</i>.",
+"nid": 1797359564449,
+"pos": 5,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "in-inside | T100 | preposição",
+"lema": "in",
+"ipa": "/ɪn ðə bɑːks/",
+"thiagues": "/în · dhã · báks/",
+"bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">the box</span>",
+"glosa": "na caixa",
+"audio": "/treino/vocab/hypertts-ba233333a700c56bb8cbb726e41e38e4533d256d383e143d644febdb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the box",
+"contexto": "dentro",
+"mini": "<b>in</b> = \"dentro de\": caixa, sala, cidade, país. <b>in the box</b> <i>(na caixa)</i>.",
+"nid": 1797359564450,
+"pos": 7,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "that | T100 | determinante",
+"lema": "that",
+"ipa": "/ðæt ˈwɪndoʊ/",
+"thiagues": "/dhéᵗ · 'wîn dou/",
+"bloco": "<span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">window</span>",
+"glosa": "aquela janela",
+"audio": "/treino/vocab/hypertts-d81c33d7bdd30dd93107ceff34beff60cacb67b1227931e5e1dea85a.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> window",
+"contexto": "longe de quem fala",
+"mini": "<b>that</b> + substantivo no singular aponta algo longe de quem fala. No plural vira <b>those</b>.",
+"nid": 1797359564451,
+"pos": 9,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "on-surface | T100 | preposição",
+"lema": "on",
+"ipa": "/ɑːn ðə desk/",
+"thiagues": "/áán · dhã · désᵏ/",
+"bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">the desk</span>",
+"glosa": "na mesa",
+"audio": "/treino/vocab/hypertts-1bb3dbb193d4912e7d7e4b65a8c7833282888b3c7ebf8ac556eb98d1.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the desk",
+"contexto": "em cima",
+"mini": "<b>on</b> = em cima, encostado na superfície: <b>on the desk</b>. O português diz \"na\" para <b>in</b> e para <b>on</b>; o inglês separa dentro de em cima.",
+"nid": 1797359564452,
+"pos": 11,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "with | T100 | preposição",
+"lema": "with",
+"ipa": "/ə ˈsæləd wɪð ˈtʃɪkən/",
+"thiagues": "/ã · 'sé lãᵈ · wîdh · 'tchî kãn/",
+"bloco": "<span style=\"color:#404040\">a salad</span> <span style=\"color:#f78a2f\">with</span> <span style=\"color:#404040\">chicken</span>",
+"glosa": "salada com frango",
+"audio": "/treino/vocab/hypertts-e33f593149d3b7a07a2dfeb58c6b28b0b3f76366819e4b49b37f04da.mp3",
+"imagem": "",
+"lacuna": "a salad <span class=\"gap\"></span> chicken",
+"contexto": "",
+"mini": "<b>with</b> = \"com\", companhia ou acompanhamento: <b>a salad with chicken</b>.",
+"nid": 1797359564453,
+"pos": 13,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "at-place | T100 | preposição",
+"lema": "at",
+"ipa": "/ət ðə dɔːr/",
+"thiagues": "/ãᵗ · dhã · dóór/",
+"bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">the door</span>",
+"glosa": "na porta",
+"audio": "/treino/vocab/hypertts-40a0a31c8c1de42adb2c75344358adb97650a4e3799b0c68f1160384.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the door",
+"contexto": "",
+"mini": "<b>at</b> trata o lugar como ponto: <b>at the door</b>, <b>at the bank</b>, <b>at the bus stop</b>. Não fala do interior.",
+"nid": 1797359564454,
+"pos": 15,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "this | T100 | determinante",
+"lema": "this",
+"ipa": "/ðɪs kiː/",
+"thiagues": "/dhîs · kíí/",
+"bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">key</span>",
+"glosa": "esta chave",
+"audio": "/treino/vocab/hypertts-c47c6464a6fd34fbe28f68964f030bb78a2e31d17c0e065c6034a22b.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> key",
+"contexto": "perto de quem fala",
+"mini": "<b>this</b> + substantivo no singular aponta algo perto de quem fala. No plural vira <b>these</b>.",
+"nid": 1797359564455,
+"pos": 17,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "his | T100 | determinante",
+"lema": "his",
+"ipa": "/hɪz kɑːr/",
+"thiagues": "/rrîz · káár/",
+"bloco": "<span style=\"color:#f78a2f\">his</span> <span style=\"color:#404040\">car</span>",
+"glosa": "o carro dele",
+"audio": "/treino/vocab/hypertts-b2d298235095e4ef9ba5e69c85820b8194502defdcefb4791f6794e7.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> car",
+"contexto": "",
+"mini": "<b>his</b> concorda com o dono homem, não com a coisa. Em português vem depois (\"o carro dele\"); em inglês, antes: <b>his car</b>.",
+"nid": 1797359564456,
+"pos": 19,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "by-transport | T100 | preposição",
+"lema": "by",
+"ipa": "/baɪ treɪn/",
+"thiagues": "/bái · tɹêin/",
+"bloco": "<span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">train</span>",
+"glosa": "de trem",
+"audio": "/treino/vocab/hypertts-607d72636af220591614e39ac18675ee68d0355d468b1c32a2a527e8.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> train",
+"contexto": "",
+"mini": "<b>by</b> + transporte, sem artigo: <b>by train</b>, <b>by bus</b>, <b>by car</b>. A pé é <b>on foot</b>.",
+"nid": 1797359564457,
+"pos": 21,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "from-origin | T100 | preposição",
+"lema": "from",
+"ipa": "/frʌm ðə ˈerpɔːrt/",
+"thiagues": "/fɹâm · dhã · 'ér porᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">the airport</span>",
+"glosa": "do aeroporto",
+"audio": "/treino/vocab/hypertts-f794c0f2d37c84b2dacc11244dfdeb1ffd1a3f47a1c2d74a4bf2a485.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the airport",
+"contexto": "ponto de partida",
+"mini": "<b>from</b> = \"de\", ponto de partida ou origem: <b>from the airport</b>, <b>from Italy</b>. Forma par com <b>to</b>: <b>from… to…</b>",
+"nid": 1797359564458,
+"pos": 23,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "her | T100 | determinante",
+"lema": "her",
+"ipa": "/hər kæt/",
+"thiagues": "/rrãr · kéᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">her</span> <span style=\"color:#404040\">cat</span>",
+"glosa": "o gato dela",
+"audio": "/treino/vocab/hypertts-916e620d51c8b9edcd5f5235e7acc685b819a3ddb5887cb401ad5f59.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> cat",
+"contexto": "",
+"mini": "<b>her</b> concorda com a dona mulher, não com a coisa. Em português vem depois (\"o gato dela\"); em inglês, antes: <b>her cat</b>.",
+"nid": 1797359564459,
+"pos": 25,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "or | T100 | conjunção",
+"lema": "or",
+"ipa": "/ðɪs ər ðæt/",
+"thiagues": "/dhîs · ãr · dhéᵗ/",
+"bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">or</span> <span style=\"color:#404040\">that?</span>",
+"glosa": "este ou aquele?",
+"audio": "/treino/vocab/hypertts-339b91a1de011674034a4456d37c25db02704f2223459be315c32fe1.mp3",
+"imagem": "",
+"lacuna": "this <span class=\"gap\"></span> that?",
+"contexto": "",
+"mini": "<b>or</b> oferece opções, muitas vezes em pergunta: <b>this or that?</b>",
+"nid": 1797359564460,
+"pos": 27,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "an | T100 | artigo",
+"lema": "an",
+"ipa": "/ən ˈæktər/",
+"thiagues": "/ãn · 'ék tãr/",
+"bloco": "<span style=\"color:#f78a2f\">an</span> <span style=\"color:#404040\">actor</span>",
+"glosa": "um ator",
+"audio": "/treino/vocab/hypertts-3597ef25d600cabb6d2a700f9b3d9d583343948611d1f017640bcdc6.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> actor",
+"contexto": "um qualquer, sem contar",
+"mini": "<b>an</b> vem antes de som de vogal: <b>an actor</b>, <b>an egg</b>. Vale o som, não a letra: <b>an hour</b> /ãn · 'áu ãr/, porque o [h] não se fala.",
+"nid": 1797359564461,
+"pos": 29,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "my | T100 | determinante",
+"lema": "my",
+"ipa": "/maɪ bæɡ/",
+"thiagues": "/mái · bééᵍ/",
+"bloco": "<span style=\"color:#f78a2f\">my</span> <span style=\"color:#404040\">bag</span>",
+"glosa": "minha bolsa",
+"audio": "/treino/vocab/hypertts-75a12e9ec92ea356ce0de865a98578ef8e254801ef91cc358353fdd1.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> bag",
+"contexto": "",
+"mini": "<b>my</b> não muda com o gênero nem com o número da coisa: <b>my bag</b>, <b>my bags</b>. Vem antes do substantivo e nunca leva artigo.",
+"nid": 1797359564462,
+"pos": 31,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "one | T100 | determinante",
+"lema": "one",
+"ipa": "/wʌn tʃaɪld/",
+"thiagues": "/wân · tcháilᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">one</span> <span style=\"color:#404040\">child</span>",
+"glosa": "uma criança",
+"audio": "/treino/vocab/hypertts-283b7bc6f2fbfda05546a55123b3336dd3c441d5190cb92e73a3affa.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> child",
+"contexto": "quantidade exata: um",
+"mini": "<b>one</b> marca a quantidade exata: \"um\", não \"dois\". Para um qualquer, o normal é <b>a</b> ou <b>an</b>.",
+"nid": 1797359564463,
+"pos": 33,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "all-plural | T100 | determinante",
+"lema": "all",
+"ipa": "/ɔːl ðə ˈstuːdənts/",
+"thiagues": "/ól · dhã · 'stú dãnts/",
+"bloco": "<span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">the students</span>",
+"glosa": "todos os alunos",
+"audio": "/treino/vocab/hypertts-5f3a01d8cfc881111380c20f36bc03b6c15aeb1293431b58daab83bb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the students",
+"contexto": "",
+"mini": "<b>all the</b> + plural = \"todos os\", num grupo específico. Sem <b>the</b>, fala em geral: <b>all students</b>.",
+"nid": 1797359564464,
+"pos": 35,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "their | T100 | determinante",
+"lema": "their",
+"ipa": "/ðer ˈɡɑːrdn/",
+"thiagues": "/dhér · 'gár dãn/",
+"bloco": "<span style=\"color:#f78a2f\">their</span> <span style=\"color:#404040\">garden</span>",
+"glosa": "o jardim deles",
+"audio": "/treino/vocab/hypertts-601c2cdf537d50442de7ad9dba7055ca7bc2bed10d02395cf6dbb947.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> garden",
+"contexto": "",
+"mini": "<b>their</b> = \"deles\", \"delas\"; não muda com a coisa. Soa igual a <b>there</b> e <b>they're</b>: a escrita muda o sentido.",
+"nid": 1797359564465,
+"pos": 37,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "up | T100 | preposição",
+"lema": "up",
+"ipa": "/ʌp ðə ˈrɪvər/",
+"thiagues": "/âᵖ · dhã · 'ɹî vãr/",
+"bloco": "<span style=\"color:#f78a2f\">up</span> <span style=\"color:#404040\">the river</span>",
+"glosa": "rio acima",
+"audio": "/treino/vocab/hypertts-28014803385da798317c77ac462d096b8bdc2623fcf3872ef1cc07e3.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the river",
+"contexto": "subindo",
+"mini": "<b>up</b> + lugar = subindo, para cima ao longo de: <b>up the river</b>, <b>up the stairs</b>. Oposto: <b>down</b>.",
+"nid": 1797359564466,
+"pos": 39,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "about | T100 | preposição",
+"lema": "about",
+"ipa": "/ə ˈmuːvi əˈbaʊt ˈænəmlz/",
+"thiagues": "/ã · 'mú vi · ã 'báuᵗ · 'é nã mãlz/",
+"bloco": "<span style=\"color:#404040\">a movie</span> <span style=\"color:#f78a2f\">about</span> <span style=\"color:#404040\">animals</span>",
+"glosa": "um filme sobre animais",
+"audio": "/treino/vocab/hypertts-c0921e07f1c3caec24ece8dec7e73c32fc7c0d6a9cc791caebb98951.mp3",
+"imagem": "",
+"lacuna": "a movie <span class=\"gap\"></span> animals",
+"contexto": "",
+"mini": "<b>about</b> = \"sobre\", assunto: <b>a movie about animals</b>. Aparece também em <b>talk about</b> e <b>think about</b>.",
+"nid": 1797359564467,
+"pos": 41,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "get | A1 | verbo",
+"lema": "get",
+"ipa": "/ɡet ə ˈtæksi/",
+"thiagues": "/géᵗ · ã · 'ték si/",
+"bloco": "<span style=\"color:#f78a2f\">get</span> <span style=\"color:#404040\">a taxi</span>",
+"glosa": "pegar um táxi",
+"audio": "/treino/vocab/hypertts-6777c4238991aaebcbc02ee1cc4f67132fab8518427922fb8a4a1bcb.mp3",
+"imagem": "<img src=\"/treino/vocab/get-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "= take a taxi",
+"mini": "<b>get</b> = \"pegar, conseguir\": <b>get a taxi</b>.",
+"nid": 1797359564468,
+"pos": 43,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "which | T100 | determinante",
+"lema": "which",
+"ipa": "/wɪtʃ bʌs/",
+"thiagues": "/wîtch · bâs/",
+"bloco": "<span style=\"color:#f78a2f\">which</span> <span style=\"color:#404040\">bus?</span>",
+"glosa": "qual ônibus?",
+"audio": "/treino/vocab/hypertts-effd9e8db9dc110f456181328ab359c79eee66b665023213281d0712.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> bus?",
+"contexto": "entre poucas opções",
+"mini": "<b>which</b> = \"qual\", entre poucas opções conhecidas: <b>which bus?</b> O 10 ou o 20?",
+"nid": 1797359564469,
+"pos": 45,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "make | A1 | verbo",
+"lema": "make",
+"ipa": "/meɪk ˈkɔːfi/",
+"thiagues": "/mêiᵏ · 'kó fi/",
+"bloco": "<span style=\"color:#f78a2f\">make</span> <span style=\"color:#404040\">coffee</span>",
+"glosa": "fazer café",
+"audio": "/treino/vocab/hypertts-12ddb3f989d1bc1b13c2ebd16b6286b0c3e1812bb575d81d220a20fd.mp3",
+"imagem": "<img src=\"/treino/vocab/make-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>make</b> = \"fazer\" algo que não existia: <b>make coffee</b>, <b>make a cake</b>.",
+"nid": 1797359564470,
+"pos": 47,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "like-similar | T100 | preposição",
+"lema": "like",
+"ipa": "/laɪk maɪ dæd/",
+"thiagues": "/láiᵏ · mái · dééᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">like</span> <span style=\"color:#404040\">my dad</span>",
+"glosa": "igual ao meu pai",
+"audio": "/treino/vocab/hypertts-47a65b0de40ccbfd3bfc5d51de617473c318b594c6de6bb1ae0d81cb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> my dad",
+"contexto": "parecido com",
+"mini": "<b>like</b> + substantivo ou pronome = \"igual a\", \"parecido com\": <b>like my dad</b>. Não é o verbo <b>like</b> (\"gostar\").",
+"nid": 1797359564471,
+"pos": 49,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "no | T100 | determinante",
+"lema": "no",
+"ipa": "/noʊ fuːd/",
+"thiagues": "/nôu · fúúᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">no</span> <span style=\"color:#404040\">food</span>",
+"glosa": "sem comida",
+"audio": "/treino/vocab/hypertts-4a324eb30ec548534e2c6953c3364aae5e568d5befbc992ac9aa751c.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> food",
+"contexto": "",
+"mini": "<b>no</b> + substantivo = \"nenhum\", com verbo positivo: <b>I have no food</b> <i>(não tenho comida)</i>. O <b>no</b> já nega a frase sozinho.",
+"nid": 1797359564472,
+"pos": 51,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "say | A1 | verbo",
+"lema": "say",
+"ipa": "/seɪ noʊ/",
+"thiagues": "/sêi · nôu/",
+"bloco": "<span style=\"color:#f78a2f\">say</span> <span style=\"color:#404040\">no</span>",
+"glosa": "dizer não",
+"audio": "/treino/vocab/hypertts-8a924116f19a345b35d98aa1b78d0dc66aee80204fb247c20a9fcc38.mp3",
+"imagem": "<img src=\"/treino/vocab/say-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>say</b> + o que se diz: <b>say no</b>, <b>say hello</b>. Passado: <b>said</b>.",
+"nid": 1797359564473,
+"pos": 53,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "take | A1 | verbo",
+"lema": "take",
+"ipa": "/teɪk ə bæθ/",
+"thiagues": "/têiᵏ · ã · béth/",
+"bloco": "<span style=\"color:#f78a2f\">take</span> <span style=\"color:#404040\">a bath</span>",
+"glosa": "tomar banho",
+"audio": "/treino/vocab/hypertts-6e52230634bbc58f4f5e47a4e24ba68bc49364ba0f234960e9d411c5.mp3",
+"imagem": "<img src=\"/treino/vocab/take-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "\"Tomar banho\" = <b>take a bath</b> (banheira) ou <b>take a shower</b> (chuveiro).",
+"nid": 1797359564474,
+"pos": 55,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "people | A1 | substantivo",
+"lema": "people",
+"ipa": "/jʌŋ ˈpiːpl/",
+"thiagues": "/yânʰ · 'pí pãl/",
+"bloco": "<span style=\"color:#404040\">young</span> <span style=\"color:#f78a2f\">people</span>",
+"glosa": "jovens",
+"audio": "/treino/vocab/hypertts-f753d30cf40a6e7f0cc4d76c626e4e5e6e0d83a4af316ab59c106e70.mp3",
+"imagem": "<img src=\"/treino/vocab/people-A1-substantivo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>people</b> já é plural: <b>people are</b>, nunca <b>peoples</b>.",
+"nid": 1797359564475,
+"pos": 57,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "year | A1 | substantivo",
+"lema": "year",
+"ipa": "/ˈevri jɪr/",
+"thiagues": "/'é vɹi · yír/",
+"bloco": "<span style=\"color:#404040\">every</span> <span style=\"color:#f78a2f\">year</span>",
+"glosa": "todo ano",
+"audio": "/treino/vocab/hypertts-90c839082d34da36b17b60a6c13a33312c7bb8e33b9c53ca1c6b3ea9.mp3",
+"imagem": "",
+"lacuna": "every <span class=\"gap\"></span>",
+"contexto": "sempre, sem exceção",
+"mini": "<b>every</b> vem com singular: <b>every year</b>. Sem preposição: \"todo ano\" = <b>every year</b>.",
+"nid": 1797359564476,
+"pos": 59,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "this year | A1 | PL",
+"lema": "this year",
+"ipa": "/ðɪs jɪr/",
+"thiagues": "/dhîs · yír/",
+"bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">year</span>",
+"glosa": "este ano",
+"audio": "/treino/vocab/hypertts-b1473c5a21ae2e38de1ae3ab5037709845079cd1db6af55f83685a4e.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> year",
+"contexto": "",
+"mini": "<b>this year</b> = \"este ano\", sem preposição. Nunca <b>in this year</b>.",
+"nid": 1797359564477,
+"pos": 61,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "your | T100 | determinante",
+"lema": "your",
+"ipa": "/jɔːr ˈkæmrə/",
+"thiagues": "/yór · 'kém ɹã/",
+"bloco": "<span style=\"color:#f78a2f\">your</span> <span style=\"color:#404040\">camera</span>",
+"glosa": "sua câmera",
+"audio": "/treino/vocab/hypertts-e9ec6f0a2e6376dbc4edcd677a5390967bd8e8bf89329955d04efb83.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> camera",
+"contexto": "de você",
+"mini": "<b>your</b> serve para \"você\" e \"vocês\", sem mudar com a coisa possuída. Nunca leva artigo: <b>your camera</b>, não <b>the your camera</b>.",
+"nid": 1797359564478,
+"pos": 63,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "do | T100 | verbo",
+"lema": "do",
+"ipa": "/duː jɔːr ˈhoʊmwɜːrk/",
+"thiagues": "/dúú · yór · 'rrôum wãrᵏ/",
+"bloco": "<span style=\"color:#f78a2f\">do</span> <span style=\"color:#404040\">your homework</span>",
+"glosa": "faz a lição de casa",
+"audio": "/treino/vocab/hypertts-294ddf7ae38c980bd2a1b0bf679ca5fbe15421961a8a461ba88fdba3.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> your homework",
+"contexto": "",
+"mini": "<b>do</b> como ação = \"fazer\": <b>do your homework</b>, <b>do the dishes</b>. Com <b>he</b>, <b>she</b> e <b>it</b> vira <b>does</b>.",
+"nid": 1797359564479,
+"pos": 65,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "good | A1 | adjetivo",
+"lema": "good",
+"ipa": "/ɡʊd bɔɪ/",
+"thiagues": "/gôᵈ · bói/",
+"bloco": "<span style=\"color:#f78a2f\">good</span> <span style=\"color:#404040\">boy</span>",
+"glosa": "bom menino",
+"audio": "/treino/vocab/hypertts-d04ffbc957a453406fb947aa140199d8e5e2ad9a06258795d2160b2a.mp3",
+"imagem": "<img src=\"/treino/vocab/good-A1-adjetivo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "",
+"nid": 1797359564480,
+"pos": 67,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "some-plural | T100 | determinante",
+"lema": "some",
+"ipa": "/səm bɑːksɪz/",
+"thiagues": "/sãm · 'bák siz/",
+"bloco": "<span style=\"color:#f78a2f\">some</span> <span style=\"color:#404040\">boxes</span>",
+"glosa": "umas caixas",
+"audio": "/treino/vocab/hypertts-c79ac05af728e8e69f8ef570e2b6157b3d9046044c0207a5b8d2f565.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> boxes",
+"contexto": "",
+"mini": "<b>some</b> + plural em frase afirmativa = \"alguns\", \"algumas\". Em pergunta e negativa, o normal é <b>any</b>.",
+"nid": 1797359564481,
+"pos": 69,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "see | A1 | verbo",
+"lema": "see",
+"ipa": "/siː ðə ˈmaʊntnz/",
+"thiagues": "/síí · dhã · 'máun tãnz/",
+"bloco": "<span style=\"color:#f78a2f\">see</span> <span style=\"color:#404040\">the mountains</span>",
+"glosa": "ver as montanhas",
+"audio": "/treino/vocab/hypertts-f1eeb9307a6e9030d6836da03d1c9413892e42b5c930e513e5f67981.mp3",
+"imagem": "<img src=\"/treino/vocab/see-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>see</b> = ver sem esforço; <b>look at</b> = olhar com atenção. Passado: <b>saw</b>.",
+"nid": 1797359564482,
+"pos": 71,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "other | T100 | adjetivo",
+"lema": "other",
+"ipa": "/ˈʌðər ɡɜːrlz/",
+"thiagues": "/'â dhãr · gârlz/",
+"bloco": "<span style=\"color:#f78a2f\">other</span> <span style=\"color:#404040\">girls</span>",
+"glosa": "outras meninas",
+"audio": "/treino/vocab/hypertts-07a84adb3ef606edfc29fdd7fd89f1ec32def4f85a36c373427cb74d.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> girls",
+"contexto": "",
+"mini": "<b>other</b> não vai para o plural: <b>other girls</b>. Para um só: <b>another</b> (\"outro\") ou <b>the other</b> (\"o outro\").",
+"nid": 1797359564483,
+"pos": 73,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "then | T100 | advérbio",
+"lema": "then",
+"ipa": "/ənd ðen/",
+"thiagues": "/ãnᵈ · dhén/",
+"bloco": "<span style=\"color:#404040\">and</span> <span style=\"color:#f78a2f\">then</span><span style=\"color:#404040\">?</span>",
+"glosa": "e depois?",
+"audio": "/treino/vocab/hypertts-c6078e43e6a0cf248bf4a7bc7441a489598b8e41205aca20a66c89a8.mp3",
+"imagem": "",
+"lacuna": "and <span class=\"gap\"></span>?",
+"contexto": "sequência",
+"mini": "<b>then</b> = \"depois\", na sequência: <b>and then?</b> Também liga passos: <b>first…, then…</b>",
+"nid": 1797359564484,
+"pos": 75,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "look | A1 | verbo",
+"lema": "look",
+"ipa": "/lʊk ət ðə stɑːrz/",
+"thiagues": "/lôᵏ · ãᵗ · dhã · stáárz/",
+"bloco": "<span style=\"color:#f78a2f\">look</span> <span style=\"color:#404040\">at the stars</span>",
+"glosa": "olhar as estrelas",
+"audio": "/treino/vocab/hypertts-16c7c583a8e0b19ee0973aed1f33abbcececa8022085a7e1e148c9d1.mp3",
+"imagem": "<img src=\"/treino/vocab/look-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>look at</b> = \"olhar para\": <b>look at the stars</b>.",
+"nid": 1797359564485,
+"pos": 77,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "just-only | T100 | advérbio",
+"lema": "just",
+"ipa": "/dʒʌst ˈlʊkɪŋ/",
+"thiagues": "/djâsᵗ · 'lô kinʰ/",
+"bloco": "<span style=\"color:#f78a2f\">just</span> <span style=\"color:#404040\">looking</span>",
+"glosa": "só olhando",
+"audio": "/treino/vocab/hypertts-17b46839c99f1d602de90b7b07281b590d0d0b679775d0d7cca797bd.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> looking",
+"contexto": "",
+"mini": "<b>just</b> = \"só\", nada mais, antes da palavra que limita: <b>I'm just looking</b> <i>(só estou olhando)</i>, frase típica de loja.",
+"nid": 1797359564486,
+"pos": 79,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "into | T100 | preposição",
+"lema": "into",
+"ipa": "/lʊk ˈɪntə maɪ aɪz/",
+"thiagues": "/lôᵏ · 'în tã · mái · áiz/",
+"bloco": "<span style=\"color:#404040\">look</span> <span style=\"color:#f78a2f\">into</span> <span style=\"color:#404040\">my eyes</span>",
+"glosa": "olha nos meus olhos",
+"audio": "/treino/vocab/hypertts-c2ff418e2e254135c11e7cd8e04053830acd78ddd961922f1891e468.mp3",
+"imagem": "",
+"lacuna": "look <span class=\"gap\"></span> my eyes",
+"contexto": "nos = para + dentro",
+"mini": "<b>into</b> = para dentro, com direção: <b>look into my eyes</b>. <b>in</b> diz onde está; <b>into</b>, para onde vai.",
+"nid": 1797359564487,
+"pos": 81,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "come | A1 | verbo",
+"lema": "come",
+"ipa": "/kʌm hoʊm/",
+"thiagues": "/kâm · rrôum/",
+"bloco": "<span style=\"color:#f78a2f\">come</span> <span style=\"color:#404040\">home</span>",
+"glosa": "vir para casa",
+"audio": "/treino/vocab/hypertts-a594faa8d0e5b720ebda809c7e2235fce0191e03f8b4254c3cb97450.mp3",
+"imagem": "<img src=\"/treino/vocab/come-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>come home</b> sem <b>to</b>. <b>come</b> = vir para cá; <b>go</b> = ir para lá.",
+"nid": 1797359564488,
+"pos": 83,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "its | T100 | determinante",
+"lema": "its",
+"ipa": "/ɪts ˈkʌlər/",
+"thiagues": "/îts · 'kâ lãr/",
+"bloco": "<span style=\"color:#f78a2f\">its</span> <span style=\"color:#404040\">color</span>",
+"glosa": "a cor dele",
+"audio": "/treino/vocab/hypertts-886174b890728e109adaa8a1164c502af24978b4a70b4a690171d509.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> color",
+"contexto": "do carro",
+"mini": "<b>its</b> é o possessivo de coisa ou animal: <b>its color</b> <i>(a cor dele, do carro)</i>. Sem apóstrofo: <b>it's</b> quer dizer <b>it is</b>.",
+"nid": 1797359564489,
+"pos": 85,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "over-above | T100 | preposição",
+"lema": "over",
+"ipa": "/ə brɪdʒ ˈoʊvər ðə ˈrɪvər/",
+"thiagues": "/ã · bɹîdj · 'ôu vãr · dhã · 'ɹî vãr/",
+"bloco": "<span style=\"color:#404040\">a bridge</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the river</span>",
+"glosa": "uma ponte sobre o rio",
+"audio": "/treino/vocab/hypertts-c8c211129a8693b7e2da54f3c3f1618f4d452c16751292cd187c52ed.mp3",
+"imagem": "",
+"lacuna": "a bridge <span class=\"gap\"></span> the river",
+"contexto": "",
+"mini": "<b>over</b> = \"acima de\", \"por cima\", sem tocar: <b>a bridge over the river</b>. Se toca a superfície, o normal é <b>on</b>.",
+"nid": 1797359564490,
+"pos": 87,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "after | T100 | preposição",
+"lema": "after",
+"ipa": "/ˈæftər ˈdɪnər/",
+"thiagues": "/'éf tãr · 'dî nãr/",
+"bloco": "<span style=\"color:#f78a2f\">after</span> <span style=\"color:#404040\">dinner</span>",
+"glosa": "depois do jantar",
+"audio": "/treino/vocab/hypertts-1c3a67503b983b79e4e043372d58c3d9a5441c9b8e6b1845c3bc0960.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> dinner",
+"contexto": "",
+"mini": "<b>after</b> + substantivo = \"depois de\": <b>after dinner</b>. Refeição não leva artigo: <b>after lunch</b>.",
+"nid": 1797359564491,
+"pos": 89,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "use | A1 | verbo",
+"lema": "use",
+"ipa": "/juːz ə ˈpensl/",
+"thiagues": "/yúúz · ã · 'pén sãl/",
+"bloco": "<span style=\"color:#f78a2f\">use</span> <span style=\"color:#404040\">a pencil</span>",
+"glosa": "usar um lápis",
+"audio": "/treino/vocab/hypertts-32e0d57f5eec3a2e0ccc3723063e67d65c1025e8ddb45b718c8ea6ff.mp3",
+"imagem": "<img src=\"/treino/vocab/use-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>use</b> verbo soa com /z/: /yúúz/.",
+"nid": 1797359564492,
+"pos": 91,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "two | T100 | número",
+"lema": "two",
+"ipa": "/tuː ˈtæksiz/",
+"thiagues": "/túú · 'ték siz/",
+"bloco": "<span style=\"color:#f78a2f\">two</span> <span style=\"color:#404040\">taxis</span>",
+"glosa": "dois táxis",
+"audio": "/treino/vocab/hypertts-8354b827af23ba553006267a8aa42482906696d03bf3ece97123f970.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> taxis",
+"contexto": "",
+"mini": "Do <b>two</b> em diante, o substantivo vai para o plural: <b>two taxis</b>. O número não leva <b>s</b>.",
+"nid": 1797359564493,
+"pos": 93,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "our | T100 | determinante",
+"lema": "our",
+"ipa": "/ˈaʊər ˈkɪtʃən/",
+"thiagues": "/'áu ãr · 'kî tchãn/",
+"bloco": "<span style=\"color:#f78a2f\">our</span> <span style=\"color:#404040\">kitchen</span>",
+"glosa": "nossa cozinha",
+"audio": "/treino/vocab/hypertts-3928b277687ed48c5348365370ee50a7d157e2ca6ac378c398fa1cd2.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> kitchen",
+"contexto": "",
+"mini": "<b>our</b> = \"nosso\", \"nossa\", \"nossos\", \"nossas\"; não muda com a coisa. Vem antes do substantivo, sem artigo.",
+"nid": 1797359564494,
+"pos": 95,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "work | A1 | substantivo",
+"lema": "work",
+"ipa": "/ət wɜːrk/",
+"thiagues": "/ãᵗ · wârᵏ/",
+"bloco": "<span style=\"color:#404040\">at</span> <span style=\"color:#f78a2f\">work</span>",
+"glosa": "no trabalho",
+"audio": "/treino/vocab/hypertts-41a4772f02104b11a8ff403c7f480bb1bc4fe35b425ab932cbbc4843.mp3",
+"imagem": "<img src=\"/treino/vocab/work-A1-substantivo.jpg\">",
+"lacuna": "",
+"contexto": "= at the office",
+"mini": "<b>at work</b> = \"no trabalho\", sem <b>the</b>.",
+"nid": 1797359564495,
+"pos": 97,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "as-role | T100 | preposição",
+"lema": "as",
+"ipa": "/wɜːrk əz ə ˈweɪtər/",
+"thiagues": "/wârᵏ · ãz · ã · 'wêi ɾãr/",
+"bloco": "<span style=\"color:#404040\">work</span> <span style=\"color:#f78a2f\">as</span> <span style=\"color:#404040\">a waiter</span>",
+"glosa": "trabalhar como garçom",
+"audio": "/treino/vocab/hypertts-bc2e28b6f9ae1dec892e33cca1547b134b5588d6afc12b3bbddd3182.mp3",
+"imagem": "",
+"lacuna": "work <span class=\"gap\"></span> a waiter",
+"contexto": "função",
+"mini": "<b>as</b> = \"como\", no papel de: <b>work as a waiter</b>. A profissão leva <b>a</b> ou <b>an</b>.",
+"nid": 1797359564496,
+"pos": 99,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "first | T100 | determinante",
+"lema": "first",
+"ipa": "/maɪ fɜːrst ˈbɜːrθdeɪ/",
+"thiagues": "/mái · fârsᵗ · 'bârth dei/",
+"bloco": "<span style=\"color:#404040\">my</span> <span style=\"color:#f78a2f\">first</span> <span style=\"color:#404040\">birthday</span>",
+"glosa": "meu primeiro aniversário",
+"audio": "/treino/vocab/hypertts-8377abe10f598b3b3a141b1952affc37c3934b44cd8742a423e7a1a0.mp3",
+"imagem": "",
+"lacuna": "my <span class=\"gap\"></span> birthday",
+"contexto": "",
+"mini": "<b>first</b> vem antes do substantivo. Com possessivo não leva <b>the</b> (<b>my first birthday</b>); sem ele, leva (<b>the first day</b>).",
+"nid": 1797359564497,
+"pos": 101,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "way | A1 | substantivo",
+"lema": "way",
+"ipa": "/ðɪs weɪ/",
+"thiagues": "/dhîs · wêi/",
+"bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">way</span>",
+"glosa": "por aqui",
+"audio": "/treino/vocab/hypertts-a29f38962defe43d6b10a27e0d81d989f3315f75d496ecfebbe2d06f.mp3",
+"imagem": "<img src=\"/treino/vocab/way-A1-substantivo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>this way</b> = \"por aqui, por este caminho\".",
+"nid": 1797359564498,
+"pos": 103,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "new | A1 | adjetivo",
+"lema": "new",
+"ipa": "/nuː foʊn/",
+"thiagues": "/núú · fôun/",
+"bloco": "<span style=\"color:#f78a2f\">new</span> <span style=\"color:#404040\">phone</span>",
+"glosa": "celular novo",
+"audio": "/treino/vocab/hypertts-376bdd139cce21c8e4604fe628c2d9711cc68e35b0c8d4b58fdaed02.mp3",
+"imagem": "<img src=\"/treino/vocab/new-A1-adjetivo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "O adjetivo vem antes: <b>new phone</b> <i>(celular novo)</i>.",
+"nid": 1797359564499,
+"pos": 105,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "want | A1 | verbo",
+"lema": "want",
+"ipa": "/wɑːnt ˈaɪs kriːm/",
+"thiagues": "/wáánᵗ · 'áis kɹim/",
+"bloco": "<span style=\"color:#f78a2f\">want</span> <span style=\"color:#404040\">ice cream</span>",
+"glosa": "querer sorvete",
+"audio": "/treino/vocab/hypertts-27ac4a82365031b99d3df16222376e6689dd8b4868f7060187899d4e.mp3",
+"imagem": "<img src=\"/treino/vocab/want-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>want</b> não leva preposição: <b>want ice cream</b>.",
+"nid": 1797359564500,
+"pos": 107,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "these | T100 | determinante",
+"lema": "these",
+"ipa": "/ðiːz ˈæplz/",
+"thiagues": "/dhííz · 'é pãlz/",
+"bloco": "<span style=\"color:#f78a2f\">these</span> <span style=\"color:#404040\">apples</span>",
+"glosa": "estas maçãs",
+"audio": "/treino/vocab/hypertts-90b1ebb546022670f5006b5734d9cb482465566f8efb81644c6bcbae.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> apples",
+"contexto": "perto de quem fala",
+"mini": "<b>these</b> é o plural de <b>this</b>: perto de quem fala, com o substantivo no plural.",
+"nid": 1797359564501,
+"pos": 109,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "give | A1 | verbo",
+"lema": "give",
+"ipa": "/ɡɪv hər ˈflaʊərz/",
+"thiagues": "/gîv · rrãr · 'fláu ãrz/",
+"bloco": "<span style=\"color:#f78a2f\">give</span> <span style=\"color:#404040\">her flowers</span>",
+"glosa": "dar flores para ela",
+"audio": "/treino/vocab/hypertts-d178e7d64bc718de9025dbc557ccbff9856d842884986a65a7f43f55.mp3",
+"imagem": "<img src=\"/treino/vocab/give-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "<b>give</b> + pessoa + coisa: <b>give her flowers</b>. Passado: <b>gave</b>.",
+"nid": 1797359564502,
+"pos": 111,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "me-verb | T100 | pronome",
+"lema": "me",
+"ipa": "/ɡɪv miː/",
+"thiagues": "/gîv · míí/",
+"bloco": "<span style=\"color:#404040\">give</span> <span style=\"color:#f78a2f\">me</span>",
+"glosa": "me dá",
+"audio": "/treino/vocab/hypertts-81545817114067e3be7999a6fadfd1a659ee794ac1643d6437dd2875.mp3",
+"imagem": "",
+"lacuna": "give <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>me</b> vem depois do verbo: <b>give me</b>. Em português o \"me\" vem antes (\"me dá\"); em inglês, depois.",
+"nid": 1797359564503,
+"pos": 113,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "than | T100 | conjunção",
+"lema": "than",
+"ipa": "/ˈbetər ðən miː/",
+"thiagues": "/'bé ɾãr · dhãn · míí/",
+"bloco": "<span style=\"color:#404040\">better</span> <span style=\"color:#f78a2f\">than</span> <span style=\"color:#404040\">me</span>",
+"glosa": "melhor do que eu",
+"audio": "/treino/vocab/hypertts-cfa8ac5ed8c517d59fa8df5ce727a85810a2dc4a0314be6a65e6b467.mp3",
+"imagem": "",
+"lacuna": "better <span class=\"gap\"></span> me",
+"contexto": "",
+"mini": "<b>than</b> = \"do que\", depois de comparativo: <b>better than me</b>. Na fala, depois de <b>than</b> vem pronome objeto: <b>than me</b>.",
+"nid": 1797359564504,
+"pos": 115,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "day | A1 | substantivo",
+"lema": "day",
+"ipa": "/deɪ ənd naɪt/",
+"thiagues": "/dêi · ãnᵈ · náiᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">day</span> <span style=\"color:#404040\">and night</span>",
+"glosa": "dia e noite",
+"audio": "/treino/vocab/hypertts-2c4a794550a0927964e248b4aa7e05b92270637e87b9fe6942564b29.mp3",
+"imagem": "<img src=\"/treino/vocab/day-A1-substantivo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "Par fixo: <b>day and night</b>.",
+"nid": 1797359564505,
+"pos": 117,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "all day | A1 | PL",
+"lema": "all day",
+"ipa": "/wɜːrk ɔːl deɪ/",
+"thiagues": "/wârᵏ · ól · dêi/",
+"bloco": "<span style=\"color:#404040\">work</span> <span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">day</span>",
+"glosa": "trabalhar o dia todo",
+"audio": "/treino/vocab/hypertts-aa36e8c546b70d7553caa26b5eb234fc193d4ed89515df5853077a97.mp3",
+"imagem": "",
+"lacuna": "work <span class=\"gap\"></span> day",
+"contexto": "",
+"mini": "\"o dia todo\" = <b>all day</b>, sem <b>the</b>. Do mesmo jeito: <b>all night</b> <i>(a noite toda)</i>.",
+"nid": 1797359564506,
+"pos": 119,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "most | T100 | determinante",
+"lema": "most",
+"ipa": "/moʊst ˈtiːtʃərz/",
+"thiagues": "/môusᵗ · 'tí tchãrz/",
+"bloco": "<span style=\"color:#f78a2f\">most</span> <span style=\"color:#404040\">teachers</span>",
+"glosa": "a maioria dos professores",
+"audio": "/treino/vocab/hypertts-f08b7494825d559f6c70f0cf2680d7dcebcfab204382db02a79581f8.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> teachers",
+"contexto": "",
+"mini": "<b>most</b> + plural, sem <b>the</b> e sem <b>of</b>, fala em geral: <b>most teachers</b>. Com grupo específico: <b>most of the teachers</b>.",
+"nid": 1797359564507,
+"pos": 121,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "us | T100 | pronome",
+"lema": "us",
+"ipa": "/lʊk ət ʌs/",
+"thiagues": "/lôᵏ · ãᵗ · âs/",
+"bloco": "<span style=\"color:#404040\">look at</span> <span style=\"color:#f78a2f\">us</span>",
+"glosa": "olha para a gente",
+"audio": "/treino/vocab/hypertts-8a38a4b1700a34cf62522dc479e19b5387c3aca4f66ed730ef011160.mp3",
+"imagem": "",
+"lacuna": "look at <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>us</b> = \"nos\", \"a gente\", depois de verbo ou preposição: <b>look at us</b>. Nessa posição nunca é <b>we</b>.",
+"nid": 1797359564508,
+"pos": 123,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "of-part | T100 | preposição",
+"lema": "of",
+"ipa": "/wʌn əv ʌs/",
+"thiagues": "/wân · ãv · âs/",
+"bloco": "<span style=\"color:#404040\">one</span> <span style=\"color:#f78a2f\">of</span> <span style=\"color:#404040\">us</span>",
+"glosa": "um de nós",
+"audio": "/treino/vocab/hypertts-2304e29a57e25f7d4a15c882bbc1b72244c2d9d0d803f5a77be8dbad.mp3",
+"imagem": "",
+"lacuna": "one <span class=\"gap\"></span> us",
+"contexto": "",
+"mini": "<b>of</b> = \"de\", parte de um todo: <b>one of us</b>. Para pessoa dona, o normal é <b>'s</b>: <b>my dad's car</b>.",
+"nid": 1797359564509,
+"pos": 125,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "to-purpose | T100 | preposição",
+"lema": "to",
+"ipa": "/tə meɪk ˈdɪnər/",
+"thiagues": "/tã · mêiᵏ · 'dî nãr/",
+"bloco": "<span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">make dinner</span>",
+"glosa": "para fazer o jantar",
+"audio": "/treino/vocab/hypertts-95f426e5c26e5d4c0ade61d4d4da86edd0cbe14200b60710b82b8757.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> make dinner",
+"contexto": "finalidade",
+"mini": "<b>to</b> + verbo = \"para\" + verbo, finalidade: <b>to make dinner</b>. Nunca <b>for to</b>.",
+"nid": 1797359564510,
+"pos": 127,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "go | A1 | verbo",
+"lema": "go",
+"ipa": "/ɡoʊ tə bed/",
+"thiagues": "/gôu · tã · béᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">go</span> <span style=\"color:#404040\">to bed</span>",
+"glosa": "ir para a cama",
+"audio": "/treino/vocab/hypertts-5f6d5fec231aac9c5b52e1dd61def647f832941fc997038d522c226d.mp3",
+"imagem": "<img src=\"/treino/vocab/go-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "",
+"mini": "\"Ir dormir\" = <b>go to bed</b>, sem <b>the</b>.",
+"nid": 1797359564511,
+"pos": 129,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "go to work | A1 | PL",
+"lema": "go to work",
+"ipa": "/ɡoʊ tə wɜːrk/",
+"thiagues": "/gôu · tã · wârᵏ/",
+"bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">work</span>",
+"glosa": "ir trabalhar",
+"audio": "/treino/vocab/hypertts-911b797e1492273eb1177d613cea9d8f875736fe3747500e030bbf26.mp3",
+"imagem": "",
+"lacuna": "go <span class=\"gap\"></span> work",
+"contexto": "",
+"mini": "<b>go to work</b> = \"ir trabalhar\", sem <b>the</b>. Nunca <b>go to the work</b>.",
+"nid": 1797359564512,
+"pos": 131,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "to-direction | T100 | preposição",
+"lema": "to",
+"ipa": "/ɡoʊ tə ðə pɑːrk/",
+"thiagues": "/gôu · tã · dhã · párᵏ/",
+"bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">the park</span>",
+"glosa": "vai para o parque",
+"audio": "/treino/vocab/hypertts-71d75c3e3294ef1ed052a103f3f1eee0658ff88d16ea621f8cef7967.mp3",
+"imagem": "",
+"lacuna": "go <span class=\"gap\"></span> the park",
+"contexto": "direção",
+"mini": "<b>to</b> = \"para\", com verbo de movimento: <b>go to the park</b>. Exceções sem <b>to</b>: <b>go home</b>, <b>go there</b>.",
+"nid": 1797359564513,
+"pos": 133,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "there | T100 | advérbio",
+"lema": "there",
+"ipa": "/ɡoʊ ðer/",
+"thiagues": "/gôu · dhér/",
+"bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">there</span>",
+"glosa": "vai lá",
+"audio": "/treino/vocab/hypertts-c2feb82b34d65fd59b5f83f3c1fa9a8980d1df2a0c0436ac2635023e.mp3",
+"imagem": "",
+"lacuna": "go <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>there</b> = \"lá\", sem preposição antes: <b>go there</b> (nunca <b>go to there</b>).",
+"nid": 1797359564514,
+"pos": 135,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "out | T100 | advérbio",
+"lema": "out",
+"ipa": "/ɡoʊ aʊt/",
+"thiagues": "/gôu · áuᵗ/",
+"bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">out</span>",
+"glosa": "sair",
+"audio": "/treino/vocab/hypertts-74cfdda01912db89a968186507a58ac996ad32a3ff24d1c88f39b91b.mp3",
+"imagem": "",
+"lacuna": "go <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>out</b> depois do verbo = para fora: <b>go out</b> <i>(sair)</i>. Oposto de <b>in</b>.",
+"nid": 1797359564515,
+"pos": 137,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "of-portion | T100 | preposição",
+"lema": "of",
+"ipa": "/ə ɡlæs əv bɪr/",
+"thiagues": "/ã · glés · ãv · bír/",
+"bloco": "<span style=\"color:#404040\">a glass</span> <span style=\"color:#f78a2f\">of</span> <span style=\"color:#404040\">beer</span>",
+"glosa": "um copo de cerveja",
+"audio": "/treino/vocab/hypertts-2a25647b8256743de57abd1adcc671276491c3826881682ef801e90d.mp3",
+"imagem": "",
+"lacuna": "a glass <span class=\"gap\"></span> beer",
+"contexto": "",
+"mini": "<b>of</b> liga a porção ao conteúdo: <b>a glass of beer</b>, <b>a piece of cake</b>. O conteúdo vem sem artigo.",
+"nid": 1797359564516,
+"pos": 139,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "in-year | T100 | preposição",
+"lema": "in",
+"ipa": "/ɪn ˈtwenti ˈtwenti ˈsevən/",
+"thiagues": "/în · 'twén ti · 'twén ti · 'sé vãn/",
+"bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">2027</span>",
+"glosa": "em 2027",
+"audio": "/treino/vocab/hypertts-b354f9948c03b5ff4077bc0af017a29899c22e1eb87907324722901f.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> 2027",
+"contexto": "",
+"mini": "<b>in</b> serve para períodos longos (mês, estação, ano): <b>in 2027</b>, <b>in May</b>, <b>in the summer</b>.",
+"nid": 1797359564517,
+"pos": 141,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "in-daypart | T100 | preposição",
+"lema": "in",
+"ipa": "/ɪn ðə ˈmɔːrnɪŋ/",
+"thiagues": "/în · dhã · 'mór ninʰ/",
+"bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">the morning</span>",
+"glosa": "de manhã",
+"audio": "/treino/vocab/hypertts-04ef26f714e85dc911e79e036431254ef338762f51de109ee8cd869f.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the morning",
+"contexto": "",
+"mini": "Partes do dia levam <b>in the</b>: <b>in the morning</b>, <b>in the afternoon</b>. A exceção é <b>at night</b>.",
+"nid": 1797359564518,
+"pos": 143,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "in | T100 | advérbio",
+"lema": "in",
+"ipa": "/kʌm ɪn/",
+"thiagues": "/kâm · în/",
+"bloco": "<span style=\"color:#404040\">come</span> <span style=\"color:#f78a2f\">in</span>",
+"glosa": "entra",
+"audio": "/treino/vocab/hypertts-a46483f316dac7f52a1fadc5d773c1225192288780cff7277c2ad855.mp3",
+"imagem": "",
+"lacuna": "come <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>in</b> depois do verbo, sem substantivo, = para dentro: <b>come in</b> <i>(entra)</i>.",
+"nid": 1797359564519,
+"pos": 145,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "it-object | T100 | pronome",
+"lema": "it",
+"ipa": "/teɪk ɪt/",
+"thiagues": "/têiᵏ · îᵗ/",
+"bloco": "<span style=\"color:#404040\">take</span> <span style=\"color:#f78a2f\">it</span>",
+"glosa": "pega",
+"audio": "/treino/vocab/hypertts-aa02f3b81f414949498c086b280681240c24d2439f2b481447222b01.mp3",
+"imagem": "",
+"lacuna": "take <span class=\"gap\"></span>",
+"contexto": "coisa já citada",
+"mini": "<b>it</b> depois do verbo retoma uma coisa já citada: <b>take it</b>. Em português se diz só \"pega\"; em inglês esse objeto é obrigatório.",
+"nid": 1797359564520,
+"pos": 147,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "think | A1 | verbo",
+"lema": "think",
+"ipa": "/θɪŋk əˈbaʊt ɪt/",
+"thiagues": "/thînʰᵏ · ã 'báuᵗ · îᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">think</span> <span style=\"color:#404040\">about it</span>",
+"glosa": "pensar nisso",
+"audio": "/treino/vocab/hypertts-d4e18e95548601e1aedd83e2830be20248da8f71bff1e27a2ebdd960.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> about it",
+"contexto": "refletir sobre algo",
+"mini": "<b>think about</b> = \"pensar em\": <b>think about it</b>.",
+"nid": 1797359564521,
+"pos": 149,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "how | T100 | advérbio",
+"lema": "how",
+"ipa": "/haʊ dɪd ɪt ɡoʊ/",
+"thiagues": "/rráu · dîᵈ · îᵗ · gôu/",
+"bloco": "<span style=\"color:#f78a2f\">how</span> <span style=\"color:#404040\">did it go?</span>",
+"glosa": "como foi?",
+"audio": "/treino/vocab/hypertts-3be567ea04ef5fd551388001236c49976d932735c19ed810d1f91a00.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> did it go?",
+"contexto": "",
+"mini": "<b>how</b> = \"como\", pergunta sobre o jeito: <b>how did it go?</b> O <b>did</b> marca o passado e o verbo fica na forma base.",
+"nid": 1797359564522,
+"pos": 151,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "for-purpose | T100 | preposição",
+"lema": "for",
+"ipa": "/kloʊðz fər skuːl/",
+"thiagues": "/klôudhz · fãr · skúúl/",
+"bloco": "<span style=\"color:#404040\">clothes</span> <span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">school</span>",
+"glosa": "roupas para a escola",
+"audio": "/treino/vocab/hypertts-e92e1c542755881f673d27f5fb339b319d8316713c4689669ddc8c5e.mp3",
+"imagem": "",
+"lacuna": "clothes <span class=\"gap\"></span> school",
+"contexto": "finalidade",
+"mini": "<b>for</b> + substantivo = \"para\", finalidade: <b>clothes for school</b>. Antes de verbo, usa <b>to</b>: <b>to go to school</b>.",
+"nid": 1797359564523,
+"pos": 153,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "on-street | T100 | preposição",
+"lema": "on",
+"ipa": "/ɑːn meɪn striːt/",
+"thiagues": "/áán · mêin · stɹíᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">Main Street</span>",
+"glosa": "na rua Main",
+"audio": "/treino/vocab/hypertts-c1f09761a0b260078c5d50b721c76bbd3ae67fdc66f9206afb8d437e.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> Main Street",
+"contexto": "",
+"mini": "Nome de rua leva <b>on</b> e não leva <b>the</b>: <b>on Main Street</b>. Com o número da casa, usa <b>at</b>: <b>at 10 Main Street</b>.",
+"nid": 1797359564524,
+"pos": 155,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "on-transport | T100 | preposição",
+"lema": "on",
+"ipa": "/ɑːn ðə bʌs/",
+"thiagues": "/áán · dhã · bâs/",
+"bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">the bus</span>",
+"glosa": "no ônibus",
+"audio": "/treino/vocab/hypertts-9cf1b31393b6a7992d90c08d982d1da1d85dcf70a479b9e21330b269.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the bus",
+"contexto": "transporte coletivo",
+"mini": "Transporte coletivo (ônibus, trem, avião) leva <b>on</b>: <b>on the bus</b>. Carro e táxi levam <b>in</b>: <b>in the car</b>.",
+"nid": 1797359564525,
+"pos": 157,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "on-date | T100 | preposição",
+"lema": "on",
+"ipa": "/ɑːn maɪ ˈbɜːrθdeɪ/",
+"thiagues": "/áán · mái · 'bârth dei/",
+"bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">my birthday</span>",
+"glosa": "no meu aniversário",
+"audio": "/treino/vocab/hypertts-15276de1da0deec78f9f20a1a5b797c0900ad4e42a4b55baa4192fc1.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> my birthday",
+"contexto": "data",
+"mini": "Dia da semana e data levam <b>on</b>: <b>on Sunday</b>, <b>on my birthday</b>.",
+"nid": 1797359564526,
+"pos": 159,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "you-preposition | T100 | pronome",
+"lema": "you",
+"ipa": "/wɪð juː/",
+"thiagues": "/wîdh · yúú/",
+"bloco": "<span style=\"color:#404040\">with</span> <span style=\"color:#f78a2f\">you</span>",
+"glosa": "com você",
+"audio": "/treino/vocab/hypertts-b53ab6bffdf8913c22c2240de7cffef3aa46c1f693648e004bd0b1ae.mp3",
+"imagem": "",
+"lacuna": "with <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "Depois de preposição, <b>you</b> não muda: <b>with you</b> <i>(com você)</i>.",
+"nid": 1797359564527,
+"pos": 161,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "would-conditional | T100 | verbo modal",
+"lema": "would",
+"ipa": "/wʊd juː ɡoʊ/",
+"thiagues": "/wôᵈ · yúú · gôu/",
+"bloco": "<span style=\"color:#f78a2f\">would</span> <span style=\"color:#404040\">you go?</span>",
+"glosa": "você iria?",
+"audio": "/treino/vocab/hypertts-ddc804b4c2d3a3bf5a349d3d290bcc96b7d9f457a1515caa4f023256.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> you go?",
+"contexto": "",
+"mini": "<b>would</b> + verbo = \"-ria\": <b>would you go?</b> <i>(você iria?)</i>. O verbo fica na forma base, sem <b>to</b>.",
+"nid": 1797359564528,
+"pos": 163,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "when | T100 | conjunção",
+"lema": "when",
+"ipa": "/wen juː kʌm/",
+"thiagues": "/wén · yúú · kâm/",
+"bloco": "<span style=\"color:#f78a2f\">when</span> <span style=\"color:#404040\">you come</span>",
+"glosa": "quando você vier",
+"audio": "/treino/vocab/hypertts-b71dc79305edf343386bd83ac053f4830ea2cbf39e4ac8df747b29a2.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> you come",
+"contexto": "",
+"mini": "<b>when</b> liga duas frases. Com sentido de futuro, o verbo depois dele fica no presente: <b>when you come</b> (não <b>will come</b>).",
+"nid": 1797359564529,
+"pos": 165,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "could | T100 | verbo modal",
+"lema": "could",
+"ipa": "/kʊd juː duː ɪt/",
+"thiagues": "/kôᵈ · yúú · dúú · îᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">could</span> <span style=\"color:#404040\">you do it?</span>",
+"glosa": "você poderia fazer?",
+"audio": "/treino/vocab/hypertts-c3f428950aa22cf63fbef37f7ec7cd0a46667db0f294770cce81a348.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> you do it?",
+"contexto": "pedido educado",
+"mini": "<b>could you…?</b> é um pedido mais educado que <b>can you…?</b> O verbo fica na forma base, sem <b>to</b>.",
+"nid": 1797359564530,
+"pos": 167,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "at-routine | T100 | preposição",
+"lema": "at",
+"ipa": "/ət wɜːrk/",
+"thiagues": "/ãᵗ · wârᵏ/",
+"bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">work</span>",
+"glosa": "no trabalho",
+"audio": "/treino/vocab/hypertts-41a4772f02104b11a8ff403c7f480bb1bc4fe35b425ab932cbbc4843.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> work",
+"contexto": "",
+"mini": "<b>at home</b>, <b>at work</b> e <b>at school</b> dispensam <b>the</b>: são lugares da rotina.",
+"nid": 1797359564531,
+"pos": 169,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "at-event | T100 | preposição",
+"lema": "at",
+"ipa": "/ət ðə ˈpɑːrti/",
+"thiagues": "/ãᵗ · dhã · 'pár ɾi/",
+"bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">the party</span>",
+"glosa": "na festa",
+"audio": "/treino/vocab/hypertts-ec5cb7a12ddffbf0d30c21532f548bb03e55c69e4a4693346edbed67.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the party",
+"contexto": "evento",
+"mini": "Evento leva <b>at</b>: <b>at the party</b>, <b>at the meeting</b>.",
+"nid": 1797359564532,
+"pos": 171,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "at-time | T100 | preposição",
+"lema": "at",
+"ipa": "/ət θriː/",
+"thiagues": "/ãᵗ · thɹíí/",
+"bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">3:00</span>",
+"glosa": "às 3h",
+"audio": "/treino/vocab/hypertts-b355b2337b2f6fea2831074aa976dd0aaf6fb957ef930cc39170baf2.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> 3:00",
+"contexto": "",
+"mini": "Horário leva <b>at</b>: <b>at 3:00</b>. A escala: <b>at</b> para horário, <b>on</b> para dia, <b>in</b> para mês e ano.",
+"nid": 1797359564533,
+"pos": 173,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "at-night | T100 | preposição",
+"lema": "at",
+"ipa": "/ət naɪt/",
+"thiagues": "/ãᵗ · náiᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">night</span>",
+"glosa": "à noite",
+"audio": "/treino/vocab/hypertts-f20e102bf329984572855f5ec811f8909b20518831338eee3b71825f.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> night",
+"contexto": "",
+"mini": "<b>at night</b> <i>(à noite)</i> e <b>at noon</b> <i>(ao meio-dia)</i> usam <b>at</b>, sem <b>the</b>. São exceções entre as partes do dia.",
+"nid": 1797359564534,
+"pos": 175,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "by-author | T100 | preposição",
+"lema": "by",
+"ipa": "/ˈfoʊtoʊz baɪ maɪ sʌn/",
+"thiagues": "/'fôu touz · bái · mái · sân/",
+"bloco": "<span style=\"color:#404040\">photos</span> <span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">my son</span>",
+"glosa": "fotos tiradas pelo meu filho",
+"audio": "/treino/vocab/hypertts-b639bb6c1fe7ddfe4e486a76232f5877df8d598d2541ee7e9ebf87b5.mp3",
+"imagem": "",
+"lacuna": "photos <span class=\"gap\"></span> my son",
+"contexto": "",
+"mini": "<b>by</b> marca a autoria: <b>photos by my son</b>, <b>a song by…</b> Em português vira \"de\" ou \"por\".",
+"nid": 1797359564535,
+"pos": 177,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "by-near | T100 | preposição",
+"lema": "by",
+"ipa": "/baɪ ðə ˈwɪndoʊ/",
+"thiagues": "/bái · dhã · 'wîn dou/",
+"bloco": "<span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">the window</span>",
+"glosa": "ao lado da janela",
+"audio": "/treino/vocab/hypertts-da1d46981633a3f74ef226edf2f9ae5189cc68356ce987a66b57ee28.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the window",
+"contexto": "= beside",
+"mini": "<b>by</b> = \"ao lado de\", \"perto de\": <b>by the window</b>, <b>by the beach</b>.",
+"nid": 1797359564536,
+"pos": 179,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "from-person | T100 | preposição",
+"lema": "from",
+"ipa": "/frʌm maɪ mɑːm/",
+"thiagues": "/fɹâm · mái · máám/",
+"bloco": "<span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">my mom</span>",
+"glosa": "da minha mãe",
+"audio": "/treino/vocab/hypertts-0dfa636da235828bb10ca57db6e3f901af6c5b113b9b8d9024a5eebe.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> my mom",
+"contexto": "vindo de alguém",
+"mini": "<b>from</b> marca quem manda ou dá: <b>a gift from my mom</b>.",
+"nid": 1797359564537,
+"pos": 181,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "one | T100 | pronome",
+"lema": "one",
+"ipa": "/ðɪs wʌn/",
+"thiagues": "/dhîs · wân/",
+"bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">one</span>",
+"glosa": "este aqui",
+"audio": "/treino/vocab/hypertts-ced51f14245c483ea8b37baf4dfa161bfa953eec782e834d75775655.mp3",
+"imagem": "",
+"lacuna": "this <span class=\"gap\"></span>",
+"contexto": "sem repetir a coisa",
+"mini": "<b>one</b> substitui um substantivo já dito, para não repetir: <b>this one</b>, <b>the red one</b> <i>(o vermelho)</i>. No plural: <b>these ones</b>.",
+"nid": 1797359564538,
+"pos": 183,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "all-uncountable | T100 | determinante",
+"lema": "all",
+"ipa": "/ɔːl ðə mɪlk/",
+"thiagues": "/ól · dhã · mîlᵏ/",
+"bloco": "<span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">the milk</span>",
+"glosa": "todo o leite",
+"audio": "/treino/vocab/hypertts-a97b451ebdab4d0dc191067bf167770ae18ff0f2aa63916a56f14ba7.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the milk",
+"contexto": "",
+"mini": "<b>all the</b> + incontável = \"todo o\": <b>all the milk</b>. O incontável fica no singular, sem <b>a</b> ou <b>an</b>.",
+"nid": 1797359564539,
+"pos": 185,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "what | T100 | determinante",
+"lema": "what",
+"ipa": "/wʌt ˈmuːvi/",
+"thiagues": "/wâᵗ · 'mú vi/",
+"bloco": "<span style=\"color:#f78a2f\">what</span> <span style=\"color:#404040\">movie?</span>",
+"glosa": "que filme?",
+"audio": "/treino/vocab/hypertts-5300c70a20cf3429a04cc9b127f7a46236e705a3bddb20807ca4553f.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> movie?",
+"contexto": "opções em aberto",
+"mini": "<b>what</b> + substantivo = \"que\", \"qual\", com opções em aberto: <b>what movie?</b> Com poucas opções à vista, o normal é <b>which</b>.",
+"nid": 1797359564540,
+"pos": 187,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "time | A1 | substantivo",
+"lema": "time",
+"ipa": "/wʌt taɪm/",
+"thiagues": "/wâᵗ · táim/",
+"bloco": "<span style=\"color:#404040\">what</span> <span style=\"color:#f78a2f\">time</span>",
+"glosa": "que horas",
+"audio": "/treino/vocab/hypertts-7d0957ccd9ff928f118f06e872b5e561e640c01bc827839b897802e9.mp3",
+"imagem": "",
+"lacuna": "what <span class=\"gap\"></span>",
+"contexto": "pergunta sobre o relógio",
+"mini": "<b>What time is it?</b> = \"Que horas são?\". <b>time</b> = \"tempo\" e \"hora\".",
+"nid": 1797359564541,
+"pos": 189,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "for the first time | A1 | PL",
+"lema": "for the first time",
+"ipa": "/fər ðə fɜːrst taɪm/",
+"thiagues": "/fãr · dhã · fârsᵗ · táim/",
+"bloco": "<span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">the first time</span>",
+"glosa": "pela primeira vez",
+"audio": "/treino/vocab/hypertts-5c15846e2d7239319caf1293b209f9ab30db2622f313ac6326bcfe6d.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> the first time",
+"contexto": "",
+"mini": "\"pela primeira vez\" = <b>for the first time</b>. Nunca <b>by the first time</b>.",
+"nid": 1797359564542,
+"pos": 191,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "so | T100 | advérbio",
+"lema": "so",
+"ipa": "/soʊ ɡʊd/",
+"thiagues": "/sôu · gôᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">so</span> <span style=\"color:#404040\">good</span>",
+"glosa": "tão bom",
+"audio": "/treino/vocab/hypertts-c213800062de8541fbf2ade99166207198ba3110b582a838cd96d472.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> good",
+"contexto": "exclamação",
+"mini": "<b>so</b> + adjetivo = \"tão\": <b>so good</b>. Para comparar duas coisas, usa <b>as… as</b>.",
+"nid": 1797359564543,
+"pos": 193,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "up | T100 | advérbio",
+"lema": "up",
+"ipa": "/lʊk ʌp/",
+"thiagues": "/lôᵏ · âᵖ/",
+"bloco": "<span style=\"color:#404040\">look</span> <span style=\"color:#f78a2f\">up</span>",
+"glosa": "olha para cima",
+"audio": "/treino/vocab/hypertts-73cddca2b6b88ccdc601ab28cf11310438fc0cfcccd44fc3d834b8a3.mp3",
+"imagem": "",
+"lacuna": "look <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>up</b> depois do verbo = para cima: <b>look up</b>. Oposto: <b>down</b>.",
+"nid": 1797359564544,
+"pos": 195,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "about | T100 | advérbio",
+"lema": "about",
+"ipa": "/əˈbaʊt ten ˈpiːpl/",
+"thiagues": "/ã 'báuᵗ · tén · 'pí pãl/",
+"bloco": "<span style=\"color:#f78a2f\">about</span> <span style=\"color:#404040\">10 people</span>",
+"glosa": "cerca de 10 pessoas",
+"audio": "/treino/vocab/hypertts-7509bc704f5c13071b53d9005da8fcd424813cf0c419119e442aba2a.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> 10 people",
+"contexto": "= around",
+"mini": "<b>about</b> + número = \"cerca de\", \"mais ou menos\": <b>about 10 people</b>.",
+"nid": 1797359564545,
+"pos": 197,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "me-preposition | T100 | pronome",
+"lema": "me",
+"ipa": "/fər miː/",
+"thiagues": "/fãr · míí/",
+"bloco": "<span style=\"color:#404040\">for</span> <span style=\"color:#f78a2f\">me</span>",
+"glosa": "para mim",
+"audio": "/treino/vocab/hypertts-75b46bf60eb07ce9bfa0330d0dbd2835fa2ce4164f7dc44d8e58c600.mp3",
+"imagem": "",
+"lacuna": "for <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "Depois de preposição, usa <b>me</b>, nunca <b>I</b>: <b>for me</b> <i>(para mim)</i>, <b>with me</b> <i>(comigo)</i>.",
+"nid": 1797359564546,
+"pos": 199,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "like-example | T100 | preposição",
+"lema": "like",
+"ipa": "/fruːts laɪk ˈæplz/",
+"thiagues": "/fɹúts · láiᵏ · 'é pãlz/",
+"bloco": "<span style=\"color:#404040\">fruits</span> <span style=\"color:#f78a2f\">like</span> <span style=\"color:#404040\">apples</span>",
+"glosa": "frutas como maçã",
+"audio": "/treino/vocab/hypertts-e187a22120a8d7d1e976c5b107c208a6fa6cd5d4ef975aad01ea16fc.mp3",
+"imagem": "",
+"lacuna": "fruits <span class=\"gap\"></span> apples",
+"contexto": "por exemplo",
+"mini": "<b>like</b> = \"como\", \"por exemplo\", antes de uma lista de exemplos: <b>fruits like apples</b>.",
+"nid": 1797359564547,
+"pos": 201,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "no | T100 | exclamação",
+"lema": "no",
+"ipa": "/noʊ θæŋks/",
+"thiagues": "/nôu · théénʰks/",
+"bloco": "<span style=\"color:#f78a2f\">no</span><span style=\"color:#404040\">,</span> <span style=\"color:#404040\">thanks</span>",
+"glosa": "não, obrigado",
+"audio": "/treino/vocab/hypertts-da520eb20787b06e63709e0cb70f8821d6e31e3168b7e67160ef60bc.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>, thanks",
+"contexto": "",
+"mini": "<b>No</b> sozinho responde a uma pergunta ou oferta. Para recusar com educação: <b>No, thanks.</b>",
+"nid": 1797359564548,
+"pos": 203,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "some-uncountable | T100 | determinante",
+"lema": "some",
+"ipa": "/wɑːnt səm ˈaɪs kriːm/",
+"thiagues": "/wáánᵗ · sãm · 'áis kɹim/",
+"bloco": "<span style=\"color:#404040\">want</span> <span style=\"color:#f78a2f\">some</span> <span style=\"color:#404040\">ice cream?</span>",
+"glosa": "quer sorvete?",
+"audio": "/treino/vocab/hypertts-99b223eb9aa81cd1b0cfbae438dd0b873fce90a8d83b59efcd290e6d.mp3",
+"imagem": "",
+"lacuna": "want <span class=\"gap\"></span> ice cream?",
+"contexto": "oferta",
+"mini": "<b>some</b> + incontável = \"um pouco de\", e muitas vezes fica sem tradução: <b>want some ice cream?</b> <i>(quer sorvete?)</i>. Em oferta, usa <b>some</b> mesmo na pergunta.",
+"nid": 1797359564549,
+"pos": 205,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "over-covering | T100 | preposição",
+"lema": "over",
+"ipa": "/her ˈoʊvər ðə aɪz/",
+"thiagues": "/rrér · 'ôu vãr · dhã · áiz/",
+"bloco": "<span style=\"color:#404040\">hair</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the eyes</span>",
+"glosa": "cabelo sobre os olhos",
+"audio": "/treino/vocab/hypertts-c443efc104c04ffb135e1a25836560bbdacf6116b2f9281e9d633de5.mp3",
+"imagem": "",
+"lacuna": "hair <span class=\"gap\"></span> the eyes",
+"contexto": "cobrindo",
+"mini": "<b>over</b> = cobrindo algo: <b>hair over the eyes</b>, <b>a blanket over the bed</b>.",
+"nid": 1797359564550,
+"pos": 207,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "over | T100 | advérbio",
+"lema": "over",
+"ipa": "/ɡet ˈoʊvər ðə wɔːl/",
+"thiagues": "/géᵗ · 'ôu vãr · dhã · wól/",
+"bloco": "<span style=\"color:#404040\">get</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the wall</span>",
+"glosa": "passa por cima do muro",
+"audio": "/treino/vocab/hypertts-2d3ae43f7818cff248ecd26b4220ba36233d8f6e4107cd3972387e88.mp3",
+"imagem": "",
+"lacuna": "get <span class=\"gap\"></span> the wall",
+"contexto": "",
+"mini": "<b>over</b> = de um lado ao outro, passando por cima: <b>get over the wall</b>, <b>over the bridge</b>.",
+"nid": 1797359564551,
+"pos": 209,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "work | A1 | verbo",
+"lema": "work",
+"ipa": "/wɜːrk ɪn ðə ˈhɑːspɪtl/",
+"thiagues": "/wârᵏ · în · dhã · 'rrás pi ɾãl/",
+"bloco": "<span style=\"color:#f78a2f\">work</span> <span style=\"color:#404040\">in the hospital</span>",
+"glosa": "trabalhar no hospital",
+"audio": "/treino/vocab/hypertts-386768b065e86c915ba12df7f47b03d2569137930b4c3f28ab29f08e.mp3",
+"imagem": "<img src=\"/treino/vocab/work-A1-verbo.jpg\">",
+"lacuna": "",
+"contexto": "dentro do prédio",
+"mini": "<b>work in</b> ou <b>work at</b> com lugar: <b>work at the hospital</b>.",
+"nid": 1797359564552,
+"pos": 211,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "first | T100 | advérbio",
+"lema": "first",
+"ipa": "/juː ɡoʊ fɜːrst/",
+"thiagues": "/yúú · gôu · fârsᵗ/",
+"bloco": "<span style=\"color:#404040\">you go</span> <span style=\"color:#f78a2f\">first</span>",
+"glosa": "vai você primeiro",
+"audio": "/treino/vocab/hypertts-05c6c8e3d2e6e7d1107620187c3650431054bf033024f22810fd7131.mp3",
+"imagem": "",
+"lacuna": "you go <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>first</b> no fim da frase = \"primeiro\", na ordem das ações: <b>you go first</b>.",
+"nid": 1797359564553,
+"pos": 213,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "even-positive | T100 | advérbio",
+"lema": "even",
+"ipa": "/ˈiːvɪn maɪ dæd/",
+"thiagues": "/'í vin · mái · dééᵈ/",
+"bloco": "<span style=\"color:#f78a2f\">even</span> <span style=\"color:#404040\">my dad</span>",
+"glosa": "até meu pai",
+"audio": "/treino/vocab/hypertts-d500cf46dda0b4062ad7442d3a286d78d8c5b6b69daba91f93f0776a.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> my dad",
+"contexto": "",
+"mini": "<b>even</b> = \"até\", \"até mesmo\", antes da palavra que surpreende: <b>even my dad</b>.",
+"nid": 1797359564554,
+"pos": 215,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "any-question | T100 | determinante",
+"lema": "any",
+"ipa": "/ˈeni ˈfoʊtoʊz/",
+"thiagues": "/'é ni · 'fôu touz/",
+"bloco": "<span style=\"color:#f78a2f\">any</span> <span style=\"color:#404040\">photos?</span>",
+"glosa": "alguma foto?",
+"audio": "/treino/vocab/hypertts-9fcecbad296882c49016b464e2c05149941a68eccacca03b2f1e61a1.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> photos?",
+"contexto": "pergunta: tem ou não?",
+"mini": "<b>any</b> em pergunta = \"algum\", sem saber se existe: <b>Do you have any photos?</b> <i>(você tem alguma foto?)</i>. Vale para plural e incontável.",
+"nid": 1797359564555,
+"pos": 217,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "be-ser | T100 | verbo",
+"lema": "be",
+"ipa": "/aɪm ə ˈtiːtʃər/",
+"thiagues": "/áim · ã · 'tí tchãr/",
+"bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'m</span> <span style=\"color:#404040\">a teacher</span>",
+"glosa": "eu sou professor",
+"audio": "/treino/vocab/hypertts-7f04b27806937a6c9c4bdf008c80dd7ee3c4eaa3223fbd5e9c39fc9b.mp3",
+"imagem": "",
+"lacuna": "I<span class=\"gap\"></span> a teacher",
+"contexto": "",
+"mini": "<b>be</b> vira <b>am</b>, <b>is</b> ou <b>are</b>: <b>I am</b>; <b>he</b>, <b>she</b>, <b>it is</b>; <b>you</b>, <b>we</b>, <b>they are</b>. Na fala, quase sempre contraído: <b>I'm</b>.",
+"nid": 1797359564556,
+"pos": 219,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "I | T100 | pronome",
+"lema": "I",
+"ipa": "/aɪm ə ˈsɪŋər/",
+"thiagues": "/áim · ã · 'sî nʰãr/",
+"bloco": "<span style=\"color:#f78a2f\">I</span><span style=\"color:#404040\">'m</span> <span style=\"color:#404040\">a singer</span>",
+"glosa": "eu sou cantor",
+"audio": "/treino/vocab/hypertts-771380d9924e953aa3c457038cbc2412f4f4bc0a20598ea772e25a00.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'m a singer",
+"contexto": "",
+"mini": "<b>I</b> é sempre maiúsculo, em qualquer lugar da frase. <b>I'm</b> = <b>I am</b>.",
+"nid": 1797359564557,
+"pos": 221,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "come from… | A1 | PL",
+"lema": "come from…",
+"ipa": "/aɪ kʌm frʌm brəˈzɪl/",
+"thiagues": "/ái · kâm · fɹâm · bɹã 'zîl/",
+"bloco": "<span style=\"color:#404040\">I come</span> <span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">Brazil</span>",
+"glosa": "eu sou do Brasil",
+"audio": "/treino/vocab/hypertts-ccae178f3370d0fe231589a579583204b5167d8fe7fe65bd880bc64e.mp3",
+"imagem": "",
+"lacuna": "I come <span class=\"gap\"></span> Brazil",
+"contexto": "",
+"mini": "\"ser de (lugar)\" = <b>come from</b> ou <b>be from</b>: <b>I come from Brazil</b> = <b>I'm from Brazil</b>.",
+"nid": 1797359564558,
+"pos": 223,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "get there | A1 | PL",
+"lema": "get there",
+"ipa": "/haʊ duː aɪ ɡet ðer/",
+"thiagues": "/rráu · dúú · ái · géᵗ · dhér/",
+"bloco": "<span style=\"color:#404040\">how do I get</span> <span style=\"color:#f78a2f\">there</span><span style=\"color:#404040\">?</span>",
+"glosa": "como eu chego lá?",
+"audio": "/treino/vocab/hypertts-1b980c38036d43ec4c20274d9fcebc20d555fcb26c37f32b6f8bd83e.mp3",
+"imagem": "",
+"lacuna": "how do I get <span class=\"gap\"></span>?",
+"contexto": "",
+"mini": "<b>there</b> dispensa preposição: <b>get there</b> <i>(chegar lá)</i>. Nunca <b>get to there</b>.",
+"nid": 1797359564559,
+"pos": 225,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "have | T100 | verbo",
+"lema": "have",
+"ipa": "/aɪ hæv ə ˈbrʌðər/",
+"thiagues": "/ái · rréév · ã · 'bɹâ dhãr/",
+"bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">have</span> <span style=\"color:#404040\">a brother</span>",
+"glosa": "eu tenho um irmão",
+"audio": "/treino/vocab/hypertts-8aa138bdf7cd53ed47f06967660207150cfb14d90277dfa9400540c0.mp3",
+"imagem": "",
+"lacuna": "I <span class=\"gap\"></span> a brother",
+"contexto": "= got",
+"mini": "<b>have</b> = \"ter\", \"possuir\". Com <b>he</b>, <b>she</b> e <b>it</b> vira <b>has</b>: <b>she has a brother</b>.",
+"nid": 1797359564560,
+"pos": 227,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "have time | A1 | PL",
+"lema": "have time",
+"ipa": "/duː juː hæv taɪm/",
+"thiagues": "/dúú · yúú · rréév · táim/",
+"bloco": "<span style=\"color:#404040\">do you have</span> <span style=\"color:#f78a2f\">time</span><span style=\"color:#404040\">?</span>",
+"glosa": "você tem tempo?",
+"audio": "/treino/vocab/hypertts-183824a8d822cad17da27e431a188bc33619182b3ee2118e81ef34b5.mp3",
+"imagem": "",
+"lacuna": "do you have <span class=\"gap\"></span>?",
+"contexto": "",
+"mini": "<b>time</b> = \"tempo\" não leva <b>a</b>: <b>do you have time?</b> <b>a time</b> = \"uma vez\".",
+"nid": 1797359564561,
+"pos": 229,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "it-thing | T100 | pronome",
+"lema": "it",
+"ipa": "/ɪts ə maʊs/",
+"thiagues": "/îts · ã · máus/",
+"bloco": "<span style=\"color:#f78a2f\">it</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a mouse</span>",
+"glosa": "é um rato",
+"audio": "/treino/vocab/hypertts-47312a94c109d0caf8ea7bdbe8390204371449a586f1cfe4e1e32795.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s a mouse",
+"contexto": "o bicho já citado",
+"mini": "<b>it</b> = \"ele\", \"ela\" para coisa ou animal. O sujeito é obrigatório: <b>it's a mouse</b> <i>(é um rato)</i>.",
+"nid": 1797359564562,
+"pos": 231,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "for-beneficiary | T100 | preposição",
+"lema": "for",
+"ipa": "/ɪts fər juː/",
+"thiagues": "/îts · fãr · yúú/",
+"bloco": "<span style=\"color:#404040\">it's</span> <span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">you</span>",
+"glosa": "é para você",
+"audio": "/treino/vocab/hypertts-a26a8100f8ab24076178903aeebb7a3b2a9acd2e3f9a212536c216e7.mp3",
+"imagem": "",
+"lacuna": "it's <span class=\"gap\"></span> you",
+"contexto": "beneficiário",
+"mini": "<b>for</b> = \"para\" quem recebe o benefício: <b>it's for you</b>. Depois de <b>for</b>, pronome objeto: <b>for me</b>, <b>for him</b>.",
+"nid": 1797359564563,
+"pos": 233,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "not | T100 | advérbio",
+"lema": "not",
+"ipa": "/aɪm nɑːt ə ˈsɪŋər/",
+"thiagues": "/áim · náᵗ · ã · 'sî nʰãr/",
+"bloco": "<span style=\"color:#404040\">I'm</span> <span style=\"color:#f78a2f\">not</span> <span style=\"color:#404040\">a singer</span>",
+"glosa": "eu não sou cantor",
+"audio": "/treino/vocab/hypertts-8885a929db7db449d1588d805d4d4813434f79c9dc01ebb18e5f71ac.mp3",
+"imagem": "",
+"lacuna": "I'm <span class=\"gap\"></span> a singer",
+"contexto": "",
+"mini": "Com <b>be</b>, o <b>not</b> vem depois do verbo: <b>I'm not</b>, <b>she isn't</b>. Com outros verbos, precisa de <b>don't</b> ou <b>doesn't</b>.",
+"nid": 1797359564564,
+"pos": 235,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "this time | A1 | PL",
+"lema": "this time",
+"ipa": "/nɑːt ðɪs taɪm/",
+"thiagues": "/náᵗ · dhîs · táim/",
+"bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">time</span>",
+"glosa": "desta vez não",
+"audio": "/treino/vocab/hypertts-2c06a4c218bd1e06c418f468eac54e5e6d224497fdb90197ec6e9ec6.mp3",
+"imagem": "",
+"lacuna": "not <span class=\"gap\"></span> time",
+"contexto": "",
+"mini": "\"desta vez\" = <b>this time</b>, sem preposição.",
+"nid": 1797359564565,
+"pos": 237,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "he | T100 | pronome",
+"lema": "he",
+"ipa": "/hiːz ə ˈweɪtər/",
+"thiagues": "/rrííz · ã · 'wêi ɾãr/",
+"bloco": "<span style=\"color:#f78a2f\">he</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a waiter</span>",
+"glosa": "ele é garçom",
+"audio": "/treino/vocab/hypertts-61914817cc020333d4a71efbe1a2c986f2da73262e0987633eb8dde9.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s a waiter",
+"contexto": "",
+"mini": "<b>he</b> é só para pessoa. O sujeito não some em inglês: <b>he's a waiter</b>, nunca só <b>is a waiter</b>. Profissão leva <b>a</b> ou <b>an</b>.",
+"nid": 1797359564566,
+"pos": 239,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "you-subject | T100 | pronome",
+"lema": "you",
+"ipa": "/jʊr ə ˈdænsər/",
+"thiagues": "/yúr · ã · 'dén sãr/",
+"bloco": "<span style=\"color:#f78a2f\">you</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">a dancer</span>",
+"glosa": "você é dançarina",
+"audio": "/treino/vocab/hypertts-2f34a58c8288362b77442869b43465bf0e22282e6c9aa0f9e36a7257.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'re a dancer",
+"contexto": "",
+"mini": "<b>you</b> serve para \"você\" e \"vocês\". Com <b>be</b>, sempre <b>are</b>: <b>you're</b> = <b>you are</b>.",
+"nid": 1797359564567,
+"pos": 241,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "they | T100 | pronome",
+"lema": "they",
+"ipa": "/ðer ˈbrʌðərz/",
+"thiagues": "/dhér · 'bɹâ dhãrz/",
+"bloco": "<span style=\"color:#f78a2f\">they</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">brothers</span>",
+"glosa": "eles são irmãos",
+"audio": "/treino/vocab/hypertts-1a7e042ac12a1e369bdf8ba12c325ca6ffc6bfbc9b3c1696ba30853a.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'re brothers",
+"contexto": "",
+"mini": "<b>they</b> = \"eles\" ou \"elas\", para pessoas, coisas ou animais. <b>they're</b> = <b>they are</b>.",
+"nid": 1797359564568,
+"pos": 243,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "we | T100 | pronome",
+"lema": "we",
+"ipa": "/wɪr frendz/",
+"thiagues": "/wír · fɹéndz/",
+"bloco": "<span style=\"color:#f78a2f\">we</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">friends</span>",
+"glosa": "a gente é amigo",
+"audio": "/treino/vocab/hypertts-3274321bcb5f5af36ffc43f0c89737a4b00ab9bf58fe1f76ab134c47.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'re friends",
+"contexto": "",
+"mini": "<b>we</b> = \"nós\" ou \"a gente\", com verbo no plural: <b>we're</b> = <b>we are</b>.",
+"nid": 1797359564569,
+"pos": 245,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "she | T100 | pronome",
+"lema": "she",
+"ipa": "/ʃiːz ə ˈfɑːrmər/",
+"thiagues": "/shííz · ã · 'fár mãr/",
+"bloco": "<span style=\"color:#f78a2f\">she</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a farmer</span>",
+"glosa": "ela é fazendeira",
+"audio": "/treino/vocab/hypertts-6b2ac41dbbb97e850d9315462b257313e7133e7c41aef84b1ddcc6fa.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s a farmer",
+"contexto": "",
+"mini": "<b>she</b> é só para pessoa. Profissão leva <b>a</b> ou <b>an</b> (<b>she's a farmer</b>), coisa que o português não faz.",
+"nid": 1797359564570,
+"pos": 247,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "will | T100 | verbo modal",
+"lema": "will",
+"ipa": "/aɪl duː ɪt/",
+"thiagues": "/áil · dúú · îᵗ/",
+"bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'ll</span> <span style=\"color:#404040\">do it</span>",
+"glosa": "deixa que eu faço",
+"audio": "/treino/vocab/hypertts-d49bab393b282d5ed57f2870fb7fee5d5f25f2b5a0314d1fbe13316a.mp3",
+"imagem": "",
+"lacuna": "I<span class=\"gap\"></span> do it",
+"contexto": "",
+"mini": "<b>will</b> + verbo = futuro, muito usado para decidir na hora: <b>I'll do it</b> <i>(deixa que eu faço)</i>. <b>I'll</b> = <b>I will</b>.",
+"nid": 1797359564571,
+"pos": 249,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "what | T100 | pronome",
+"lema": "what",
+"ipa": "/wʌts ðæt/",
+"thiagues": "/wâts · dhéᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">what</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">that?</span>",
+"glosa": "o que é aquilo?",
+"audio": "/treino/vocab/hypertts-c24edacb1c752fc0a17407b666f3d15fbe2032f477b5692a63be75cb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s that?",
+"contexto": "",
+"mini": "<b>what</b> sozinho = \"o que\". <b>what's</b> = <b>what is</b>.",
+"nid": 1797359564572,
+"pos": 251,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "who | T100 | pronome",
+"lema": "who",
+"ipa": "/huːz ʃiː/",
+"thiagues": "/rrúúz · shíí/",
+"bloco": "<span style=\"color:#f78a2f\">who</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">she?</span>",
+"glosa": "quem é ela?",
+"audio": "/treino/vocab/hypertts-0bde4bb02e7c022525e56e2ea1026de29e301b7ecc17af622d1ced4d.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s she?",
+"contexto": "",
+"mini": "<b>who</b> pergunta sobre pessoa. <b>who's</b> = <b>who is</b>.",
+"nid": 1797359564573,
+"pos": 253,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "can-permission | T100 | verbo modal",
+"lema": "can",
+"ipa": "/kən aɪ ɡoʊ/",
+"thiagues": "/kãn · ái · gôu/",
+"bloco": "<span style=\"color:#f78a2f\">can</span> <span style=\"color:#404040\">I go?</span>",
+"glosa": "posso ir?",
+"audio": "/treino/vocab/hypertts-dd798d879bf08be6fef0a60a91e3e01b3291db8cce76e3ba2e11b9fb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> I go?",
+"contexto": "= may",
+"mini": "<b>can I…?</b> pede permissão. Depois de <b>can</b>, o verbo fica na forma base, sem <b>to</b>.",
+"nid": 1797359564574,
+"pos": 255,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "but | T100 | conjunção",
+"lema": "but",
+"ipa": "/bət aɪ kænt/",
+"thiagues": "/bãᵗ · ái · kéénᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">but</span> <span style=\"color:#404040\">I can't</span>",
+"glosa": "mas eu não posso",
+"audio": "/treino/vocab/hypertts-762fad248d0651672f4a2b18597d62f5c5b518afc9bb7349ca509efb.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> I can't",
+"contexto": "",
+"mini": "<b>but</b> introduz uma ideia contrária à anterior: <b>…, but I can't</b>.",
+"nid": 1797359564575,
+"pos": 257,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "so | T100 | conjunção",
+"lema": "so",
+"ipa": "/soʊ wiː kən ɡoʊ/",
+"thiagues": "/sôu · wíí · kãn · gôu/",
+"bloco": "<span style=\"color:#f78a2f\">so</span> <span style=\"color:#404040\">we can go</span>",
+"glosa": "então a gente pode ir",
+"audio": "/treino/vocab/hypertts-ae9b9a698fe1b950cf3768161b2de10b1854d23b4ad1375143407e49.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> we can go",
+"contexto": "por isso",
+"mini": "<b>so</b> = \"então\", introduz o resultado; a causa vem antes: <b>…, so we can go</b>.",
+"nid": 1797359564576,
+"pos": 259,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "if | T100 | conjunção",
+"lema": "if",
+"ipa": "/ɪf juː kən/",
+"thiagues": "/îf · yúú · kãn/",
+"bloco": "<span style=\"color:#f78a2f\">if</span> <span style=\"color:#404040\">you can</span>",
+"glosa": "se você puder",
+"audio": "/treino/vocab/hypertts-e5552976e92047048e8b19928d6239d33078c40ca30441976310b8fa.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> you can",
+"contexto": "",
+"mini": "<b>if</b> = \"se\", condição. Mesmo falando do futuro, o verbo depois de <b>if</b> fica no presente: <b>if you can</b>.",
+"nid": 1797359564577,
+"pos": 261,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "know | A1 | verbo",
+"lema": "know",
+"ipa": "/aɪ noʊ/",
+"thiagues": "/ái · nôu/",
+"bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">know</span>",
+"glosa": "eu sei",
+"audio": "/treino/vocab/hypertts-5f4c259fda7171d641eb32d6055069d51052180d72b23760c8c18292.mp3",
+"imagem": "",
+"lacuna": "I <span class=\"gap\"></span>",
+"contexto": "ter a informação",
+"mini": "<b>I know</b> = \"eu sei\". Passado: <b>knew</b>. O <b>k</b> não soa.",
+"nid": 1797359564578,
+"pos": 263,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "him | T100 | pronome",
+"lema": "him",
+"ipa": "/aɪ noʊ hɪm/",
+"thiagues": "/ái · nôu · rrîm/",
+"bloco": "<span style=\"color:#404040\">I know</span> <span style=\"color:#f78a2f\">him</span>",
+"glosa": "eu conheço ele",
+"audio": "/treino/vocab/hypertts-26d3bc6080a9104c6d40c73213768221cc20398735b2ff23bd576ed3.mp3",
+"imagem": "",
+"lacuna": "I know <span class=\"gap\"></span>",
+"contexto": "ele = John",
+"mini": "<b>him</b> vem depois do verbo: <b>I know him</b> <i>(eu conheço ele)</i>. Nessa posição nunca é <b>he</b>.",
+"nid": 1797359564579,
+"pos": 265,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "them | T100 | pronome",
+"lema": "them",
+"ipa": "/aɪ siː ðəm/",
+"thiagues": "/ái · síí · dhãm/",
+"bloco": "<span style=\"color:#404040\">I see</span> <span style=\"color:#f78a2f\">them</span>",
+"glosa": "eu vejo eles",
+"audio": "/treino/vocab/hypertts-4f4d904ec46895270f6dda2cd6f29b3e9ce09f2aba59810974d4ed66.mp3",
+"imagem": "",
+"lacuna": "I see <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>them</b> = \"eles\", \"elas\", \"os\", \"as\" depois de verbo ou preposição: <b>I see them</b>. Serve para pessoas e coisas.",
+"nid": 1797359564580,
+"pos": 267,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "now | T100 | advérbio",
+"lema": "now",
+"ipa": "/nɑːt naʊ/",
+"thiagues": "/náᵗ · náu/",
+"bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">now</span>",
+"glosa": "agora não",
+"audio": "/treino/vocab/hypertts-1ef8ec9f92f3224adf51bffd5b90aedd17fcfb3aaf9133414b57288e.mp3",
+"imagem": "",
+"lacuna": "not <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>now</b> costuma ir no começo ou no fim da frase. <b>not now</b> = \"agora não\", na ordem inversa do português.",
+"nid": 1797359564581,
+"pos": 269,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "only | T100 | advérbio",
+"lema": "only",
+"ipa": "/ˈoʊnli ɪf juː wɑːnt/",
+"thiagues": "/'ôun li · îf · yúú · wáánᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">only</span> <span style=\"color:#404040\">if you want</span>",
+"glosa": "só se você quiser",
+"audio": "/treino/vocab/hypertts-859ff1cb58bafb4e169aeb220a29a74f5e107ea54d45c86ee186c7b8.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> if you want",
+"contexto": "",
+"mini": "<b>only if</b> = \"só se\", condição única: <b>only if you want</b>. <b>only</b> vem antes da parte da frase que limita.",
+"nid": 1797359564582,
+"pos": 271,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "also | T100 | advérbio",
+"lema": "also",
+"ipa": "/aɪm ˈɔːlsoʊ ə ˈstuːdənt/",
+"thiagues": "/áim · 'ól sou · ã · 'stú dãnᵗ/",
+"bloco": "<span style=\"color:#404040\">I'm</span> <span style=\"color:#f78a2f\">also</span> <span style=\"color:#404040\">a student</span>",
+"glosa": "eu também sou aluno",
+"audio": "/treino/vocab/hypertts-f9eafc47ac504b43c4a7870e65faa74c64767d4c8a519bb4e8d739b9.mp3",
+"imagem": "",
+"lacuna": "I'm <span class=\"gap\"></span> a student",
+"contexto": "",
+"mini": "<b>also</b> vem depois do <b>be</b> e antes dos outros verbos: <b>I'm also a student</b>; <b>I also work</b>.",
+"nid": 1797359564583,
+"pos": 273,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "back | T100 | advérbio",
+"lema": "back",
+"ipa": "/ʃiːz bæk/",
+"thiagues": "/shííz · béᵏ/",
+"bloco": "<span style=\"color:#404040\">she's</span> <span style=\"color:#f78a2f\">back</span>",
+"glosa": "ela voltou",
+"audio": "/treino/vocab/hypertts-7488ed8bb172dcbc8ebd32a1f9ab2a7a96cce6a2c310c0c2910537eb.mp3",
+"imagem": "",
+"lacuna": "she's <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>back</b> = \"de volta\": <b>she's back</b> <i>(ela voltou)</i>. Com verbo: <b>come back</b>, <b>go back</b>.",
+"nid": 1797359564584,
+"pos": 275,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "well | T100 | advérbio",
+"lema": "well",
+"ipa": "/aɪ noʊ hɪm wel/",
+"thiagues": "/ái · nôu · rrîm · wél/",
+"bloco": "<span style=\"color:#404040\">I know him</span> <span style=\"color:#f78a2f\">well</span>",
+"glosa": "eu conheço ele bem",
+"audio": "/treino/vocab/hypertts-d475e4fb026252695b5eae851fd900248c965f0d4c985424e0bdefa4.mp3",
+"imagem": "",
+"lacuna": "I know him <span class=\"gap\"></span>",
+"contexto": "ele = John",
+"mini": "<b>well</b> é advérbio e modifica o verbo: <b>I know him well</b>. <b>good</b> é adjetivo: <b>a good job</b>.",
+"nid": 1797359564585,
+"pos": 277,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "even-negative | T100 | advérbio",
+"lema": "even",
+"ipa": "/nɑːt ˈiːvɪn wʌn/",
+"thiagues": "/náᵗ · 'í vin · wân/",
+"bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">even</span> <span style=\"color:#404040\">one</span>",
+"glosa": "nem um",
+"audio": "/treino/vocab/hypertts-38d7c27ca0fa0fa5c6d1df04bd81af7fdee82673f3b40546dfbf3f13.mp3",
+"imagem": "",
+"lacuna": "not <span class=\"gap\"></span> one",
+"contexto": "",
+"mini": "<b>not even</b> = \"nem\", \"nem sequer\": <b>not even one</b>. Reforça a negativa.",
+"nid": 1797359564586,
+"pos": 279,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "because | T100 | conjunção",
+"lema": "because",
+"ipa": "/bɪˈkəz ɪts nuː/",
+"thiagues": "/bi 'kâz · îts · núú/",
+"bloco": "<span style=\"color:#f78a2f\">because</span> <span style=\"color:#404040\">it's new</span>",
+"glosa": "porque é novo",
+"audio": "/treino/vocab/hypertts-5d109061f280913370082772a70ac716c89c7f55316c1e1b486dc075.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> it's new",
+"contexto": "",
+"mini": "<b>because</b> dá o motivo e vem seguido de sujeito e verbo: <b>because it's new</b>. Antes de substantivo: <b>because of</b>.",
+"nid": 1797359564587,
+"pos": 281,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "any-negative | T100 | determinante",
+"lema": "any",
+"ipa": "/nɑːt ˈeni mɪlk/",
+"thiagues": "/náᵗ · 'é ni · mîlᵏ/",
+"bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">any</span> <span style=\"color:#404040\">milk</span>",
+"glosa": "nenhum leite",
+"audio": "/treino/vocab/hypertts-e48affef14867abc46d4060906c555470ba2c534394752e26d58b219.mp3",
+"imagem": "",
+"lacuna": "not <span class=\"gap\"></span> milk",
+"contexto": "",
+"mini": "<b>not any</b> = \"nenhum\", com o <b>not</b> junto do verbo: <b>I don't have any milk</b> <i>(não tenho leite nenhum)</i>. Mesmo sentido de <b>no</b>, outra posição.",
+"nid": 1797359564588,
+"pos": 283,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "be-estar | T100 | verbo",
+"lema": "be",
+"ipa": "/ʃiːz ɪn ðə puːl/",
+"thiagues": "/shííz · în · dhã · púúl/",
+"bloco": "<span style=\"color:#404040\">she</span><span style=\"color:#f78a2f\">'s</span> <span style=\"color:#404040\">in the pool</span>",
+"glosa": "ela está na piscina",
+"audio": "/treino/vocab/hypertts-76bdd68fe98863f779ddbba6431975fc87e4d7590b8e08449709cd2b.mp3",
+"imagem": "",
+"lacuna": "she<span class=\"gap\"></span> in the pool",
+"contexto": "",
+"mini": "O mesmo <b>be</b> cobre \"ser\" e \"estar\": <b>she's in the pool</b> <i>(ela está na piscina)</i>. O inglês não separa os dois verbos.",
+"nid": 1797359564589,
+"pos": 285,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "to-recipient | T100 | preposição",
+"lema": "to",
+"ipa": "/ɡɪv ɪt tə hɪm/",
+"thiagues": "/gîv · îᵗ · tã · rrîm/",
+"bloco": "<span style=\"color:#404040\">give it</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">him</span>",
+"glosa": "dá para ele",
+"audio": "/treino/vocab/hypertts-14097e63858f0db4b51b4e5576bd1f30c8c23ceacea762e334800b1d.mp3",
+"imagem": "",
+"lacuna": "give it <span class=\"gap\"></span> him",
+"contexto": "destinatário",
+"mini": "<b>to</b> marca quem recebe: <b>give it to him</b>. Outra ordem possível: <b>give him the key</b> (pessoa antes da coisa, sem <b>to</b>).",
+"nid": 1797359564590,
+"pos": 287,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "to-infinitive | T100 | marcador de infinitivo",
+"lema": "to",
+"ipa": "/aɪ wɑːnt tə ɡoʊ/",
+"thiagues": "/ái · wáánᵗ · tã · gôu/",
+"bloco": "<span style=\"color:#404040\">I want</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">go</span>",
+"glosa": "eu quero ir",
+"audio": "/treino/vocab/hypertts-e87580331e08552419f7920f7b2e6b6998201d21a87a15f77d848a90.mp3",
+"imagem": "",
+"lacuna": "I want <span class=\"gap\"></span> go",
+"contexto": "",
+"mini": "Alguns verbos pedem <b>to</b> antes do verbo seguinte: <b>want to</b>, <b>need to</b>, <b>like to</b>. Esse <b>to</b> não se traduz.",
+"nid": 1797359564591,
+"pos": 289,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "that | T100 | pronome",
+"lema": "that",
+"ipa": "/ɪz ðæt ə maʊs/",
+"thiagues": "/îz · dhéᵗ · ã · máus/",
+"bloco": "<span style=\"color:#404040\">is</span> <span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">a mouse?</span>",
+"glosa": "aquilo é um rato?",
+"audio": "/treino/vocab/hypertts-0665ad79f8e3d34cc973b5a45a56a05829ba2d9eedcebeb855b774f0.mp3",
+"imagem": "",
+"lacuna": "is <span class=\"gap\"></span> a mouse?",
+"contexto": "longe de quem fala",
+"mini": "<b>that</b> sozinho = \"aquilo\", \"isso\". Na pergunta com <b>be</b>, o verbo vem antes: <b>is that…?</b>",
+"nid": 1797359564592,
+"pos": 291,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "that-verb | T100 | conjunção",
+"lema": "that",
+"ipa": "/aɪ θɪŋk ðæt/",
+"thiagues": "/ái · thînʰᵏ · dhéᵗ/",
+"bloco": "<span style=\"color:#404040\">I think</span> <span style=\"color:#f78a2f\">that</span>",
+"glosa": "eu acho que",
+"audio": "/treino/vocab/hypertts-e2fabf83542d84e37900fbb725956da9a5454fc03171754e6764de9e.mp3",
+"imagem": "",
+"lacuna": "I think <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "Depois de verbos como <b>think</b>, <b>say</b> e <b>know</b>, <b>that</b> = \"que\". Na fala, ele costuma sumir: <b>I think it's good</b>.",
+"nid": 1797359564593,
+"pos": 293,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "that-noun | T100 | conjunção",
+"lema": "that",
+"ipa": "/ɔːl ðæt aɪ hæv/",
+"thiagues": "/ól · dhéᵗ · ái · rréév/",
+"bloco": "<span style=\"color:#404040\">all</span> <span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">I have</span>",
+"glosa": "tudo o que eu tenho",
+"audio": "/treino/vocab/hypertts-27fdbb9827148ca0f0c28fca17fb998f83770dd35de5638916fce7f0.mp3",
+"imagem": "",
+"lacuna": "all <span class=\"gap\"></span> I have",
+"contexto": "",
+"mini": "<b>that</b> liga uma palavra a uma frase que a descreve: <b>all that I have</b> <i>(tudo o que eu tenho)</i>. Nunca <b>all what</b>. Na fala, o <b>that</b> pode sumir: <b>all I have</b>.",
+"nid": 1797359564594,
+"pos": 295,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "it-empty | T100 | pronome",
+"lema": "it",
+"ipa": "/ɪts reɪnɪŋ/",
+"thiagues": "/îts · 'ɹêi ninʰ/",
+"bloco": "<span style=\"color:#f78a2f\">it</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">raining</span>",
+"glosa": "está chovendo",
+"audio": "/treino/vocab/hypertts-67f953a1e02fc1aca3d8895869a14c06096fc2aa82a2c2b16b58f94a.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s raining",
+"contexto": "",
+"mini": "O inglês exige sujeito mesmo sem ninguém fazendo a ação: <b>it's raining</b>, <b>it's late</b>. Esse <b>it</b> não se traduz.",
+"nid": 1797359564595,
+"pos": 297,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "on | T100 | advérbio",
+"lema": "on",
+"ipa": "/ɪz ɪt ɑːn/",
+"thiagues": "/îz · îᵗ · áán/",
+"bloco": "<span style=\"color:#404040\">is it</span> <span style=\"color:#f78a2f\">on</span><span style=\"color:#404040\">?</span>",
+"glosa": "está ligado?",
+"audio": "/treino/vocab/hypertts-afce8c5a23e8fdeebf6c393f447a54ac09ebac732f76223336d1d4f3.mp3",
+"imagem": "",
+"lacuna": "is it <span class=\"gap\"></span>?",
+"contexto": "",
+"mini": "<b>on</b> sem substantivo = \"ligado\" ou \"vestido\": <b>is it on?</b> Oposto: <b>off</b>.",
+"nid": 1797359564596,
+"pos": 299,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "you-verb | T100 | pronome",
+"lema": "you",
+"ipa": "/aɪ siː juː/",
+"thiagues": "/ái · síí · yúú/",
+"bloco": "<span style=\"color:#404040\">I see</span> <span style=\"color:#f78a2f\">you</span>",
+"glosa": "eu te vejo",
+"audio": "/treino/vocab/hypertts-d6426edd5c70ab3f46c2606063175e7318c593a68a95eb3ecc735974.mp3",
+"imagem": "",
+"lacuna": "I see <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>you</b> depois do verbo tem a mesma forma do sujeito: <b>I see you</b>. A posição mostra que é objeto (\"te\").",
+"nid": 1797359564598,
+"pos": 303,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "do-question | T100 | verbo auxiliar",
+"lema": "do",
+"ipa": "/duː juː hæv wʌn/",
+"thiagues": "/dúú · yúú · rréév · wân/",
+"bloco": "<span style=\"color:#f78a2f\">do</span> <span style=\"color:#404040\">you have one?</span>",
+"glosa": "você tem um?",
+"audio": "/treino/vocab/hypertts-ae430ddaba33b32a5d66a00c78640a66a3725cfa873fd9c9bca8cff3.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> you have one?",
+"contexto": "",
+"mini": "Em pergunta, <b>do</b> vem antes do sujeito e não se traduz: <b>do you have…?</b> O verbo principal fica na forma base.",
+"nid": 1797359564599,
+"pos": 305,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "do-negative | T100 | verbo auxiliar",
+"lema": "do",
+"ipa": "/aɪ doʊnt noʊ/",
+"thiagues": "/ái · dôunᵗ · nôu/",
+"bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">don't</span> <span style=\"color:#404040\">know</span>",
+"glosa": "eu não sei",
+"audio": "/treino/vocab/hypertts-52ea040093437bbd782bb8a97cf2b6b576f3f67639eb9549f64fe9c0.mp3",
+"imagem": "",
+"lacuna": "I <span class=\"gap\"></span> know",
+"contexto": "",
+"mini": "<b>don't</b> = \"não\", antes do verbo: <b>I don't know</b>. Com <b>he</b>, <b>she</b> e <b>it</b>: <b>doesn't</b>.",
+"nid": 1797359564600,
+"pos": 307,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "this | T100 | pronome",
+"lema": "this",
+"ipa": "/ðɪs ɪz ə kæt/",
+"thiagues": "/dhîs · îz · ã · kéᵗ/",
+"bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">is a cat</span>",
+"glosa": "este é um gato",
+"audio": "/treino/vocab/hypertts-acdcb295350627c6d7aae2e60e9e927118f087f3bf55d1e23b2321c4.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> is a cat",
+"contexto": "perto de quem fala",
+"mini": "<b>this</b> sozinho funciona como pronome: \"este é\", \"isto é\". É o jeito comum de apresentar algo ou alguém.",
+"nid": 1797359564601,
+"pos": 309,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "her | T100 | pronome",
+"lema": "her",
+"ipa": "/aɪ laɪk hər/",
+"thiagues": "/ái · láiᵏ · rrãr/",
+"bloco": "<span style=\"color:#404040\">I like</span> <span style=\"color:#f78a2f\">her</span>",
+"glosa": "eu gosto dela",
+"audio": "/treino/vocab/hypertts-15a480a41997ceb1b85e8e544b5adee7c7985e0c1b63650c7d26130e.mp3",
+"imagem": "",
+"lacuna": "I like <span class=\"gap\"></span>",
+"contexto": "ela = Mary",
+"mini": "<b>her</b> depois do verbo = \"ela\", \"a\": <b>I like her</b> <i>(eu gosto dela)</i>. É a mesma palavra do possessivo <b>her</b>; a posição mostra o sentido.",
+"nid": 1797359564602,
+"pos": 311,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "would-like | T100 | verbo modal",
+"lema": "would",
+"ipa": "/aɪd laɪk ə ˈsæləd/",
+"thiagues": "/áiᵈ · láiᵏ · ã · 'sé lãᵈ/",
+"bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'d</span> <span style=\"color:#404040\">like a salad</span>",
+"glosa": "eu queria uma salada",
+"audio": "/treino/vocab/hypertts-cf55391509aef3b9dd7cd7e7fcb7a2e9b413be0ded1eaf7ef2822df2.mp3",
+"imagem": "",
+"lacuna": "I<span class=\"gap\"></span> like a salad",
+"contexto": "",
+"mini": "<b>would like</b> = \"gostaria\", \"queria\"; é o jeito educado de pedir, mais suave que <b>I want</b>. <b>I'd</b> = <b>I would</b>.",
+"nid": 1797359564603,
+"pos": 313,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "there | T100 | pronome",
+"lema": "there",
+"ipa": "/ðerz ə kiː/",
+"thiagues": "/dhérz · ã · kíí/",
+"bloco": "<span style=\"color:#f78a2f\">there</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a key</span>",
+"glosa": "tem uma chave",
+"audio": "/treino/vocab/hypertts-f103cd8656e21195591ddf255cffd3a3140826a031a79fdb680fbbcd.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span>'s a key",
+"contexto": "",
+"mini": "<b>there is</b> / <b>there are</b> = \"tem\", \"há\", para dizer que algo existe: <b>there's a key</b>. Nesse sentido, nunca <b>have</b>.",
+"nid": 1797359564604,
+"pos": 315,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "when | T100 | advérbio",
+"lema": "when",
+"ipa": "/wen duː wiː ɡoʊ/",
+"thiagues": "/wén · dúú · wíí · gôu/",
+"bloco": "<span style=\"color:#f78a2f\">when</span> <span style=\"color:#404040\">do we go?</span>",
+"glosa": "quando a gente vai?",
+"audio": "/treino/vocab/hypertts-73f27ac3d7c915182e16a88f6b2dfff425f1e3227692649c71ce9d0e.mp3",
+"imagem": "",
+"lacuna": "<span class=\"gap\"></span> do we go?",
+"contexto": "",
+"mini": "Em pergunta com <b>when</b>, o auxiliar vem antes do sujeito: <b>when do we go?</b>",
+"nid": 1797359564605,
+"pos": 317,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "can-ability | T100 | verbo modal",
+"lema": "can",
+"ipa": "/aɪ kən duː ɪt/",
+"thiagues": "/ái · kãn · dúú · îᵗ/",
+"bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">can</span> <span style=\"color:#404040\">do it</span>",
+"glosa": "eu consigo fazer",
+"audio": "/treino/vocab/hypertts-cacb3e2d416e5c8c69995dff6196e5b9f76331a029628141e94d5f1e.mp3",
+"imagem": "",
+"lacuna": "I <span class=\"gap\"></span> do it",
+"contexto": "capacidade",
+"mini": "<b>can</b> = \"conseguir\", \"saber fazer\". Não muda com <b>he</b>, <b>she</b> e <b>it</b> (<b>she can</b>), e o verbo vem sem <b>to</b>.",
+"nid": 1797359564606,
+"pos": 319,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "just-recent | T100 | advérbio",
+"lema": "just",
+"ipa": "/aɪ dʒʌst dɪd ɪt/",
+"thiagues": "/ái · djâsᵗ · dîᵈ · îᵗ/",
+"bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">just</span> <span style=\"color:#404040\">did it</span>",
+"glosa": "acabei de fazer",
+"audio": "/treino/vocab/hypertts-6894bc18a58843147535b7accd265e3081fb8f4c503f2c5eab42acc4.mp3",
+"imagem": "",
+"lacuna": "I <span class=\"gap\"></span> did it",
+"contexto": "",
+"mini": "<b>just</b> + passado = \"acabou de\": <b>I just did it</b>. No inglês americano, o passado simples é o normal aqui.",
+"nid": 1797359564607,
+"pos": 321,
+"cartoes": [
+1,
+2
+]
+},
+{
+"uid": "most | T100 | advérbio",
+"lema": "most",
+"ipa": "/wʌt aɪ wɑːnt moʊst/",
+"thiagues": "/wâᵗ · ái · wáánᵗ · môusᵗ/",
+"bloco": "<span style=\"color:#404040\">what I want</span> <span style=\"color:#f78a2f\">most</span>",
+"glosa": "o que eu mais quero",
+"audio": "/treino/vocab/hypertts-ce611eb0da3a4caaf9e6de48b1cc8105d28f6ac6933bc51ec630e706.mp3",
+"imagem": "",
+"lacuna": "what I want <span class=\"gap\"></span>",
+"contexto": "",
+"mini": "<b>most</b> = \"mais\", no grau máximo: <b>what I want most</b>. Com adjetivo: <b>the most important</b>.",
+"nid": 1797359564608,
+"pos": 323,
+"cartoes": [
+1,
+2
+]
+}
+]
+}

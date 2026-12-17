@@ -80,3 +80,80 @@ export function confere(dito, aceitas) {
   const d = normal(dito);
   return aceitas.some(a => normal(a) === d);
 }
+
+// ===== Modo Anki (vocabulário): cópia das opções do baralho Vocabulary do Thiago (preset "Thiago 2027") =====
+// Só os botões Again e Good. Estado: { t: 'l' aprendendo | 'r' revisão | 'rl' reaprendendo, s: passo, iv: intervalo (dias),
+//   f: facilidade (2500 = 250%), p: próxima data, d: hora do passo de 10 min (ms), e: lapsos, v: 1ª vez, u: última vez }
+export const ANKI = {
+  novosPorDia: 15, revisoesPorDia: 200,
+  passos: [10, 1440],          // learning steps 10m 1d (minutos)
+  repassos: [10, 1440],        // relearning steps 10m 1d
+  formatura: 1,                // graduating interval
+  minimo: 1,                   // minimum interval
+  novoIntervalo: 0.2,          // new interval (lapso)
+  facilidade: 2500, facilidadeMin: 1300, maximo: 365, modificador: 1,
+  sanguessuga: 5,
+};
+
+function passoAnki(s, passos, agora, hoje) {
+  const min = passos[s.s];
+  if (min < 1440) { s.p = hoje; s.d = agora + min * 60e3; }
+  else { s.p = soma(hoje, Math.round(min / 1440)); delete s.d; }
+}
+
+export function responderAnki(estado, bom, hoje, agora = Date.now()) {
+  const A = ANKI;
+  const s = Object.assign({}, estado || { t: 'l', s: 0, f: A.facilidade, e: 0 });
+  if (!estado) s.v = hoje;
+  s.u = hoje;
+  if (s.t === 'l' || s.t === 'rl') {
+    const passos = s.t === 'l' ? A.passos : A.repassos;
+    if (!bom) s.s = 0;
+    else if (s.s + 1 < passos.length) s.s += 1;
+    else {                                     // formou (ou voltou da reaprendizagem)
+      if (s.t === 'l') s.iv = A.formatura;
+      s.t = 'r'; delete s.s; delete s.d; s.p = soma(hoje, s.iv);
+      return s;
+    }
+    passoAnki(s, passos, agora, hoje);
+    return s;
+  }
+  // revisão
+  if (bom) {
+    const atraso = Math.max(0, Math.round((new Date(hoje) - new Date(s.p)) / 864e5));
+    s.iv = Math.min(A.maximo, Math.max(s.iv + 1, Math.round((s.iv + atraso / 2) * s.f / 1000 * A.modificador)));
+    s.p = soma(hoje, s.iv);
+    return s;
+  }
+  s.e = (s.e || 0) + 1;
+  s.f = Math.max(A.facilidadeMin, s.f - 200);
+  s.iv = Math.max(A.minimo, Math.round(s.iv * A.novoIntervalo));
+  s.t = 'rl'; s.s = 0;
+  passoAnki(s, A.repassos, agora, hoje);
+  return s;
+}
+
+// Fila do dia no modo Anki: aprendendo vencidos, revisões (até 200) e novos (até 15) na ordem do baralho,
+// misturados; irmãos enterrados (o outro cartão da mesma nota não aparece no mesmo dia).
+export function filaAnki(cartoes, estados, hoje) {
+  const A = ANKI, vistosHoje = new Set(), aprend = [], rev = [], novos = [];
+  for (const c of cartoes) { const s = estados[c.id]; if (s && s.u === hoje) vistosHoje.add(c.nota); }
+  const novosHoje = cartoes.filter(c => estados[c.id]?.v === hoje).length;
+  for (const c of cartoes) {
+    const s = estados[c.id];
+    if (!s) continue;
+    if (s.p && s.p <= hoje) {
+      if (s.t === 'r') { if (s.u !== hoje && !vistosHoje.has(c.nota)) rev.push(c); }
+      else if (s.d || s.u !== hoje) aprend.push(c);   // passo de 10 min pendente, ou passo de 1 dia vencido
+    }
+  }
+  rev.sort((x, y) => (estados[x.id].p < estados[y.id].p ? -1 : 1));
+  const usadas = new Set([...vistosHoje, ...rev.map(c => c.nota), ...aprend.map(c => c.nota)]);
+  for (const c of cartoes) {
+    if (novos.length >= Math.max(0, A.novosPorDia - novosHoje)) break;
+    if (estados[c.id] || usadas.has(c.nota)) continue;
+    novos.push(c); usadas.add(c.nota);
+  }
+  aprend.sort((x, y) => (estados[x.id].d || 0) - (estados[y.id].d || 0));
+  return { aprend, rev: rev.slice(0, A.revisoesPorDia), novos };
+}
