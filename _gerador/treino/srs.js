@@ -87,76 +87,51 @@ export function confere(dito, aceitas) {
 // ===== Modo Anki (vocabulário): cópia das opções do baralho Vocabulary do Thiago (preset "Thiago 2027") =====
 // Só os botões Again e Good. Estado: { t: 'l' aprendendo | 'r' revisão | 'rl' reaprendendo, s: passo, iv: intervalo (dias),
 //   f: facilidade (2500 = 250%), p: próxima data, d: hora do passo de 10 min (ms), e: lapsos, v: 1ª vez, u: última vez }
-export const ANKI = {
-  novosPorDia: 15, revisoesPorDia: 200,
-  passos: [3, 1440],           // learning steps 3m 1d (minutos; Thiago 17/12: 3 min, não fim da sessão)
-  repassos: [3, 1440],         // relearning steps 3m 1d
-  formatura: 1,                // graduating interval
-  minimo: 1,                   // minimum interval
-  novoIntervalo: 0.2,          // new interval (lapso)
-  facilidade: 2500, facilidadeMin: 1300, maximo: 365, modificador: 1,
-  sanguessuga: 5,
-};
+// VOCABULÁRIO (decisão do Thiago, 17/12): cartão 1 (shadowing) nos dias 1 e 2 e se aposenta;
+// cartão 2 estreia no dia 3 e daí em diante quem marca os dias é o FSRS (meta de 85%, máximo de 1 ano).
+// No erro, volta 3 minutos depois na sessão; o dia seguinte o FSRS decide.
+import { fsrs, generatorParameters, createEmptyCard, Rating } from './fsrs.js';
+export const ANKI = { novosPorDia: 15, revisoesPorDia: 200, meta: 0.85, maximo: 365, retornoMin: 3, versao: 2 };
+const FS = fsrs(generatorParameters({ request_retention: ANKI.meta, maximum_interval: ANKI.maximo, enable_fuzz: true, enable_short_term: false }));
+const dataDe = ms => dia(new Date(ms));
+const atual = s => s && s.k === ANKI.versao ? s : null;   // estados de antes de 17/12 são descartados (Thiago)
 
-function passoAnki(s, passos, agora, hoje) {
-  const min = passos[s.s];
-  if (min < 1440) { s.p = hoje; s.d = agora + min * 60e3; }
-  else { s.p = soma(hoje, Math.round(min / 1440)); delete s.d; }
-}
-
-export function responderAnki(estado, bom, hoje, agora = Date.now()) {
-  const A = ANKI;
-  const s = Object.assign({}, estado || { t: 'l', s: 0, f: A.facilidade, e: 0 });
-  if (!estado) s.v = hoje;
+export function responderAnki(estado, bom, hoje, tipo = 2, agora = Date.now()) {
+  const antigo = atual(estado);
+  const s = Object.assign({ e: 0 }, antigo || {}, { k: ANKI.versao });
+  if (!antigo) { s.v = hoje; delete s.f; delete s.x; delete s.d; s.a = 0; }
   s.u = hoje;
-  if (s.t === 'l' || s.t === 'rl') {
-    const passos = s.t === 'l' ? A.passos : A.repassos;
-    if (!bom) s.s = 0;
-    else if (s.s + 1 < passos.length) s.s += 1;
-    else {                                     // formou (ou voltou da reaprendizagem)
-      if (s.t === 'l') s.iv = A.formatura;
-      s.t = 'r'; delete s.s; delete s.d; s.p = soma(hoje, s.iv);
-      return s;
-    }
-    passoAnki(s, passos, agora, hoje);
+  if (tipo === 1) { s.a = (s.a || 0) + 1; if (s.a >= 2) { s.x = true; delete s.p; } else s.p = soma(hoje, 1); return s; }
+  if (s.d) {                                   // volta de 3 min: só confere de novo, não mexe na memória
+    if (bom) delete s.d; else { s.e += 1; s.d = agora + ANKI.retornoMin * 60e3; }
     return s;
   }
-  // revisão
-  if (bom) {
-    const atraso = Math.max(0, Math.round((new Date(hoje) - new Date(s.p)) / 864e5));
-    s.iv = Math.min(A.maximo, Math.max(s.iv + 1, Math.round((s.iv + atraso / 2) * s.f / 1000 * A.modificador)));
-    s.p = soma(hoje, s.iv);
-    return s;
-  }
-  s.e = (s.e || 0) + 1;
-  s.f = Math.max(A.facilidadeMin, s.f - 200);
-  s.iv = Math.max(A.minimo, Math.round(s.iv * A.novoIntervalo));
-  s.t = 'rl'; s.s = 0;
-  passoAnki(s, A.repassos, agora, hoje);
+  const card = s.f ? { due: new Date(s.f.du), stability: s.f.S, difficulty: s.f.D, elapsed_days: 0, scheduled_days: s.f.sd, reps: s.f.r, lapses: s.f.l, learning_steps: 0, state: s.f.st, last_review: new Date(s.f.lr) }
+                   : createEmptyCard(new Date(agora));
+  const r = FS.next(card, new Date(agora), bom ? Rating.Good : Rating.Again).card;
+  s.f = { S: +r.stability.toFixed(4), D: +r.difficulty.toFixed(4), sd: r.scheduled_days, r: r.reps, l: r.lapses, st: r.state, du: +r.due, lr: agora };
+  s.p = dataDe(+r.due) > hoje ? dataDe(+r.due) : soma(hoje, 1);
+  if (!bom) { s.e += 1; s.d = agora + ANKI.retornoMin * 60e3; }
   return s;
 }
 
-// Fila do dia no modo Anki: aprendendo vencidos, revisões (até 200) e novos (até 15) na ordem do baralho,
-// misturados; irmãos enterrados (o outro cartão da mesma nota não aparece no mesmo dia).
+// Fila do dia: voltas de 3 min e revisões vencidas (até 200), cartões 2 que estreiam e notas novas (até 15),
+// misturados; o cartão 2 só estreia no dia seguinte à aposentadoria do cartão 1.
 export function filaAnki(cartoes, estados, hoje) {
-  const A = ANKI, vistosHoje = new Set(), aprend = [], rev = [], novos = [];
-  for (const c of cartoes) { const s = estados[c.id]; if (s && s.u === hoje) vistosHoje.add(c.nota); }
-  const novosHoje = cartoes.filter(c => estados[c.id]?.v === hoje).length;
+  const A = ANKI, aprend = [], rev = [], novos = [];
+  const novosHoje = cartoes.filter(c => c.tipo === 1 && atual(estados[c.id])?.v === hoje).length;
   for (const c of cartoes) {
-    const s = estados[c.id];
-    if (!s) continue;
-    if (s.p && s.p <= hoje) {
-      if (s.t === 'r') { if (s.u !== hoje && !vistosHoje.has(c.nota)) rev.push(c); }
-      else if (s.d || s.u !== hoje) aprend.push(c);   // passo de 10 min pendente, ou passo de 1 dia vencido
+    const s = atual(estados[c.id]);
+    if (s) {
+      if (s.x) continue;
+      if (s.d && s.u === hoje) aprend.push(c);
+      else if (s.p && s.p <= hoje && s.u !== hoje) rev.push(c);
+      continue;
     }
+    if (c.irmao) { const si = atual(estados[c.irmao]); if (si && si.x && si.u < hoje) rev.push(c); continue; }
+    if (novos.length < Math.max(0, A.novosPorDia - novosHoje)) novos.push(c);
   }
-  rev.sort((x, y) => (estados[x.id].p < estados[y.id].p ? -1 : 1));
-  const usadas = new Set([...vistosHoje, ...rev.map(c => c.nota), ...aprend.map(c => c.nota)]);
-  for (const c of cartoes) {
-    if (novos.length >= Math.max(0, A.novosPorDia - novosHoje)) break;
-    if (estados[c.id] || usadas.has(c.nota)) continue;
-    novos.push(c); usadas.add(c.nota);
-  }
+  rev.sort((x, y) => ((atual(estados[x.id])?.p || '') < (atual(estados[y.id])?.p || '') ? -1 : 1));
   aprend.sort((x, y) => (estados[x.id].d || 0) - (estados[y.id].d || 0));
   return { aprend, rev: rev.slice(0, A.revisoesPorDia), novos };
 }
