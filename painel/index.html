@@ -27,11 +27,11 @@ function treinoHtml(a) {
   const rs = BARALHOS.map(b => [b, resumoTreino(b.cartoes, est, hoje())]);
   if (!rs.some(([, r]) => r.vistos)) return '<p>Ainda não treinou.</p>';
   const dias = [...Array(14)].map((_, k) => hoje(dia(new Date(), k - 13)));
-  const lin = dias.filter(d => t.d?.[d]).reverse().map(d => '<tr><td>' + data(d + 'T12:00') + '</td><td>' + (t.d[d].r || 0) + '</td><td>' + (t.d[d].n || 0) + '</td><td>' + Math.round(100 * (t.d[d].ok || 0) / Math.max(1, t.d[d].r || 0)) + '%</td></tr>').join('');
+  const lin = dias.filter(d => t.d?.[d]).reverse().map(d => '<tr><td>' + data(d + 'T12:00') + '</td><td>' + (t.d[d].r || 0) + '</td><td>' + (t.d[d].n || 0) + '</td><td>' + Math.round(100 * (t.d[d].ok || 0) / Math.max(1, t.d[d].r || 0)) + '%</td><td>' + (t.d[d].mic ? (t.d[d].ct || 0) + ' de ' + t.d[d].mic : '–') + '</td></tr>').join('');
   return rs.filter(([, r]) => r.vistos).map(([b, r]) => '<p><b>' + esc(b.nome) + '</b>: vistos <b>' + r.vistos + '</b> de ' + r.total +
       (b.modo === 'anki' ? '' : ' · aposentados: <b>' + r.aposentados + '</b>') + ' · para hoje: <b>' + r.hojeDevidos + '</b></p>' +
       (r.dificeis.length ? '<p>Difíceis (5 ou mais ' + (b.modo === 'anki' ? 'lapsos' : 'Again') + '): ' + r.dificeis.map(x => '<b>' + esc(x.en) + '</b> (cartão ' + x.tipo + ')').join(', ') + '</p>' : '')).join('') +
-    (lin ? '<table><tr><th>Dia</th><th>Respostas</th><th>Novos</th><th>Bom</th></tr>' + lin + '</table>' : '');
+    (lin ? '<table><tr><th>Dia</th><th>Respostas</th><th>Novos</th><th>Acertos</th><th title="Cartões 2 em que o aluno apertou Acredito que acertei">Contestou o site</th></tr>' + lin + '</table>' : '');
 }
 const $ = id => document.getElementById(id);
 const c = $('conteudo');
