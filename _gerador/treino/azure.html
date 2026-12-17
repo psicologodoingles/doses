@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste da Azure · Treino</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/conta/conta.css">
+<style>
+.lista-frases{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lista-frases button{font:inherit;font-size:15px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.lista-frases button.sel{border-color:var(--or);color:var(--or);font-weight:800}
+.alvo{font-size:30px;font-weight:900;text-align:center;margin:12px 0}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.notas div{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.notas b{display:block;font-size:28px}
+.palavras{font-size:24px;text-align:center;line-height:1.8}
+.palavras span{padding:2px 6px;border-radius:8px;margin:0 2px;display:inline-block}
+.palavras small{display:block;font-size:12px;opacity:.8}
+.bom{background:rgba(22,163,74,.18)}.medio{background:rgba(247,138,47,.22)}.ruim{background:rgba(220,38,38,.22)}
+.fones{font-size:14px;opacity:.8;text-align:center}
+.grande{font:inherit;font-weight:900;font-size:18px;min-height:52px;padding:8px 26px;border-radius:99px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.grande.ouvindo{background:var(--or)}
+.veredito{font-size:20px;font-weight:900;text-align:center;margin-top:10px}
+input{font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;width:100%;box-sizing:border-box}
+</style>
+</head>
+<body class="pdi-pg">
+<header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
+<main><div class="w">
+<h1>Teste da Azure 🎯</h1>
+<div class="box" id="caixaChave">
+  <p style="margin-top:0">Cole a <b>Chave 1</b> e a <b>região</b> do recurso de fala. Elas ficam guardadas só neste navegador.</p>
+  <p><input id="chave" type="password" placeholder="Chave 1" autocomplete="off"></p>
+  <p><input id="regiao" placeholder="Região (ex.: eastus)" value="eastus"></p>
+  <button class="btn" id="salvar">Salvar</button> <a href="#" id="esquecer" style="margin-left:10px">Apagar a chave deste navegador</a>
+</div>
+<div class="box">
+  <p style="margin-top:0"><b>Escolha uma frase</b> ou escreva outra:</p>
+  <div class="lista-frases" id="frases"></div>
+  <p><input id="livre" placeholder="Outra frase em inglês"></p>
+  <div class="alvo" id="alvo">—</div>
+  <p style="text-align:center"><button class="grande" id="falar">🎤 Falar</button> <button class="btn" id="nativo" style="margin-left:8px">🔊 Nativo</button></p>
+  <div id="resultado"></div>
+</div>
+<div class="box"><p style="margin:0;font-size:15px">Notas de 0 a 100. <b>Precisão</b>: quão perto cada som ficou do esperado. <b>Fluência</b>: pausas e ritmo. <b>Completude</b>: quanto da frase foi dito. <b>Prosódia</b>: entonação e acento. <b>Geral</b>: a combinação das quatro. Cada palavra mostra a sua nota; passe o mouse para ver os sons.</p></div>
+</div></main>
+<footer><a href="/treino/">Voltar ao treino</a></footer>
+<script type="module">
+import * as sdk from '/treino/azure/sdk.js';
+import { BARALHOS } from '/treino/baralhos.js';
+const $ = id => document.getElementById(id);
+const CORTE = 85;
+const frases = [];
+for (const b of BARALHOS) { const vistos = new Set(); for (const c of b.cartoes) { if (vistos.has(c.en)) continue; vistos.add(c.en); frases.push({ en: c.en.replace(/\s+/g, ' ').trim(), audio: c.audio }); if (vistos.size >= (b.modo === 'anki' ? 20 : 10)) break; } }
+let atual = null;
+$('frases').innerHTML = frases.map((f, i) => '<button data-i="' + i + '">' + f.en + '</button>').join('');
+$('frases').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#frases button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); atual = frases[+b.dataset.i]; $('livre').value = ''; $('alvo').textContent = atual.en; $('resultado').innerHTML = ''; };
+$('livre').oninput = () => { atual = { en: $('livre').value.trim() }; $('alvo').textContent = atual.en || '—'; };
+$('nativo').onclick = () => atual?.audio && new Audio(atual.audio).play();
+$('chave').value = localStorage.getItem('az-chave') || ''; $('regiao').value = localStorage.getItem('az-regiao') || 'eastus';
+$('salvar').onclick = () => { localStorage.setItem('az-chave', $('chave').value.trim()); localStorage.setItem('az-regiao', $('regiao').value.trim()); $('salvar').textContent = 'Salvo ✓'; };
+$('esquecer').onclick = e => { e.preventDefault(); localStorage.removeItem('az-chave'); $('chave').value = ''; };
+const cor = n => n >= CORTE ? 'bom' : n >= 60 ? 'medio' : 'ruim';
+
+$('falar').onclick = () => {
+  const chave = localStorage.getItem('az-chave'), regiao = localStorage.getItem('az-regiao') || 'eastus';
+  if (!chave) return alert('Cole e salve a chave primeiro.');
+  if (!atual?.en) return alert('Escolha uma frase.');
+  const cfg = sdk.SpeechConfig.fromSubscription(chave, regiao); cfg.speechRecognitionLanguage = 'en-US';
+  const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromDefaultMicrophoneInput());
+  const pa = new sdk.PronunciationAssessmentConfig(atual.en, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
+  pa.enableProsodyAssessment = true;
+  pa.applyTo(rec);
+  $('falar').classList.add('ouvindo'); $('falar').textContent = '🎤 Ouvindo…'; $('resultado').innerHTML = '';
+  const t0 = performance.now();
+  rec.recognizeOnceAsync(r => {
+    $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar de novo';
+    const ms = Math.round(performance.now() - t0);
+    if (r.reason !== sdk.ResultReason.RecognizedSpeech) {
+      const det = r.reason === sdk.ResultReason.Canceled ? sdk.CancellationDetails.fromResult(r).errorDetails : 'não reconheci fala';
+      $('resultado').innerHTML = '<p class="veredito">Não deu: ' + det + '</p>'; rec.close(); return;
+    }
+    const p = sdk.PronunciationAssessmentResult.fromResult(r);
+    const j = JSON.parse(r.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult));
+    const palavras = j.NBest?.[0]?.Words || [];
+    const n = (rot, v) => '<div class="' + cor(v ?? 0) + '">' + rot + '<b>' + (v == null ? '–' : Math.round(v)) + '</b></div>';
+    $('resultado').innerHTML =
+      '<p class="veredito">' + (p.pronunciationScore >= CORTE ? '✅ Perto do nativo' : '🔁 Longe do nativo') + ' · geral ' + Math.round(p.pronunciationScore) + '</p>' +
+      '<div class="notas">' + n('Geral', p.pronunciationScore) + n('Precisão', p.accuracyScore) + n('Fluência', p.fluencyScore) + n('Completude', p.completenessScore) + n('Prosódia', p.prosodyScore) + '</div>' +
+      '<div class="palavras">' + palavras.map(w => {
+        const a = w.PronunciationAssessment || {}, erro = a.ErrorType && a.ErrorType !== 'None' ? ' (' + a.ErrorType + ')' : '';
+        const fones = (w.Phonemes || []).map(f => f.Phoneme + ' ' + Math.round(f.PronunciationAssessment?.AccuracyScore ?? 0)).join(' · ');
+        return '<span class="' + cor(a.AccuracyScore ?? 0) + '" title="' + fones + '">' + w.Word + '<small>' + Math.round(a.AccuracyScore ?? 0) + erro + '</small></span>';
+      }).join('') + '</div>' +
+      '<p class="fones">Ouvido: “' + r.text + '” · resposta em ' + (ms / 1000).toFixed(1) + ' s</p>';
+    rec.close();
+  }, err => { $('falar').classList.remove('ouvindo'); $('falar').textContent = '🎤 Falar'; $('resultado').innerHTML = '<p class="veredito">Erro: ' + err + '</p>'; rec.close(); });
+};
+</script>
+</body>
+</html>
