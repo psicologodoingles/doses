@@ -66,7 +66,15 @@
 .ak .barra button{font:inherit;font-weight:700;font-size:17px;min-height:50px;min-width:140px;padding:8px 20px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
 .ak .barra .again{color:var(--again);border-color:currentColor}
 .ak .barra .good{color:var(--good);border-color:currentColor}
-.ak .barra small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ak .barra small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.ak .barra .col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:260px}
+.ak .barra .col button{width:100%}
+.ak .barra .tecla{font-size:12px;color:var(--muted)}
+.ak .barra .sug{box-shadow:0 0 0 4px var(--teal-soft)}
+.ak .ouvi{margin-top:14px;font-size:17px;color:var(--muted)}
+.ak .ouvi b{color:var(--fg)}
+.ak .ouvi.ok b{color:var(--good)}.ak .ouvi.nao b{color:var(--again)}
+.ak .mic{font-size:14px;color:var(--muted);margin-top:8px;min-height:20px}
 .ak .topo{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 6px;font-size:15px;color:var(--muted)}
 .ak .topo a{color:var(--muted)}
 @media (max-width:480px){.ak .cardbox{padding:22px 18px 24px;border-radius:18px}.ak .tag{font-size:12px;padding:6px 12px}}
@@ -84,17 +92,41 @@
 <script type="module">
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
-import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI } from '/treino/srs.js';
+import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
 const SPEAK_WINDOW = 7;   // como no Anki: 3 s de preparo, 7 s para falar
-const GLOSA_DELAY = 3;    // glosa aparece depois de 3 s no cartão 2 com imagem
+const GLOSA_DELAY = 3;
+// Nomes dos botões (fáceis de trocar). Explicação muda entre o cartão 1 (shadowing) e o 2 (recall).
+const BOTAO = { nao: 'De novo', sim: 'Seguir',
+  nao1: 'não consegui repetir nada', sim1: 'consegui repetir',
+  nao2: 'errei o bloco ou a pronúncia', sim2: 'acertei o bloco e a pronúncia' };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, ouvido = null;   // reconhecimento de voz no cartão 2 (recall)    // glosa aparece depois de 3 s no cartão 2 com imagem
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 let fb, user, estados = {}, hoje = dia();
 let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 
 function tocar(url) { if (!url) return; if (som) som.pause(); som = new Audio(url); som.play().catch(() => {}); }
 function limpar() { timers.forEach(clearInterval); timers = []; }
+function pararMic() { if (rec) { rec.onend = null; try { rec.abort(); } catch (e) {} rec = null; } }
+const semTags = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
+function confereFala(c, alts) { const alvo = normal(semTags(c.en || c.bloco)); return alts.find(a => normal(a) === alvo); }
+function ouvir(c) {
+  if (!SR) return;
+  ouvido = '';
+  rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
+  const m = $('#mic'); if (m) m.textContent = '🎤 ouvindo…';
+  rec.onresult = ev => { const alts = [...ev.results[0]].map(x => x.transcript); ouvido = confereFala(c, alts) || alts[0]; if (m) m.textContent = '🎤 ouvi'; };
+  rec.onerror = () => { if (m) m.textContent = ''; };
+  rec.onend = () => { rec = null; };
+  try { rec.start(); } catch (e) { ouvido = null; }
+}
+function ouviHtml(c) {
+  if (!ouvido) return '<div class="ouvi">🎤 Não ouvi nada.</div>';
+  const ok = !!confereFala(c, [ouvido]);
+  return '<div class="ouvi ' + (ok ? 'ok' : 'nao') + '">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ' + (ok ? '✓' : '✗') + '</div>';
+}
 const botaoAudio = () => '<button class="replay-button" data-play aria-label="Ouvir">' + PLAY + '</button>';
 
 function filaDo(b) {
@@ -133,7 +165,7 @@ function frente2(c) {
   else if (c.imagem) pista = '<div class="img img-big">' + c.imagem + '</div><div id="glosaHint" class="glosa glosa-hint">' + c.glosa + '</div>';
   else pista = '<div class="bloco">' + c.glosa + '</div>';
   return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' + pista +
-    '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div></div>';
+    '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div>' + (SR ? '<div class="mic" id="mic"></div>' : '') + '</div>';
 }
 function verso(c) {
   const t1 = c.tipo === 1;
@@ -143,14 +175,12 @@ function verso(c) {
     '<div class="glosa">' + c.glosa + '</div>' + ctx(c) +
     (c.mini ? (t1 ? '<div class="mini"><div>' + c.mini + '</div></div>' : '<details class="mini"><summary>gramática</summary><div>' + c.mini + '</div></details>') : '') +
     (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') +
-    '<div class="foot">' + (t1
-      ? '<div><span class="btn-ak good">Good</span> para seguir</div><div><span class="btn-ak again">Again</span> se não conseguiu repetir nada</div>'
-      : '<div><span class="btn-ak again">Again</span> se errou o bloco ou a pronúncia</div><div><span class="btn-ak good">Good</span> se acertou o bloco e a pronúncia</div>') +
-    '</div></div>';
+    (!t1 && ouvido !== null ? ouviHtml(c) : '') +
+    '</div>';
 }
 
 function ligar(c) {
-  $('#parar').onclick = e => { e.preventDefault(); inicio(); };
+  $('#parar').onclick = e => { e.preventDefault(); pararMic(); inicio(); };
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(c.audio));
 }
 
@@ -158,7 +188,7 @@ function mostrar() {
   limpar();
   if (!fila.length) return fim();
   const c = atual = fila[0];
-  lado = 'frente';
+  lado = 'frente'; ouvido = null;
   app.innerHTML = topo() + (c.tipo === 1 ? frente1(c) : frente2(c)) +
     '<div class="barra"><button id="virar">Mostrar resposta</button></div>';
   ligar(c);
@@ -178,6 +208,7 @@ function contagem() {
     clearInterval(t);
     $('#status').textContent = 'FALE AGORA! 🗣️'; $('#status').classList.add('go'); ring.classList.add('go');
     let left = SPEAK_WINDOW; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
+    ouvir(atual);
     const t2 = setInterval(() => {
       const r = $('#ring'); if (!r) return clearInterval(t2);
       left--;
@@ -194,11 +225,25 @@ function contagem() {
 
 function virar() {
   limpar();
+  if (rec) {   // ainda ouvindo: espera o resultado final (até 1,5 s) antes de virar
+    lado = null;
+    let feito = false; const segue = () => { if (feito) return; feito = true; rec = null; mostrarVerso(); };
+    rec.onend = segue; try { rec.stop(); } catch (e) { segue(); }
+    setTimeout(segue, 1500);
+    return;
+  }
+  mostrarVerso();
+}
+
+function mostrarVerso() {
   const c = atual; lado = 'verso';
   app.innerHTML = topo() + verso(c) +
-    '<div class="barra"><button class="again" id="denovo">Again<small>1</small></button><button class="good" id="bom">Good<small>espaço</small></button></div>';
+    '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + '<small>' + BOTAO['nao' + c.tipo] + '</small></button><span class="tecla">tecla 1</span></div>' +
+    '<div class="col"><button class="good" id="bom">' + BOTAO.sim + '<small>' + BOTAO['sim' + c.tipo] + '</small></button><span class="tecla">espaço</span></div></div>';
   ligar(c);
   tocar(c.audio);
+  if (c.tipo === 2 && ouvido) $(confereFala(c, [ouvido]) ? '#bom' : '#denovo').classList.add('sug');
+  if (!matchMedia('(pointer:fine)').matches) app.querySelectorAll('.tecla').forEach(t => t.remove());
   $('#denovo').onclick = () => responde(c, false);
   $('#bom').onclick = () => responde(c, true);
 }
@@ -211,7 +256,7 @@ document.addEventListener('keydown', e => {
 });
 
 function responde(c, bom) {
-  lado = null;
+  lado = null; pararMic();
   const antes = estados[c.id];
   const novo = !antes;
   let s, volta;
@@ -232,7 +277,7 @@ function responde(c, bom) {
 function fim() {
   lado = null;
   const prox = bar.cartoes.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
-  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': você fez ' + feitos + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com Again' : '') + '.</p>' +
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': você fez ' + feitos + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' com ' + BOTAO.nao : '') + '.</p>' +
     (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<button class="btn" id="voltar">Voltar ao treino</button></div>';
   $('#voltar').onclick = inicio;
 }
