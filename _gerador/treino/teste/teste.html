@@ -25,12 +25,12 @@
 .ak .dose .btn{margin-top:0}
 body.sessao main h1{display:none}
 body.sessao .w{max-width:1100px}
-.ak .cardbox.largo{max-width:640px}
+.ak .cardbox.largo{max-width:960px}
 .ak .coment div{font-size:16px;color:var(--muted);background:transparent;border:1px dashed var(--line)}
 .ak .coment .rot{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
 .ak details.coment summary::before{content:"💡"}
 .ak details.coment summary{font-size:0}
-.ak .topo.largo{max-width:640px}
+.ak .topo.largo{max-width:960px}
 .ak .tag-ok{color:var(--good);background:rgba(22,163,74,.13)}
 .ak .tag-erro{color:var(--again);background:rgba(220,38,38,.13)}
 .ak .cardbox.erro{box-shadow:0 0 0 3px var(--again)}
@@ -43,7 +43,14 @@ body.sessao .w{max-width:1100px}
 @media (min-width:760px){
 
 }
-@media (max-width:759px){.ak .vgrid .ring{width:56px;height:56px;font-size:22px}.ak .vgrid .audio{margin-top:10px}}
+.ak .pilula{margin-bottom:4px}
+@media (min-width:760px){
+ .ak .vgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;align-items:center}
+ .ak .vesq{padding-right:28px}
+ .ak .vdir{border-left:1px solid var(--line);padding-left:28px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px}
+ .ak .vesq .bloco{margin-top:0}
+}
+@media (max-width:759px){.ak .vgrid{display:flex;flex-direction:column}.ak .vdir{display:contents}.ak .pilula{order:-1}.ak .vgrid .ring{width:56px;height:56px;font-size:22px}.ak .vgrid .audio{margin-top:10px}}
 .ak .auto{margin:14px auto 0;text-align:center;font-size:16px;color:var(--fg2);display:flex;gap:14px;justify-content:center;align-items:center}
 .ak .auto b{color:var(--teal);font-size:18px}
 .ak .auto a{color:var(--fg2);font-weight:700}
@@ -246,17 +253,18 @@ function verso() {
   const c = atual; lado = 'verso';
   const t1 = c.f === 'S';
   const audios = '<div class="audio">' + botaoAudio() + '</div>';
-  const ouvi = !t1 && SR ? (acertou ? '<div class="ouvi ok">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ✓</div>'
-    : '<div class="ouvi nao">🎤 ' + (ouvido ? 'Ouvi: <b>' + esc(ouvido) + '</b> ✗' : 'Não ouvi a frase.') + '</div>') : '';
+  const ouvi = '';
   const contesto = !t1 && SR && !acertou ? '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>' : '';
   const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">LEIA E OUÇA</div><div id="sub" class="sub">toque no cartão para pausar</div></div></div>';
   const erro = !t1 && !acertou;
-  const tag = t1 ? '<div class="tag">CONFIRA O QUE VOCÊ REPETIU</div>'
-    : erro ? '<div class="tag tag-erro">✗ ERROU · VOLTA DAQUI A POUCO</div>'
-    : '<div class="tag tag-ok">✓ ACERTOU · COMPARE COM O NATIVO</div>';
-  app.innerHTML = topo(true) + '<div class="cardbox largo' + (erro ? ' erro' : '') + '">' + tag +
-    '<div class="vgrid"><div class="vesq"><div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios + '</div>' +
-    '<div class="vdir"><div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div>' + (c.mini ? (t1 ? '<div class="mini coment"><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></div>' : '<details class="mini coment" id="coment"><summary>💡</summary><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></details>') : '') + ouvi + timer + '</div></div></div>' + contesto;
+  const tag = t1 ? '<div class="pilula"><div class="tag">CONFIRA O QUE VOCÊ REPETIU</div></div>'
+    : erro ? '<div class="pilula"><div class="tag tag-erro">✗ ERROU · VOLTA DAQUI A POUCO</div></div>'
+    : '<div class="pilula"><div class="tag tag-ok">✓ ACERTOU</div></div>';
+  const coment = c.mini ? (t1 ? '<div class="mini coment"><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></div>' : '<details class="mini coment" id="coment"><summary>💡</summary><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></details>') : '';
+  app.innerHTML = topo(true) + '<div class="cardbox largo' + (erro ? ' erro' : '') + '"><div class="vgrid">' +
+    '<div class="vesq"><div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios +
+    '<div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div></div>' +
+    '<div class="vdir">' + tag + coment + timer + '</div></div></div>' + contesto;
   ligar(c);
   if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
