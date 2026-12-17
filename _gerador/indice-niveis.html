@@ -304,9 +304,9 @@ function home(){
     '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o caminho.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
-      if(!L.mods.length)return '<div class="nv off"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 168 dias</span><span class="tag">em breve</span></div>';
+      if(!L.mods.length)return '<div class="nv off"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag">em breve</span></div>';
       const tot=L.mods.reduce((a,m)=>a+m.ids.length,0),f=L.mods.reduce((a,m)=>a+feitasEm(m.ids),0);
-      return '<a class="nv" href="#'+L.id+'"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos de 4 semanas · '+L.dias+' dias'+(EU.logado&&f?'<br>'+f+' de '+tot+' doses feitas':'')+'</span>'+(EU.logado&&f?'<span class="bar" style="width:100%"><i style="width:'+Math.round(100*f/tot)+'%"></i></span>':'')+'<span class="tag">'+(EU.logado&&f?'continuar →':'módulo 1 grátis →')+'</span></a>';
+      return '<a class="nv" href="#'+L.id+'"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses'+(EU.logado&&f?'<br>'+f+' de '+tot+' doses feitas':'')+'</span>'+(EU.logado&&f?'<span class="bar" style="width:100%"><i style="width:'+Math.round(100*f/tot)+'%"></i></span>':'')+'<span class="tag">'+(EU.logado&&f?'continuar →':'módulo 1 grátis →')+'</span></a>';
     }).join('')+'</div>';
   h+='<div class="sec-h"><h2>Biblioteca</h2><span>todas as doses por assunto, para consultar e rever</span></div><div class="lib">'+
     D.biblioteca.filter(s=>s.id!=='metodo').map(s=>'<a class="kid" href="#biblioteca/'+s.id+'"><span class="ic">'+s.emoji+'</span><span class="bd"><b>'+esc(s.nome)+'</b><span class="d">'+esc(s.desc)+'</span><span class="c">'+s.count+' doses →</span></span></a>').join('')+'</div>';
@@ -317,7 +317,7 @@ function telaMetodo(){
 }
 function telaNivel(L){
   const a=EU.logado?agora(L.id):null;
-  let h=crumb([['Nível '+L.nivel]])+'<h2 class="cur">Nível '+L.nivel+' · '+esc(L.desc)+'</h2><p style="color:var(--gray);margin-top:-8px">24 semanas, uma dose por dia, em 6 módulos de 4 semanas. O módulo 1 é grátis.</p>';
+  let h=crumb([['Nível '+L.nivel]])+'<h2 class="cur">Nível '+L.nivel+' · '+esc(L.desc)+'</h2><p style="color:var(--gray);margin-top:-8px">6 módulos · 24 semanas · 168 doses, uma por dia. O módulo 1 é grátis.</p>';
   if(EU.admin)h+='<div class="aviso adm"><p>👀 Visão do Thiago: todos os módulos aparecem abertos para você.</p></div>';
   h+='<div class="mods">'+L.mods.map((M,k)=>{
     const m=k+1,ab=aberto(L.nivel,m),f=feitasEm(M.ids),n=M.ids.length,s1=4*k+1;
