@@ -215,6 +215,12 @@ PAGINA_CONTA = '''<!DOCTYPE html>
 '''
 
 
+def modulos():
+    """Módulos de 28 doses por nível (modulos.json, montado por modulos.py)."""
+    f = os.path.join(AQUI, 'modulos.json')
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+
+
 def conta(out, lista):
     """Login e progresso: copia conta/ (js, css) e gera /entrar/, /minha-conta/, /painel/, /privacidade/."""
     import shutil
@@ -233,8 +239,9 @@ def conta(out, lista):
     doses = [dict(id='%s%03d' % (SERIES[s]['letra'], x[0]), serie=s, n=x[0], t=x[1], url='/%s/%03d/' % (s, x[0]))
              for s in SERIES for x in lista.get(s, [])]
     open(os.path.join(d, 'doses.js'), 'w', encoding='utf-8').write(
-        '// Gerado por gen.py\nexport const SERIES = %s;\nexport const DOSES = %s;\n' % (
-            json.dumps({s: SERIES[s]['nome'] for s in SERIES}, ensure_ascii=False), json.dumps(doses, ensure_ascii=False)))
+        '// Gerado por gen.py\nexport const SERIES = %s;\nexport const DOSES = %s;\nexport const MODULOS = %s;\n' % (
+            json.dumps({s: SERIES[s]['nome'] for s in SERIES}, ensure_ascii=False), json.dumps(doses, ensure_ascii=False),
+            json.dumps(modulos(), ensure_ascii=False)))
     pg = os.path.join(orig, 'paginas')
     for f in sorted(os.listdir(pg)):
         if not f.endswith('.html'):

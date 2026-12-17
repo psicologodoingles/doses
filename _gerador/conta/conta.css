@@ -77,3 +77,19 @@ li a.pdi-feita .n .pdi-check{position:absolute;right:-7px;top:-7px;margin:0;bord
 .pdi-cal span.hj{outline:2px solid #2bb7b8}
 .pdi-retro{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(127,127,127,.3)}
 .pdi-retro p{margin:0 0 4px}.pdi-retro ul{margin:0;padding-left:20px}.pdi-retro li{margin:3px 0}
+
+/* módulos pagos: cadeado e lembrete de renovação */
+.pdi-cad{margin-left:4px;font-size:.85em}
+a.pdi-trancada{opacity:.55}
+li a.pdi-trancada .n{position:relative}
+li a.pdi-trancada .n .pdi-cad{position:absolute;right:-9px;top:-9px;margin:0}
+html.pdi-tranca body{overflow:hidden}
+.pdi-trancada-tela{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:light-dark(rgba(246,251,251,.97),rgba(10,29,30,.97));color-scheme:light dark;font-family:'Nunito',system-ui,sans-serif;text-align:center}
+.pdi-trancada-tela>div{max-width:520px;background:light-dark(#fff,#112a2b);border:2px solid #2bb7b8;border-radius:22px;padding:26px 28px}
+.pdi-trancada-tela h2{margin:4px 0 10px;font-size:24px}
+.pdi-trancada-tela p{font-size:17px;line-height:1.5}
+.pdi-trancada-tela a{color:#f78a2f;font-weight:800}
+.pdi-trancada-tela .pdi-btn{display:inline-block;background:#f78a2f;color:#fff;text-decoration:none;padding:10px 26px;border-radius:99px}
+.pdi-trancada-tela .pdi-cad-grande{font-size:46px;margin:0;line-height:1.1}
+.pdi-renovar{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(247,138,47,.12);border:2px solid #f78a2f;font-size:16px;line-height:1.5;text-align:left}
+.pdi-faixa .pdi-mod{font-size:16px}

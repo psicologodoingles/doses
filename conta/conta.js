@@ -1,7 +1,7 @@
 // Login e progresso das doses (fase 1).
 // Carregado em todas as páginas do site. Se config.js não tiver o Firebase, não faz nada.
-import { FIREBASE, EMULADOR } from './config.js';
-import { DOSES, SERIES } from './doses.js';
+import { FIREBASE, EMULADOR, CADEADO, RENOVAR } from './config.js';
+import { DOSES, SERIES, MODULOS } from './doses.js';
 
 export const LIGADO = !!FIREBASE;
 export const porId = Object.fromEntries(DOSES.map((d, i) => [d.id, Object.assign({ i }, d)]));
@@ -77,11 +77,68 @@ export function situacao(aluno) {
 // Próxima dose sugerida: a seguinte à última concluída (na mesma série)
 export function proxima(aluno) {
   const marcas = aluno?.marcas || {};
+  if (CADEADO) { // com módulos: a primeira dose não concluída na ordem dos módulos liberados
+    const x = modulo(aluno, 'A1');
+    if (x) { const id = (MODULOS.A1 || []).slice(0, x.lib).flat().find(k => !marcas[k]?.c && porId[k]); if (id) return porId[id]; }
+  }
   let ult = null;
   for (const [id, m] of Object.entries(marcas)) if (m.c?.toMillis && porId[id] && (!ult || m.c.toMillis() > ult.t)) ult = { id, t: m.c.toMillis() };
   if (!ult) return DOSES[0];
   const d = porId[ult.id];
   return DOSES.find(x => x.serie === d.serie && x.n > d.n && !marcas[x.id]?.c) || null;
+}
+
+
+// ---------- módulos pagos (6 de 28 doses por nível; o 1 é grátis) ----------
+// meta.mods = { A1: 3 } (módulos liberados até o 3); meta.pagos['A1-2'] = { em, valor, nota } (só o Thiago grava)
+export { CADEADO };
+export const modDe = {};
+for (const [nivel, lista] of Object.entries(MODULOS || {}))
+  lista.forEach((ids, k) => ids.forEach((id, p) => { modDe[id] = { nivel, m: k + 1, p: p + 1, n: ids.length }; }));
+export const liberados = (aluno, nivel) => Math.max(1, +(aluno?.meta?.mods?.[nivel]) || 1);
+export const travada = (aluno, id) => { const x = modDe[id]; return !!x && x.m > liberados(aluno, x.nivel); };
+// Situação de um aluno num nível: módulo atual, doses feitas nele, lembrete (24ª dose) e fim (28ª)
+export function modulo(aluno, nivel = 'A1') {
+  const lista = MODULOS?.[nivel] || [];
+  if (!lista.length) return null;
+  const lib = Math.min(liberados(aluno, nivel), lista.length);
+  const feitasEm = ids => ids.filter(id => aluno?.marcas?.[id]?.c).length;
+  let m = lib;
+  for (let k = 1; k <= lib; k++) if (feitasEm(lista[k - 1]) < lista[k - 1].length) { m = k; break; }
+  const ids = lista[m - 1], feitas = feitasEm(ids), n = ids.length;
+  const temProx = lib < lista.length, fim = feitas >= n;
+  return { nivel, m, lib, total: lista.length, ids, n, feitas, fim, temProx, lembrete: m === lib && temProx && feitas >= n - 4 };
+}
+function lembreteHtml(x) {
+  const faltam = x.n - x.feitas;
+  return '<div class="pdi-renovar"><b>' + (x.fim ? '🎉 Você fechou o módulo ' + x.m + ' do ' + x.nivel + '!' : 'Faltam ' + faltam + (faltam === 1 ? ' dose' : ' doses') + ' para fechar o módulo ' + x.m + ' do ' + x.nivel + '.') +
+    '</b> ' + esc(RENOVAR) + '</div>';
+}
+// cadeado em qualquer link para uma dose de módulo ainda não liberado
+function cadeados(aluno) {
+  const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
+    if (a.closest('.pdi-nav') || a.classList.contains('pdi-prox') || a.dataset.pdiCad) return;
+    const mm = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?(?:#.*)?$/);
+    if (!mm) return;
+    const id = Object.keys(porId).find(k => porId[k].serie === mm[1] && porId[k].n === +mm[2]);
+    if (!id || !travada(aluno, id)) return;
+    a.dataset.pdiCad = '1';
+    a.classList.add('pdi-trancada');
+    a.title = 'Módulo ' + modDe[id].m + ' do ' + modDe[id].nivel + ' (ainda não liberado)';
+    const n = a.querySelector('.n');
+    (n || a).insertAdjacentHTML('beforeend', '<span class="pdi-cad" aria-label="trancada">🔒</span>');
+  });
+  marcar();
+  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
+}
+function telaTrancada(id, logado) {
+  const x = modDe[id];
+  const volta = encodeURIComponent(location.pathname);
+  document.documentElement.classList.add('pdi-tranca');
+  document.body.insertAdjacentHTML('afterbegin', '<div class="pdi-trancada-tela" role="dialog" aria-modal="true"><div><p class="pdi-cad-grande">🔒</p><h2>Esta dose é do módulo ' + x.m + ' do ' + x.nivel + '</h2>' +
+    (logado ? '<p>Ela abre quando o módulo ' + x.m + ' for liberado na sua conta.</p><p>' + esc(RENOVAR) + '</p>'
+            : '<p>Entre na sua conta para ver se este módulo já está liberado para você. O módulo 1 é grátis.</p><p><a class="pdi-btn" href="/entrar/?volta=' + volta + '">Entrar</a></p>') +
+    '<p><a href="/">← Voltar para todas as doses</a></p></div></div>');
 }
 
 // ---------- selos ✅ em qualquer link para uma dose ----------
@@ -128,6 +185,10 @@ async function paginaDose(box) {
   const id = box.dataset.dose;
   const volta = encodeURIComponent(location.pathname);
   const user = await usuario();
+  if (CADEADO && modDe[id] && modDe[id].m > 1) {
+    const al = user ? await lerAluno(user.uid) : null;
+    if (travada(al, id) && !(user && await souAdmin(user.uid))) { telaTrancada(id, !!user); return; }
+  }
   if (!user) {
     box.innerHTML = '<p class="pdi-convite">Quer guardar o que você já leu? <a href="/entrar/?volta=' + volta + '">Entre na sua conta</a> e marque cada dose concluída.</p>';
     box.hidden = false;
@@ -144,9 +205,14 @@ async function paginaDose(box) {
   let m = Object.assign({}, aluno.marcas?.[id]);
 
   const desenhar = () => {
-    box.innerHTML = m.c
+    let extra = '';
+    if (CADEADO && m.c && modDe[id]) {
+      const x = modulo(Object.assign({}, aluno, { marcas: Object.assign({}, aluno.marcas, { [id]: m }) }), modDe[id].nivel);
+      if (x && x.lembrete && x.ids.includes(id)) extra = lembreteHtml(x);
+    }
+    box.innerHTML = (m.c
       ? '<div class="pdi-feito"><span>✅ Você concluiu esta dose em ' + data(m.c) + '.</span> <button type="button" class="pdi-desfazer">Desfazer</button></div>'
-      : '<button type="button" class="pdi-conclui">Concluí esta dose ✅</button>';
+      : '<button type="button" class="pdi-conclui">Concluí esta dose ✅</button>') + extra;
     box.hidden = false;
   };
   box.addEventListener('click', async e => {
@@ -196,6 +262,7 @@ async function paginaDose(box) {
     if (seg >= 30) { const s = tirar(); fb.updateDoc(ref, { ['marcas.' + id + '.s']: fb.increment(s), ['dias.' + hoje()]: fb.increment(s) }).catch(() => pendente(user.uid, id, s)); }
   }, 30000);
   selos(Object.assign({}, aluno.marcas, { [id]: null }));
+  if (CADEADO) cadeados(aluno);
 }
 
 // ---------- página inicial ----------
@@ -204,6 +271,7 @@ async function paginaInicial(slot) {
   const topo = document.querySelector('.top');
   if (!user) {
     if (topo) topo.insertAdjacentHTML('beforeend', '<a class="pdi-entrar" href="/entrar/">Entrar</a>');
+    if (CADEADO) cadeados(null);
     return;
   }
   await enviarPendente(user.uid);
@@ -214,12 +282,15 @@ async function paginaInicial(slot) {
   const feitas = Object.values(aluno.marcas || {}).filter(m => m.c).length;
   const prox = proxima(aluno);
   const sit = situacao(aluno);
+  const mod = CADEADO ? modulo(aluno, 'A1') : null;
+  const modHtml = mod ? '<p class="pdi-mod">Nível ' + mod.nivel + ' · <b>Módulo ' + mod.m + ' de ' + mod.total + '</b>: ' + mod.feitas + ' de ' + mod.n + ' doses concluídas.</p>' + (mod.lembrete ? lembreteHtml(mod) : '') : '';
   slot.innerHTML = '<div class="pdi-faixa"><p><b>Olá, ' + esc((aluno.nome || '').split(' ')[0] || 'tudo bem') + '!</b> ' +
     (feitas ? 'Você já concluiu ' + feitas + (feitas > 1 ? ' doses.' : ' dose.') : 'Sua primeira marcação aparece aqui.') + '</p>' +
-    (sit.length ? '<ul>' + sit.map(s => '<li class="pdi-' + s.st + '">Combinado: ' + esc(s.txt) + '</li>').join('') + '</ul>' : '') +
+    modHtml + (sit.length ? '<ul>' + sit.map(s => '<li class="pdi-' + s.st + '">Combinado: ' + esc(s.txt) + '</li>').join('') + '</ul>' : '') +
     (prox ? '<a class="pdi-prox" href="' + prox.url + '">Próxima: ' + esc(nomeDose(prox.id)) + ' · ' + esc(prox.t) + ' →</a>' : '') + '</div>';
   slot.hidden = false;
   selos(aluno.marcas || {});
+  if (CADEADO) cadeados(aluno);
 }
 
 // ---------- início automático ----------
