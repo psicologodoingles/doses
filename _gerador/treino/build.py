@@ -6,7 +6,7 @@ Saída: treino/index.html (página), treino/baralhos.js (cartões), treino/audio
 Cada frase vira 2 cartões, como no Anki de vocabulário do Thiago:
 1 = ouça e repita (áudio na frente), 2 = olhe a pista e fale (lacuna + glosa e contagem na frente).
 """
-import hashlib, json, os, shutil, sys
+import hashlib, json, os, re, shutil, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
 sys.path.insert(0, os.path.join(AQUI, '..', 'pratica'))
@@ -46,6 +46,22 @@ def audio(texto, pasta):
     return '/treino/audio/' + nome
 
 
+def vocab():
+    """Baralho de vocabulário, lido do vocab.json (gerado por vocab_apkg.py a partir do .apkg do Thiago)."""
+    fn = os.path.join(AQUI, 'vocab.json')
+    if not os.path.exists(fn): return []
+    v = json.load(open(fn, encoding='utf-8'))
+    cartoes = []
+    for n in v['notas']:
+        nota = 'v%d' % n['nid']
+        campos = {k: n[k] for k in ('bloco', 'thiagues', 'glosa', 'contexto', 'mini', 'imagem', 'lacuna', 'audio')}
+        campos['en'] = re.sub(r'<[^>]+>', '', n['bloco'])
+        for k in n['cartoes']:
+            cartoes.append(dict(campos, id='%s_%d' % (nota, k), tipo=k, nota=nota))
+    nivel = v['nivel'].split('::')[-1]
+    return [{'id': 'voc', 'nome': 'Vocabulário · ' + nivel, 'dose': '/anki/001/', 'modo': 'anki', 'cartoes': cartoes}]
+
+
 def main():
     out = os.path.join(RAIZ, 'treino')
     pa = os.path.join(out, 'audio')
@@ -59,10 +75,11 @@ def main():
             sep = '' if peca.startswith("'") else ' '
             campos = {'en': en, 'bloco': antes + sep + LARANJA % peca + ' ' + depois, 'thiagues': thg,
                       'glosa': glosa, 'contexto': '', 'mini': mini, 'imagem': '', 'audio': audio(en, pa)}
-            cartoes.append(dict(campos, id=base + '_1', tipo=1))
-            cartoes.append(dict(campos, id=base + '_2', tipo=2, irmao=base + '_1',
+            cartoes.append(dict(campos, id=base + '_1', tipo=1, nota=base))
+            cartoes.append(dict(campos, id=base + '_2', tipo=2, irmao=base + '_1', nota=base,
                                 lacuna=antes + ' ' + GAP + ' ' + depois))
-        bs.append({'id': b['id'], 'nome': b['nome'], 'dose': b['dose'], 'cartoes': cartoes})
+        bs.append({'id': b['id'], 'nome': b['nome'], 'dose': b['dose'], 'modo': 'fim', 'cartoes': cartoes})
+    bs.extend(vocab())
     open(os.path.join(out, 'baralhos.js'), 'w', encoding='utf-8').write(
         '// Gerado por _gerador/treino/build.py\nexport const BARALHOS = %s;\n' % json.dumps(bs, ensure_ascii=False, indent=0))
     shutil.copy(os.path.join(AQUI, 'treino.html'), os.path.join(out, 'index.html'))
