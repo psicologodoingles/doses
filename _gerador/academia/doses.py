@@ -63,7 +63,7 @@ DOSES.append(dict(n=1, titulo='Entrar e fazer a primeira sessão', emoji='🎧',
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de {K('ouvir e repetir')}, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em {ui('▶ Começar')}. Depois de uma contagem curta, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
-  <p>Depois da terceira bolinha, aparece o botão {ui('Seguir', 'go')}. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}, e o site traz esse bloco de volta nos próximos dias.</p>
+  <p>Depois da terceira bolinha, aparece o botão {ui('Seguir', 'go')}. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}. Amanhã, o mesmo cartão 1 volta uma segunda vez; no terceiro dia, o bloco passa para o cartão 2.</p>
   ''' + cartao(1, BANHO, 'Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso.',
                'Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.')) +
   sec(5, 'O que fazer no verso', '🔍', 'O verso', f'''
@@ -72,11 +72,11 @@ DOSES.append(dict(n=1, titulo='Entrar e fazer a primeira sessão', emoji='🎧',
   <p>Quase todo cartão traz, embaixo, uma explicação de uma ou duas linhas. Leia antes de seguir: ela mostra {K('por que o bloco é assim')}.</p>''') +
   sec(6, 'A primeira sessão', '📅', 'A primeira sessão', f'''
   <div class="flow">
-    <div class="fl"><span class="ic">🆕</span><span class="t">15 cartões novos</span></div>
+    <div class="fl"><span class="ic">🆕</span><span class="t">15 blocos novos</span></div>
     <div class="fl"><span class="ic">🗣️</span><span class="t">cada um: 3 vezes na frente, 3 no verso</span></div>
     <div class="fl end"><span class="ic">🎉</span><span class="t">Pronto por hoje!</span></div>
   </div>
-  <p>Hoje entram 15 cartões novos, todos do tipo 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
+  <p>Hoje entram 15 blocos novos, quase todos no cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
   <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em meia hora')} por dia, mais ou menos.</p>''') +
   sec(7, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}.</p>
@@ -90,11 +90,11 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   sec(1, 'O que é uma revisão', '🔁', 'Revisões', f'''
   <p>A partir do segundo dia, o site mistura cartões novos com cartões que você já viu. Os cartões que voltam se chamam {K('revisões')}.</p>
   <p>A memória cai rápido nos primeiros dias depois de aprender alguma coisa. O site traz cada cartão de volta {K('perto do esquecimento')}, porque lembrar com um pouco de esforço fixa mais do que rever o que ainda está fresco.</p>
-  <p>A cada acerto, o intervalo cresce. Um cartão que você acerta todas as vezes {K('volta cada vez mais tarde')}, mais ou menos assim:</p>
-  <div class="ivs"><span class="iv">1 dia</span><span class="ar">→</span><span class="iv">3 dias</span><span class="ar">→</span><span class="iv">1 semana</span><span class="ar">→</span><span class="iv">3 semanas</span><span class="ar">→</span><span class="iv">2 meses</span></div>
-  <p class="ivcap">Exemplo aproximado.</p>''') +
+  <p>A cada acerto, o intervalo cresce; a cada erro, ele encolhe. Um bloco que você acerta sempre {K('volta cada vez mais tarde')}:</p>
+  <div class="ivs"><span class="iv">dias</span><span class="ar">→</span><span class="iv">semanas</span><span class="ar">→</span><span class="iv">meses</span></div>
+  <p class="ivcap">O intervalo máximo é de 1 ano.</p>''') +
   sec(2, 'O cartão 2: você fala primeiro', '🗣️', 'O cartão 2', f'''
-  <p>Depois de alguns dias, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e {K('quem fala primeiro é você')}.</p>
+  <p>No terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e {K('quem fala primeiro é você')}.</p>
   <p>A pista pode ser o bloco com <u>um buraco</u> no lugar da palavra nova, junto com a tradução. Também pode ser uma imagem; nesse caso, a tradução aparece embaixo {K('depois de 3 segundos')}.</p>
   <ol class="steps">
     <li>Olhe a pista. Uma contagem de 3 segundos dá tempo de lembrar.</li>
@@ -105,7 +105,7 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   ''' + cartao(2, CAIXA, 'Experimente um cartão 2. Olhe a pista, espere o “Fale agora!” e diga o bloco inteiro em voz alta.',
                'Aqui não há microfone: quando terminar de falar, toque em Já falei. No treino, o site confere e vira sozinho.')) +
   sec(3, 'Errar faz parte', '🎯', 'Errar faz parte', f'''
-  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e {K('conta como erro')}. Ele volta uns 3 minutos depois, na mesma sessão, e de novo no dia seguinte.</p>
+  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e {K('conta como erro')}. Ele volta uns 3 minutos depois, na mesma sessão, e de novo nos próximos dias, mais cedo do que voltaria com um acerto.</p>
   <p>Nos primeiros dias com o cartão 2, você vai errar bastante. É esperado, porque {K('falar é mais difícil')} que reconhecer.</p>
   <p>O esforço de tentar lembrar é justamente o que fixa o bloco. O site traz de volta o que você errou, {K('sem você fazer nada')}.</p>
   <aside class="box-tip">
@@ -113,8 +113,10 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
     <p>Às vezes você diz o bloco certo, e o microfone não entende. Nesse caso, toque em {ui('Acredito que acertei')}, embaixo do botão, e o cartão {K('conta como acerto')}. A Dose 7 fala mais do microfone.</p>
   </aside>''') +
   sec(4, 'Os próximos dias', '📆', 'Os próximos dias', f'''
-  <p>O cartão 2 de um bloco só aparece {K('depois do cartão 1')} desse bloco, em outro dia. Assim, você sempre ouve antes de falar.</p>
-  <p>Nos primeiros dias, os cartões novos chegam em turmas: alguns dias trazem mais cartões 1, outros mais cartões 2. As revisões {K('misturam os dois tipos')} todos os dias, e a Dose 4 mostra esse ritmo.</p>''') +
+  <p>Cada bloco faz o mesmo caminho. Você ouve o bloco em dois dias seguidos e {K('só depois fala')} sozinho:</p>
+  <div class="ivs"><span class="iv">dia 1 · ouvir</span><span class="ar">→</span><span class="iv">dia 2 · ouvir de novo</span><span class="ar">→</span><span class="iv">dia 3 · falar</span><span class="ar">→</span><span class="iv">revisões</span></div>
+  <p class="ivcap">Quase todo bloco segue esse caminho.</p>
+  <p>Como entram blocos novos todo dia, a sessão {K('mistura blocos')} em pontos diferentes do caminho. A Dose 4 mostra esse ritmo.</p>''') +
   sec(5, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. O site calcula a data de cada cartão {K('contando com você')} nesse dia.</p>
   <div class="next">Na próxima dose: por que o método usa blocos, por que o som vem antes do texto e como ler a pronúncia escrita.</div>''')))
@@ -153,26 +155,23 @@ DOSES.append(dict(n=3, titulo='Por que o método é assim', emoji='🧠',
   <div class="next">Na próxima dose: o ritmo das primeiras semanas, numa linha do tempo.</div>''')))
 
 # ---------------------------------------------------------------- Dose 4
-_dias = ['c1', 'c1', 'c1', 'c2', 'c2', 'c2', 'c1', 'c1', 'c1', 'c2']
-TL = '<div class="tl" id="tl">' + ''.join(
-    '<div class="dy %s"><div class="bar" style="height:%dpx"></div><span class="ty">%s</span><span class="n">dia %d</span></div>'
-    % (t, 24 + 9 * i, t[1], i + 1) for i, t in enumerate(_dias)) + '</div>'
 DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
-  desc='Como os cartões novos chegam em turmas e por que a sessão cresce no primeiro mês.',
+  desc='O caminho de cada bloco, o que a sessão mistura a cada dia e por que ela cresce no primeiro mês.',
   main=
-  sec(1, 'As turmas de cartões', '🔄', 'As turmas', f'''
-  <p>Nos primeiros dias, os cartões novos chegam em turmas. Durante uns 3 dias, entram mais cartões 1; nos 3 dias seguintes, {K('mais cartões 2')}.</p>
-  <div class="leg"><span><i style="background:var(--teal)"></i>novos do dia: mais cartões 1 (ouvir)</span><span><i style="background:var(--or)"></i>novos do dia: mais cartões 2 (falar)</span></div>
-  {TL}
-  <p class="ivcap">Exemplo aproximado. A altura das barras mostra a sessão crescendo aos poucos.</p>
-  <div class="seqbar"><button class="btn" type="button" id="run">▶ Passar os dias</button></div>
-  <p>Com esse vaivém, você ouve cada bloco {K('em mais de um dia')} antes de ter que falar o bloco sozinho.</p>
-  <p>Se hoje quase todos os novos são de um tipo só, {K('está tudo certo')}. As revisões misturam os dois tipos todos os dias.</p>''') +
+  sec(1, 'O que a sessão mistura', '🔄', 'A mistura', f'''
+  <p>Cada bloco passa três dias seguidos chegando: ouvir, ouvir de novo e falar. Como entram blocos novos todo dia, a sessão de hoje {K('junta blocos dos três dias')}.</p>
+  <div class="tips">
+    <div class="tp"><span class="ic">🆕</span><span><span class="t">Blocos de hoje</span><span class="d">cartão 1, pela primeira vez</span></span></div>
+    <div class="tp"><span class="ic">🎧</span><span><span class="t">Blocos de ontem</span><span class="d">cartão 1, pela segunda vez</span></span></div>
+    <div class="tp"><span class="ic">🗣️</span><span><span class="t">Blocos de anteontem</span><span class="d">cartão 2, pela primeira vez</span></span></div>
+  </div>
+  <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com {K('uns 85% de chance')}.</p>
+  <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>''') +
   sec(2, 'O tempo vai crescer', '⏱️', 'O tempo cresce', f'''
   <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para {K('perto de meia hora')}.</p>
   <p>Esse é o tamanho normal do treino, {K('não um atraso')}. O primeiro mês é o período em que a sessão mais cresce.</p>''') +
   sec(3, 'Errar o mesmo cartão várias vezes', '🔁', 'Errar de novo', f'''
-  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo no dia seguinte, {K('até ficar firme')}.</p>
+  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo nos próximos dias, {K('até ficar firme')}.</p>
   <p>Alguns blocos grudam de primeira e outros pedem muitas voltas. Isso diz mais sobre o bloco do que sobre você: {K('é o sistema funcionando')}.</p>''') +
   sec(4, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. As revisões de um dia pulado não somem: elas {K('se acumulam')} e caem todas no dia seguinte.</p>
@@ -276,7 +275,7 @@ DOSES.append(dict(n=8, titulo='A ciência da repetição espaçada', emoji='🧪
   {{{{CURVA}}}}
   <div class="btnrow"><button class="btn" type="button" id="showrev">▶ Mostrar as revisões</button></div>
   <p>Repare nos espaços entre as bolinhas. Cada um é maior que o anterior, porque a memória aguenta {K('cada vez mais tempo')} sozinha.</p>
-  <p>Esse é o nome do método: repetição espaçada. O site calcula o espaço certo para cada cartão, e o intervalo cresce de dias para {K('semanas e meses')}.</p>''') +
+  <p>Esse é o nome do método: repetição espaçada. O site calcula o espaço certo para cada bloco: ele marca a volta para quando a chance de lembrar cai para uns 85%. Assim, o intervalo cresce de dias para {K('semanas e meses')}.</p>''') +
   sec(3, 'Lembrar com esforço fixa mais', '💪', 'Lembrar com esforço', f'''
   <p>Na academia, um peso leve demais não fortalece o braço. Com a memória acontece algo parecido: {K('o esforço conta')}.</p>
   <p>Num estudo de 2006, nos Estados Unidos, um grupo de alunos releu um texto e outro grupo tentou lembrar o texto sem olhar. Uma semana depois, quem tentou lembrar {K('guardou mais')}.</p>
