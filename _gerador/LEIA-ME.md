@@ -6,3 +6,5 @@
 - `gen.py <saida>`: gera o site (páginas em /fonetica/001/, /gramatica/015/…, botões, sitemap, CNAME).
 
 Dose nova: salvar o HTML em fontes/, acrescentar a linha em doses.json, rodar gen.py e publicar.
+
+Ícone da marca: os arquivos ficam em `icones/` (feitos a partir de "nova-logo-2026-10.png", o mesmo logo do site principal). O gen.py copia para a raiz e põe as tags em todas as páginas `.html` do site, inclusive /treino/ e /pratica/. Página nova copiada à mão ganha o ícone na próxima vez que o gen.py rodar.

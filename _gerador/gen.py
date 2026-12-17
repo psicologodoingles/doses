@@ -238,6 +238,44 @@ def conta(out, lista):
         open(os.path.join(dd, 'index.html'), 'w', encoding='utf-8').write(PAGINA_CONTA % (esc(titulo), classe, corpo.strip()))
 
 
+# Ícone da marca (o mesmo do site principal) na aba, nos favoritos e na tela inicial do celular.
+# Arquivos em _gerador/icones/ (feitos a partir de "nova-logo-2026-10.png"); vão para a raiz do site.
+ICONES = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+          '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
+          '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n'
+          '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+          '<link rel="manifest" href="/site.webmanifest">\n')
+
+
+def com_icones(src):
+    if 'href="/favicon.ico"' in src:
+        return src
+    if '</head>' in src:
+        return src.replace('</head>', ICONES + '</head>', 1)
+    if '<meta charset="utf-8">' in src:  # páginas curtas sem <head> (404, endereços antigos)
+        return src.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + ICONES.replace('\n', ''), 1)
+    return src
+
+
+def icones(out):
+    """Copia os ícones para a raiz e põe as tags em todas as páginas do site
+    (também nas feitas fora do gen.py, como /treino/ e /pratica/)."""
+    import shutil
+    orig = os.path.join(AQUI, 'icones')
+    for f in os.listdir(orig):
+        shutil.copy(os.path.join(orig, f), os.path.join(out, f))
+    fontes = os.path.join(AQUI, 'fontes')
+    for raiz, pastas, arqs in os.walk(out):
+        pastas[:] = [x for x in pastas if x != '.git' and os.path.join(raiz, x) != fontes]
+        for f in arqs:
+            if f.endswith('.html'):
+                c = os.path.join(raiz, f)
+                src = open(c, encoding='utf-8').read()
+                novo = com_icones(src)
+                if novo != src:
+                    open(c, 'w', encoding='utf-8').write(novo)
+
+
 def main(out):
     data, lista = carregar()
     ONDE.update(arvore(data)[1])
@@ -272,6 +310,7 @@ def main(out):
     open(os.path.join(out, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
+    icones(out)
     print('%d páginas geradas em %s' % (len(urls), out))
 
 
