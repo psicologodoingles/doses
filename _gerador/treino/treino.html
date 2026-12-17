@@ -78,6 +78,12 @@
 .ak .vezes{display:flex;gap:10px;justify-content:center;margin-top:-10px}
 .ak .vezes i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:block}
 .ak .vezes i.ok{background:var(--orange);border-color:var(--orange)}
+.ak .tres{display:flex;align-items:center;justify-content:center;margin:18px auto 4px;max-width:260px}
+.ak .tres i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;flex:none}
+.ak .tres i.ok{background:var(--orange);border-color:var(--orange)}
+.ak .tres span{flex:1;border-top:3px dotted var(--line);margin:0 6px}
+.ak .tres span.ok{border-color:var(--orange)}
+.ak .cont{font-size:20px;font-weight:800;min-height:30px;margin-top:6px}
 .ak .status1{margin-top:14px;font-size:17px;font-weight:700;color:var(--muted);min-height:24px}
 .ak .duas{display:flex;justify-content:center;gap:40px;margin-top:18px}
 .ak .duas div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
@@ -237,8 +243,8 @@ function frente2(c) {
 }
 function verso(c) {
   const t1 = c.tipo === 1;
-  const audios = t1 && gravacao
-    ? '<div class="duas"><div>' + botaoAudio('nativo') + '<span>nativo<em class="tecla"> · tecla 1</em></span></div><div>' + botaoAudio('voce') + '<span>você<em class="tecla"> · tecla 2</em></span></div></div>'
+  const audios = t1
+    ? '<div class="tres" id="tres"><i></i><span></span><i></i><span></span><i></i></div><div class="cont" id="cont"></div>'
     : '<div class="audio">' + botaoAudio() + '</div>';
   return '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'OUÇA E REPITA JUNTO · 3X' : 'COMPARE COM O NATIVO') + '</div>' +
     '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + c.thiagues + '</div>' + audios + '<div class="divider"></div>' +
@@ -289,11 +295,10 @@ async function sombra(c) {
     st2.textContent = 'Sua vez: repita em voz alta 🗣️';
     const ultima = k === VEZES - 1;
     const pn = ultima && az ? az.then(x => x.ouvir()).catch(e => ({ erro: String(e) })) : null;
-    const r = await esperarFala(ultima);
+    await esperarFala(false);
     if (pn) { const st3 = $('#status1'); if (st3) st3.textContent = 'Conferindo…'; nota = await Promise.race([pn, new Promise(ok => setTimeout(() => ok({ erro: 'demorou demais' }), 5000))]); }
     escuta = null;
     if (atual !== eu || lado !== 'frente') return;
-    if (typeof r === 'string') gravacao = r;
     const v = app.querySelectorAll('#vezes i'); if (v[k]) v[k].classList.add('ok');
   }
   mostrarVerso();
@@ -372,7 +377,9 @@ function mostrarVerso() {
   limpar();
   const c = atual; lado = 'verso';
   let barra;
-  if (c.tipo === 1 || !MIC2) {
+  if (c.tipo === 1) {
+    barra = '<div class="barra" id="barra1"><div class="col"><button class="good" id="comecar">▶ Começar<small>ouça e repita junto · 3x</small></button><span class="tecla">espaço</span></div></div>';
+  } else if (!MIC2) {
     barra = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + (c.tipo === 1 ? '<small>' + BOTAO.nao1 + '</small>' : '') + '</button><span class="tecla">tecla Z</span></div>' +
       '<div class="col"><button class="good" id="bom">' + BOTAO.sim + (c.tipo === 1 ? '<small>' + BOTAO.sim1 + '</small>' : '') + '</button><span class="tecla">espaço</span></div></div>';
   } else {
@@ -382,9 +389,10 @@ function mostrarVerso() {
   }
   app.innerHTML = topo() + verso(c) + barra;
   ligar(c);
-  tocar(c.audio);
+  if (c.tipo !== 1) tocar(c.audio);
   if (!matchMedia('(pointer:fine)').matches) app.querySelectorAll('.tecla').forEach(t => t.remove());
-  if ($('#proximo')) {
+  if ($('#comecar')) $('#comecar').onclick = () => junto(c);
+  else if ($('#proximo')) {
     $('#proximo').onclick = () => responde(c, acertou);
     if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(c, true, true); };
   } else {
@@ -392,15 +400,36 @@ function mostrarVerso() {
     $('#bom').onclick = () => responde(c, true);
   }
 }
+// Verso do cartão 1: contagem de 2 s, nativo, 3 vezes; os botões só aparecem depois da 3ª.
+async function junto(c) {
+  lado = 'junto';
+  const b = $('#barra1'); if (b) b.style.visibility = 'hidden';
+  for (let k = 0; k < VEZES; k++) {
+    for (const n of [2, 1]) { const ct = $('#cont'); if (!ct || atual !== c) return; ct.textContent = n; await esperar(1000); }
+    const ct = $('#cont'); if (!ct || atual !== c) return;
+    ct.textContent = 'Repita junto 🗣️';
+    await tocar(c.audio);
+    if (atual !== c || lado !== 'junto') return;
+    const bol = app.querySelectorAll('#tres i'), lin = app.querySelectorAll('#tres span');
+    if (bol[k]) { bol[k].classList.add('ok'); bol[k].textContent = '✓'; }
+    if (lin[k]) lin[k].classList.add('ok');
+  }
+  $('#cont').textContent = '';
+  lado = 'verso';
+  const t = matchMedia('(pointer:fine)').matches;
+  $('#barra1').outerHTML = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + '<small>' + BOTAO.nao1 + '</small></button>' + (t ? '<span class="tecla">tecla Z</span>' : '') + '</div>' +
+    '<div class="col"><button class="good" id="bom">' + BOTAO.sim + '<small>' + BOTAO.sim1 + '</small></button>' + (t ? '<span class="tecla">espaço</span>' : '') + '</div></div>';
+  $('#denovo').onclick = () => responde(c, false);
+  $('#bom').onclick = () => responde(c, true);
+}
 
 document.addEventListener('keydown', e => {
   if (e.target.closest('input, textarea') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (lado === 'frente' && !MIC2 && atual?.tipo === 2 && (k === ' ' || k === 'enter')) { e.preventDefault(); mostrarVerso(); }
-  else if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
+  else if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#comecar') || $('#proximo') || $('#bom')).click(); }
   else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
-  else if (lado === 'verso' && k === '1') { e.preventDefault(); tocar(atual.audio); }          // nativo
-  else if (lado === 'verso' && k === '2' && gravacao) { e.preventDefault(); tocar(gravacao); }  // você
+  else if (lado === 'verso' && k === '1' && !$('#comecar')) { e.preventDefault(); tocar(atual.audio); }          // nativo
 });
 
 function responde(c, bom, contestou = false) {
