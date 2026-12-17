@@ -417,9 +417,8 @@ async function junto(c) {
   $('#cont').textContent = '';
   lado = 'verso';
   const t = matchMedia('(pointer:fine)').matches;
-  $('#barra1').outerHTML = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + '<small>' + BOTAO.nao1 + '</small></button>' + (t ? '<span class="tecla">tecla Z</span>' : '') + '</div>' +
-    '<div class="col"><button class="good" id="bom">' + BOTAO.sim + '<small>' + BOTAO.sim1 + '</small></button>' + (t ? '<span class="tecla">espaço</span>' : '') + '</div></div>';
-  $('#denovo').onclick = () => responde(c, false);
+  // Cartão 1 não tem erro: a repetição já vem da agenda. Só Seguir.
+  $('#barra1').outerHTML = '<div class="barra"><div class="col"><button class="good" id="bom">' + BOTAO.sim + '</button>' + (t ? '<span class="tecla">espaço</span>' : '') + '</div></div>';
   $('#bom').onclick = () => responde(c, true);
 }
 
