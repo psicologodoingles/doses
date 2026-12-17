@@ -81,6 +81,7 @@
 .ak .status1{margin-top:14px;font-size:17px;font-weight:700;color:var(--muted);min-height:24px}
 .ak .duas{display:flex;justify-content:center;gap:40px;margin-top:18px}
 .ak .duas div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+.ak .duas em{font-style:normal}
 .ak .contesto{text-align:center;margin-top:10px;font-size:15px}
 .ak .contesto a{color:var(--muted)}
 .ak .topo{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 6px;font-size:15px;color:var(--muted)}
@@ -224,7 +225,7 @@ function frente2(c) {
 function verso(c) {
   const t1 = c.tipo === 1;
   const audios = t1 && gravacao
-    ? '<div class="duas"><div>' + botaoAudio('nativo') + '<span>nativo</span></div><div>' + botaoAudio('voce') + '<span>você</span></div></div>'
+    ? '<div class="duas"><div>' + botaoAudio('nativo') + '<span>nativo<em class="tecla"> · tecla 1</em></span></div><div>' + botaoAudio('voce') + '<span>você<em class="tecla"> · tecla 2</em></span></div></div>'
     : '<div class="audio">' + botaoAudio() + '</div>';
   return '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'OUÇA E REPITA JUNTO · 3X' : 'COMPARE COM O NATIVO') + '</div>' +
     '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + c.thiagues + '</div>' + audios + '<div class="divider"></div>' +
@@ -343,7 +344,7 @@ function mostrarVerso() {
   const c = atual; lado = 'verso';
   let barra;
   if (c.tipo === 1 || !SR) {
-    barra = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + (c.tipo === 1 ? '<small>' + BOTAO.nao1 + '</small>' : '') + '</button><span class="tecla">tecla 1</span></div>' +
+    barra = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + (c.tipo === 1 ? '<small>' + BOTAO.nao1 + '</small>' : '') + '</button><span class="tecla">tecla Z</span></div>' +
       '<div class="col"><button class="good" id="bom">' + BOTAO.sim + (c.tipo === 1 ? '<small>' + BOTAO.sim1 + '</small>' : '') + '</button><span class="tecla">espaço</span></div></div>';
   } else {
     barra = '<div class="barra"><div class="col"><button class="' + (acertou ? 'good' : 'again') + '" id="proximo">' + BOTAO.proximo +
@@ -364,10 +365,13 @@ function mostrarVerso() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea') || e.repeat) return;
-  if (lado === 'frente' && !SR && atual?.tipo === 2 && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); mostrarVerso(); }
-  else if (lado === 'verso' && (e.key === ' ' || e.key === 'Enter' || e.key === '3')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
-  else if (lado === 'verso' && e.key === '1' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
+  if (e.target.closest('input, textarea') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (lado === 'frente' && !SR && atual?.tipo === 2 && (k === ' ' || k === 'enter')) { e.preventDefault(); mostrarVerso(); }
+  else if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#proximo') || $('#bom')).click(); }
+  else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
+  else if (lado === 'verso' && k === '1') { e.preventDefault(); tocar(atual.audio); }          // nativo
+  else if (lado === 'verso' && k === '2' && gravacao) { e.preventDefault(); tocar(gravacao); }  // você
 });
 
 function responde(c, bom, contestou = false) {
