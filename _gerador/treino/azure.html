@@ -47,7 +47,9 @@ input{font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);
 </div></main>
 <footer><a href="/treino/">Voltar ao treino</a></footer>
 <script type="module">
-import * as sdk from '/treino/azure/sdk.js';
+import sdk from '/treino/azure/sdk.js';
+window.addEventListener('error', e => { document.getElementById('resultado').innerHTML = '<p class="veredito">Erro: ' + e.message + '</p>'; });
+window.addEventListener('unhandledrejection', e => { document.getElementById('resultado').innerHTML = '<p class="veredito">Erro: ' + (e.reason?.message || e.reason) + '</p>'; });
 import { BARALHOS } from '/treino/baralhos.js';
 const $ = id => document.getElementById(id);
 const CORTE = 85;
