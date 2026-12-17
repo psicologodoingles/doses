@@ -5,11 +5,18 @@ export const DOSES = [
 "nome": "Por que começar por 100 palavras",
 "S": [
 {
-"en": "I want to go to the park with my dog.",
-"thg": "/ái · wáánᵗ · tã · gôu · tã · dhã · párᵏ · wîdh · mái · dóᵍ/",
-"glosa": "Eu quero ir ao parque com o meu cachorro.",
-"mini": "Quase todas as palavras desta frase estão entre as 100 mais usadas.",
-"audio": "/treino/teste/audio/5aa448571754.mp3"
+"en": "I know.",
+"thg": "/ái · nôu/",
+"glosa": "Eu sei.",
+"mini": "<b>I</b> e <b>know</b> estão entre as 100 mais usadas.",
+"audio": "/treino/teste/audio/5cd2dd0e8c7a.mp3"
+},
+{
+"en": "And you?",
+"thg": "/ãnᵈ · yúú/",
+"glosa": "E você?",
+"mini": "<b>and</b> e <b>you</b> estão entre as 100 mais usadas.",
+"audio": "/treino/teste/audio/806cb5c59527.mp3"
 }
 ],
 "T": [],
@@ -101,11 +108,11 @@ export const DOSES = [
 "audio": "/treino/teste/audio/3a99c8cfb95c.mp3"
 },
 {
-"en": "I want this book.",
-"thg": "/ái · wáánᵗ · dhîs · bôᵏ/",
-"glosa": "Eu quero este livro.",
+"en": "This book.",
+"thg": "/dhîs · bôᵏ/",
+"glosa": "Este livro.",
 "mini": "<b>this</b> apresenta o nome <b>book</b>.",
-"audio": "/treino/teste/audio/87b2b9605d93.mp3"
+"audio": "/treino/teste/audio/3f5b1ff120ac.mp3"
 }
 ],
 "T": [],
@@ -183,150 +190,114 @@ export const DOSES = [
 "nome": "Novo ou conhecido",
 "S": [
 {
-"en": "I want an apple.",
-"thg": "/ái · wáánᵗ · ãn · 'é pãl/",
-"glosa": "Eu quero uma maçã.",
+"en": "An apple.",
+"thg": "/ãn · 'é pãl/",
+"glosa": "Uma maçã.",
 "mini": "Coisa nova com som de vogal: <b>an</b>.",
-"audio": "/treino/teste/audio/f5cbe6920cb8.mp3"
+"audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
-"en": "I want a banana.",
-"thg": "/ái · wáánᵗ · ã · bã 'né nã/",
-"glosa": "Eu quero uma banana.",
+"en": "A banana.",
+"thg": "/ã · bã 'né nã/",
+"glosa": "Uma banana.",
 "mini": "Coisa nova com som de consoante: <b>a</b>.",
-"audio": "/treino/teste/audio/df455b1c1651.mp3"
+"audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
-"en": "Open the door, please.",
-"thg": "/'ôu pãn · dhã · dór · plííz/",
-"glosa": "Abra a porta, por favor.",
+"en": "Open the door.",
+"thg": "/'ôu pãn · dhã · dór/",
+"glosa": "Abra a porta.",
 "mini": "A porta que os dois conhecem: <b>the</b>.",
-"audio": "/treino/teste/audio/274e9c16ce90.mp3"
+"audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
-"en": "I have an idea!",
-"thg": "/ái · rréév · ãn · ai 'dí ã/",
-"glosa": "Eu tenho uma ideia!",
+"en": "An idea.",
+"thg": "/ãn · ai 'dí ã/",
+"glosa": "Uma ideia.",
 "mini": "<b>idea</b> começa com som de vogal: <b>an</b>.",
-"audio": "/treino/teste/audio/21a290604461.mp3"
+"audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
-"en": "Where is the car?",
-"thg": "/wér · îz · dhã · káár/",
-"glosa": "Onde está o carro?",
-"mini": "O carro que a gente conhece: <b>the</b>.",
-"audio": "/treino/teste/audio/4b10ae9f0297.mp3"
+"en": "A book.",
+"thg": "/ã · bôᵏ/",
+"glosa": "Um livro.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.",
+"audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
-"en": "She has an old car.",
-"thg": "/shíí · rrééz · ãn · ôulᵈ · káár/",
-"glosa": "Ela tem um carro velho.",
-"mini": "Quem decide é a palavra logo depois: <b>old</b> pede <b>an</b>.",
-"audio": "/treino/teste/audio/6c39f3492656.mp3"
-},
-{
-"en": "I need a new phone.",
-"thg": "/ái · nííᵈ · ã · núú · fôun/",
-"glosa": "Eu preciso de um celular novo.",
-"mini": "<b>new</b> começa com consoante: <b>a</b>.",
-"audio": "/treino/teste/audio/69bb7e7e01ec.mp3"
-},
-{
-"en": "I have a dog. The dog is black.",
-"thg": "/ái · rréév · ã · dóᵍ · dhã · dóᵍ · îz · bléᵏ/",
-"glosa": "Eu tenho um cachorro. O cachorro é preto.",
-"mini": "Na primeira vez, <b>a</b>; depois, já conhecido, <b>the</b>.",
-"audio": "/treino/teste/audio/62b503cbf730.mp3"
+"en": "An egg.",
+"thg": "/ãn · éᵍ/",
+"glosa": "Um ovo.",
+"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.",
+"audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
 "T": [
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "I want ___ apple.",
+"pista": "___ apple.",
 "opcoes": "a · an · the",
-"en": "I want an apple.",
-"thg": "/ái · wáánᵗ · ãn · 'é pãl/",
-"glosa": "Eu quero uma maçã.",
+"en": "An apple.",
+"thg": "/ãn · 'é pãl/",
+"glosa": "Uma maçã.",
 "mini": "Coisa nova com som de vogal: <b>an</b>.",
-"audio": "/treino/teste/audio/f5cbe6920cb8.mp3"
+"audio": "/treino/teste/audio/cde3d7a686c3.mp3"
 },
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "I want ___ banana.",
+"pista": "___ banana.",
 "opcoes": "a · an · the",
-"en": "I want a banana.",
-"thg": "/ái · wáánᵗ · ã · bã 'né nã/",
-"glosa": "Eu quero uma banana.",
+"en": "A banana.",
+"thg": "/ã · bã 'né nã/",
+"glosa": "Uma banana.",
 "mini": "Coisa nova com som de consoante: <b>a</b>.",
-"audio": "/treino/teste/audio/df455b1c1651.mp3"
+"audio": "/treino/teste/audio/6c9987762bdf.mp3"
 },
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "Open ___ door, please.",
+"pista": "Open ___ door.",
 "opcoes": "a · an · the",
-"en": "Open the door, please.",
-"thg": "/'ôu pãn · dhã · dór · plííz/",
-"glosa": "Abra a porta, por favor.",
+"en": "Open the door.",
+"thg": "/'ôu pãn · dhã · dór/",
+"glosa": "Abra a porta.",
 "mini": "A porta que os dois conhecem: <b>the</b>.",
-"audio": "/treino/teste/audio/274e9c16ce90.mp3"
+"audio": "/treino/teste/audio/9d77a9b51b07.mp3"
 },
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "I have ___ idea!",
+"pista": "___ idea.",
 "opcoes": "a · an · the",
-"en": "I have an idea!",
-"thg": "/ái · rréév · ãn · ai 'dí ã/",
-"glosa": "Eu tenho uma ideia!",
+"en": "An idea.",
+"thg": "/ãn · ai 'dí ã/",
+"glosa": "Uma ideia.",
 "mini": "<b>idea</b> começa com som de vogal: <b>an</b>.",
-"audio": "/treino/teste/audio/21a290604461.mp3"
+"audio": "/treino/teste/audio/4430467508a4.mp3"
 },
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "Where is ___ car?",
+"pista": "___ book.",
 "opcoes": "a · an · the",
-"en": "Where is the car?",
-"thg": "/wér · îz · dhã · káár/",
-"glosa": "Onde está o carro?",
-"mini": "O carro que a gente conhece: <b>the</b>.",
-"audio": "/treino/teste/audio/4b10ae9f0297.mp3"
+"en": "A book.",
+"thg": "/ã · bôᵏ/",
+"glosa": "Um livro.",
+"mini": "Coisa nova com som de consoante: <b>a</b>.",
+"audio": "/treino/teste/audio/d77ee98a76da.mp3"
 },
 {
 "op": "add",
 "instr": "Complete e diga a frase inteira.",
-"pista": "She has ___ old car.",
+"pista": "___ egg.",
 "opcoes": "a · an · the",
-"en": "She has an old car.",
-"thg": "/shíí · rrééz · ãn · ôulᵈ · káár/",
-"glosa": "Ela tem um carro velho.",
-"mini": "Quem decide é a palavra logo depois: <b>old</b> pede <b>an</b>.",
-"audio": "/treino/teste/audio/6c39f3492656.mp3"
-},
-{
-"op": "add",
-"instr": "Complete e diga a frase inteira.",
-"pista": "I need ___ new phone.",
-"opcoes": "a · an · the",
-"en": "I need a new phone.",
-"thg": "/ái · nííᵈ · ã · núú · fôun/",
-"glosa": "Eu preciso de um celular novo.",
-"mini": "<b>new</b> começa com consoante: <b>a</b>.",
-"audio": "/treino/teste/audio/69bb7e7e01ec.mp3"
-},
-{
-"op": "add",
-"instr": "Complete e diga a frase inteira.",
-"pista": "I have a dog. ___ dog is black.",
-"opcoes": "A · An · The",
-"en": "I have a dog. The dog is black.",
-"thg": "/ái · rréév · ã · dóᵍ · dhã · dóᵍ · îz · bléᵏ/",
-"glosa": "Eu tenho um cachorro. O cachorro é preto.",
-"mini": "Na primeira vez, <b>a</b>; depois, já conhecido, <b>the</b>.",
-"audio": "/treino/teste/audio/62b503cbf730.mp3"
+"en": "An egg.",
+"thg": "/ãn · éᵍ/",
+"glosa": "Um ovo.",
+"mini": "<b>egg</b> começa com som de vogal: <b>an</b>.",
+"audio": "/treino/teste/audio/cf7e5124eee8.mp3"
 }
 ],
 "D": []
@@ -336,150 +307,114 @@ export const DOSES = [
 "nome": "Perto ou longe",
 "S": [
 {
-"en": "These cakes are great.",
-"thg": "/dhííz · kêiks · áár · gɹêiᵗ/",
-"glosa": "Estes bolos estão ótimos.",
-"mini": "<b>this</b> no plural vira <b>these</b>.",
-"audio": "/treino/teste/audio/525d97bd1fc8.mp3"
+"en": "These cakes.",
+"thg": "/dhííz · kêiks/",
+"glosa": "Estes bolos.",
+"mini": "<b>this</b> com mais de um vira <b>these</b>.",
+"audio": "/treino/teste/audio/67bbcd6029d7.mp3"
 },
 {
-"en": "Those cars are new.",
-"thg": "/dhôuz · káárz · áár · núú/",
-"glosa": "Aqueles carros são novos.",
-"mini": "<b>that</b> no plural vira <b>those</b>.",
-"audio": "/treino/teste/audio/3ff04673bb70.mp3"
+"en": "Those cars.",
+"thg": "/dhôuz · káárz/",
+"glosa": "Aqueles carros.",
+"mini": "<b>that</b> com mais de um vira <b>those</b>.",
+"audio": "/treino/teste/audio/3a79048049c6.mp3"
 },
 {
-"en": "I love these songs.",
-"thg": "/ái · lâv · dhííz · sónʰz/",
-"glosa": "Eu adoro estas músicas.",
-"mini": "Perto e plural: <b>these</b>.",
-"audio": "/treino/teste/audio/e22bcd78cf8f.mp3"
+"en": "These books.",
+"thg": "/dhííz · bôks/",
+"glosa": "Estes livros.",
+"mini": "Perto, mais de um: <b>these</b>.",
+"audio": "/treino/teste/audio/b9f114b0c75b.mp3"
 },
 {
-"en": "Look at those birds.",
-"thg": "/lôᵏ · ãᵗ · dhôuz · bârdz/",
-"glosa": "Olha aqueles pássaros.",
-"mini": "Longe e plural: <b>those</b>.",
-"audio": "/treino/teste/audio/6d60032bf128.mp3"
+"en": "Those dogs.",
+"thg": "/dhôuz · dógz/",
+"glosa": "Aqueles cachorros.",
+"mini": "Longe, mais de um: <b>those</b>.",
+"audio": "/treino/teste/audio/f585ec0826bb.mp3"
 },
 {
-"en": "These tables are small.",
-"thg": "/dhííz · 'têi bãlz · áár · smól/",
-"glosa": "Estas mesas são pequenas.",
-"mini": "O <b>is</b> vira <b>are</b> no plural.",
-"audio": "/treino/teste/audio/a86ced95d0a4.mp3"
+"en": "These songs.",
+"thg": "/dhííz · sónʰz/",
+"glosa": "Estas músicas.",
+"mini": "Perto, mais de um: <b>these</b>.",
+"audio": "/treino/teste/audio/58bb7d041576.mp3"
 },
 {
-"en": "I want those shirts.",
-"thg": "/ái · wáánᵗ · dhôuz · shârts/",
-"glosa": "Eu quero aquelas camisas.",
-"mini": "Longe e plural: <b>those</b>.",
-"audio": "/treino/teste/audio/71445df4e0f9.mp3"
-},
-{
-"en": "Those houses are old.",
-"thg": "/dhôuz · 'rráu siz · áár · ôulᵈ/",
-"glosa": "Aquelas casas são velhas.",
-"mini": "<b>houses</b> soa /'rráu zãz/.",
-"audio": "/treino/teste/audio/853bbbd97bf9.mp3"
-},
-{
-"en": "I like these photos.",
-"thg": "/ái · láiᵏ · dhííz · 'fôu touz/",
-"glosa": "Eu gosto destas fotos.",
-"mini": "Perto e plural: <b>these</b>.",
-"audio": "/treino/teste/audio/05d254d7172b.mp3"
+"en": "Those shirts.",
+"thg": "/dhôuz · shârts/",
+"glosa": "Aquelas camisas.",
+"mini": "Longe, mais de um: <b>those</b>.",
+"audio": "/treino/teste/audio/da6d19900b30.mp3"
 }
 ],
 "T": [
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "This cake is great.",
+"instr": "Mude para mais de um.",
+"pista": "This cake.",
 "opcoes": "",
-"en": "These cakes are great.",
-"thg": "/dhííz · kêiks · áár · gɹêiᵗ/",
-"glosa": "Estes bolos estão ótimos.",
-"mini": "<b>this</b> no plural vira <b>these</b>.",
-"audio": "/treino/teste/audio/525d97bd1fc8.mp3"
+"en": "These cakes.",
+"thg": "/dhííz · kêiks/",
+"glosa": "Estes bolos.",
+"mini": "<b>this</b> com mais de um vira <b>these</b>.",
+"audio": "/treino/teste/audio/67bbcd6029d7.mp3"
 },
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "That car is new.",
+"instr": "Mude para mais de um.",
+"pista": "That car.",
 "opcoes": "",
-"en": "Those cars are new.",
-"thg": "/dhôuz · káárz · áár · núú/",
-"glosa": "Aqueles carros são novos.",
-"mini": "<b>that</b> no plural vira <b>those</b>.",
-"audio": "/treino/teste/audio/3ff04673bb70.mp3"
+"en": "Those cars.",
+"thg": "/dhôuz · káárz/",
+"glosa": "Aqueles carros.",
+"mini": "<b>that</b> com mais de um vira <b>those</b>.",
+"audio": "/treino/teste/audio/3a79048049c6.mp3"
 },
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "I love this song.",
+"instr": "Mude para mais de um.",
+"pista": "This book.",
 "opcoes": "",
-"en": "I love these songs.",
-"thg": "/ái · lâv · dhííz · sónʰz/",
-"glosa": "Eu adoro estas músicas.",
-"mini": "Perto e plural: <b>these</b>.",
-"audio": "/treino/teste/audio/e22bcd78cf8f.mp3"
+"en": "These books.",
+"thg": "/dhííz · bôks/",
+"glosa": "Estes livros.",
+"mini": "Perto, mais de um: <b>these</b>.",
+"audio": "/treino/teste/audio/b9f114b0c75b.mp3"
 },
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "Look at that bird.",
+"instr": "Mude para mais de um.",
+"pista": "That dog.",
 "opcoes": "",
-"en": "Look at those birds.",
-"thg": "/lôᵏ · ãᵗ · dhôuz · bârdz/",
-"glosa": "Olha aqueles pássaros.",
-"mini": "Longe e plural: <b>those</b>.",
-"audio": "/treino/teste/audio/6d60032bf128.mp3"
+"en": "Those dogs.",
+"thg": "/dhôuz · dógz/",
+"glosa": "Aqueles cachorros.",
+"mini": "Longe, mais de um: <b>those</b>.",
+"audio": "/treino/teste/audio/f585ec0826bb.mp3"
 },
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "This table is small.",
+"instr": "Mude para mais de um.",
+"pista": "This song.",
 "opcoes": "",
-"en": "These tables are small.",
-"thg": "/dhííz · 'têi bãlz · áár · smól/",
-"glosa": "Estas mesas são pequenas.",
-"mini": "O <b>is</b> vira <b>are</b> no plural.",
-"audio": "/treino/teste/audio/a86ced95d0a4.mp3"
+"en": "These songs.",
+"thg": "/dhííz · sónʰz/",
+"glosa": "Estas músicas.",
+"mini": "Perto, mais de um: <b>these</b>.",
+"audio": "/treino/teste/audio/58bb7d041576.mp3"
 },
 {
 "op": "mod",
-"instr": "Diga no plural.",
-"pista": "I want that shirt.",
+"instr": "Mude para mais de um.",
+"pista": "That shirt.",
 "opcoes": "",
-"en": "I want those shirts.",
-"thg": "/ái · wáánᵗ · dhôuz · shârts/",
-"glosa": "Eu quero aquelas camisas.",
-"mini": "Longe e plural: <b>those</b>.",
-"audio": "/treino/teste/audio/71445df4e0f9.mp3"
-},
-{
-"op": "mod",
-"instr": "Diga no plural.",
-"pista": "That house is old.",
-"opcoes": "",
-"en": "Those houses are old.",
-"thg": "/dhôuz · 'rráu siz · áár · ôulᵈ/",
-"glosa": "Aquelas casas são velhas.",
-"mini": "<b>houses</b> soa /'rráu zãz/.",
-"audio": "/treino/teste/audio/853bbbd97bf9.mp3"
-},
-{
-"op": "mod",
-"instr": "Diga no plural.",
-"pista": "I like this photo.",
-"opcoes": "",
-"en": "I like these photos.",
-"thg": "/ái · láiᵏ · dhííz · 'fôu touz/",
-"glosa": "Eu gosto destas fotos.",
-"mini": "Perto e plural: <b>these</b>.",
-"audio": "/treino/teste/audio/05d254d7172b.mp3"
+"en": "Those shirts.",
+"thg": "/dhôuz · shârts/",
+"glosa": "Aquelas camisas.",
+"mini": "Longe, mais de um: <b>those</b>.",
+"audio": "/treino/teste/audio/da6d19900b30.mp3"
 }
 ],
 "D": []
@@ -489,114 +424,114 @@ export const DOSES = [
 "nome": "Meu e seu",
 "S": [
 {
-"en": "You love your job.",
-"thg": "/yúú · lâv · yór · djááᵇ/",
-"glosa": "Você ama o seu trabalho.",
-"mini": "Com <b>you</b>, o <b>my</b> vira <b>your</b>.",
-"audio": "/treino/teste/audio/dafbe8d5703d.mp3"
+"en": "Your car.",
+"thg": "/yór · káár/",
+"glosa": "O seu carro.",
+"mini": "Seu, de você: <b>your</b>.",
+"audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
-"en": "You like your car.",
-"thg": "/yúú · láiᵏ · yór · káár/",
-"glosa": "Você gosta do seu carro.",
-"mini": "<b>your</b>: seu, de você.",
-"audio": "/treino/teste/audio/eeedb6de5950.mp3"
+"en": "Your book.",
+"thg": "/yór · bôᵏ/",
+"glosa": "O seu livro.",
+"mini": "Seu, de você: <b>your</b>.",
+"audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
-"en": "You call your mother every day.",
-"thg": "/yúú · kól · yór · 'mâ dhãr · 'é vɹi · dêi/",
-"glosa": "Você liga para a sua mãe todo dia.",
-"mini": "<b>your mother</b>: a sua mãe.",
-"audio": "/treino/teste/audio/745fcc379e3f.mp3"
+"en": "Your mother.",
+"thg": "/yór · 'mâ dhãr/",
+"glosa": "A sua mãe.",
+"mini": "<b>your</b> serve para seu e sua.",
+"audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
-"en": "You miss your friends.",
-"thg": "/yúú · mîs · yór · fɹéndz/",
-"glosa": "Você sente falta dos seus amigos.",
-"mini": "<b>your</b> não muda no plural.",
-"audio": "/treino/teste/audio/f88c7115ee4b.mp3"
+"en": "My dog.",
+"thg": "/mái · dóᵍ/",
+"glosa": "O meu cachorro.",
+"mini": "Meu: <b>my</b>.",
+"audio": "/treino/teste/audio/7a1d96f05b31.mp3"
 },
 {
-"en": "I need my phone.",
-"thg": "/ái · nííᵈ · mái · fôun/",
-"glosa": "Eu preciso do meu celular.",
-"mini": "Com <b>I</b>, o <b>your</b> vira <b>my</b>.",
-"audio": "/treino/teste/audio/cb47c9881a74.mp3"
-},
-{
-"en": "I love my city.",
-"thg": "/ái · lâv · mái · 'sî ɾi/",
-"glosa": "Eu amo a minha cidade.",
+"en": "My house.",
+"thg": "/mái · rráus/",
+"glosa": "A minha casa.",
 "mini": "<b>my</b> serve para meu e minha.",
-"audio": "/treino/teste/audio/a47a455176b2.mp3"
+"audio": "/treino/teste/audio/721f9d91e3cb.mp3"
+},
+{
+"en": "My friends.",
+"thg": "/mái · fɹéndz/",
+"glosa": "Os meus amigos.",
+"mini": "<b>my</b> não muda com mais de um.",
+"audio": "/treino/teste/audio/1bebba267d62.mp3"
 }
 ],
 "T": [
 {
 "op": "mod",
-"instr": "Troque por you.",
-"pista": "I love my job.",
+"instr": "Troque meu por seu.",
+"pista": "My car.",
 "opcoes": "",
-"en": "You love your job.",
-"thg": "/yúú · lâv · yór · djááᵇ/",
-"glosa": "Você ama o seu trabalho.",
-"mini": "Com <b>you</b>, o <b>my</b> vira <b>your</b>.",
-"audio": "/treino/teste/audio/dafbe8d5703d.mp3"
+"en": "Your car.",
+"thg": "/yór · káár/",
+"glosa": "O seu carro.",
+"mini": "Seu, de você: <b>your</b>.",
+"audio": "/treino/teste/audio/e4d43a9ee3dc.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por you.",
-"pista": "I like my car.",
+"instr": "Troque meu por seu.",
+"pista": "My book.",
 "opcoes": "",
-"en": "You like your car.",
-"thg": "/yúú · láiᵏ · yór · káár/",
-"glosa": "Você gosta do seu carro.",
-"mini": "<b>your</b>: seu, de você.",
-"audio": "/treino/teste/audio/eeedb6de5950.mp3"
+"en": "Your book.",
+"thg": "/yór · bôᵏ/",
+"glosa": "O seu livro.",
+"mini": "Seu, de você: <b>your</b>.",
+"audio": "/treino/teste/audio/d53c55f311f0.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por you.",
-"pista": "I call my mother every day.",
+"instr": "Troque minha por sua.",
+"pista": "My mother.",
 "opcoes": "",
-"en": "You call your mother every day.",
-"thg": "/yúú · kól · yór · 'mâ dhãr · 'é vɹi · dêi/",
-"glosa": "Você liga para a sua mãe todo dia.",
-"mini": "<b>your mother</b>: a sua mãe.",
-"audio": "/treino/teste/audio/745fcc379e3f.mp3"
+"en": "Your mother.",
+"thg": "/yór · 'mâ dhãr/",
+"glosa": "A sua mãe.",
+"mini": "<b>your</b> serve para seu e sua.",
+"audio": "/treino/teste/audio/1c5ba742d0b2.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por you.",
-"pista": "I miss my friends.",
+"instr": "Troque seu por meu.",
+"pista": "Your dog.",
 "opcoes": "",
-"en": "You miss your friends.",
-"thg": "/yúú · mîs · yór · fɹéndz/",
-"glosa": "Você sente falta dos seus amigos.",
-"mini": "<b>your</b> não muda no plural.",
-"audio": "/treino/teste/audio/f88c7115ee4b.mp3"
+"en": "My dog.",
+"thg": "/mái · dóᵍ/",
+"glosa": "O meu cachorro.",
+"mini": "Meu: <b>my</b>.",
+"audio": "/treino/teste/audio/7a1d96f05b31.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por I.",
-"pista": "You need your phone.",
+"instr": "Troque sua por minha.",
+"pista": "Your house.",
 "opcoes": "",
-"en": "I need my phone.",
-"thg": "/ái · nííᵈ · mái · fôun/",
-"glosa": "Eu preciso do meu celular.",
-"mini": "Com <b>I</b>, o <b>your</b> vira <b>my</b>.",
-"audio": "/treino/teste/audio/cb47c9881a74.mp3"
-},
-{
-"op": "mod",
-"instr": "Troque por I.",
-"pista": "You love your city.",
-"opcoes": "",
-"en": "I love my city.",
-"thg": "/ái · lâv · mái · 'sî ɾi/",
-"glosa": "Eu amo a minha cidade.",
+"en": "My house.",
+"thg": "/mái · rráus/",
+"glosa": "A minha casa.",
 "mini": "<b>my</b> serve para meu e minha.",
-"audio": "/treino/teste/audio/a47a455176b2.mp3"
+"audio": "/treino/teste/audio/721f9d91e3cb.mp3"
+},
+{
+"op": "mod",
+"instr": "Troque seus por meus.",
+"pista": "Your friends.",
+"opcoes": "",
+"en": "My friends.",
+"thg": "/mái · fɹéndz/",
+"glosa": "Os meus amigos.",
+"mini": "<b>my</b> não muda com mais de um.",
+"audio": "/treino/teste/audio/1bebba267d62.mp3"
 }
 ],
 "D": []
@@ -606,150 +541,114 @@ export const DOSES = [
 "nome": "Dele e dela",
 "S": [
 {
-"en": "This is his car.",
-"thg": "/dhîs · îz · rrîz · káár/",
-"glosa": "Este é o carro dele.",
+"en": "His car.",
+"thg": "/rrîz · káár/",
+"glosa": "O carro dele.",
 "mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/1a0c4f949a14.mp3"
+"audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
-"en": "This is her house.",
-"thg": "/dhîs · îz · rrãr · rráus/",
-"glosa": "Esta é a casa dela.",
+"en": "Her house.",
+"thg": "/rrãr · rráus/",
+"glosa": "A casa dela.",
 "mini": "A dona é ela: <b>her</b>.",
-"audio": "/treino/teste/audio/473c5db11ff0.mp3"
+"audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
-"en": "I like her dog.",
-"thg": "/ái · láiᵏ · rrãr · dóᵍ/",
-"glosa": "Eu gosto do cachorro dela.",
+"en": "Her dog.",
+"thg": "/rrãr · dóᵍ/",
+"glosa": "O cachorro dela.",
 "mini": "Quem decide é o dono, não o cachorro: <b>her</b>.",
-"audio": "/treino/teste/audio/858b96112719.mp3"
+"audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
-"en": "I know his sister.",
-"thg": "/ái · nôu · rrîz · 'sîs tãr/",
-"glosa": "Eu conheço a irmã dele.",
+"en": "His sister.",
+"thg": "/rrîz · 'sîs tãr/",
+"glosa": "A irmã dele.",
 "mini": "O dono é ele: <b>his</b>, mesmo com irmã.",
-"audio": "/treino/teste/audio/e47a049c98bb.mp3"
+"audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
-"en": "Where is her bag?",
-"thg": "/wér · îz · rrãr · bééᵍ/",
-"glosa": "Onde está a bolsa dela?",
-"mini": "A dona é ela: <b>her</b>.",
-"audio": "/treino/teste/audio/c3c821bc3ec4.mp3"
-},
-{
-"en": "I love his music.",
-"thg": "/ái · lâv · rrîz · 'myú ziᵏ/",
-"glosa": "Eu adoro a música dele.",
+"en": "His book.",
+"thg": "/rrîz · bôᵏ/",
+"glosa": "O livro dele.",
 "mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/e2d66ad6ba69.mp3"
+"audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
-"en": "That's her brother.",
-"thg": "/dhéts · rrãr · 'bɹâ dhãr/",
-"glosa": "Aquele é o irmão dela.",
+"en": "Her brother.",
+"thg": "/rrãr · 'bɹâ dhãr/",
+"glosa": "O irmão dela.",
 "mini": "A dona é ela: <b>her</b>, mesmo com irmão.",
-"audio": "/treino/teste/audio/b7b05c995141.mp3"
-},
-{
-"en": "I have his keys.",
-"thg": "/ái · rréév · rrîz · kííz/",
-"glosa": "Eu estou com as chaves dele.",
-"mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/e51748a14554.mp3"
+"audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
 "T": [
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "This is Jack's car.",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Jack's car.",
 "opcoes": "",
-"en": "This is his car.",
-"thg": "/dhîs · îz · rrîz · káár/",
-"glosa": "Este é o carro dele.",
+"en": "His car.",
+"thg": "/rrîz · káár/",
+"glosa": "O carro dele.",
 "mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/1a0c4f949a14.mp3"
+"audio": "/treino/teste/audio/4d4929320676.mp3"
 },
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "This is Mary's house.",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Mary's house.",
 "opcoes": "",
-"en": "This is her house.",
-"thg": "/dhîs · îz · rrãr · rráus/",
-"glosa": "Esta é a casa dela.",
+"en": "Her house.",
+"thg": "/rrãr · rráus/",
+"glosa": "A casa dela.",
 "mini": "A dona é ela: <b>her</b>.",
-"audio": "/treino/teste/audio/473c5db11ff0.mp3"
+"audio": "/treino/teste/audio/e759fcff2ec9.mp3"
 },
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "I like Ana's dog.",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Ana's dog.",
 "opcoes": "",
-"en": "I like her dog.",
-"thg": "/ái · láiᵏ · rrãr · dóᵍ/",
-"glosa": "Eu gosto do cachorro dela.",
+"en": "Her dog.",
+"thg": "/rrãr · dóᵍ/",
+"glosa": "O cachorro dela.",
 "mini": "Quem decide é o dono, não o cachorro: <b>her</b>.",
-"audio": "/treino/teste/audio/858b96112719.mp3"
+"audio": "/treino/teste/audio/08bc1ee328cd.mp3"
 },
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "I know Paul's sister.",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Paul's sister.",
 "opcoes": "",
-"en": "I know his sister.",
-"thg": "/ái · nôu · rrîz · 'sîs tãr/",
-"glosa": "Eu conheço a irmã dele.",
+"en": "His sister.",
+"thg": "/rrîz · 'sîs tãr/",
+"glosa": "A irmã dele.",
 "mini": "O dono é ele: <b>his</b>, mesmo com irmã.",
-"audio": "/treino/teste/audio/e47a049c98bb.mp3"
+"audio": "/treino/teste/audio/27e2ada4b4f4.mp3"
 },
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "Where is Sarah's bag?",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Tom's book.",
 "opcoes": "",
-"en": "Where is her bag?",
-"thg": "/wér · îz · rrãr · bééᵍ/",
-"glosa": "Onde está a bolsa dela?",
-"mini": "A dona é ela: <b>her</b>.",
-"audio": "/treino/teste/audio/c3c821bc3ec4.mp3"
-},
-{
-"op": "mod",
-"instr": "Encurte o dono.",
-"pista": "I love Tom's music.",
-"opcoes": "",
-"en": "I love his music.",
-"thg": "/ái · lâv · rrîz · 'myú ziᵏ/",
-"glosa": "Eu adoro a música dele.",
+"en": "His book.",
+"thg": "/rrîz · bôᵏ/",
+"glosa": "O livro dele.",
 "mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/e2d66ad6ba69.mp3"
+"audio": "/treino/teste/audio/ea3c28e3b9ba.mp3"
 },
 {
 "op": "mod",
-"instr": "Encurte o dono.",
-"pista": "That's Lucy's brother.",
+"instr": "Troque o nome por dele ou dela.",
+"pista": "Lucy's brother.",
 "opcoes": "",
-"en": "That's her brother.",
-"thg": "/dhéts · rrãr · 'bɹâ dhãr/",
-"glosa": "Aquele é o irmão dela.",
+"en": "Her brother.",
+"thg": "/rrãr · 'bɹâ dhãr/",
+"glosa": "O irmão dela.",
 "mini": "A dona é ela: <b>her</b>, mesmo com irmão.",
-"audio": "/treino/teste/audio/b7b05c995141.mp3"
-},
-{
-"op": "mod",
-"instr": "Encurte o dono.",
-"pista": "I have John's keys.",
-"opcoes": "",
-"en": "I have his keys.",
-"thg": "/ái · rréév · rrîz · kííz/",
-"glosa": "Eu estou com as chaves dele.",
-"mini": "O dono é ele: <b>his</b>.",
-"audio": "/treino/teste/audio/e51748a14554.mp3"
+"audio": "/treino/teste/audio/ca4918876f63.mp3"
 }
 ],
 "D": []
@@ -759,132 +658,114 @@ export const DOSES = [
 "nome": "Nosso, de vocês e deles",
 "S": [
 {
-"en": "They love their house.",
-"thg": "/dhêi · lâv · dhér · rráus/",
-"glosa": "Eles amam a casa deles.",
-"mini": "Com <b>they</b>, o <b>our</b> vira <b>their</b>.",
-"audio": "/treino/teste/audio/49277b60bc83.mp3"
+"en": "Their house.",
+"thg": "/dhér · rráus/",
+"glosa": "A casa deles.",
+"mini": "Deles, delas: <b>their</b>.",
+"audio": "/treino/teste/audio/3c3b6dd6a09a.mp3"
 },
 {
-"en": "They like their teacher.",
-"thg": "/dhêi · láiᵏ · dhér · 'tí tchãr/",
-"glosa": "Eles gostam do professor deles.",
-"mini": "<b>their</b>: deles, delas.",
-"audio": "/treino/teste/audio/3a1bc774db28.mp3"
+"en": "Their car.",
+"thg": "/dhér · káár/",
+"glosa": "O carro deles.",
+"mini": "Deles, delas: <b>their</b>.",
+"audio": "/treino/teste/audio/80347fe27fdc.mp3"
 },
 {
-"en": "We miss our friends.",
-"thg": "/wíí · mîs · 'áu ãr · fɹéndz/",
-"glosa": "A gente sente falta dos nossos amigos.",
-"mini": "Com <b>we</b>, o <b>their</b> vira <b>our</b>.",
-"audio": "/treino/teste/audio/c693244f4bae.mp3"
+"en": "Our friends.",
+"thg": "/'áu ãr · fɹéndz/",
+"glosa": "Os nossos amigos.",
+"mini": "Nosso, nossa: <b>our</b>.",
+"audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
-"en": "They visit their parents on Sundays.",
-"thg": "/dhêi · 'vî ziᵗ · dhér · 'pé ɹãnts · áán · 'sân deiz/",
-"glosa": "Eles visitam os pais deles aos domingos.",
-"mini": "<b>their</b> não muda no plural.",
-"audio": "/treino/teste/audio/0bbfcf780b37.mp3"
+"en": "Our dog.",
+"thg": "/'áu ãr · dóᵍ/",
+"glosa": "O nosso cachorro.",
+"mini": "Nosso, nossa: <b>our</b>.",
+"audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
-"en": "We love our city.",
-"thg": "/wíí · lâv · 'áu ãr · 'sî ɾi/",
-"glosa": "A gente ama a nossa cidade.",
-"mini": "<b>our</b>: nosso, nossa.",
-"audio": "/treino/teste/audio/3b425085f838.mp3"
-},
-{
-"en": "They have their tickets.",
-"thg": "/dhêi · rréév · dhér · 'tî kits/",
-"glosa": "Eles estão com os ingressos deles.",
-"mini": "<b>their</b> soa como /dhér/.",
-"audio": "/treino/teste/audio/840bef0c0efc.mp3"
-},
-{
-"en": "You need your car.",
-"thg": "/yúú · nííᵈ · yór · káár/",
-"glosa": "Vocês precisam do carro de vocês.",
+"en": "Your teacher.",
+"thg": "/yór · 'tí tchãr/",
+"glosa": "O professor de vocês.",
 "mini": "De vocês: <b>your</b>, igual ao de você.",
-"audio": "/treino/teste/audio/030a7863cb33.mp3"
+"audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
+},
+{
+"en": "Our city.",
+"thg": "/'áu ãr · 'sî ɾi/",
+"glosa": "A nossa cidade.",
+"mini": "<b>our</b> serve para nosso e nossa.",
+"audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],
 "T": [
 {
 "op": "mod",
-"instr": "Troque por they.",
-"pista": "We love our house.",
+"instr": "Troque nossa por deles.",
+"pista": "Our house.",
 "opcoes": "",
-"en": "They love their house.",
-"thg": "/dhêi · lâv · dhér · rráus/",
-"glosa": "Eles amam a casa deles.",
-"mini": "Com <b>they</b>, o <b>our</b> vira <b>their</b>.",
-"audio": "/treino/teste/audio/49277b60bc83.mp3"
+"en": "Their house.",
+"thg": "/dhér · rráus/",
+"glosa": "A casa deles.",
+"mini": "Deles, delas: <b>their</b>.",
+"audio": "/treino/teste/audio/3c3b6dd6a09a.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por they.",
-"pista": "We like our teacher.",
+"instr": "Troque nosso por deles.",
+"pista": "Our car.",
 "opcoes": "",
-"en": "They like their teacher.",
-"thg": "/dhêi · láiᵏ · dhér · 'tí tchãr/",
-"glosa": "Eles gostam do professor deles.",
-"mini": "<b>their</b>: deles, delas.",
-"audio": "/treino/teste/audio/3a1bc774db28.mp3"
+"en": "Their car.",
+"thg": "/dhér · káár/",
+"glosa": "O carro deles.",
+"mini": "Deles, delas: <b>their</b>.",
+"audio": "/treino/teste/audio/80347fe27fdc.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por we.",
-"pista": "They miss their friends.",
+"instr": "Troque deles por nossos.",
+"pista": "Their friends.",
 "opcoes": "",
-"en": "We miss our friends.",
-"thg": "/wíí · mîs · 'áu ãr · fɹéndz/",
-"glosa": "A gente sente falta dos nossos amigos.",
-"mini": "Com <b>we</b>, o <b>their</b> vira <b>our</b>.",
-"audio": "/treino/teste/audio/c693244f4bae.mp3"
+"en": "Our friends.",
+"thg": "/'áu ãr · fɹéndz/",
+"glosa": "Os nossos amigos.",
+"mini": "Nosso, nossa: <b>our</b>.",
+"audio": "/treino/teste/audio/979fc42f8ac0.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por they.",
-"pista": "We visit our parents on Sundays.",
+"instr": "Troque deles por nosso.",
+"pista": "Their dog.",
 "opcoes": "",
-"en": "They visit their parents on Sundays.",
-"thg": "/dhêi · 'vî ziᵗ · dhér · 'pé ɹãnts · áán · 'sân deiz/",
-"glosa": "Eles visitam os pais deles aos domingos.",
-"mini": "<b>their</b> não muda no plural.",
-"audio": "/treino/teste/audio/0bbfcf780b37.mp3"
+"en": "Our dog.",
+"thg": "/'áu ãr · dóᵍ/",
+"glosa": "O nosso cachorro.",
+"mini": "Nosso, nossa: <b>our</b>.",
+"audio": "/treino/teste/audio/de559cc0a8c2.mp3"
 },
 {
 "op": "mod",
-"instr": "Troque por we.",
-"pista": "They love their city.",
+"instr": "Troque nosso por de vocês.",
+"pista": "Our teacher.",
 "opcoes": "",
-"en": "We love our city.",
-"thg": "/wíí · lâv · 'áu ãr · 'sî ɾi/",
-"glosa": "A gente ama a nossa cidade.",
-"mini": "<b>our</b>: nosso, nossa.",
-"audio": "/treino/teste/audio/3b425085f838.mp3"
-},
-{
-"op": "mod",
-"instr": "Troque por they.",
-"pista": "We have our tickets.",
-"opcoes": "",
-"en": "They have their tickets.",
-"thg": "/dhêi · rréév · dhér · 'tî kits/",
-"glosa": "Eles estão com os ingressos deles.",
-"mini": "<b>their</b> soa como /dhér/.",
-"audio": "/treino/teste/audio/840bef0c0efc.mp3"
-},
-{
-"op": "mod",
-"instr": "Troque por you.",
-"pista": "We need our car.",
-"opcoes": "",
-"en": "You need your car.",
-"thg": "/yúú · nííᵈ · yór · káár/",
-"glosa": "Vocês precisam do carro de vocês.",
+"en": "Your teacher.",
+"thg": "/yór · 'tí tchãr/",
+"glosa": "O professor de vocês.",
 "mini": "De vocês: <b>your</b>, igual ao de você.",
-"audio": "/treino/teste/audio/030a7863cb33.mp3"
+"audio": "/treino/teste/audio/5ab57b1f87f0.mp3"
+},
+{
+"op": "mod",
+"instr": "Troque deles por nossa.",
+"pista": "Their city.",
+"opcoes": "",
+"en": "Our city.",
+"thg": "/'áu ãr · 'sî ɾi/",
+"glosa": "A nossa cidade.",
+"mini": "<b>our</b> serve para nosso e nossa.",
+"audio": "/treino/teste/audio/820423781b0c.mp3"
 }
 ],
 "D": []
