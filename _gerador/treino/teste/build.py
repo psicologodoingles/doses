@@ -46,7 +46,7 @@ def main():
         ps = [w for w in dict.fromkeys(re.findall(r"[a-z]+", en.lower())) if w in FRACAS]
         for w in ps:
             f, fr = FRACAS[w]
-            mini += ('<br>' if mini else '') + '🔊 <b>' + w + '</b> tem duas pronúncias: forte ' + f + ' e fraca ' + fr + '. No meio da frase, a fraca é a mais comum; sozinha ou com ênfase, sai a forte.'
+            mini += ('<br>' if mini else '') + '🔊 <b>' + w + '</b>: forte ' + f + ', fraca ' + fr + ' (a mais comum na frase).'
         return mini
     for d in DOSES:
         b = {'n': d['n'], 'nome': d['nome'], 'S': [], 'T': [], 'D': []}
