@@ -55,6 +55,9 @@ def main():
         '// Gerado por _gerador/treino/teste/build.py\nexport const DOSES = %s;\n' % json.dumps(saida, ensure_ascii=False, indent=0))
     css = re.search(r'<style>.*?</style>', open(os.path.join(AQUI, '..', 'treino.html'), encoding='utf-8').read(), re.S).group(0)
     pag = open(os.path.join(AQUI, 'teste.html'), encoding='utf-8').read().replace('{{CSS}}', css)
+    import hashlib
+    v = hashlib.md5(open(os.path.join(OUT, 'dados.js'), 'rb').read()).hexdigest()[:8]
+    pag = pag.replace("'/treino/teste/dados.js'", "'/treino/teste/dados.js?v=" + v + "'")
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(pag)
     print('teste:', sum(len(b['S']) + len(b['T']) + len(b['D']) for b in saida), 'cartões')
 
