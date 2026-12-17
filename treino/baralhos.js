@@ -320,7 +320,8 @@ export const BARALHOS = [
 "en": "the car",
 "id": "v1797359564447_2",
 "tipo": 2,
-"nota": "v1797359564447"
+"nota": "v1797359564447",
+"irmao": "v1797359564447_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">boys</span> <span style=\"color:#f78a2f\">and</span> <span style=\"color:#404040\">girls</span>",
@@ -348,7 +349,8 @@ export const BARALHOS = [
 "en": "boys and girls",
 "id": "v1797359564448_2",
 "tipo": 2,
-"nota": "v1797359564448"
+"nota": "v1797359564448",
+"irmao": "v1797359564448_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">a</span> <span style=\"color:#404040\">boy</span>",
@@ -376,7 +378,8 @@ export const BARALHOS = [
 "en": "a boy",
 "id": "v1797359564449_2",
 "tipo": 2,
-"nota": "v1797359564449"
+"nota": "v1797359564449",
+"irmao": "v1797359564449_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">the box</span>",
@@ -404,7 +407,8 @@ export const BARALHOS = [
 "en": "in the box",
 "id": "v1797359564450_2",
 "tipo": 2,
-"nota": "v1797359564450"
+"nota": "v1797359564450",
+"irmao": "v1797359564450_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">window</span>",
@@ -432,7 +436,8 @@ export const BARALHOS = [
 "en": "that window",
 "id": "v1797359564451_2",
 "tipo": 2,
-"nota": "v1797359564451"
+"nota": "v1797359564451",
+"irmao": "v1797359564451_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">the desk</span>",
@@ -460,7 +465,8 @@ export const BARALHOS = [
 "en": "on the desk",
 "id": "v1797359564452_2",
 "tipo": 2,
-"nota": "v1797359564452"
+"nota": "v1797359564452",
+"irmao": "v1797359564452_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">a salad</span> <span style=\"color:#f78a2f\">with</span> <span style=\"color:#404040\">chicken</span>",
@@ -488,7 +494,8 @@ export const BARALHOS = [
 "en": "a salad with chicken",
 "id": "v1797359564453_2",
 "tipo": 2,
-"nota": "v1797359564453"
+"nota": "v1797359564453",
+"irmao": "v1797359564453_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">the door</span>",
@@ -516,7 +523,8 @@ export const BARALHOS = [
 "en": "at the door",
 "id": "v1797359564454_2",
 "tipo": 2,
-"nota": "v1797359564454"
+"nota": "v1797359564454",
+"irmao": "v1797359564454_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">key</span>",
@@ -544,7 +552,8 @@ export const BARALHOS = [
 "en": "this key",
 "id": "v1797359564455_2",
 "tipo": 2,
-"nota": "v1797359564455"
+"nota": "v1797359564455",
+"irmao": "v1797359564455_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">his</span> <span style=\"color:#404040\">car</span>",
@@ -572,7 +581,8 @@ export const BARALHOS = [
 "en": "his car",
 "id": "v1797359564456_2",
 "tipo": 2,
-"nota": "v1797359564456"
+"nota": "v1797359564456",
+"irmao": "v1797359564456_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">train</span>",
@@ -600,7 +610,8 @@ export const BARALHOS = [
 "en": "by train",
 "id": "v1797359564457_2",
 "tipo": 2,
-"nota": "v1797359564457"
+"nota": "v1797359564457",
+"irmao": "v1797359564457_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">the airport</span>",
@@ -628,7 +639,8 @@ export const BARALHOS = [
 "en": "from the airport",
 "id": "v1797359564458_2",
 "tipo": 2,
-"nota": "v1797359564458"
+"nota": "v1797359564458",
+"irmao": "v1797359564458_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">her</span> <span style=\"color:#404040\">cat</span>",
@@ -656,7 +668,8 @@ export const BARALHOS = [
 "en": "her cat",
 "id": "v1797359564459_2",
 "tipo": 2,
-"nota": "v1797359564459"
+"nota": "v1797359564459",
+"irmao": "v1797359564459_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">or</span> <span style=\"color:#404040\">that?</span>",
@@ -684,7 +697,8 @@ export const BARALHOS = [
 "en": "this or that?",
 "id": "v1797359564460_2",
 "tipo": 2,
-"nota": "v1797359564460"
+"nota": "v1797359564460",
+"irmao": "v1797359564460_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">an</span> <span style=\"color:#404040\">actor</span>",
@@ -712,7 +726,8 @@ export const BARALHOS = [
 "en": "an actor",
 "id": "v1797359564461_2",
 "tipo": 2,
-"nota": "v1797359564461"
+"nota": "v1797359564461",
+"irmao": "v1797359564461_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">my</span> <span style=\"color:#404040\">bag</span>",
@@ -740,7 +755,8 @@ export const BARALHOS = [
 "en": "my bag",
 "id": "v1797359564462_2",
 "tipo": 2,
-"nota": "v1797359564462"
+"nota": "v1797359564462",
+"irmao": "v1797359564462_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">one</span> <span style=\"color:#404040\">child</span>",
@@ -768,7 +784,8 @@ export const BARALHOS = [
 "en": "one child",
 "id": "v1797359564463_2",
 "tipo": 2,
-"nota": "v1797359564463"
+"nota": "v1797359564463",
+"irmao": "v1797359564463_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">the students</span>",
@@ -796,7 +813,8 @@ export const BARALHOS = [
 "en": "all the students",
 "id": "v1797359564464_2",
 "tipo": 2,
-"nota": "v1797359564464"
+"nota": "v1797359564464",
+"irmao": "v1797359564464_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">their</span> <span style=\"color:#404040\">garden</span>",
@@ -824,7 +842,8 @@ export const BARALHOS = [
 "en": "their garden",
 "id": "v1797359564465_2",
 "tipo": 2,
-"nota": "v1797359564465"
+"nota": "v1797359564465",
+"irmao": "v1797359564465_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">up</span> <span style=\"color:#404040\">the river</span>",
@@ -852,7 +871,8 @@ export const BARALHOS = [
 "en": "up the river",
 "id": "v1797359564466_2",
 "tipo": 2,
-"nota": "v1797359564466"
+"nota": "v1797359564466",
+"irmao": "v1797359564466_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">a movie</span> <span style=\"color:#f78a2f\">about</span> <span style=\"color:#404040\">animals</span>",
@@ -880,7 +900,8 @@ export const BARALHOS = [
 "en": "a movie about animals",
 "id": "v1797359564467_2",
 "tipo": 2,
-"nota": "v1797359564467"
+"nota": "v1797359564467",
+"irmao": "v1797359564467_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">get</span> <span style=\"color:#404040\">a taxi</span>",
@@ -908,7 +929,8 @@ export const BARALHOS = [
 "en": "get a taxi",
 "id": "v1797359564468_2",
 "tipo": 2,
-"nota": "v1797359564468"
+"nota": "v1797359564468",
+"irmao": "v1797359564468_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">which</span> <span style=\"color:#404040\">bus?</span>",
@@ -936,7 +958,8 @@ export const BARALHOS = [
 "en": "which bus?",
 "id": "v1797359564469_2",
 "tipo": 2,
-"nota": "v1797359564469"
+"nota": "v1797359564469",
+"irmao": "v1797359564469_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">make</span> <span style=\"color:#404040\">coffee</span>",
@@ -964,7 +987,8 @@ export const BARALHOS = [
 "en": "make coffee",
 "id": "v1797359564470_2",
 "tipo": 2,
-"nota": "v1797359564470"
+"nota": "v1797359564470",
+"irmao": "v1797359564470_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">like</span> <span style=\"color:#404040\">my dad</span>",
@@ -992,7 +1016,8 @@ export const BARALHOS = [
 "en": "like my dad",
 "id": "v1797359564471_2",
 "tipo": 2,
-"nota": "v1797359564471"
+"nota": "v1797359564471",
+"irmao": "v1797359564471_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">no</span> <span style=\"color:#404040\">food</span>",
@@ -1020,7 +1045,8 @@ export const BARALHOS = [
 "en": "no food",
 "id": "v1797359564472_2",
 "tipo": 2,
-"nota": "v1797359564472"
+"nota": "v1797359564472",
+"irmao": "v1797359564472_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">say</span> <span style=\"color:#404040\">no</span>",
@@ -1048,7 +1074,8 @@ export const BARALHOS = [
 "en": "say no",
 "id": "v1797359564473_2",
 "tipo": 2,
-"nota": "v1797359564473"
+"nota": "v1797359564473",
+"irmao": "v1797359564473_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">take</span> <span style=\"color:#404040\">a bath</span>",
@@ -1076,7 +1103,8 @@ export const BARALHOS = [
 "en": "take a bath",
 "id": "v1797359564474_2",
 "tipo": 2,
-"nota": "v1797359564474"
+"nota": "v1797359564474",
+"irmao": "v1797359564474_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">young</span> <span style=\"color:#f78a2f\">people</span>",
@@ -1104,7 +1132,8 @@ export const BARALHOS = [
 "en": "young people",
 "id": "v1797359564475_2",
 "tipo": 2,
-"nota": "v1797359564475"
+"nota": "v1797359564475",
+"irmao": "v1797359564475_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">every</span> <span style=\"color:#f78a2f\">year</span>",
@@ -1132,7 +1161,8 @@ export const BARALHOS = [
 "en": "every year",
 "id": "v1797359564476_2",
 "tipo": 2,
-"nota": "v1797359564476"
+"nota": "v1797359564476",
+"irmao": "v1797359564476_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">year</span>",
@@ -1160,7 +1190,8 @@ export const BARALHOS = [
 "en": "this year",
 "id": "v1797359564477_2",
 "tipo": 2,
-"nota": "v1797359564477"
+"nota": "v1797359564477",
+"irmao": "v1797359564477_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">your</span> <span style=\"color:#404040\">camera</span>",
@@ -1188,7 +1219,8 @@ export const BARALHOS = [
 "en": "your camera",
 "id": "v1797359564478_2",
 "tipo": 2,
-"nota": "v1797359564478"
+"nota": "v1797359564478",
+"irmao": "v1797359564478_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">do</span> <span style=\"color:#404040\">your homework</span>",
@@ -1216,7 +1248,8 @@ export const BARALHOS = [
 "en": "do your homework",
 "id": "v1797359564479_2",
 "tipo": 2,
-"nota": "v1797359564479"
+"nota": "v1797359564479",
+"irmao": "v1797359564479_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">good</span> <span style=\"color:#404040\">boy</span>",
@@ -1244,7 +1277,8 @@ export const BARALHOS = [
 "en": "good boy",
 "id": "v1797359564480_2",
 "tipo": 2,
-"nota": "v1797359564480"
+"nota": "v1797359564480",
+"irmao": "v1797359564480_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">some</span> <span style=\"color:#404040\">boxes</span>",
@@ -1272,7 +1306,8 @@ export const BARALHOS = [
 "en": "some boxes",
 "id": "v1797359564481_2",
 "tipo": 2,
-"nota": "v1797359564481"
+"nota": "v1797359564481",
+"irmao": "v1797359564481_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">see</span> <span style=\"color:#404040\">the mountains</span>",
@@ -1300,7 +1335,8 @@ export const BARALHOS = [
 "en": "see the mountains",
 "id": "v1797359564482_2",
 "tipo": 2,
-"nota": "v1797359564482"
+"nota": "v1797359564482",
+"irmao": "v1797359564482_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">other</span> <span style=\"color:#404040\">girls</span>",
@@ -1328,7 +1364,8 @@ export const BARALHOS = [
 "en": "other girls",
 "id": "v1797359564483_2",
 "tipo": 2,
-"nota": "v1797359564483"
+"nota": "v1797359564483",
+"irmao": "v1797359564483_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">and</span> <span style=\"color:#f78a2f\">then</span><span style=\"color:#404040\">?</span>",
@@ -1356,7 +1393,8 @@ export const BARALHOS = [
 "en": "and then?",
 "id": "v1797359564484_2",
 "tipo": 2,
-"nota": "v1797359564484"
+"nota": "v1797359564484",
+"irmao": "v1797359564484_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">look</span> <span style=\"color:#404040\">at the stars</span>",
@@ -1384,7 +1422,8 @@ export const BARALHOS = [
 "en": "look at the stars",
 "id": "v1797359564485_2",
 "tipo": 2,
-"nota": "v1797359564485"
+"nota": "v1797359564485",
+"irmao": "v1797359564485_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">just</span> <span style=\"color:#404040\">looking</span>",
@@ -1412,7 +1451,8 @@ export const BARALHOS = [
 "en": "just looking",
 "id": "v1797359564486_2",
 "tipo": 2,
-"nota": "v1797359564486"
+"nota": "v1797359564486",
+"irmao": "v1797359564486_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">look</span> <span style=\"color:#f78a2f\">into</span> <span style=\"color:#404040\">my eyes</span>",
@@ -1440,7 +1480,8 @@ export const BARALHOS = [
 "en": "look into my eyes",
 "id": "v1797359564487_2",
 "tipo": 2,
-"nota": "v1797359564487"
+"nota": "v1797359564487",
+"irmao": "v1797359564487_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">come</span> <span style=\"color:#404040\">home</span>",
@@ -1468,7 +1509,8 @@ export const BARALHOS = [
 "en": "come home",
 "id": "v1797359564488_2",
 "tipo": 2,
-"nota": "v1797359564488"
+"nota": "v1797359564488",
+"irmao": "v1797359564488_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">its</span> <span style=\"color:#404040\">color</span>",
@@ -1496,7 +1538,8 @@ export const BARALHOS = [
 "en": "its color",
 "id": "v1797359564489_2",
 "tipo": 2,
-"nota": "v1797359564489"
+"nota": "v1797359564489",
+"irmao": "v1797359564489_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">a bridge</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the river</span>",
@@ -1524,7 +1567,8 @@ export const BARALHOS = [
 "en": "a bridge over the river",
 "id": "v1797359564490_2",
 "tipo": 2,
-"nota": "v1797359564490"
+"nota": "v1797359564490",
+"irmao": "v1797359564490_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">after</span> <span style=\"color:#404040\">dinner</span>",
@@ -1552,7 +1596,8 @@ export const BARALHOS = [
 "en": "after dinner",
 "id": "v1797359564491_2",
 "tipo": 2,
-"nota": "v1797359564491"
+"nota": "v1797359564491",
+"irmao": "v1797359564491_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">use</span> <span style=\"color:#404040\">a pencil</span>",
@@ -1580,7 +1625,8 @@ export const BARALHOS = [
 "en": "use a pencil",
 "id": "v1797359564492_2",
 "tipo": 2,
-"nota": "v1797359564492"
+"nota": "v1797359564492",
+"irmao": "v1797359564492_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">two</span> <span style=\"color:#404040\">taxis</span>",
@@ -1608,7 +1654,8 @@ export const BARALHOS = [
 "en": "two taxis",
 "id": "v1797359564493_2",
 "tipo": 2,
-"nota": "v1797359564493"
+"nota": "v1797359564493",
+"irmao": "v1797359564493_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">our</span> <span style=\"color:#404040\">kitchen</span>",
@@ -1636,7 +1683,8 @@ export const BARALHOS = [
 "en": "our kitchen",
 "id": "v1797359564494_2",
 "tipo": 2,
-"nota": "v1797359564494"
+"nota": "v1797359564494",
+"irmao": "v1797359564494_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">at</span> <span style=\"color:#f78a2f\">work</span>",
@@ -1664,7 +1712,8 @@ export const BARALHOS = [
 "en": "at work",
 "id": "v1797359564495_2",
 "tipo": 2,
-"nota": "v1797359564495"
+"nota": "v1797359564495",
+"irmao": "v1797359564495_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">work</span> <span style=\"color:#f78a2f\">as</span> <span style=\"color:#404040\">a waiter</span>",
@@ -1692,7 +1741,8 @@ export const BARALHOS = [
 "en": "work as a waiter",
 "id": "v1797359564496_2",
 "tipo": 2,
-"nota": "v1797359564496"
+"nota": "v1797359564496",
+"irmao": "v1797359564496_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">my</span> <span style=\"color:#f78a2f\">first</span> <span style=\"color:#404040\">birthday</span>",
@@ -1720,7 +1770,8 @@ export const BARALHOS = [
 "en": "my first birthday",
 "id": "v1797359564497_2",
 "tipo": 2,
-"nota": "v1797359564497"
+"nota": "v1797359564497",
+"irmao": "v1797359564497_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">way</span>",
@@ -1748,7 +1799,8 @@ export const BARALHOS = [
 "en": "this way",
 "id": "v1797359564498_2",
 "tipo": 2,
-"nota": "v1797359564498"
+"nota": "v1797359564498",
+"irmao": "v1797359564498_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">new</span> <span style=\"color:#404040\">phone</span>",
@@ -1776,7 +1828,8 @@ export const BARALHOS = [
 "en": "new phone",
 "id": "v1797359564499_2",
 "tipo": 2,
-"nota": "v1797359564499"
+"nota": "v1797359564499",
+"irmao": "v1797359564499_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">want</span> <span style=\"color:#404040\">ice cream</span>",
@@ -1804,7 +1857,8 @@ export const BARALHOS = [
 "en": "want ice cream",
 "id": "v1797359564500_2",
 "tipo": 2,
-"nota": "v1797359564500"
+"nota": "v1797359564500",
+"irmao": "v1797359564500_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">these</span> <span style=\"color:#404040\">apples</span>",
@@ -1832,7 +1886,8 @@ export const BARALHOS = [
 "en": "these apples",
 "id": "v1797359564501_2",
 "tipo": 2,
-"nota": "v1797359564501"
+"nota": "v1797359564501",
+"irmao": "v1797359564501_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">give</span> <span style=\"color:#404040\">her flowers</span>",
@@ -1860,7 +1915,8 @@ export const BARALHOS = [
 "en": "give her flowers",
 "id": "v1797359564502_2",
 "tipo": 2,
-"nota": "v1797359564502"
+"nota": "v1797359564502",
+"irmao": "v1797359564502_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">give</span> <span style=\"color:#f78a2f\">me</span>",
@@ -1888,7 +1944,8 @@ export const BARALHOS = [
 "en": "give me",
 "id": "v1797359564503_2",
 "tipo": 2,
-"nota": "v1797359564503"
+"nota": "v1797359564503",
+"irmao": "v1797359564503_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">better</span> <span style=\"color:#f78a2f\">than</span> <span style=\"color:#404040\">me</span>",
@@ -1916,7 +1973,8 @@ export const BARALHOS = [
 "en": "better than me",
 "id": "v1797359564504_2",
 "tipo": 2,
-"nota": "v1797359564504"
+"nota": "v1797359564504",
+"irmao": "v1797359564504_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">day</span> <span style=\"color:#404040\">and night</span>",
@@ -1944,7 +2002,8 @@ export const BARALHOS = [
 "en": "day and night",
 "id": "v1797359564505_2",
 "tipo": 2,
-"nota": "v1797359564505"
+"nota": "v1797359564505",
+"irmao": "v1797359564505_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">work</span> <span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">day</span>",
@@ -1972,7 +2031,8 @@ export const BARALHOS = [
 "en": "work all day",
 "id": "v1797359564506_2",
 "tipo": 2,
-"nota": "v1797359564506"
+"nota": "v1797359564506",
+"irmao": "v1797359564506_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">most</span> <span style=\"color:#404040\">teachers</span>",
@@ -2000,7 +2060,8 @@ export const BARALHOS = [
 "en": "most teachers",
 "id": "v1797359564507_2",
 "tipo": 2,
-"nota": "v1797359564507"
+"nota": "v1797359564507",
+"irmao": "v1797359564507_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">look at</span> <span style=\"color:#f78a2f\">us</span>",
@@ -2028,7 +2089,8 @@ export const BARALHOS = [
 "en": "look at us",
 "id": "v1797359564508_2",
 "tipo": 2,
-"nota": "v1797359564508"
+"nota": "v1797359564508",
+"irmao": "v1797359564508_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">one</span> <span style=\"color:#f78a2f\">of</span> <span style=\"color:#404040\">us</span>",
@@ -2056,7 +2118,8 @@ export const BARALHOS = [
 "en": "one of us",
 "id": "v1797359564509_2",
 "tipo": 2,
-"nota": "v1797359564509"
+"nota": "v1797359564509",
+"irmao": "v1797359564509_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">make dinner</span>",
@@ -2084,7 +2147,8 @@ export const BARALHOS = [
 "en": "to make dinner",
 "id": "v1797359564510_2",
 "tipo": 2,
-"nota": "v1797359564510"
+"nota": "v1797359564510",
+"irmao": "v1797359564510_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">go</span> <span style=\"color:#404040\">to bed</span>",
@@ -2112,7 +2176,8 @@ export const BARALHOS = [
 "en": "go to bed",
 "id": "v1797359564511_2",
 "tipo": 2,
-"nota": "v1797359564511"
+"nota": "v1797359564511",
+"irmao": "v1797359564511_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">work</span>",
@@ -2140,7 +2205,8 @@ export const BARALHOS = [
 "en": "go to work",
 "id": "v1797359564512_2",
 "tipo": 2,
-"nota": "v1797359564512"
+"nota": "v1797359564512",
+"irmao": "v1797359564512_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">the park</span>",
@@ -2168,7 +2234,8 @@ export const BARALHOS = [
 "en": "go to the park",
 "id": "v1797359564513_2",
 "tipo": 2,
-"nota": "v1797359564513"
+"nota": "v1797359564513",
+"irmao": "v1797359564513_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">there</span>",
@@ -2196,7 +2263,8 @@ export const BARALHOS = [
 "en": "go there",
 "id": "v1797359564514_2",
 "tipo": 2,
-"nota": "v1797359564514"
+"nota": "v1797359564514",
+"irmao": "v1797359564514_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">go</span> <span style=\"color:#f78a2f\">out</span>",
@@ -2224,7 +2292,8 @@ export const BARALHOS = [
 "en": "go out",
 "id": "v1797359564515_2",
 "tipo": 2,
-"nota": "v1797359564515"
+"nota": "v1797359564515",
+"irmao": "v1797359564515_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">a glass</span> <span style=\"color:#f78a2f\">of</span> <span style=\"color:#404040\">beer</span>",
@@ -2252,7 +2321,8 @@ export const BARALHOS = [
 "en": "a glass of beer",
 "id": "v1797359564516_2",
 "tipo": 2,
-"nota": "v1797359564516"
+"nota": "v1797359564516",
+"irmao": "v1797359564516_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">2027</span>",
@@ -2280,7 +2350,8 @@ export const BARALHOS = [
 "en": "in 2027",
 "id": "v1797359564517_2",
 "tipo": 2,
-"nota": "v1797359564517"
+"nota": "v1797359564517",
+"irmao": "v1797359564517_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">in</span> <span style=\"color:#404040\">the morning</span>",
@@ -2308,7 +2379,8 @@ export const BARALHOS = [
 "en": "in the morning",
 "id": "v1797359564518_2",
 "tipo": 2,
-"nota": "v1797359564518"
+"nota": "v1797359564518",
+"irmao": "v1797359564518_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">come</span> <span style=\"color:#f78a2f\">in</span>",
@@ -2336,7 +2408,8 @@ export const BARALHOS = [
 "en": "come in",
 "id": "v1797359564519_2",
 "tipo": 2,
-"nota": "v1797359564519"
+"nota": "v1797359564519",
+"irmao": "v1797359564519_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">take</span> <span style=\"color:#f78a2f\">it</span>",
@@ -2364,7 +2437,8 @@ export const BARALHOS = [
 "en": "take it",
 "id": "v1797359564520_2",
 "tipo": 2,
-"nota": "v1797359564520"
+"nota": "v1797359564520",
+"irmao": "v1797359564520_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">think</span> <span style=\"color:#404040\">about it</span>",
@@ -2392,7 +2466,8 @@ export const BARALHOS = [
 "en": "think about it",
 "id": "v1797359564521_2",
 "tipo": 2,
-"nota": "v1797359564521"
+"nota": "v1797359564521",
+"irmao": "v1797359564521_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">how</span> <span style=\"color:#404040\">did it go?</span>",
@@ -2420,7 +2495,8 @@ export const BARALHOS = [
 "en": "how did it go?",
 "id": "v1797359564522_2",
 "tipo": 2,
-"nota": "v1797359564522"
+"nota": "v1797359564522",
+"irmao": "v1797359564522_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">clothes</span> <span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">school</span>",
@@ -2448,7 +2524,8 @@ export const BARALHOS = [
 "en": "clothes for school",
 "id": "v1797359564523_2",
 "tipo": 2,
-"nota": "v1797359564523"
+"nota": "v1797359564523",
+"irmao": "v1797359564523_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">Main Street</span>",
@@ -2476,7 +2553,8 @@ export const BARALHOS = [
 "en": "on Main Street",
 "id": "v1797359564524_2",
 "tipo": 2,
-"nota": "v1797359564524"
+"nota": "v1797359564524",
+"irmao": "v1797359564524_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">the bus</span>",
@@ -2504,7 +2582,8 @@ export const BARALHOS = [
 "en": "on the bus",
 "id": "v1797359564525_2",
 "tipo": 2,
-"nota": "v1797359564525"
+"nota": "v1797359564525",
+"irmao": "v1797359564525_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">on</span> <span style=\"color:#404040\">my birthday</span>",
@@ -2532,7 +2611,8 @@ export const BARALHOS = [
 "en": "on my birthday",
 "id": "v1797359564526_2",
 "tipo": 2,
-"nota": "v1797359564526"
+"nota": "v1797359564526",
+"irmao": "v1797359564526_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">with</span> <span style=\"color:#f78a2f\">you</span>",
@@ -2560,7 +2640,8 @@ export const BARALHOS = [
 "en": "with you",
 "id": "v1797359564527_2",
 "tipo": 2,
-"nota": "v1797359564527"
+"nota": "v1797359564527",
+"irmao": "v1797359564527_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">would</span> <span style=\"color:#404040\">you go?</span>",
@@ -2588,7 +2669,8 @@ export const BARALHOS = [
 "en": "would you go?",
 "id": "v1797359564528_2",
 "tipo": 2,
-"nota": "v1797359564528"
+"nota": "v1797359564528",
+"irmao": "v1797359564528_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">when</span> <span style=\"color:#404040\">you come</span>",
@@ -2616,7 +2698,8 @@ export const BARALHOS = [
 "en": "when you come",
 "id": "v1797359564529_2",
 "tipo": 2,
-"nota": "v1797359564529"
+"nota": "v1797359564529",
+"irmao": "v1797359564529_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">could</span> <span style=\"color:#404040\">you do it?</span>",
@@ -2644,7 +2727,8 @@ export const BARALHOS = [
 "en": "could you do it?",
 "id": "v1797359564530_2",
 "tipo": 2,
-"nota": "v1797359564530"
+"nota": "v1797359564530",
+"irmao": "v1797359564530_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">work</span>",
@@ -2672,7 +2756,8 @@ export const BARALHOS = [
 "en": "at work",
 "id": "v1797359564531_2",
 "tipo": 2,
-"nota": "v1797359564531"
+"nota": "v1797359564531",
+"irmao": "v1797359564531_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">the party</span>",
@@ -2700,7 +2785,8 @@ export const BARALHOS = [
 "en": "at the party",
 "id": "v1797359564532_2",
 "tipo": 2,
-"nota": "v1797359564532"
+"nota": "v1797359564532",
+"irmao": "v1797359564532_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">3:00</span>",
@@ -2728,7 +2814,8 @@ export const BARALHOS = [
 "en": "at 3:00",
 "id": "v1797359564533_2",
 "tipo": 2,
-"nota": "v1797359564533"
+"nota": "v1797359564533",
+"irmao": "v1797359564533_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">at</span> <span style=\"color:#404040\">night</span>",
@@ -2756,7 +2843,8 @@ export const BARALHOS = [
 "en": "at night",
 "id": "v1797359564534_2",
 "tipo": 2,
-"nota": "v1797359564534"
+"nota": "v1797359564534",
+"irmao": "v1797359564534_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">photos</span> <span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">my son</span>",
@@ -2784,7 +2872,8 @@ export const BARALHOS = [
 "en": "photos by my son",
 "id": "v1797359564535_2",
 "tipo": 2,
-"nota": "v1797359564535"
+"nota": "v1797359564535",
+"irmao": "v1797359564535_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">by</span> <span style=\"color:#404040\">the window</span>",
@@ -2812,7 +2901,8 @@ export const BARALHOS = [
 "en": "by the window",
 "id": "v1797359564536_2",
 "tipo": 2,
-"nota": "v1797359564536"
+"nota": "v1797359564536",
+"irmao": "v1797359564536_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">my mom</span>",
@@ -2840,7 +2930,8 @@ export const BARALHOS = [
 "en": "from my mom",
 "id": "v1797359564537_2",
 "tipo": 2,
-"nota": "v1797359564537"
+"nota": "v1797359564537",
+"irmao": "v1797359564537_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">this</span> <span style=\"color:#f78a2f\">one</span>",
@@ -2868,7 +2959,8 @@ export const BARALHOS = [
 "en": "this one",
 "id": "v1797359564538_2",
 "tipo": 2,
-"nota": "v1797359564538"
+"nota": "v1797359564538",
+"irmao": "v1797359564538_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">all</span> <span style=\"color:#404040\">the milk</span>",
@@ -2896,7 +2988,8 @@ export const BARALHOS = [
 "en": "all the milk",
 "id": "v1797359564539_2",
 "tipo": 2,
-"nota": "v1797359564539"
+"nota": "v1797359564539",
+"irmao": "v1797359564539_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">what</span> <span style=\"color:#404040\">movie?</span>",
@@ -2924,7 +3017,8 @@ export const BARALHOS = [
 "en": "what movie?",
 "id": "v1797359564540_2",
 "tipo": 2,
-"nota": "v1797359564540"
+"nota": "v1797359564540",
+"irmao": "v1797359564540_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">what</span> <span style=\"color:#f78a2f\">time</span>",
@@ -2952,7 +3046,8 @@ export const BARALHOS = [
 "en": "what time",
 "id": "v1797359564541_2",
 "tipo": 2,
-"nota": "v1797359564541"
+"nota": "v1797359564541",
+"irmao": "v1797359564541_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">the first time</span>",
@@ -2980,7 +3075,8 @@ export const BARALHOS = [
 "en": "for the first time",
 "id": "v1797359564542_2",
 "tipo": 2,
-"nota": "v1797359564542"
+"nota": "v1797359564542",
+"irmao": "v1797359564542_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">so</span> <span style=\"color:#404040\">good</span>",
@@ -3008,7 +3104,8 @@ export const BARALHOS = [
 "en": "so good",
 "id": "v1797359564543_2",
 "tipo": 2,
-"nota": "v1797359564543"
+"nota": "v1797359564543",
+"irmao": "v1797359564543_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">look</span> <span style=\"color:#f78a2f\">up</span>",
@@ -3036,7 +3133,8 @@ export const BARALHOS = [
 "en": "look up",
 "id": "v1797359564544_2",
 "tipo": 2,
-"nota": "v1797359564544"
+"nota": "v1797359564544",
+"irmao": "v1797359564544_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">about</span> <span style=\"color:#404040\">10 people</span>",
@@ -3064,7 +3162,8 @@ export const BARALHOS = [
 "en": "about 10 people",
 "id": "v1797359564545_2",
 "tipo": 2,
-"nota": "v1797359564545"
+"nota": "v1797359564545",
+"irmao": "v1797359564545_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">for</span> <span style=\"color:#f78a2f\">me</span>",
@@ -3092,7 +3191,8 @@ export const BARALHOS = [
 "en": "for me",
 "id": "v1797359564546_2",
 "tipo": 2,
-"nota": "v1797359564546"
+"nota": "v1797359564546",
+"irmao": "v1797359564546_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">fruits</span> <span style=\"color:#f78a2f\">like</span> <span style=\"color:#404040\">apples</span>",
@@ -3120,7 +3220,8 @@ export const BARALHOS = [
 "en": "fruits like apples",
 "id": "v1797359564547_2",
 "tipo": 2,
-"nota": "v1797359564547"
+"nota": "v1797359564547",
+"irmao": "v1797359564547_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">no</span><span style=\"color:#404040\">,</span> <span style=\"color:#404040\">thanks</span>",
@@ -3148,7 +3249,8 @@ export const BARALHOS = [
 "en": "no, thanks",
 "id": "v1797359564548_2",
 "tipo": 2,
-"nota": "v1797359564548"
+"nota": "v1797359564548",
+"irmao": "v1797359564548_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">want</span> <span style=\"color:#f78a2f\">some</span> <span style=\"color:#404040\">ice cream?</span>",
@@ -3176,7 +3278,8 @@ export const BARALHOS = [
 "en": "want some ice cream?",
 "id": "v1797359564549_2",
 "tipo": 2,
-"nota": "v1797359564549"
+"nota": "v1797359564549",
+"irmao": "v1797359564549_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">hair</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the eyes</span>",
@@ -3204,7 +3307,8 @@ export const BARALHOS = [
 "en": "hair over the eyes",
 "id": "v1797359564550_2",
 "tipo": 2,
-"nota": "v1797359564550"
+"nota": "v1797359564550",
+"irmao": "v1797359564550_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">get</span> <span style=\"color:#f78a2f\">over</span> <span style=\"color:#404040\">the wall</span>",
@@ -3232,7 +3336,8 @@ export const BARALHOS = [
 "en": "get over the wall",
 "id": "v1797359564551_2",
 "tipo": 2,
-"nota": "v1797359564551"
+"nota": "v1797359564551",
+"irmao": "v1797359564551_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">work</span> <span style=\"color:#404040\">in the hospital</span>",
@@ -3260,7 +3365,8 @@ export const BARALHOS = [
 "en": "work in the hospital",
 "id": "v1797359564552_2",
 "tipo": 2,
-"nota": "v1797359564552"
+"nota": "v1797359564552",
+"irmao": "v1797359564552_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">you go</span> <span style=\"color:#f78a2f\">first</span>",
@@ -3288,7 +3394,8 @@ export const BARALHOS = [
 "en": "you go first",
 "id": "v1797359564553_2",
 "tipo": 2,
-"nota": "v1797359564553"
+"nota": "v1797359564553",
+"irmao": "v1797359564553_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">even</span> <span style=\"color:#404040\">my dad</span>",
@@ -3316,7 +3423,8 @@ export const BARALHOS = [
 "en": "even my dad",
 "id": "v1797359564554_2",
 "tipo": 2,
-"nota": "v1797359564554"
+"nota": "v1797359564554",
+"irmao": "v1797359564554_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">any</span> <span style=\"color:#404040\">photos?</span>",
@@ -3344,7 +3452,8 @@ export const BARALHOS = [
 "en": "any photos?",
 "id": "v1797359564555_2",
 "tipo": 2,
-"nota": "v1797359564555"
+"nota": "v1797359564555",
+"irmao": "v1797359564555_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'m</span> <span style=\"color:#404040\">a teacher</span>",
@@ -3372,7 +3481,8 @@ export const BARALHOS = [
 "en": "I'm a teacher",
 "id": "v1797359564556_2",
 "tipo": 2,
-"nota": "v1797359564556"
+"nota": "v1797359564556",
+"irmao": "v1797359564556_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">I</span><span style=\"color:#404040\">'m</span> <span style=\"color:#404040\">a singer</span>",
@@ -3400,7 +3510,8 @@ export const BARALHOS = [
 "en": "I'm a singer",
 "id": "v1797359564557_2",
 "tipo": 2,
-"nota": "v1797359564557"
+"nota": "v1797359564557",
+"irmao": "v1797359564557_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I come</span> <span style=\"color:#f78a2f\">from</span> <span style=\"color:#404040\">Brazil</span>",
@@ -3428,7 +3539,8 @@ export const BARALHOS = [
 "en": "I come from Brazil",
 "id": "v1797359564558_2",
 "tipo": 2,
-"nota": "v1797359564558"
+"nota": "v1797359564558",
+"irmao": "v1797359564558_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">how do I get</span> <span style=\"color:#f78a2f\">there</span><span style=\"color:#404040\">?</span>",
@@ -3456,7 +3568,8 @@ export const BARALHOS = [
 "en": "how do I get there?",
 "id": "v1797359564559_2",
 "tipo": 2,
-"nota": "v1797359564559"
+"nota": "v1797359564559",
+"irmao": "v1797359564559_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">have</span> <span style=\"color:#404040\">a brother</span>",
@@ -3484,7 +3597,8 @@ export const BARALHOS = [
 "en": "I have a brother",
 "id": "v1797359564560_2",
 "tipo": 2,
-"nota": "v1797359564560"
+"nota": "v1797359564560",
+"irmao": "v1797359564560_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">do you have</span> <span style=\"color:#f78a2f\">time</span><span style=\"color:#404040\">?</span>",
@@ -3512,7 +3626,8 @@ export const BARALHOS = [
 "en": "do you have time?",
 "id": "v1797359564561_2",
 "tipo": 2,
-"nota": "v1797359564561"
+"nota": "v1797359564561",
+"irmao": "v1797359564561_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">it</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a mouse</span>",
@@ -3540,7 +3655,8 @@ export const BARALHOS = [
 "en": "it's a mouse",
 "id": "v1797359564562_2",
 "tipo": 2,
-"nota": "v1797359564562"
+"nota": "v1797359564562",
+"irmao": "v1797359564562_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">it's</span> <span style=\"color:#f78a2f\">for</span> <span style=\"color:#404040\">you</span>",
@@ -3568,7 +3684,8 @@ export const BARALHOS = [
 "en": "it's for you",
 "id": "v1797359564563_2",
 "tipo": 2,
-"nota": "v1797359564563"
+"nota": "v1797359564563",
+"irmao": "v1797359564563_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I'm</span> <span style=\"color:#f78a2f\">not</span> <span style=\"color:#404040\">a singer</span>",
@@ -3596,7 +3713,8 @@ export const BARALHOS = [
 "en": "I'm not a singer",
 "id": "v1797359564564_2",
 "tipo": 2,
-"nota": "v1797359564564"
+"nota": "v1797359564564",
+"irmao": "v1797359564564_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">time</span>",
@@ -3624,7 +3742,8 @@ export const BARALHOS = [
 "en": "not this time",
 "id": "v1797359564565_2",
 "tipo": 2,
-"nota": "v1797359564565"
+"nota": "v1797359564565",
+"irmao": "v1797359564565_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">he</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a waiter</span>",
@@ -3652,7 +3771,8 @@ export const BARALHOS = [
 "en": "he's a waiter",
 "id": "v1797359564566_2",
 "tipo": 2,
-"nota": "v1797359564566"
+"nota": "v1797359564566",
+"irmao": "v1797359564566_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">you</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">a dancer</span>",
@@ -3680,7 +3800,8 @@ export const BARALHOS = [
 "en": "you're a dancer",
 "id": "v1797359564567_2",
 "tipo": 2,
-"nota": "v1797359564567"
+"nota": "v1797359564567",
+"irmao": "v1797359564567_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">they</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">brothers</span>",
@@ -3708,7 +3829,8 @@ export const BARALHOS = [
 "en": "they're brothers",
 "id": "v1797359564568_2",
 "tipo": 2,
-"nota": "v1797359564568"
+"nota": "v1797359564568",
+"irmao": "v1797359564568_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">we</span><span style=\"color:#404040\">'re</span> <span style=\"color:#404040\">friends</span>",
@@ -3736,7 +3858,8 @@ export const BARALHOS = [
 "en": "we're friends",
 "id": "v1797359564569_2",
 "tipo": 2,
-"nota": "v1797359564569"
+"nota": "v1797359564569",
+"irmao": "v1797359564569_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">she</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a farmer</span>",
@@ -3764,7 +3887,8 @@ export const BARALHOS = [
 "en": "she's a farmer",
 "id": "v1797359564570_2",
 "tipo": 2,
-"nota": "v1797359564570"
+"nota": "v1797359564570",
+"irmao": "v1797359564570_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'ll</span> <span style=\"color:#404040\">do it</span>",
@@ -3792,7 +3916,8 @@ export const BARALHOS = [
 "en": "I'll do it",
 "id": "v1797359564571_2",
 "tipo": 2,
-"nota": "v1797359564571"
+"nota": "v1797359564571",
+"irmao": "v1797359564571_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">what</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">that?</span>",
@@ -3820,7 +3945,8 @@ export const BARALHOS = [
 "en": "what's that?",
 "id": "v1797359564572_2",
 "tipo": 2,
-"nota": "v1797359564572"
+"nota": "v1797359564572",
+"irmao": "v1797359564572_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">who</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">she?</span>",
@@ -3848,7 +3974,8 @@ export const BARALHOS = [
 "en": "who's she?",
 "id": "v1797359564573_2",
 "tipo": 2,
-"nota": "v1797359564573"
+"nota": "v1797359564573",
+"irmao": "v1797359564573_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">can</span> <span style=\"color:#404040\">I go?</span>",
@@ -3876,7 +4003,8 @@ export const BARALHOS = [
 "en": "can I go?",
 "id": "v1797359564574_2",
 "tipo": 2,
-"nota": "v1797359564574"
+"nota": "v1797359564574",
+"irmao": "v1797359564574_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">but</span> <span style=\"color:#404040\">I can't</span>",
@@ -3904,7 +4032,8 @@ export const BARALHOS = [
 "en": "but I can't",
 "id": "v1797359564575_2",
 "tipo": 2,
-"nota": "v1797359564575"
+"nota": "v1797359564575",
+"irmao": "v1797359564575_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">so</span> <span style=\"color:#404040\">we can go</span>",
@@ -3932,7 +4061,8 @@ export const BARALHOS = [
 "en": "so we can go",
 "id": "v1797359564576_2",
 "tipo": 2,
-"nota": "v1797359564576"
+"nota": "v1797359564576",
+"irmao": "v1797359564576_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">if</span> <span style=\"color:#404040\">you can</span>",
@@ -3960,7 +4090,8 @@ export const BARALHOS = [
 "en": "if you can",
 "id": "v1797359564577_2",
 "tipo": 2,
-"nota": "v1797359564577"
+"nota": "v1797359564577",
+"irmao": "v1797359564577_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">know</span>",
@@ -3988,7 +4119,8 @@ export const BARALHOS = [
 "en": "I know",
 "id": "v1797359564578_2",
 "tipo": 2,
-"nota": "v1797359564578"
+"nota": "v1797359564578",
+"irmao": "v1797359564578_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I know</span> <span style=\"color:#f78a2f\">him</span>",
@@ -4016,7 +4148,8 @@ export const BARALHOS = [
 "en": "I know him",
 "id": "v1797359564579_2",
 "tipo": 2,
-"nota": "v1797359564579"
+"nota": "v1797359564579",
+"irmao": "v1797359564579_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I see</span> <span style=\"color:#f78a2f\">them</span>",
@@ -4044,7 +4177,8 @@ export const BARALHOS = [
 "en": "I see them",
 "id": "v1797359564580_2",
 "tipo": 2,
-"nota": "v1797359564580"
+"nota": "v1797359564580",
+"irmao": "v1797359564580_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">now</span>",
@@ -4072,7 +4206,8 @@ export const BARALHOS = [
 "en": "not now",
 "id": "v1797359564581_2",
 "tipo": 2,
-"nota": "v1797359564581"
+"nota": "v1797359564581",
+"irmao": "v1797359564581_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">only</span> <span style=\"color:#404040\">if you want</span>",
@@ -4100,7 +4235,8 @@ export const BARALHOS = [
 "en": "only if you want",
 "id": "v1797359564582_2",
 "tipo": 2,
-"nota": "v1797359564582"
+"nota": "v1797359564582",
+"irmao": "v1797359564582_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I'm</span> <span style=\"color:#f78a2f\">also</span> <span style=\"color:#404040\">a student</span>",
@@ -4128,7 +4264,8 @@ export const BARALHOS = [
 "en": "I'm also a student",
 "id": "v1797359564583_2",
 "tipo": 2,
-"nota": "v1797359564583"
+"nota": "v1797359564583",
+"irmao": "v1797359564583_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">she's</span> <span style=\"color:#f78a2f\">back</span>",
@@ -4156,7 +4293,8 @@ export const BARALHOS = [
 "en": "she's back",
 "id": "v1797359564584_2",
 "tipo": 2,
-"nota": "v1797359564584"
+"nota": "v1797359564584",
+"irmao": "v1797359564584_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I know him</span> <span style=\"color:#f78a2f\">well</span>",
@@ -4184,7 +4322,8 @@ export const BARALHOS = [
 "en": "I know him well",
 "id": "v1797359564585_2",
 "tipo": 2,
-"nota": "v1797359564585"
+"nota": "v1797359564585",
+"irmao": "v1797359564585_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">even</span> <span style=\"color:#404040\">one</span>",
@@ -4212,7 +4351,8 @@ export const BARALHOS = [
 "en": "not even one",
 "id": "v1797359564586_2",
 "tipo": 2,
-"nota": "v1797359564586"
+"nota": "v1797359564586",
+"irmao": "v1797359564586_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">because</span> <span style=\"color:#404040\">it's new</span>",
@@ -4240,7 +4380,8 @@ export const BARALHOS = [
 "en": "because it's new",
 "id": "v1797359564587_2",
 "tipo": 2,
-"nota": "v1797359564587"
+"nota": "v1797359564587",
+"irmao": "v1797359564587_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">not</span> <span style=\"color:#f78a2f\">any</span> <span style=\"color:#404040\">milk</span>",
@@ -4268,7 +4409,8 @@ export const BARALHOS = [
 "en": "not any milk",
 "id": "v1797359564588_2",
 "tipo": 2,
-"nota": "v1797359564588"
+"nota": "v1797359564588",
+"irmao": "v1797359564588_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">she</span><span style=\"color:#f78a2f\">'s</span> <span style=\"color:#404040\">in the pool</span>",
@@ -4296,7 +4438,8 @@ export const BARALHOS = [
 "en": "she's in the pool",
 "id": "v1797359564589_2",
 "tipo": 2,
-"nota": "v1797359564589"
+"nota": "v1797359564589",
+"irmao": "v1797359564589_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">give it</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">him</span>",
@@ -4324,7 +4467,8 @@ export const BARALHOS = [
 "en": "give it to him",
 "id": "v1797359564590_2",
 "tipo": 2,
-"nota": "v1797359564590"
+"nota": "v1797359564590",
+"irmao": "v1797359564590_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I want</span> <span style=\"color:#f78a2f\">to</span> <span style=\"color:#404040\">go</span>",
@@ -4352,7 +4496,8 @@ export const BARALHOS = [
 "en": "I want to go",
 "id": "v1797359564591_2",
 "tipo": 2,
-"nota": "v1797359564591"
+"nota": "v1797359564591",
+"irmao": "v1797359564591_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">is</span> <span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">a mouse?</span>",
@@ -4380,7 +4525,8 @@ export const BARALHOS = [
 "en": "is that a mouse?",
 "id": "v1797359564592_2",
 "tipo": 2,
-"nota": "v1797359564592"
+"nota": "v1797359564592",
+"irmao": "v1797359564592_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I think</span> <span style=\"color:#f78a2f\">that</span>",
@@ -4408,7 +4554,8 @@ export const BARALHOS = [
 "en": "I think that",
 "id": "v1797359564593_2",
 "tipo": 2,
-"nota": "v1797359564593"
+"nota": "v1797359564593",
+"irmao": "v1797359564593_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">all</span> <span style=\"color:#f78a2f\">that</span> <span style=\"color:#404040\">I have</span>",
@@ -4436,7 +4583,8 @@ export const BARALHOS = [
 "en": "all that I have",
 "id": "v1797359564594_2",
 "tipo": 2,
-"nota": "v1797359564594"
+"nota": "v1797359564594",
+"irmao": "v1797359564594_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">it</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">raining</span>",
@@ -4464,7 +4612,8 @@ export const BARALHOS = [
 "en": "it's raining",
 "id": "v1797359564595_2",
 "tipo": 2,
-"nota": "v1797359564595"
+"nota": "v1797359564595",
+"irmao": "v1797359564595_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">is it</span> <span style=\"color:#f78a2f\">on</span><span style=\"color:#404040\">?</span>",
@@ -4492,7 +4641,8 @@ export const BARALHOS = [
 "en": "is it on?",
 "id": "v1797359564596_2",
 "tipo": 2,
-"nota": "v1797359564596"
+"nota": "v1797359564596",
+"irmao": "v1797359564596_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I see</span> <span style=\"color:#f78a2f\">you</span>",
@@ -4520,7 +4670,8 @@ export const BARALHOS = [
 "en": "I see you",
 "id": "v1797359564598_2",
 "tipo": 2,
-"nota": "v1797359564598"
+"nota": "v1797359564598",
+"irmao": "v1797359564598_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">do</span> <span style=\"color:#404040\">you have one?</span>",
@@ -4548,7 +4699,8 @@ export const BARALHOS = [
 "en": "do you have one?",
 "id": "v1797359564599_2",
 "tipo": 2,
-"nota": "v1797359564599"
+"nota": "v1797359564599",
+"irmao": "v1797359564599_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">don't</span> <span style=\"color:#404040\">know</span>",
@@ -4576,7 +4728,8 @@ export const BARALHOS = [
 "en": "I don't know",
 "id": "v1797359564600_2",
 "tipo": 2,
-"nota": "v1797359564600"
+"nota": "v1797359564600",
+"irmao": "v1797359564600_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">this</span> <span style=\"color:#404040\">is a cat</span>",
@@ -4604,7 +4757,8 @@ export const BARALHOS = [
 "en": "this is a cat",
 "id": "v1797359564601_2",
 "tipo": 2,
-"nota": "v1797359564601"
+"nota": "v1797359564601",
+"irmao": "v1797359564601_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I like</span> <span style=\"color:#f78a2f\">her</span>",
@@ -4632,7 +4786,8 @@ export const BARALHOS = [
 "en": "I like her",
 "id": "v1797359564602_2",
 "tipo": 2,
-"nota": "v1797359564602"
+"nota": "v1797359564602",
+"irmao": "v1797359564602_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span><span style=\"color:#f78a2f\">'d</span> <span style=\"color:#404040\">like a salad</span>",
@@ -4660,7 +4815,8 @@ export const BARALHOS = [
 "en": "I'd like a salad",
 "id": "v1797359564603_2",
 "tipo": 2,
-"nota": "v1797359564603"
+"nota": "v1797359564603",
+"irmao": "v1797359564603_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">there</span><span style=\"color:#404040\">'s</span> <span style=\"color:#404040\">a key</span>",
@@ -4688,7 +4844,8 @@ export const BARALHOS = [
 "en": "there's a key",
 "id": "v1797359564604_2",
 "tipo": 2,
-"nota": "v1797359564604"
+"nota": "v1797359564604",
+"irmao": "v1797359564604_1"
 },
 {
 "bloco": "<span style=\"color:#f78a2f\">when</span> <span style=\"color:#404040\">do we go?</span>",
@@ -4716,7 +4873,8 @@ export const BARALHOS = [
 "en": "when do we go?",
 "id": "v1797359564605_2",
 "tipo": 2,
-"nota": "v1797359564605"
+"nota": "v1797359564605",
+"irmao": "v1797359564605_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">can</span> <span style=\"color:#404040\">do it</span>",
@@ -4744,7 +4902,8 @@ export const BARALHOS = [
 "en": "I can do it",
 "id": "v1797359564606_2",
 "tipo": 2,
-"nota": "v1797359564606"
+"nota": "v1797359564606",
+"irmao": "v1797359564606_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">I</span> <span style=\"color:#f78a2f\">just</span> <span style=\"color:#404040\">did it</span>",
@@ -4772,7 +4931,8 @@ export const BARALHOS = [
 "en": "I just did it",
 "id": "v1797359564607_2",
 "tipo": 2,
-"nota": "v1797359564607"
+"nota": "v1797359564607",
+"irmao": "v1797359564607_1"
 },
 {
 "bloco": "<span style=\"color:#404040\">what I want</span> <span style=\"color:#f78a2f\">most</span>",
@@ -4800,7 +4960,8 @@ export const BARALHOS = [
 "en": "what I want most",
 "id": "v1797359564608_2",
 "tipo": 2,
-"nota": "v1797359564608"
+"nota": "v1797359564608",
+"irmao": "v1797359564608_1"
 }
 ]
 }
