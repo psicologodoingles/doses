@@ -287,14 +287,14 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 
   <p>A partir do segundo dia, o site mistura cartões novos com cartões que você já viu. Os cartões que voltam se chamam <span class="k">revisões</span>.</p>
   <p>A memória cai rápido nos primeiros dias depois de aprender alguma coisa. O site traz cada cartão de volta <span class="k">perto do esquecimento</span>, porque lembrar com um pouco de esforço fixa mais do que rever o que ainda está fresco.</p>
-  <p>A cada acerto, o intervalo cresce. Um cartão que você acerta todas as vezes <span class="k">volta cada vez mais tarde</span>, mais ou menos assim:</p>
-  <div class="ivs"><span class="iv">1 dia</span><span class="ar">→</span><span class="iv">3 dias</span><span class="ar">→</span><span class="iv">1 semana</span><span class="ar">→</span><span class="iv">3 semanas</span><span class="ar">→</span><span class="iv">2 meses</span></div>
-  <p class="ivcap">Exemplo aproximado.</p>
+  <p>A cada acerto, o intervalo cresce; a cada erro, ele encolhe. Um bloco que você acerta sempre <span class="k">volta cada vez mais tarde</span>:</p>
+  <div class="ivs"><span class="iv">dias</span><span class="ar">→</span><span class="iv">semanas</span><span class="ar">→</span><span class="iv">meses</span></div>
+  <p class="ivcap">O intervalo máximo é de 1 ano.</p>
 </section>
 <section id="s2" data-title="O cartão 2" data-emoji="🗣️">
   <h2><span class="n">Etapa 2</span>O cartão 2: você fala primeiro 🗣️</h2>
 
-  <p>Depois de alguns dias, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e <span class="k">quem fala primeiro é você</span>.</p>
+  <p>No terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e <span class="k">quem fala primeiro é você</span>.</p>
   <p>A pista pode ser o bloco com <u>um buraco</u> no lugar da palavra nova, junto com a tradução. Também pode ser uma imagem; nesse caso, a tradução aparece embaixo <span class="k">depois de 3 segundos</span>.</p>
   <ol class="steps">
     <li>Olhe a pista. Uma contagem de 3 segundos dá tempo de lembrar.</li>
@@ -308,7 +308,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 <section id="s3" data-title="Errar faz parte" data-emoji="🎯">
   <h2><span class="n">Etapa 3</span>Errar faz parte 🎯</h2>
 
-  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e <span class="k">conta como erro</span>. Ele volta uns 3 minutos depois, na mesma sessão, e de novo no dia seguinte.</p>
+  <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e <span class="k">conta como erro</span>. Ele volta uns 3 minutos depois, na mesma sessão, e de novo nos próximos dias, mais cedo do que voltaria com um acerto.</p>
   <p>Nos primeiros dias com o cartão 2, você vai errar bastante. É esperado, porque <span class="k">falar é mais difícil</span> que reconhecer.</p>
   <p>O esforço de tentar lembrar é justamente o que fixa o bloco. O site traz de volta o que você errou, <span class="k">sem você fazer nada</span>.</p>
   <aside class="box-tip">
@@ -319,8 +319,10 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 <section id="s4" data-title="Os próximos dias" data-emoji="📆">
   <h2><span class="n">Etapa 4</span>Os próximos dias 📆</h2>
 
-  <p>O cartão 2 de um bloco só aparece <span class="k">depois do cartão 1</span> desse bloco, em outro dia. Assim, você sempre ouve antes de falar.</p>
-  <p>Nos primeiros dias, os cartões novos chegam em turmas: alguns dias trazem mais cartões 1, outros mais cartões 2. As revisões <span class="k">misturam os dois tipos</span> todos os dias, e a Dose 4 mostra esse ritmo.</p>
+  <p>Cada bloco faz o mesmo caminho. Você ouve o bloco em dois dias seguidos e <span class="k">só depois fala</span> sozinho:</p>
+  <div class="ivs"><span class="iv">dia 1 · ouvir</span><span class="ar">→</span><span class="iv">dia 2 · ouvir de novo</span><span class="ar">→</span><span class="iv">dia 3 · falar</span><span class="ar">→</span><span class="iv">revisões</span></div>
+  <p class="ivcap">Quase todo bloco segue esse caminho.</p>
+  <p>Como entram blocos novos todo dia, a sessão <span class="k">mistura blocos</span> em pontos diferentes do caminho. A Dose 4 mostra esse ritmo.</p>
 </section>
 <section id="s5" data-title="O combinado" data-emoji="🤝">
   <h2><span class="n">Etapa 5</span>O combinado 🤝</h2>
@@ -416,7 +418,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta nos próximos dias, primeiro no cartão 1 e depois no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. No dia seguinte, ele estreia no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }

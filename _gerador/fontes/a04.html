@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual da academia do vocabulário · Dose 4 · O ritmo das semanas</title>
-<meta name="claude:search" content="Como os cartões novos chegam em turmas e por que a sessão cresce no primeiro mês.">
+<meta name="claude:search" content="O caminho de cada bloco, o que a sessão mistura a cada dia e por que ela cresce no primeiro mês.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
@@ -282,16 +282,17 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 </header>
 
 <main class="wrap">
-<section id="s1" data-title="As turmas" data-emoji="🔄">
-  <h2><span class="n">Etapa 1</span>As turmas de cartões 🔄</h2>
+<section id="s1" data-title="A mistura" data-emoji="🔄">
+  <h2><span class="n">Etapa 1</span>O que a sessão mistura 🔄</h2>
 
-  <p>Nos primeiros dias, os cartões novos chegam em turmas. Durante uns 3 dias, entram mais cartões 1; nos 3 dias seguintes, <span class="k">mais cartões 2</span>.</p>
-  <div class="leg"><span><i style="background:var(--teal)"></i>novos do dia: mais cartões 1 (ouvir)</span><span><i style="background:var(--or)"></i>novos do dia: mais cartões 2 (falar)</span></div>
-  <div class="tl" id="tl"><div class="dy c1"><div class="bar" style="height:24px"></div><span class="ty">1</span><span class="n">dia 1</span></div><div class="dy c1"><div class="bar" style="height:33px"></div><span class="ty">1</span><span class="n">dia 2</span></div><div class="dy c1"><div class="bar" style="height:42px"></div><span class="ty">1</span><span class="n">dia 3</span></div><div class="dy c2"><div class="bar" style="height:51px"></div><span class="ty">2</span><span class="n">dia 4</span></div><div class="dy c2"><div class="bar" style="height:60px"></div><span class="ty">2</span><span class="n">dia 5</span></div><div class="dy c2"><div class="bar" style="height:69px"></div><span class="ty">2</span><span class="n">dia 6</span></div><div class="dy c1"><div class="bar" style="height:78px"></div><span class="ty">1</span><span class="n">dia 7</span></div><div class="dy c1"><div class="bar" style="height:87px"></div><span class="ty">1</span><span class="n">dia 8</span></div><div class="dy c1"><div class="bar" style="height:96px"></div><span class="ty">1</span><span class="n">dia 9</span></div><div class="dy c2"><div class="bar" style="height:105px"></div><span class="ty">2</span><span class="n">dia 10</span></div></div>
-  <p class="ivcap">Exemplo aproximado. A altura das barras mostra a sessão crescendo aos poucos.</p>
-  <div class="seqbar"><button class="btn" type="button" id="run">▶ Passar os dias</button></div>
-  <p>Com esse vaivém, você ouve cada bloco <span class="k">em mais de um dia</span> antes de ter que falar o bloco sozinho.</p>
-  <p>Se hoje quase todos os novos são de um tipo só, <span class="k">está tudo certo</span>. As revisões misturam os dois tipos todos os dias.</p>
+  <p>Cada bloco passa três dias seguidos chegando: ouvir, ouvir de novo e falar. Como entram blocos novos todo dia, a sessão de hoje <span class="k">junta blocos dos três dias</span>.</p>
+  <div class="tips">
+    <div class="tp"><span class="ic">🆕</span><span><span class="t">Blocos de hoje</span><span class="d">cartão 1, pela primeira vez</span></span></div>
+    <div class="tp"><span class="ic">🎧</span><span><span class="t">Blocos de ontem</span><span class="d">cartão 1, pela segunda vez</span></span></div>
+    <div class="tp"><span class="ic">🗣️</span><span><span class="t">Blocos de anteontem</span><span class="d">cartão 2, pela primeira vez</span></span></div>
+  </div>
+  <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com <span class="k">uns 85% de chance</span>.</p>
+  <p>Por isso, a sessão de cada dia é diferente da anterior, e <span class="k">está tudo certo</span>. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>
 </section>
 <section id="s2" data-title="O tempo cresce" data-emoji="⏱️">
   <h2><span class="n">Etapa 2</span>O tempo vai crescer ⏱️</h2>
@@ -302,7 +303,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 <section id="s3" data-title="Errar de novo" data-emoji="🔁">
   <h2><span class="n">Etapa 3</span>Errar o mesmo cartão várias vezes 🔁</h2>
 
-  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo no dia seguinte, <span class="k">até ficar firme</span>.</p>
+  <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo nos próximos dias, <span class="k">até ficar firme</span>.</p>
   <p>Alguns blocos grudam de primeira e outros pedem muitas voltas. Isso diz mais sobre o bloco do que sobre você: <span class="k">é o sistema funcionando</span>.</p>
 </section>
 <section id="s4" data-title="O combinado" data-emoji="🤝">
@@ -356,11 +357,6 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   }
   addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
 })();
-
-(function(){var run=document.getElementById('run'),tl=document.getElementById('tl'),busy=false;if(!run)return;
-run.onclick=function(){if(busy)return;busy=true;var ds=[].slice.call(tl.querySelectorAll('.dy'));ds.forEach(function(d){d.classList.remove('lit')});
-tl.classList.add('run');var i=0;(function nx(){if(i>=ds.length){busy=false;run.textContent='↻ Passar de novo';setTimeout(function(){if(!busy)tl.classList.remove('run');},1500);return;}
-ds[i++].classList.add('lit');setTimeout(nx,550);})();};})();
 
 </script>
 </body>

@@ -180,7 +180,7 @@ JS_DEMO = r"""
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta nos próximos dias, primeiro no cartão 1 e depois no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. No dia seguinte, ele estreia no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }

@@ -335,7 +335,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de <span class="k">ouvir e repetir</span>, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site <span class="k">espera a sua voz</span> para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em <span class="ui">▶ Começar</span>. Depois de uma contagem curta, o nativo fala, e você <span class="k">fala junto com ele</span>, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
-  <p>Depois da terceira bolinha, aparece o botão <span class="ui go">Seguir</span>. O cartão 1 não tem certo nem errado: ele <span class="k">apresenta o bloco</span>, e o site traz esse bloco de volta nos próximos dias.</p>
+  <p>Depois da terceira bolinha, aparece o botão <span class="ui go">Seguir</span>. O cartão 1 não tem certo nem errado: ele <span class="k">apresenta o bloco</span>. Amanhã, o mesmo cartão 1 volta uma segunda vez; no terceiro dia, o bloco passa para o cartão 2.</p>
   <div class="tr" data-tipo="1" data-nota="{&quot;bloco&quot;: &quot;&lt;span class=\&quot;nv\&quot;&gt;take&lt;/span&gt; a bath&quot;, &quot;th&quot;: &quot;/têiᵏ · ã · béth/&quot;, &quot;glosa&quot;: &quot;tomar banho&quot;, &quot;cx&quot;: &quot;&quot;, &quot;mini&quot;: &quot;\&quot;Tomar banho\&quot; = &lt;b&gt;take a bath&lt;/b&gt; (banheira) ou &lt;b&gt;take a shower&lt;/b&gt; (chuveiro).&quot;, &quot;img&quot;: &quot;/treino/vocab/take-A1-verbo.jpg&quot;, &quot;lacuna&quot;: &quot;&quot;, &quot;audio&quot;: &quot;/treino/vocab/hypertts-6e52230634bbc58f4f5e47a4e24ba68bc49364ba0f234960e9d411c5.mp3&quot;}" data-convite="Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso."></div>
 <p class="trnote">Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.</p>
 </section>
@@ -350,11 +350,11 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   <h2><span class="n">Etapa 6</span>A primeira sessão 📅</h2>
 
   <div class="flow">
-    <div class="fl"><span class="ic">🆕</span><span class="t">15 cartões novos</span></div>
+    <div class="fl"><span class="ic">🆕</span><span class="t">15 blocos novos</span></div>
     <div class="fl"><span class="ic">🗣️</span><span class="t">cada um: 3 vezes na frente, 3 no verso</span></div>
     <div class="fl end"><span class="ic">🎉</span><span class="t">Pronto por hoje!</span></div>
   </div>
-  <p>Hoje entram 15 cartões novos, todos do tipo 1. No fim aparece a mensagem <span class="ui msg">Pronto por hoje! ✅</span>Nesse momento, <span class="k">acabou por hoje</span>: volte amanhã.</p>
+  <p>Hoje entram 15 blocos novos, quase todos no cartão 1. No fim aparece a mensagem <span class="ui msg">Pronto por hoje! ✅</span>Nesse momento, <span class="k">acabou por hoje</span>: volte amanhã.</p>
   <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e <span class="k">fica em meia hora</span> por dia, mais ou menos.</p>
 </section>
 <section id="s7" data-title="O combinado" data-emoji="🤝">
@@ -454,7 +454,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta nos próximos dias, primeiro no cartão 1 e depois no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. No dia seguinte, ele estreia no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }
