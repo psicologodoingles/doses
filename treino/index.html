@@ -131,6 +131,7 @@ const AZ = temChave();          // nota de pronúncia da Azure (só com chave sa
 const MIC2 = !!(SR || AZ);      // cartão 2 conferido pelo microfone
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 let fb, user, estados = {}, hoje = dia();
+let pend = [];   // cartões errados que voltam em alguns minutos: { c, at }
 let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005;   // microfone e nível de ruído da sala
 let escuta = null;         // detector de voz do cartão 1 em andamento
@@ -198,7 +199,7 @@ function esperarFala(gravar) {
 
 function filaDo(b) {
   if (b.modo === 'anki') { const f = filaAnki(b.cartoes, estados, hoje); return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...misturar(f.rev, f.novos)] }; }
-  const novosHoje = b.cartoes.filter(c => estados[c.id]?.v === hoje).length;
+  const novosHoje = b.cartoes.filter(c => c.tipo === 1 && estados[c.id]?.v === hoje).length;
   const f = filaDeHoje(b.cartoes, estados, hoje, novosHoje);
   return { rev: f.rev.length, novos: f.novos.length, lista: misturar(f.rev, f.novos) };
 }
@@ -219,7 +220,7 @@ function inicio() {
       app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>');
       return;
     }
-    bar = BARALHOS[+btn.dataset.bar]; fila = filaDo(bar).lista; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
+    bar = BARALHOS[+btn.dataset.bar]; fila = filaDo(bar).lista; pend = []; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
   });
 }
 
@@ -265,6 +266,9 @@ function ligar(c) {
 
 function mostrar() {
   limpar(); pararSR();
+  const agora = Date.now(), iv = pend.findIndex(x => x.at <= agora);
+  if (iv >= 0) fila.unshift(pend.splice(iv, 1)[0].c);          // volta de 3 minutos na frente
+  if (!fila.length && pend.length) return aguardar();
   if (!fila.length) return fim();
   const c = atual = fila[0];
   lado = 'frente'; ouvido = null; acertou = false; nota = null; azPend = null;
@@ -437,19 +441,34 @@ function responde(c, bom, contestou = false) {
   const novo = !antes;
   let s, volta;
   if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje); volta = !!s.d; }
-  else { s = responder(antes, bom, hoje, erradosHoje.has(c.id)); volta = !bom; }
+  else { s = responder(antes, bom, hoje, c.tipo); volta = !!s.d; }
   if (c.tipo === 2 && MIC2) { s.o = (ouvido || '').slice(0, 120); if (contestou) s.ct = (s.ct || 0) + 1; }   // o que o site ouviu
   estados[c.id] = s;
   fila.shift();
   if (!bom) erradosHoje.add(c.id);
-  if (volta) fila.push(c); else feitos++;
-  totalSessao = Math.max(totalSessao, feitos + fila.length);
+  if (volta) pend.push({ c, at: s.d || Date.now() }); else feitos++;
+  totalSessao = Math.max(totalSessao, feitos + fila.length + pend.length);
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
   if (c.tipo === 2 && MIC2) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   mostrar();
+}
+
+// Só faltam cartões que voltam daqui a pouco: mostra a contagem e retoma sozinho.
+function aguardar() {
+  lado = null;
+  const prox = Math.min(...pend.map(x => x.at));
+  app.innerHTML = topo() + '<div class="box" style="text-align:center"><p>Falta só revisar o que você errou.</p><p style="font-size:28px;font-weight:800" id="espera"></p><p>O cartão volta sozinho.</p></div>';
+  ligar(atual || {});
+  const t = setInterval(() => {
+    const el = $('#espera'); if (!el) return clearInterval(t);
+    const seg = Math.max(0, Math.ceil((prox - Date.now()) / 1000));
+    el.textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
+    if (seg <= 0) { clearInterval(t); mostrar(); }
+  }, 250);
+  timers.push(t);
 }
 
 function fim() {

@@ -1,42 +1,45 @@
 // Agendador do treino (repetição espaçada com fim). Sem dependências: dá para testar no Node.
 // Estado de um cartão: { a: acertos (0-4), p: próxima data 'AAAA-MM-DD', v: 1ª vez, u: última vez, x: aposentado, e: erros }
-export const INTERVALOS = [1, 3, 7, 21]; // dias depois da 1ª vez e de cada acerto
-export const APOSENTA = 4;                 // acertos para aposentar
-export const NOVOS_POR_DIA = 8;            // cartões novos por dia (1 e 2 somados)
-export const SANGUESSUGA = 5;              // erros (Again) que marcam o cartão como difícil, como o leech do Anki
+// GRAMÁTICA (decisão do Thiago, 17/12): cartão 1 (shadowing) nos dias 1 e 2 e se aposenta;
+// cartão 2 (recall) estreia no dia 3 e volta 2, 7 e 30 dias depois de cada acerto; depois se aposenta.
+// No erro: volta 3 minutos depois e no dia seguinte, e a sequência continua de onde parou.
+export const INTERVALOS = [2, 7, 30];        // depois do 1º, 2º e 3º acerto do cartão 2; o 4º aposenta
+export const RETORNO_MIN = 3;                // minutos até o cartão errado voltar na sessão
+export const NOVOS_POR_DIA = 8;              // notas novas por dia (cartões 1)
+export const SANGUESSUGA = 5;                // erros que marcam o cartão como difícil, como o leech do Anki
 
 export const dia = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 export function soma(data, n) { const [y, m, d] = data.split('-').map(Number); return dia(new Date(y, m - 1, d + n)); }
 
-// Resposta a um cartão. jaErrouHoje: o cartão já levou "De novo" nesta sessão (reaprendizado do dia).
-export function responder(estado, bom, hoje, jaErrouHoje = false) {
+// Estado: { a: acertos, p: próxima data, d: volta hoje neste instante (ms), v: 1ª vez, u: última vez, x: aposentado, e: erros }
+export function responder(estado, bom, hoje, tipo = 2, agora = Date.now()) {
   const s = Object.assign({ a: 0, e: 0 }, estado || {});
-  const novo = !estado;
-  if (novo) s.v = hoje;
+  if (!estado) s.v = hoje;
   s.u = hoje;
-  if (!bom) {
-    s.e += 1;
-    if (!novo && !jaErrouHoje) s.a = Math.max(0, s.a - 1);
-    s.p = soma(hoje, 1);
+  if (tipo === 1) {                           // shadowing: dia 1 e dia 2, sempre segue
+    s.a += 1;
+    if (s.a >= 2) { s.x = true; delete s.p; } else s.p = soma(hoje, 1);
     return s;
   }
-  if (novo || jaErrouHoje) { s.p = soma(hoje, 1); return s; }
+  if (!bom) { s.e += 1; s.p = soma(hoje, 1); s.d = agora + RETORNO_MIN * 60e3; return s; }
+  if (s.d) { delete s.d; return s; }         // acerto na volta de 3 min: amanhã ainda conta como o passo que faltou
   s.a += 1;
-  if (s.a >= APOSENTA) { s.x = true; delete s.p; return s; }
-  s.p = soma(hoje, INTERVALOS[s.a]);
+  if (s.a > INTERVALOS.length) { s.x = true; delete s.p; return s; }
+  s.p = soma(hoje, INTERVALOS[s.a - 1]);
   return s;
 }
 
-// Fila de hoje: revisões vencidas primeiro, depois novos (o cartão 2 só depois de o 1 ter 1 acerto).
+// Fila de hoje: revisões vencidas (e voltas de 3 min pendentes), depois notas novas.
+// O cartão 2 estreia sozinho no dia seguinte à aposentadoria do cartão 1.
 export function filaDeHoje(cartoes, estados, hoje, novosHoje = 0) {
   const rev = [], novos = [];
   for (const c of cartoes) {
     const s = estados[c.id];
-    if (s) { if (!s.x && s.p && s.p <= hoje) rev.push(c); continue; }
-    if (c.irmao) { const si = estados[c.irmao]; if (!si || (si.a || 0) < 1) continue; }
+    if (s) { if (!s.x && ((s.p && s.p <= hoje) || (s.d && s.u === hoje))) rev.push(c); continue; }
+    if (c.irmao) { const si = estados[c.irmao]; if (si && si.x && si.u < hoje) rev.push(c); continue; }
     novos.push(c);
   }
-  rev.sort((x, y) => (estados[x.id].p < estados[y.id].p ? -1 : 1));
+  rev.sort((x, y) => ((estados[x.id]?.p || '') < (estados[y.id]?.p || '') ? -1 : 1));
   return { rev, novos: novos.slice(0, Math.max(0, NOVOS_POR_DIA - novosHoje)) };
 }
 
@@ -86,8 +89,8 @@ export function confere(dito, aceitas) {
 //   f: facilidade (2500 = 250%), p: próxima data, d: hora do passo de 10 min (ms), e: lapsos, v: 1ª vez, u: última vez }
 export const ANKI = {
   novosPorDia: 15, revisoesPorDia: 200,
-  passos: [10, 1440],          // learning steps 10m 1d (minutos)
-  repassos: [10, 1440],        // relearning steps 10m 1d
+  passos: [3, 1440],           // learning steps 3m 1d (minutos; Thiago 17/12: 3 min, não fim da sessão)
+  repassos: [3, 1440],         // relearning steps 3m 1d
   formatura: 1,                // graduating interval
   minimo: 1,                   // minimum interval
   novoIntervalo: 0.2,          // new interval (lapso)
