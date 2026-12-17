@@ -44,6 +44,7 @@ body.sessao .w{max-width:1100px}
 
 }
 .ak .pilula{margin-bottom:4px}
+.ak .topo{align-items:center;gap:12px}.ak .topo span{flex:1;text-align:left}.ak .vol{display:flex;align-items:center;gap:4px;font-size:15px}.ak .vol input{width:110px;accent-color:var(--teal)}
 @media (min-width:760px){
  .ak .vgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;align-items:center}
  .ak .vesq{padding-right:28px}
@@ -80,6 +81,7 @@ const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado vo
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE' };
+let VOL = +(localStorage.getItem('teste-vol') || 1);
 let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
@@ -91,7 +93,7 @@ function tocar(url) {
   return new Promise(res => {
     if (!url) return res();
     if (som) { som.onended = som.onerror = null; som.pause(); }
-    som = new Audio(url); som.onended = som.onerror = () => res();
+    som = new Audio(url); som.volume = VOL; som.onended = som.onerror = () => res();
     som.play().catch(() => res());
   });
 }
@@ -104,25 +106,31 @@ async function ligarMic() {
   return mic = { stream, ctx, analisador };
 }
 function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
+// O microfone só fica ligado enquanto escuta: no Android, microfone aberto põe o celular em "modo chamada" e trava o volume.
+function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
 function esperarFala(gravar, aoComecar) {
   let cancelado = false, it, gr = null, pedacos = [];
-  const p = new Promise(res => {
-    if (mic.ctx.state === 'suspended') mic.ctx.resume();
-    if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
-    let falando = 0, calado = 0, comecou = false, inicioFala = 0;
-    it = setInterval(() => {
-      if (cancelado) return;
-      const v = volume();
-      chao = v < chao ? v : Math.min(0.05, chao * 1.003);
-      const limiar = Math.max(0.012, 4 * chao);
-      if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
-      else { calado = v > limiar ? 0 : calado + 1;
-        if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
-          if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true); } }
-    }, 50);
-  });
-  escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); } };
-  return p;
+  escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); desligarMic(); } };
+  return (async () => {
+    try { await ligarMic(); } catch (e) { return false; }
+    if (cancelado) { desligarMic(); return false; }
+    return new Promise(res => {
+      if (mic.ctx.state === 'suspended') mic.ctx.resume();
+      if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
+      let falando = 0, calado = 0, comecou = false, inicioFala = 0;
+      it = setInterval(() => {
+        if (cancelado) return;
+        const v = volume();
+        chao = v < chao ? v : Math.min(0.05, chao * 1.003);
+        const limiar = Math.max(0.012, 4 * chao);
+        if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
+        else { calado = v > limiar ? 0 : calado + 1;
+          if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
+            const fim = r => { desligarMic(); res(r); };
+            if (gr) { gr.onstop = () => fim(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else fim(true); } }
+      }, 50);
+    });
+  })();
 }
 
 function inicio() {
@@ -134,15 +142,16 @@ function inicio() {
       (d.D.length ? '<button class="btn" data-i="' + i + '" data-f="D">Diagnóstico (' + d.D.length + ')</button>' : '') + '</div></div>').join('');
   app.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
     const d = DOSES[+b.dataset.i], f = b.dataset.f;
-    if (f !== 'D') { try { await ligarMic(); } catch (e) { alertaMic(); return; } }
+    if (f !== 'D') { try { await ligarMic(); desligarMic(); } catch (e) { alertaMic(); return; } }
     nome = 'Dose ' + d.n; fila = d[f].map(c => ({ ...c, f })); if (f === 'T' || f === 'D') fila.sort(() => Math.random() - .5);
     total = fila.length; feitos = 0; acertos = 0; document.body.classList.add('sessao'); mostrar();
   });
 }
 function alertaMic() { app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>'); }
-const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><a href="#" id="parar">Parar</a></div>';
+const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><label class="vol">🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="' + VOL + '" aria-label="Volume"></label><a href="#" id="parar">Parar</a></div>';
 function ligar(c) {
   $('#parar').onclick = e => { e.preventDefault(); inicio(); };
+  const v = $('#vol'); if (v) { v.onclick = e => e.stopPropagation(); v.oninput = () => { VOL = +v.value; localStorage.setItem('teste-vol', VOL); if (som) som.volume = VOL; }; }
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(b.id === 'voce' ? gravacao : c.audio));
 }
 
