@@ -276,6 +276,30 @@ def com_icones(src):
     return src
 
 
+# Botão fixo "Início" no canto de baixo de todas as páginas, menos na própria página inicial
+# (pedido do Thiago, 17/12: um jeito mais rápido de voltar para a página inicial).
+INICIO = ('<div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div>'  # o fim da página não fica escondido atrás do botão
+          '<a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial">'
+          '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" '
+          'd="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg>'
+          '<span>Início</span></a>\n'
+          '<style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));'
+          'bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;'
+          'height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;'
+          "font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);"
+          'opacity:.94;transition:transform .15s,opacity .15s}'
+          '#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}'
+          '#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}'
+          '@media print{#pdi-inicio{display:none}}</style>\n')
+
+
+def com_inicio(src):
+    if 'id="pdi-inicio"' in src or 'http-equiv="refresh"' in src or '</body>' not in src:
+        return src
+    k = src.rfind('</body>')
+    return src[:k] + INICIO + src[k:]
+
+
 def icones(out):
     """Copia os ícones para a raiz e põe as tags em todas as páginas do site
     (também nas feitas fora do gen.py, como /treino/ e /pratica/)."""
@@ -283,14 +307,16 @@ def icones(out):
     orig = os.path.join(AQUI, 'icones')
     for f in os.listdir(orig):
         shutil.copy(os.path.join(orig, f), os.path.join(out, f))
-    fontes = os.path.join(AQUI, 'fontes')
+    fontes = os.path.abspath(os.path.join(AQUI, 'fontes'))
     for raiz, pastas, arqs in os.walk(out):
-        pastas[:] = [x for x in pastas if x != '.git' and os.path.join(raiz, x) != fontes]
+        pastas[:] = [x for x in pastas if x != '.git' and os.path.abspath(os.path.join(raiz, x)) not in (fontes, AQUI)]
         for f in arqs:
             if f.endswith('.html'):
                 c = os.path.join(raiz, f)
                 src = open(c, encoding='utf-8').read()
                 novo = com_icones(src)
+                if os.path.abspath(c) != os.path.abspath(os.path.join(out, 'index.html')):
+                    novo = com_inicio(novo)
                 if novo != src:
                     open(c, 'w', encoding='utf-8').write(novo)
 
