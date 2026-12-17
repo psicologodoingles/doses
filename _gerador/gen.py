@@ -129,7 +129,7 @@ def carregar():
 # Com COFRE = True, a página dessas doses vira uma casca e o conteúdo fica no Firebase (coleção cofre),
 # que só entrega a quem tem o módulo liberado (firestore.rules). Com COFRE_DIR no ambiente, o gen.py
 # também grava o conteúdo em COFRE_DIR/<id>.json para o envio (cofre/enviar.mjs, GitHub Actions).
-COFRE = False
+COFRE = True
 PARTE = 400000   # caracteres por documento do Firestore (limite de 1 MB)
 
 
