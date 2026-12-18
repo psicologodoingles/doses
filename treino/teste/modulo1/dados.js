@@ -1,9 +1,9 @@
 // Gerado por _gerador/treino/teste/build_m1.py
 export const DOSES = [
 {
-"n": "Dia 4 · 🔊 Treino de fonética",
+"n": "Dia 5 · 🔊 Treino de fonética",
 "nome": "Fonética 1 · Por que começar pelos sons",
-"dia": 4,
+"dia": 5,
 "ac": "fon",
 "S": [
 {
@@ -132,9 +132,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 5 · 🔊 Treino de fonética",
+"n": "Dia 6 · 🔊 Treino de fonética",
 "nome": "Fonética 2 · O português fala por você",
-"dia": 5,
+"dia": 6,
 "ac": "fon",
 "S": [
 {
@@ -263,9 +263,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 6 · 🔊 Treino de fonética",
+"n": "Dia 8 · 🔊 Treino de fonética",
 "nome": "Fonética 3 · Thiaguês",
-"dia": 6,
+"dia": 8,
 "ac": "fon",
 "S": [
 {
@@ -398,9 +398,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 8 · 🧩 Treino de gramática",
+"n": "Dia 9 · 🧩 Treino de gramática",
 "nome": "Gramática 61 · Soletrar em inglês",
-"dia": 8,
+"dia": 9,
 "ac": "gra",
 "S": [
 {
@@ -557,9 +557,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 9 · 🧩 Treino de gramática",
+"n": "Dia 10 · 🧩 Treino de gramática",
 "nome": "Gramática 62 · Telefone e código",
-"dia": 9,
+"dia": 10,
 "ac": "gra",
 "S": [
 {
@@ -736,9 +736,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 10 · 🔊 Treino de fonética",
+"n": "Dia 12 · 🔊 Treino de fonética",
 "nome": "Fonética 4 · Ritmo: sílabas fortes e fracas",
-"dia": 10,
+"dia": 12,
 "ac": "fon",
 "S": [
 {
@@ -867,9 +867,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 12 · 🔊 Treino de fonética",
+"n": "Dia 13 · 🔊 Treino de fonética",
 "nome": "Fonética 5 · Palavras fortes e fracas",
-"dia": 12,
+"dia": 13,
 "ac": "fon",
 "S": [
 {
@@ -998,141 +998,6 @@ export const DOSES = [
 "glosa": "Sim, eu posso.",
 "mini": "No fim da frase, o <b>can</b> volta a ser forte: /kéén/.",
 "audio": "/treino/teste/modulo1/audio/3b925184612a.mp3",
-"aceitas": []
-}
-],
-"D": []
-},
-{
-"n": "Dia 13 · 🔊 Treino de fonética",
-"nome": "Fonética 6 · Schwa",
-"dia": 13,
-"ac": "fon",
-"S": [
-{
-"en": "banana",
-"thg": "/bã 'né nã/",
-"glosa": "banana",
-"mini": "Três [a] escritos; só o do meio soa cheio.",
-"audio": "/treino/teste/modulo1/audio/72b302bf297a.mp3",
-"aceitas": []
-},
-{
-"en": "today",
-"thg": "/tã 'dêi/",
-"glosa": "hoje",
-"mini": "O [o] não vira \"u\": vira /ã/, e a força fica no /dêi/.",
-"audio": "/treino/teste/modulo1/audio/c5e7dfaf771d.mp3",
-"aceitas": []
-},
-{
-"en": "chicken",
-"thg": "/'tchî kãn/",
-"glosa": "frango",
-"mini": "O [e] se apaga, e a palavra bate no começo.",
-"audio": "/treino/teste/modulo1/audio/742929dcb631.mp3",
-"aceitas": []
-},
-{
-"en": "seven",
-"thg": "/'sé vãn/",
-"glosa": "sete",
-"mini": "Só o primeiro [e] é cheio.",
-"audio": "/treino/teste/modulo1/audio/bb3aec0fdcdb.mp3",
-"aceitas": [
-"7"
-]
-},
-{
-"en": "problem",
-"thg": "/'pɹá blãm/",
-"glosa": "problema",
-"mini": "Na dúvida sobre a vogal fraca, aposte no /ã/.",
-"audio": "/treino/teste/modulo1/audio/0861a099e959.mp3",
-"aceitas": []
-},
-{
-"en": "breakfast",
-"thg": "/'bɹék fãsᵗ/",
-"glosa": "café da manhã",
-"mini": "O [a] não soa como em <b>fast</b>: vira /ã/.",
-"audio": "/treino/teste/modulo1/audio/835ef6c0b299.mp3",
-"aceitas": []
-}
-],
-"T": [
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">banana</div><div class=\"palpite\"><s>/ba 'na na/</s></div>",
-"opcoes": "",
-"en": "banana",
-"thg": "/bã 'né nã/",
-"glosa": "banana",
-"mini": "Três [a] escritos; só o do meio soa cheio.",
-"audio": "/treino/teste/modulo1/audio/72b302bf297a.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">today</div><div class=\"palpite\"><s>/tu 'dêi/</s></div>",
-"opcoes": "",
-"en": "today",
-"thg": "/tã 'dêi/",
-"glosa": "hoje",
-"mini": "O [o] não vira \"u\": vira /ã/, e a força fica no /dêi/.",
-"audio": "/treino/teste/modulo1/audio/c5e7dfaf771d.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">chicken</div><div class=\"palpite\"><s>/'tchi kein/</s></div>",
-"opcoes": "",
-"en": "chicken",
-"thg": "/'tchî kãn/",
-"glosa": "frango",
-"mini": "O [e] se apaga, e a palavra bate no começo.",
-"audio": "/treino/teste/modulo1/audio/742929dcb631.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">seven</div><div class=\"palpite\"><s>/'sé vein/</s></div>",
-"opcoes": "",
-"en": "seven",
-"thg": "/'sé vãn/",
-"glosa": "sete",
-"mini": "Só o primeiro [e] é cheio.",
-"audio": "/treino/teste/modulo1/audio/bb3aec0fdcdb.mp3",
-"aceitas": [
-"7"
-]
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">problem</div><div class=\"palpite\"><s>/'pro blein/</s></div>",
-"opcoes": "",
-"en": "problem",
-"thg": "/'pɹá blãm/",
-"glosa": "problema",
-"mini": "Na dúvida sobre a vogal fraca, aposte no /ã/.",
-"audio": "/treino/teste/modulo1/audio/0861a099e959.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">breakfast</div><div class=\"palpite\"><s>/'brék fést/</s></div>",
-"opcoes": "",
-"en": "breakfast",
-"thg": "/'bɹék fãsᵗ/",
-"glosa": "café da manhã",
-"mini": "O [a] não soa como em <b>fast</b>: vira /ã/.",
-"audio": "/treino/teste/modulo1/audio/835ef6c0b299.mp3",
 "aceitas": []
 }
 ],
@@ -1329,8 +1194,143 @@ export const DOSES = [
 },
 {
 "n": "Dia 16 · 🔊 Treino de fonética",
-"nome": "Fonética 7 · A vogal que não está escrita",
+"nome": "Fonética 6 · Schwa",
 "dia": 16,
+"ac": "fon",
+"S": [
+{
+"en": "banana",
+"thg": "/bã 'né nã/",
+"glosa": "banana",
+"mini": "Três [a] escritos; só o do meio soa cheio.",
+"audio": "/treino/teste/modulo1/audio/72b302bf297a.mp3",
+"aceitas": []
+},
+{
+"en": "today",
+"thg": "/tã 'dêi/",
+"glosa": "hoje",
+"mini": "O [o] não vira \"u\": vira /ã/, e a força fica no /dêi/.",
+"audio": "/treino/teste/modulo1/audio/c5e7dfaf771d.mp3",
+"aceitas": []
+},
+{
+"en": "chicken",
+"thg": "/'tchî kãn/",
+"glosa": "frango",
+"mini": "O [e] se apaga, e a palavra bate no começo.",
+"audio": "/treino/teste/modulo1/audio/742929dcb631.mp3",
+"aceitas": []
+},
+{
+"en": "seven",
+"thg": "/'sé vãn/",
+"glosa": "sete",
+"mini": "Só o primeiro [e] é cheio.",
+"audio": "/treino/teste/modulo1/audio/bb3aec0fdcdb.mp3",
+"aceitas": [
+"7"
+]
+},
+{
+"en": "problem",
+"thg": "/'pɹá blãm/",
+"glosa": "problema",
+"mini": "Na dúvida sobre a vogal fraca, aposte no /ã/.",
+"audio": "/treino/teste/modulo1/audio/0861a099e959.mp3",
+"aceitas": []
+},
+{
+"en": "breakfast",
+"thg": "/'bɹék fãsᵗ/",
+"glosa": "café da manhã",
+"mini": "O [a] não soa como em <b>fast</b>: vira /ã/.",
+"audio": "/treino/teste/modulo1/audio/835ef6c0b299.mp3",
+"aceitas": []
+}
+],
+"T": [
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">banana</div><div class=\"palpite\"><s>/ba 'na na/</s></div>",
+"opcoes": "",
+"en": "banana",
+"thg": "/bã 'né nã/",
+"glosa": "banana",
+"mini": "Três [a] escritos; só o do meio soa cheio.",
+"audio": "/treino/teste/modulo1/audio/72b302bf297a.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">today</div><div class=\"palpite\"><s>/tu 'dêi/</s></div>",
+"opcoes": "",
+"en": "today",
+"thg": "/tã 'dêi/",
+"glosa": "hoje",
+"mini": "O [o] não vira \"u\": vira /ã/, e a força fica no /dêi/.",
+"audio": "/treino/teste/modulo1/audio/c5e7dfaf771d.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">chicken</div><div class=\"palpite\"><s>/'tchi kein/</s></div>",
+"opcoes": "",
+"en": "chicken",
+"thg": "/'tchî kãn/",
+"glosa": "frango",
+"mini": "O [e] se apaga, e a palavra bate no começo.",
+"audio": "/treino/teste/modulo1/audio/742929dcb631.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">seven</div><div class=\"palpite\"><s>/'sé vein/</s></div>",
+"opcoes": "",
+"en": "seven",
+"thg": "/'sé vãn/",
+"glosa": "sete",
+"mini": "Só o primeiro [e] é cheio.",
+"audio": "/treino/teste/modulo1/audio/bb3aec0fdcdb.mp3",
+"aceitas": [
+"7"
+]
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">problem</div><div class=\"palpite\"><s>/'pro blein/</s></div>",
+"opcoes": "",
+"en": "problem",
+"thg": "/'pɹá blãm/",
+"glosa": "problema",
+"mini": "Na dúvida sobre a vogal fraca, aposte no /ã/.",
+"audio": "/treino/teste/modulo1/audio/0861a099e959.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">breakfast</div><div class=\"palpite\"><s>/'brék fést/</s></div>",
+"opcoes": "",
+"en": "breakfast",
+"thg": "/'bɹék fãsᵗ/",
+"glosa": "café da manhã",
+"mini": "O [a] não soa como em <b>fast</b>: vira /ã/.",
+"audio": "/treino/teste/modulo1/audio/835ef6c0b299.mp3",
+"aceitas": []
+}
+],
+"D": []
+},
+{
+"n": "Dia 18 · 🔊 Treino de fonética",
+"nome": "Fonética 7 · A vogal que não está escrita",
+"dia": 18,
 "ac": "fon",
 "S": [
 {
@@ -1459,9 +1459,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 17 · 🔊 Treino de fonética",
+"n": "Dia 19 · 🔊 Treino de fonética",
 "nome": "Fonética 8 · O [e] mágico",
-"dia": 17,
+"dia": 19,
 "ac": "fon",
 "S": [
 {
@@ -1594,9 +1594,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 19 · 🔊 Treino de fonética",
+"n": "Dia 22 · 🔊 Treino de fonética",
 "nome": "Fonética 9 · As vogais com R",
-"dia": 19,
+"dia": 22,
 "ac": "fon",
 "S": [
 {
@@ -1729,9 +1729,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 20 · 🔊 Treino de fonética",
+"n": "Dia 23 · 🔊 Treino de fonética",
 "nome": "Fonética 10 · Letras mudas e consoantes dobradas",
-"dia": 20,
+"dia": 23,
 "ac": "fon",
 "S": [
 {
@@ -1868,9 +1868,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 22 · 🔊 Treino de fonética",
+"n": "Dia 24 · 🔊 Treino de fonética",
 "nome": "Fonética 11 · O R caipira no lugar certo",
-"dia": 22,
+"dia": 24,
 "ac": "fon",
 "S": [
 {
@@ -2007,9 +2007,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 23 · 🔊 Treino de fonética",
+"n": "Dia 25 · 🔊 Treino de fonética",
 "nome": "Fonética 12 · O R escrito com outras letras",
-"dia": 23,
+"dia": 25,
 "ac": "fon",
 "S": [
 {
@@ -2138,9 +2138,9 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 24 · 🔊 Treino de fonética",
+"n": "Dia 26 · 🔊 Treino de fonética",
 "nome": "Fonética 13 · O sopro do /p/, do /t/ e do /k/",
-"dia": 24,
+"dia": 26,
 "ac": "fon",
 "S": [
 {
@@ -2273,9 +2273,281 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 25 · 🧩 Treino de gramática",
-"nome": "Gramática 64 · Idade e ano",
-"dia": 25,
+"n": "Dia 27 · 🔊 Treino de fonética",
+"nome": "Fonética 14 · Palavras que se conectam",
+"dia": 27,
+"ac": "fon",
+"S": [
+{
+"en": "get up",
+"thg": "/gé 'ɾâᵖ/",
+"glosa": "levantar",
+"mini": "O [t] de <b>get</b> vira /ɾ/ ao encostar no <b>up</b>.",
+"audio": "/treino/teste/modulo1/audio/c6ec1bb206e0.mp3",
+"aceitas": []
+},
+{
+"en": "come on",
+"thg": "/kâ 'máán/",
+"glosa": "vamos!",
+"mini": "O /m/ de <b>come</b> abre a sílaba de <b>on</b>.",
+"audio": "/treino/teste/modulo1/audio/b19b704a47b5.mp3",
+"aceitas": [
+"c'mon",
+"common"
+]
+},
+{
+"en": "check it out",
+"thg": "/tché kî 'ɾáuᵗ/",
+"glosa": "dá uma olhada",
+"mini": "Três palavras que soam como uma só.",
+"audio": "/treino/teste/modulo1/audio/b936a63df9a2.mp3",
+"aceitas": []
+},
+{
+"en": "a lot of",
+"thg": "/ã 'lá ɾãv/",
+"glosa": "muito, muitos",
+"mini": "O <b>of</b> fica fraco: /ãv/.",
+"audio": "/treino/teste/modulo1/audio/63af6f4b7700.mp3",
+"aceitas": []
+},
+{
+"en": "not at all",
+"thg": "/ná ɾã 'ɾól/",
+"glosa": "de jeito nenhum; de nada",
+"mini": "Dois /ɾ/ seguidos, o do <b>not</b> e o do <b>at</b>.",
+"audio": "/treino/teste/modulo1/audio/06951a076c8f.mp3",
+"aceitas": []
+},
+{
+"en": "hold on",
+"thg": "/rrôul 'dáán/",
+"glosa": "espera aí",
+"mini": "O /d/ muda de lugar, mas não vira /ɾ/: o [l] vem antes.",
+"audio": "/treino/teste/modulo1/audio/45c194a91bfe.mp3",
+"aceitas": []
+}
+],
+"T": [
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">get up</div><div class=\"palpite\"><s>/'gé tchi 'âᵖ/</s></div>",
+"opcoes": "",
+"en": "get up",
+"thg": "/gé 'ɾâᵖ/",
+"glosa": "levantar",
+"mini": "O [t] de <b>get</b> vira /ɾ/ ao encostar no <b>up</b>.",
+"audio": "/treino/teste/modulo1/audio/c6ec1bb206e0.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">come on</div><div class=\"palpite\"><s>/'kâm 'ón/</s></div>",
+"opcoes": "",
+"en": "come on",
+"thg": "/kâ 'máán/",
+"glosa": "vamos!",
+"mini": "O /m/ de <b>come</b> abre a sílaba de <b>on</b>.",
+"audio": "/treino/teste/modulo1/audio/b19b704a47b5.mp3",
+"aceitas": [
+"c'mon",
+"common"
+]
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">check it out</div><div class=\"palpite\"><s>/'tché ki 'i tchi 'áu tchi/</s></div>",
+"opcoes": "",
+"en": "check it out",
+"thg": "/tché kî 'ɾáuᵗ/",
+"glosa": "dá uma olhada",
+"mini": "Três palavras que soam como uma só.",
+"audio": "/treino/teste/modulo1/audio/b936a63df9a2.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">a lot of</div><div class=\"palpite\"><s>/a 'ló tchi 'óv/</s></div>",
+"opcoes": "",
+"en": "a lot of",
+"thg": "/ã 'lá ɾãv/",
+"glosa": "muito, muitos",
+"mini": "O <b>of</b> fica fraco: /ãv/.",
+"audio": "/treino/teste/modulo1/audio/63af6f4b7700.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">not at all</div><div class=\"palpite\"><s>/'nó tchi 'é tchi 'ól/</s></div>",
+"opcoes": "",
+"en": "not at all",
+"thg": "/ná ɾã 'ɾól/",
+"glosa": "de jeito nenhum; de nada",
+"mini": "Dois /ɾ/ seguidos, o do <b>not</b> e o do <b>at</b>.",
+"audio": "/treino/teste/modulo1/audio/06951a076c8f.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">hold on</div><div class=\"palpite\"><s>/'rról dji 'ón/</s></div>",
+"opcoes": "",
+"en": "hold on",
+"thg": "/rrôul 'dáán/",
+"glosa": "espera aí",
+"mini": "O /d/ muda de lugar, mas não vira /ɾ/: o [l] vem antes.",
+"audio": "/treino/teste/modulo1/audio/45c194a91bfe.mp3",
+"aceitas": []
+}
+],
+"D": []
+},
+{
+"n": "Dia 28 · 🔊 Treino de fonética",
+"nome": "Fonética 15 · Emendar sem pressa",
+"dia": 28,
+"ac": "fon",
+"S": [
+{
+"en": "black cat",
+"thg": "/bléᵏ 'kéᵗ/",
+"glosa": "gato preto",
+"mini": "O primeiro /k/ vira um pequeno silêncio; o ar só sai no segundo.",
+"audio": "/treino/teste/modulo1/audio/c05f2777ab3d.mp3",
+"aceitas": []
+},
+{
+"en": "hot dog",
+"thg": "/'rráᵗ dóᵍ/",
+"glosa": "cachorro-quente",
+"mini": "/t/ e /d/ são um par: a língua encosta uma vez só.",
+"audio": "/treino/teste/modulo1/audio/df318bf77e29.mp3",
+"aceitas": [
+"hotdog"
+]
+},
+{
+"en": "good job",
+"thg": "/gôᵈ 'djáᵇ/",
+"glosa": "bom trabalho",
+"mini": "Duas consoantes presas, sem /i/ entre elas.",
+"audio": "/treino/teste/modulo1/audio/96e28e87f0bd.mp3",
+"aceitas": []
+},
+{
+"en": "next week",
+"thg": "/néks 'wíík/",
+"glosa": "semana que vem",
+"mini": "O [t] espremido entre o /s/ e o /w/ some.",
+"audio": "/treino/teste/modulo1/audio/6b505abac29c.mp3",
+"aceitas": []
+},
+{
+"en": "ask him",
+"thg": "/'és kim/",
+"glosa": "pergunte a ele",
+"mini": "O [h] de <b>him</b> cai, e o /k/ passa para a vogal.",
+"audio": "/treino/teste/modulo1/audio/9ca9b7bcba5b.mp3",
+"aceitas": []
+},
+{
+"en": "black and white",
+"thg": "/'blé kãn 'wáiᵗ/",
+"glosa": "preto e branco",
+"mini": "O <b>and</b> vira /ãn/ e se cola no /k/.",
+"audio": "/treino/teste/modulo1/audio/cbe370e60f10.mp3",
+"aceitas": []
+}
+],
+"T": [
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">black cat</div><div class=\"palpite\"><s>/'blé ki 'ké tchi/</s></div>",
+"opcoes": "",
+"en": "black cat",
+"thg": "/bléᵏ 'kéᵗ/",
+"glosa": "gato preto",
+"mini": "O primeiro /k/ vira um pequeno silêncio; o ar só sai no segundo.",
+"audio": "/treino/teste/modulo1/audio/c05f2777ab3d.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">hot dog</div><div class=\"palpite\"><s>/'ró tchi 'dó gui/</s></div>",
+"opcoes": "",
+"en": "hot dog",
+"thg": "/'rráᵗ dóᵍ/",
+"glosa": "cachorro-quente",
+"mini": "/t/ e /d/ são um par: a língua encosta uma vez só.",
+"audio": "/treino/teste/modulo1/audio/df318bf77e29.mp3",
+"aceitas": [
+"hotdog"
+]
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">good job</div><div class=\"palpite\"><s>/'gu dji 'djó bi/</s></div>",
+"opcoes": "",
+"en": "good job",
+"thg": "/gôᵈ 'djáᵇ/",
+"glosa": "bom trabalho",
+"mini": "Duas consoantes presas, sem /i/ entre elas.",
+"audio": "/treino/teste/modulo1/audio/96e28e87f0bd.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">next week</div><div class=\"palpite\"><s>/'néks tchi 'uí ki/</s></div>",
+"opcoes": "",
+"en": "next week",
+"thg": "/néks 'wíík/",
+"glosa": "semana que vem",
+"mini": "O [t] espremido entre o /s/ e o /w/ some.",
+"audio": "/treino/teste/modulo1/audio/6b505abac29c.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">ask him</div><div class=\"palpite\"><s>/'ésk 'rrîm/</s></div>",
+"opcoes": "",
+"en": "ask him",
+"thg": "/'és kim/",
+"glosa": "pergunte a ele",
+"mini": "O [h] de <b>him</b> cai, e o /k/ passa para a vogal.",
+"audio": "/treino/teste/modulo1/audio/9ca9b7bcba5b.mp3",
+"aceitas": []
+},
+{
+"op": "cor",
+"instr": "O português diria assim. Diga do jeito do inglês.",
+"pista": "<div class=\"pal\">black and white</div><div class=\"palpite\"><s>/'blé ki 'énd 'uái tchi/</s></div>",
+"opcoes": "",
+"en": "black and white",
+"thg": "/'blé kãn 'wáiᵗ/",
+"glosa": "preto e branco",
+"mini": "O <b>and</b> vira /ãn/ e se cola no /k/.",
+"audio": "/treino/teste/modulo1/audio/cbe370e60f10.mp3",
+"aceitas": []
+}
+],
+"D": []
+},
+{
+"n": "🧩 Treino de gramática",
+"nome": "Gramática 64 · Idade e ano (módulo 2)",
+"dia": null,
 "ac": "gra",
 "S": [
 {
@@ -2464,280 +2736,8 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 26 · 🔊 Treino de fonética",
-"nome": "Fonética 14 · Palavras que se conectam",
-"dia": 26,
-"ac": "fon",
-"S": [
-{
-"en": "get up",
-"thg": "/gé 'ɾâᵖ/",
-"glosa": "levantar",
-"mini": "O [t] de <b>get</b> vira /ɾ/ ao encostar no <b>up</b>.",
-"audio": "/treino/teste/modulo1/audio/c6ec1bb206e0.mp3",
-"aceitas": []
-},
-{
-"en": "come on",
-"thg": "/kâ 'máán/",
-"glosa": "vamos!",
-"mini": "O /m/ de <b>come</b> abre a sílaba de <b>on</b>.",
-"audio": "/treino/teste/modulo1/audio/b19b704a47b5.mp3",
-"aceitas": [
-"c'mon",
-"common"
-]
-},
-{
-"en": "check it out",
-"thg": "/tché kî 'ɾáuᵗ/",
-"glosa": "dá uma olhada",
-"mini": "Três palavras que soam como uma só.",
-"audio": "/treino/teste/modulo1/audio/b936a63df9a2.mp3",
-"aceitas": []
-},
-{
-"en": "a lot of",
-"thg": "/ã 'lá ɾãv/",
-"glosa": "muito, muitos",
-"mini": "O <b>of</b> fica fraco: /ãv/.",
-"audio": "/treino/teste/modulo1/audio/63af6f4b7700.mp3",
-"aceitas": []
-},
-{
-"en": "not at all",
-"thg": "/ná ɾã 'ɾól/",
-"glosa": "de jeito nenhum; de nada",
-"mini": "Dois /ɾ/ seguidos, o do <b>not</b> e o do <b>at</b>.",
-"audio": "/treino/teste/modulo1/audio/06951a076c8f.mp3",
-"aceitas": []
-},
-{
-"en": "hold on",
-"thg": "/rrôul 'dáán/",
-"glosa": "espera aí",
-"mini": "O /d/ muda de lugar, mas não vira /ɾ/: o [l] vem antes.",
-"audio": "/treino/teste/modulo1/audio/45c194a91bfe.mp3",
-"aceitas": []
-}
-],
-"T": [
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">get up</div><div class=\"palpite\"><s>/'gé tchi 'âᵖ/</s></div>",
-"opcoes": "",
-"en": "get up",
-"thg": "/gé 'ɾâᵖ/",
-"glosa": "levantar",
-"mini": "O [t] de <b>get</b> vira /ɾ/ ao encostar no <b>up</b>.",
-"audio": "/treino/teste/modulo1/audio/c6ec1bb206e0.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">come on</div><div class=\"palpite\"><s>/'kâm 'ón/</s></div>",
-"opcoes": "",
-"en": "come on",
-"thg": "/kâ 'máán/",
-"glosa": "vamos!",
-"mini": "O /m/ de <b>come</b> abre a sílaba de <b>on</b>.",
-"audio": "/treino/teste/modulo1/audio/b19b704a47b5.mp3",
-"aceitas": [
-"c'mon",
-"common"
-]
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">check it out</div><div class=\"palpite\"><s>/'tché ki 'i tchi 'áu tchi/</s></div>",
-"opcoes": "",
-"en": "check it out",
-"thg": "/tché kî 'ɾáuᵗ/",
-"glosa": "dá uma olhada",
-"mini": "Três palavras que soam como uma só.",
-"audio": "/treino/teste/modulo1/audio/b936a63df9a2.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">a lot of</div><div class=\"palpite\"><s>/a 'ló tchi 'óv/</s></div>",
-"opcoes": "",
-"en": "a lot of",
-"thg": "/ã 'lá ɾãv/",
-"glosa": "muito, muitos",
-"mini": "O <b>of</b> fica fraco: /ãv/.",
-"audio": "/treino/teste/modulo1/audio/63af6f4b7700.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">not at all</div><div class=\"palpite\"><s>/'nó tchi 'é tchi 'ól/</s></div>",
-"opcoes": "",
-"en": "not at all",
-"thg": "/ná ɾã 'ɾól/",
-"glosa": "de jeito nenhum; de nada",
-"mini": "Dois /ɾ/ seguidos, o do <b>not</b> e o do <b>at</b>.",
-"audio": "/treino/teste/modulo1/audio/06951a076c8f.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hold on</div><div class=\"palpite\"><s>/'rról dji 'ón/</s></div>",
-"opcoes": "",
-"en": "hold on",
-"thg": "/rrôul 'dáán/",
-"glosa": "espera aí",
-"mini": "O /d/ muda de lugar, mas não vira /ɾ/: o [l] vem antes.",
-"audio": "/treino/teste/modulo1/audio/45c194a91bfe.mp3",
-"aceitas": []
-}
-],
-"D": []
-},
-{
-"n": "Dia 27 · 🔊 Treino de fonética",
-"nome": "Fonética 15 · Emendar sem pressa",
-"dia": 27,
-"ac": "fon",
-"S": [
-{
-"en": "black cat",
-"thg": "/bléᵏ 'kéᵗ/",
-"glosa": "gato preto",
-"mini": "O primeiro /k/ vira um pequeno silêncio; o ar só sai no segundo.",
-"audio": "/treino/teste/modulo1/audio/c05f2777ab3d.mp3",
-"aceitas": []
-},
-{
-"en": "hot dog",
-"thg": "/'rráᵗ dóᵍ/",
-"glosa": "cachorro-quente",
-"mini": "/t/ e /d/ são um par: a língua encosta uma vez só.",
-"audio": "/treino/teste/modulo1/audio/df318bf77e29.mp3",
-"aceitas": [
-"hotdog"
-]
-},
-{
-"en": "good job",
-"thg": "/gôᵈ 'djáᵇ/",
-"glosa": "bom trabalho",
-"mini": "Duas consoantes presas, sem /i/ entre elas.",
-"audio": "/treino/teste/modulo1/audio/96e28e87f0bd.mp3",
-"aceitas": []
-},
-{
-"en": "next week",
-"thg": "/néks 'wíík/",
-"glosa": "semana que vem",
-"mini": "O [t] espremido entre o /s/ e o /w/ some.",
-"audio": "/treino/teste/modulo1/audio/6b505abac29c.mp3",
-"aceitas": []
-},
-{
-"en": "ask him",
-"thg": "/'és kim/",
-"glosa": "pergunte a ele",
-"mini": "O [h] de <b>him</b> cai, e o /k/ passa para a vogal.",
-"audio": "/treino/teste/modulo1/audio/9ca9b7bcba5b.mp3",
-"aceitas": []
-},
-{
-"en": "black and white",
-"thg": "/'blé kãn 'wáiᵗ/",
-"glosa": "preto e branco",
-"mini": "O <b>and</b> vira /ãn/ e se cola no /k/.",
-"audio": "/treino/teste/modulo1/audio/cbe370e60f10.mp3",
-"aceitas": []
-}
-],
-"T": [
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">black cat</div><div class=\"palpite\"><s>/'blé ki 'ké tchi/</s></div>",
-"opcoes": "",
-"en": "black cat",
-"thg": "/bléᵏ 'kéᵗ/",
-"glosa": "gato preto",
-"mini": "O primeiro /k/ vira um pequeno silêncio; o ar só sai no segundo.",
-"audio": "/treino/teste/modulo1/audio/c05f2777ab3d.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hot dog</div><div class=\"palpite\"><s>/'ró tchi 'dó gui/</s></div>",
-"opcoes": "",
-"en": "hot dog",
-"thg": "/'rráᵗ dóᵍ/",
-"glosa": "cachorro-quente",
-"mini": "/t/ e /d/ são um par: a língua encosta uma vez só.",
-"audio": "/treino/teste/modulo1/audio/df318bf77e29.mp3",
-"aceitas": [
-"hotdog"
-]
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">good job</div><div class=\"palpite\"><s>/'gu dji 'djó bi/</s></div>",
-"opcoes": "",
-"en": "good job",
-"thg": "/gôᵈ 'djáᵇ/",
-"glosa": "bom trabalho",
-"mini": "Duas consoantes presas, sem /i/ entre elas.",
-"audio": "/treino/teste/modulo1/audio/96e28e87f0bd.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">next week</div><div class=\"palpite\"><s>/'néks tchi 'uí ki/</s></div>",
-"opcoes": "",
-"en": "next week",
-"thg": "/néks 'wíík/",
-"glosa": "semana que vem",
-"mini": "O [t] espremido entre o /s/ e o /w/ some.",
-"audio": "/treino/teste/modulo1/audio/6b505abac29c.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">ask him</div><div class=\"palpite\"><s>/'ésk 'rrîm/</s></div>",
-"opcoes": "",
-"en": "ask him",
-"thg": "/'és kim/",
-"glosa": "pergunte a ele",
-"mini": "O [h] de <b>him</b> cai, e o /k/ passa para a vogal.",
-"audio": "/treino/teste/modulo1/audio/9ca9b7bcba5b.mp3",
-"aceitas": []
-},
-{
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">black and white</div><div class=\"palpite\"><s>/'blé ki 'énd 'uái tchi/</s></div>",
-"opcoes": "",
-"en": "black and white",
-"thg": "/'blé kãn 'wáiᵗ/",
-"glosa": "preto e branco",
-"mini": "O <b>and</b> vira /ãn/ e se cola no /k/.",
-"audio": "/treino/teste/modulo1/audio/cbe370e60f10.mp3",
-"aceitas": []
-}
-],
-"D": []
-},
-{
 "n": "🧩 Treino de gramática",
-"nome": "Gramática 65 · As horas (módulo 2, se a ordem nova passar)",
+"nome": "Gramática 65 · As horas (módulo 2)",
 "dia": null,
 "ac": "gra",
 "S": [
@@ -2906,7 +2906,7 @@ export const DOSES = [
 },
 {
 "n": "🧩 Treino de gramática",
-"nome": "Gramática 66 · Datas e posições (módulo 2, se a ordem nova passar)",
+"nome": "Gramática 66 · Datas e posições (módulo 2)",
 "dia": null,
 "ac": "gra",
 "S": [

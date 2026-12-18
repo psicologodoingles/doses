@@ -59,7 +59,7 @@ def main():
                 "'<div class=\"box dose\"><span style=\"font-size:14px;color:var(--muted)\">' + esc(d.n) + '</span><b>' + esc(d.nome) + '</b>")
     pag = troca(pag, "nome = 'Dose ' + d.n;", "nome = d.nome.split(' · ')[0];")
     pag = re.sub(r"app\.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste:.*?</p></div>' \+",
-                 "app.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem nova proposta. "
+                 "app.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. "
                  "<b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome, num lugar quieto, e permita o microfone.</p></div>' +", pag, flags=re.S)
     pag = troca(pag, "</style>\n<link rel=\"icon\"",
                 ".ak .bloco .pal{font-size:clamp(30px,7vw,40px);font-weight:900}\n"
