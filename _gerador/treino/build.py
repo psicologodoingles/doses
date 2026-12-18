@@ -19,7 +19,7 @@ GAP = '<span class="gap"></span>'
 # Cada linha: antes, peça (laranja no Bloco e lacuna no cartão 2), depois, Thiaguês, Glosa, Mini-gramática.
 # Thiaguês gerado por pronuncia.py da skill anki-oxford (thg.py é a autoridade).
 BARALHOS = [
- {'id': 'g039', 'nome': 'Gramática · Dose 39 · Não: not e o do', 'dose': '/gramatica/039/',
+ {'id': 'g039', 'nome': 'Treino de gramática · Dose 39', 'dose': '/gramatica/039/',
   'frases': [
    ['I', "don't", 'know.', '/ái · dôunᵗ · nôu/', 'Eu não sei.', 'Sem auxiliar: entra o <b>do</b> com o <b>not</b>.'],
    ['She', "doesn't", 'know.', "/shíí · 'dâ zãnᵗ · nôu/", 'Ela não sabe.', 'Com ela, o <b>do</b> vira <b>does</b>; o <b>know</b> fica igual.'],
@@ -61,7 +61,7 @@ def vocab():
             if k == 2 and 1 in n['cartoes']: c['irmao'] = nota + '_1'   # cartão 2 só estreia depois do shadowing
             cartoes.append(c)
     nivel = v['nivel'].split('::')[-1]
-    return [{'id': 'voc', 'nome': 'Vocabulário · ' + nivel, 'dose': '/academia/001/', 'modo': 'anki', 'cartoes': cartoes}]
+    return [{'id': 'voc', 'nome': 'Treino de vocabulário', 'dose': '/academia/001/', 'modo': 'anki', 'cartoes': cartoes}]
 
 
 def main():

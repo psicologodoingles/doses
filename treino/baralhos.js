@@ -2,7 +2,7 @@
 export const BARALHOS = [
 {
 "id": "g039",
-"nome": "Gramática · Dose 39 · Não: not e o do",
+"nome": "Treino de gramática · Dose 39",
 "dose": "/gramatica/039/",
 "modo": "fim",
 "cartoes": [
@@ -290,7 +290,7 @@ export const BARALHOS = [
 },
 {
 "id": "voc",
-"nome": "Vocabulário · A1.1",
+"nome": "Treino de vocabulário",
 "dose": "/academia/001/",
 "modo": "anki",
 "cartoes": [
