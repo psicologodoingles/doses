@@ -68,7 +68,7 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   <p>Nas doses de fonética, você conhece o ritmo, as vogais e as letras que não se falam. Você também aprende o Thiaguês, uma {K('pronúncia escrita')} com letras do português, que aparece em todo o site.</p>''') +
   sec(3, 'Vocabulário: os blocos', '🧩', 'Vocabulário', f'''
   <p>Sem palavras não há frase, e o vocabulário é o ingrediente {K('mais numeroso')}. Por nível, são cerca de 1.200 blocos novos.</p>
-  <p>As palavras não saem do acaso, e sim de {K('cinco fontes')}. São elas: a lista Oxford 3000, das palavras mais importantes do inglês; a lista da Oxford de verbos de duas partes, como <b>get up</b>; o alfabeto; os números; e os verbos irregulares.</p>
+  <p>As palavras não saem do acaso, e sim de {K('cinco fontes')}. São elas: a lista Oxford 3000, das palavras mais importantes do inglês; a Oxford Phrase List, das expressões de várias palavras mais importantes; o alfabeto; os números; e os verbos irregulares.</p>
   <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada na academia do vocabulário, a página de cartões do site.</p>
   <p>Na academia, entram {K('15 cartões novos por dia')}. O site decide quando cada um volta, pouco antes de você esquecer. O {ACADEMIA} mostra tudo isso passo a passo.</p>''') +
   sec(4, 'Gramática: as frases', '🧱', 'Gramática', f'''
