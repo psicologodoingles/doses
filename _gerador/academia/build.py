@@ -23,6 +23,7 @@ GRUPO = {1: 'Introdução', 2: 'Informações essenciais', 3: 'Informações ess
 
 CSS_EXTRA = r"""
 main a{overflow-wrap:anywhere}
+.next a{color:#fff;font-weight:800;text-decoration-color:var(--or-l)}
 u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
 .ivs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 6px}
 .iv{border:1.5px solid var(--teal-xl);background:var(--teal-xxl);border-radius:99px;padding:4px 12px;font-weight:800;color:var(--teal-xd);font-size:16px}
