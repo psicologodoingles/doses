@@ -1,4 +1,4 @@
-# Texto das 6 doses da Introdução ao método (uma dose por tríade). Pedido do Thiago, 17/12/2026.
+# Texto das 7 doses da Introdução ao método (uma dose por tríade). Pedido do Thiago, 17/12/2026.
 # Convenções: <span class="k"> = frase-chave em negrito; <u> = segundo destaque curto.
 from doses import sec, K
 
@@ -25,7 +25,7 @@ DOSES.append(dict(n=1, titulo='Os níveis e o caminho', emoji='🗺️',
   main=
   sec(1, 'Um mapa antes da viagem', '🗺️', 'Um mapa', f'''
   <p>Quem começa uma viagem longa quer saber duas coisas: onde está e quanto falta. Com o inglês é igual, e {K('um mapa claro')} tira muita ansiedade do caminho.</p>
-  <p>Esta introdução tem seis doses curtas, e cada uma mostra {K('uma peça do método')}. Quase tudo aqui vem em grupos de três, o que ajuda a guardar.</p>
+  <p>Esta introdução tem sete doses curtas, e cada uma mostra {K('uma peça do método')}. Quase tudo aqui vem em grupos de três, o que ajuda a guardar.</p>
   <p>Nesta primeira, o mapa é o dos níveis. Você vai ver de onde parte, {K('até onde vamos juntos')} e o que vem depois.</p>''') +
   sec(2, 'Os seis níveis', '📶', 'Os seis níveis', f'''
   <p>Para medir o inglês, boa parte do mundo usa a mesma régua, criada pelo Conselho da Europa. Ela tem {K('seis níveis')}, organizados em três pares.</p>
@@ -78,6 +78,7 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   sec(5, 'Os três juntos', '🔗', 'Os três juntos', f'''
   <p>Os ingredientes não esperam a vez. Num mesmo dia, você lê uma dose e treina blocos e frases, porque {K('na fala eles aparecem juntos')}.</p>
   <p>Um ajuda o outro o tempo todo. O som certo facilita guardar a palavra, e a palavra conhecida {K('deixa a gramática concreta')}.</p>
+  <p>Por isso, cada ingrediente tem {K('o seu treino')} na Academia da Mente: o de fonética, o de vocabulário e o de gramática. Quando você conclui uma dose, os cartões dela entram no treino certo.</p>
   <div class="next">Na próxima dose: as três habilidades, texto, áudio e conversa.</div>''')))
 
 # ---------------------------------------------------------------- Dose 3
@@ -188,5 +189,27 @@ DOSES.append(dict(n=6, titulo='As três dimensões', emoji='🧭',
   <p>O que fica com você é o combinado: {K('um pouco, todo dia')}. Um plano simples, feito sempre, vence um plano perfeito, feito às vezes.</p>''') +
   sec(5, 'Juntando as peças', '🧩', 'Juntando as peças', f'''
   <p>Quando algo não anda, vale perguntar {K('de que lado está o problema')}. Faltou explicação ou ensaio? É uma <u>lacuna do ensino</u>. Você sabe, mas trava? É uma trava do corpo. Falta rotina? É o plano.</p>
-  <p>Cada lado tem a sua solução, e {K('o método cuida dos três')}. Com isso, a introdução termina: você já conhece o mapa inteiro.</p>
+  <p>Cada lado tem a sua solução, e {K('o método cuida dos três')}. Com isso, você já conhece {K('o mapa inteiro')}. Falta só combinar como o dia a dia funciona.</p>
+  <div class="next">Na próxima dose: o combinado, para a jornada começar sem surpresas.</div>''')))
+
+# ---------------------------------------------------------------- Dose 7
+DOSES.append(dict(n=7, titulo='O combinado', emoji='🤝',
+  desc='Como a jornada funciona no dia a dia: a dose que abre às 4h, o Concluí, os dias perdidos e os módulos.',
+  main=
+  sec(1, 'Combinar antes de começar', '🤝', 'O combinado', f'''
+  <p>Ninguém gosta de um pedágio que não estava no mapa. Por isso, antes da primeira dose, vale saber {K('como o site organiza o seu dia')}.</p>
+  <p>Nada aqui é castigo. É o jeito de manter o ritmo de um pouco por dia, que é <u>o coração do método</u>.</p>''') +
+  sec(2, 'Uma dose por dia', '📅', 'Uma dose por dia', f'''
+  <p>A cada dia, o site abre {K('uma dose nova')}. O dia do site vira às 4h da manhã, e quem estuda de madrugada ainda está no dia anterior.</p>
+  <p>Não dá para adiantar: a dose de amanhã fica fechada até amanhã. Já as doses que você fez ficam {K('sempre abertas')}, para reler quando quiser.</p>''') +
+  sec(3, 'O Concluí', '✅', 'O Concluí', f'''
+  <p>No fim de cada dose, há um botão <b>Concluí</b>. Ele marca a dose como feita e {K('libera os cartões dela')} na Academia da Mente.</p>
+  <p>Sem o Concluí, os cartões daquela dose não chegam. Ler e treinar andam juntos, e o botão é <u>a ponte</u> entre os dois.</p>''') +
+  sec(4, 'Quando um dia escapa', '📆', 'Dias perdidos', f'''
+  <p>A dose do dia abre mesmo que você não entre, e fica esperando. Se você pular a quarta-feira, na quinta {K('haverá duas doses')} à sua espera, e dá para fazer as duas.</p>
+  <p>O limite é de {K('sete doses abertas')}. Com sete esperando, a próxima só abre quando você fizer uma delas.</p>
+  <p>Com três dias sem entrar, chega um lembrete por e-mail, e outro com sete. Eu também recebo um aviso, para poder <u>ajudar a voltar</u>.</p>''') +
+  sec(5, 'Os módulos', '🧩', 'Os módulos', f'''
+  <p>As 28 primeiras doses formam o módulo 1, e ele é {K('grátis')}. Os módulos seguintes abrem quando são liberados para você.</p>
+  <p>O que foi liberado {K('fica seu para sempre')}. As revisões da Academia da Mente também continuam abertas, mesmo entre um módulo e outro.</p>
   <div class="next">A seguir: o {ACADEMIA}, para preparar o seu primeiro treino.</div>''')))

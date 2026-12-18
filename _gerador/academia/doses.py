@@ -38,7 +38,7 @@ DOSES.append(dict(n=1, titulo='A Academia da Mente e a primeira sessão', emoji=
   desc='O que é a Academia da Mente, como entrar no treino de vocabulário e como fazer a primeira sessão.',
   main=
   sec(1, 'Antes de começar', '🧭', 'Antes de começar', f'''
-  <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em seis doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
+  <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em sete doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
   <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia na Academia da Mente, a página de treino do site.</p>''') +
   sec(2, 'Academia da Mente', '🏋️', 'A Academia da Mente', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
@@ -193,6 +193,7 @@ DOSES.append(dict(n=5, titulo='Dias perdidos e fim de semana', emoji='📆',
   <aside class="box-tip">
     <h3>📌 Nada se perde</h3>
     <p>Tudo o que você já treinou continua na sua conta, mesmo depois de dias parado. Os cartões {K('esperam por você')}, do ponto em que ficaram.</p>
+    <p>As doses também esperam. Elas se acumulam até {K('sete doses abertas')}, e dá para pôr várias em dia de uma vez; os cartões de cada uma entram quando você toca em <b>Concluí</b>. O <a href="/metodo/007/">combinado</a> da Introdução ao método explica.</p>
   </aside>''') +
   sec(3, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. Pular um dia atrasa os cartões que estavam para chegar, {K('inclusive os cartões 2')}, e pesa o dia seguinte.</p>
