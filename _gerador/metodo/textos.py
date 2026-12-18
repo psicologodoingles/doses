@@ -2,7 +2,7 @@
 # Convenções: <span class="k"> = frase-chave em negrito; <u> = segundo destaque curto.
 from doses import sec, K
 
-ACADEMIA = '<a href="/academia/001/">Manual da Academia da Mente</a>'
+ACADEMIA = '<a href="/academia/001/">Manual da Academia do Inglês</a>'
 SITE = '<a href="https://www.psicologodoingles.com.br" target="_top">psicologodoingles.com.br</a>'
 
 
@@ -25,7 +25,7 @@ DOSES.append(dict(n=1, titulo='Os níveis e o caminho', emoji='🗺️',
   main=
   sec(1, 'Um mapa antes da viagem', '🗺️', 'Um mapa', f'''
   <p>Quem começa uma viagem longa quer saber duas coisas: onde está e quanto falta. Com o inglês é igual, e {K('um mapa claro')} tira muita ansiedade do caminho.</p>
-  <p>Esta introdução tem sete doses curtas, e cada uma mostra {K('uma peça do método')}. Quase tudo aqui vem em grupos de três, o que ajuda a guardar.</p>
+  <p>Esta introdução tem sete doses curtas sobre o Icy Tea Go!, o método deste site. Cada uma mostra {K('uma peça do método')}, e quase tudo aqui vem em grupos de três, o que ajuda a guardar.</p>
   <p>Nesta primeira, o mapa é o dos níveis. Você vai ver de onde parte, {K('até onde vamos juntos')} e o que vem depois.</p>''') +
   sec(2, 'Os seis níveis', '📶', 'Os seis níveis', f'''
   <p>Para medir o inglês, boa parte do mundo usa a mesma régua, criada pelo Conselho da Europa. Ela tem {K('seis níveis')}, organizados em três pares.</p>
@@ -69,7 +69,7 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   sec(3, 'Vocabulário: os blocos', '🧩', 'Vocabulário', f'''
   <p>Sem palavras não há frase, e o vocabulário é o ingrediente {K('mais numeroso')}. Por nível, são cerca de 1.200 blocos novos.</p>
   <p>As palavras não saem do acaso, e sim de {K('cinco fontes')}. São elas: a lista Oxford 3000, das palavras mais importantes do inglês; a Oxford Phrase List, das expressões de várias palavras mais importantes; o alfabeto; os números; e os verbos irregulares.</p>
-  <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada na Academia da Mente, a página de treino do site.</p>
+  <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada na Academia do Inglês, a página de treino do site.</p>
   <p>O {ACADEMIA} mostra {K('como esse treino funciona')}, passo a passo, antes do seu primeiro dia.</p>''') +
   sec(4, 'Gramática: as frases', '🧱', 'Gramática', f'''
   <p>A gramática transforma uma lista de palavras em {K('uma frase com sentido')}. Ela diz quem fez o quê, quando e como.</p>
@@ -80,7 +80,7 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   <p>Um ajuda o outro o tempo todo. O som certo facilita guardar a palavra, e a palavra conhecida {K('deixa a gramática concreta')}.</p>
 ''') +
   sec(6, 'Os três treinos', '🏋️', 'Os três treinos', f'''
-  <p>Ler uma dose é entender. Para o inglês sair na hora certa, cada ingrediente tem {K('o seu treino')} na Academia da Mente, a página de treino do site.</p>
+  <p>Ler uma dose é entender. Para o inglês sair na hora certa, cada ingrediente tem {K('o seu treino')} na Academia do Inglês, a página de treino do site.</p>
   {tips(('🗣️', 'Treino de fonética', 'curto, de 3 a 5 minutos: a palavra e o palpite do português riscado; você diz do jeito do inglês'),
         ('🧩', 'Treino de vocabulário', 'o maior: blocos novos todo dia e as revisões dos dias anteriores'),
         ('🧱', 'Treino de gramática', 'montar e mudar frases a partir de uma situação; o alfabeto e os números treinam aqui'))}
@@ -106,7 +106,7 @@ DOSES.append(dict(n=3, titulo='As três habilidades', emoji='🎧',
   sec(3, 'Áudio: ouvir e falar', '🎧', 'Áudio', f'''
   <p>O áudio é {K('o foco do método')}. Ouvir é a habilidade que o dia a dia mais pede, e falar é a que mais trava o brasileiro.</p>
   <p>O áudio não espera: a frase passa uma vez, rápida, e some. Para dar conta, o ouvido e a boca precisam de {K('muita repetição')}, e não de mais teoria.</p>
-  <p>Por isso quase tudo no site tem som. Cada exemplo das doses tem um botão para ouvir, e todo cartão da Academia da Mente é feito {K('em voz alta')}.</p>''') +
+  <p>Por isso quase tudo no site tem som. Cada exemplo das doses tem um botão para ouvir, e todo cartão da Academia do Inglês é feito {K('em voz alta')}.</p>''') +
   sec(4, 'Conversa: ao vivo', '💬', 'Conversa', f'''
   <p>A conversa junta tudo e acrescenta uma peça: {K('a outra pessoa')}. Você não escolhe o assunto nem o ritmo, e precisa responder na hora.</p>
   <p>Uma conversa de verdade depende de alguém do outro lado. O que o método faz é {K('preparar a base')}: sons, blocos e frases tão treinados que saem sem esforço.</p>
@@ -127,7 +127,7 @@ DOSES.append(dict(n=4, titulo='Entender, ensaiar e encarar', emoji='🪜',
   <p>Entender é necessário, mas não basta. Perceber como se faz {K('não muda o comportamento')}, e quem só lê sobre o ritmo do inglês continua falando com o ritmo do português.</p>''') +
   sec(3, 'Ensaiar: a prática controlada', '🏋️', 'Ensaiar', f'''
   <p>Ensaiar é repetir {K('num ambiente seguro')}, sem plateia e sem pressa. Você já sabe o que vai dizer, e o trabalho é fazer a boca obedecer.</p>
-  <p>É o trabalho da Academia da Mente: cartões falados, todos os dias, com o site escolhendo o que volta. É ali que o que você entendeu {K('vira hábito')}.</p>
+  <p>É o trabalho da Academia do Inglês: cartões falados, todos os dias, com o site escolhendo o que volta. É ali que o que você entendeu {K('vira hábito')}.</p>
   <p>Por isso o ensaio leva a maior parte do tempo. Algo entre 60% e 80% do estudo deveria ser {K('prática')}, e não leitura.</p>''') +
   sec(4, 'Encarar: a prática livre', '💬', 'Encarar', f'''
   <p>Encarar é usar o inglês {K('sem roteiro')}: numa conversa, numa reunião, numa viagem. Ninguém avisa antes o que vai perguntar.</p>
@@ -210,7 +210,7 @@ DOSES.append(dict(n=7, titulo='O combinado', emoji='🤝',
   <p>A cada dia, o site abre {K('uma dose nova')}. O dia do site vira às 4h da manhã, e quem estuda de madrugada ainda está no dia anterior.</p>
   <p>Não dá para adiantar: a dose de amanhã fica fechada até amanhã. Já as doses que você fez ficam {K('sempre abertas')}, para reler quando quiser.</p>''') +
   sec(3, 'O Concluí', '✅', 'O Concluí', f'''
-  <p>No fim de cada dose, há um botão <b>Concluí</b>. Ele marca a dose como feita e {K('libera os cartões dela')} na Academia da Mente.</p>
+  <p>No fim de cada dose, há um botão <b>Concluí</b>. Ele marca a dose como feita e {K('libera os cartões dela')} na Academia do Inglês.</p>
   <p>Sem o Concluí, os cartões daquela dose não chegam. Ler e treinar andam juntos, e o botão é <u>a ponte</u> entre os dois.</p>''') +
   sec(4, 'Quando um dia escapa', '📆', 'Dias perdidos', f'''
   <p>A dose do dia abre mesmo que você não entre, e fica esperando. Se você pular a quarta-feira, na quinta {K('haverá duas doses')} à sua espera, e dá para fazer as duas.</p>
@@ -218,5 +218,5 @@ DOSES.append(dict(n=7, titulo='O combinado', emoji='🤝',
   <p>Com três dias sem entrar, chega um lembrete por e-mail, e outro com sete. Eu também recebo um aviso, para poder <u>ajudar a voltar</u>.</p>''') +
   sec(5, 'Os módulos', '🧩', 'Os módulos', f'''
   <p>As 28 primeiras doses formam o módulo 1, e ele é {K('grátis')}. Os módulos seguintes abrem quando são liberados para você.</p>
-  <p>O que foi liberado {K('fica seu para sempre')}. As revisões da Academia da Mente também continuam abertas, mesmo entre um módulo e outro.</p>
+  <p>O que foi liberado {K('fica seu para sempre')}. As revisões da Academia do Inglês também continuam abertas, mesmo entre um módulo e outro.</p>
   <div class="next">A seguir: o {ACADEMIA}, para preparar o seu primeiro treino.</div>''')))

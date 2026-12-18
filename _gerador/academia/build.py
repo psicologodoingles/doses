@@ -12,8 +12,8 @@ FONTES = os.path.join(AQUI, '..', 'fontes')
 sys.path.insert(0, AQUI)
 from doses import DOSES
 
-SERIE = 'Manual da Academia da Mente'
-RODAPE = 'Manual da Academia da Mente'
+SERIE = 'Manual da Academia do Inglês'
+RODAPE = 'Manual da Academia do Inglês'
 LETRA = 'a'
 DECO = '''<svg class="deco" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
     <path d="M40 100 h120"/><path d="M40 70 v60"/><path d="M60 80 v40"/><path d="M160 70 v60"/><path d="M140 80 v40"/>
