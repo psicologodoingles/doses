@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',syst
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 
 /* HERO */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:34px 0 150px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:34px 0 206px}
 .hero::before,.hero::after{content:"";position:absolute;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.75}
 .hero::before{width:620px;height:620px;left:-160px;top:-260px;background:radial-gradient(circle,#2bb7b8 0%,rgba(43,183,184,0) 70%);animation:drift 18s ease-in-out infinite alternate}
 .hero::after{width:520px;height:520px;right:-140px;top:40px;background:radial-gradient(circle,#f78a2f 0%,rgba(247,138,47,0) 68%);opacity:.45;animation:drift 22s ease-in-out infinite alternate-reverse}
@@ -135,7 +135,7 @@ footer a{color:inherit}
   .hgrid{grid-template-columns:1fr;margin-top:44px}
   .caps{position:absolute;right:-40px;top:40px;height:200px;width:220px;opacity:.55;pointer-events:none}
   .cap.b,.cap.d{display:none}
-  .hero{padding-bottom:130px}
+  .hero{padding-bottom:186px}
   .series{grid-template-columns:1fr}
   .card{min-height:0}
 }
@@ -302,7 +302,7 @@ function home(){
     }
   }
   const mt=D.metodo,mf=feitasEm(mt);
-  h+='<div class="sec-h topo"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
+  h+='<div class="sec-h'+(h?'':' topo')+'"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
     '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o caminho.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
