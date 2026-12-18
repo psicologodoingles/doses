@@ -20,7 +20,8 @@ jobs:
         id: chave
         env:
           WIX_KEY: ${{ secrets.WIX_KEY }}
-        run: if [ -n "$WIX_KEY" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; else echo "::warning::Falta o segredo WIX_KEY: pagamentos não lidos."; fi
+        run: |
+          if [ -n "$WIX_KEY" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; else echo "::warning::Falta o segredo WIX_KEY, pagamentos não lidos."; fi
       - uses: actions/checkout@v4
         if: steps.chave.outputs.tem == '1'
       - uses: actions/setup-node@v4
