@@ -70,7 +70,7 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   <p>Sem palavras não há frase, e o vocabulário é o ingrediente {K('mais numeroso')}. Por nível, são cerca de 1.200 blocos novos.</p>
   <p>As palavras não saem do acaso, e sim de {K('cinco fontes')}. São elas: a lista Oxford 3000, das palavras mais importantes do inglês; a Oxford Phrase List, das expressões de várias palavras mais importantes; o alfabeto; os números; e os verbos irregulares.</p>
   <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada no ThiaGO! (a Academia da Mente), a página de treino do site.</p>
-  <p>No treino de vocabulário, entram {K('15 cartões novos por dia')}. O site decide quando cada um volta, pouco antes de você esquecer. O {ACADEMIA} mostra tudo isso passo a passo.</p>''') +
+  <p>O {ACADEMIA} mostra {K('como esse treino funciona')}, passo a passo, antes do seu primeiro dia.</p>''') +
   sec(4, 'Gramática: as frases', '🧱', 'Gramática', f'''
   <p>A gramática transforma uma lista de palavras em {K('uma frase com sentido')}. Ela diz quem fez o quê, quando e como.</p>
   <p>Aqui ela começa por um atalho prático: {K('as 100 palavras mais usadas')} do inglês. Palavras como <b>the</b>, <b>do</b> e <b>can</b> aparecem em quase toda frase, e entender o trabalho delas destrava muita coisa.</p>
