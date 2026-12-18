@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Teste do volume</title>
+<meta name="robots" content="noindex"><meta name="aud" content="/treino/teste/audio/030a7863cb33.mp3"><title>Teste do volume</title>
 <style>body{font-family:system-ui,sans-serif;max-width:520px;margin:20px auto;padding:0 16px;font-size:18px;line-height:1.4;background:#0b1d1f;color:#e5e7eb}
 a.t{display:block;margin:10px 0;padding:14px;border-radius:12px;background:#1f2937;color:#5cc8c9;text-decoration:none;font-weight:700}
 button{font:inherit;font-weight:800;padding:14px 22px;border-radius:12px;border:0;background:#2b9fa0;color:#fff;width:100%}
@@ -16,16 +16,35 @@ button{font:inherit;font-weight:800;padding:14px 22px;border-radius:12px;border:
 <a class="t" href="?m=B">Teste B · microfone simples</a>
 <a class="t" href="?m=C">Teste C · microfone com filtro de eco (o jeito atual)</a>
 <a class="t" href="?m=D">Teste D · reconhecimento de voz do Google</a>
+<p><b>Alternando, como na frente do cartão 1</b> (a frase toca, o microfone escuta 2 segundos, e repete 6 vezes):</p>
+<a class="t" href="?m=E">Teste E · alternando, microfone com filtro de eco (o jeito atual)</a>
+<a class="t" href="?m=F">Teste F · alternando, microfone simples</a>
+<a class="t" href="?m=G">Teste G · microfone simples ligado o tempo todo</a>
 <p>Depois me diga em quais o botão lateral funcionou.</p></div>
 <div id="teste" hidden><h3 id="nome"></h3><button id="ir">Começar</button><div id="st"></div><p><a href="./" style="color:#9ca3af">Voltar aos testes</a></p></div>
 <script>
 const m = new URLSearchParams(location.search).get('m');
-const nomes = {A:'Teste A · só áudio',B:'Teste B · microfone simples',C:'Teste C · microfone com filtro de eco',D:'Teste D · reconhecimento de voz do Google'};
+const nomes = {A:'Teste A · só áudio',B:'Teste B · microfone simples',C:'Teste C · microfone com filtro de eco',D:'Teste D · reconhecimento de voz do Google',E:'Teste E · alternando, com filtro de eco',F:'Teste F · alternando, microfone simples',G:'Teste G · microfone simples ligado o tempo todo'};
 const st = t => document.getElementById('st').textContent = t;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 if (m) { document.getElementById('menu').hidden = true; document.getElementById('teste').hidden = false; document.getElementById('nome').textContent = nomes[m]; }
 document.getElementById('ir').onclick = async () => {
   document.getElementById('ir').disabled = true;
+  if ('EFG'.includes(m)) {
+    const a = new Audio(document.querySelector('meta[name=aud]').content);
+    const filtro = m === 'E';
+    const pedir = () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: filtro, noiseSuppression: filtro, autoGainControl: filtro } });
+    let fixo = m === 'G' ? await pedir() : null;
+    for (let i = 1; i <= 6; i++) {
+      st('Rodada ' + i + ' de 6: ouça e aperte o volume do lado.');
+      a.currentTime = 0; await new Promise(r => { a.onended = r; a.play().catch(r); });
+      st('Rodada ' + i + ' de 6: microfone ouvindo, repita a frase.');
+      if (!fixo) { const s = await pedir(); await espera(2000); s.getTracks().forEach(t => t.stop()); } else await espera(2000);
+    }
+    if (fixo) fixo.getTracks().forEach(t => t.stop());
+    st('Fim. O volume abaixou durante as rodadas? Volte e faça o próximo teste.');
+    return;
+  }
   try {
     if (m === 'B' || m === 'C') {
       const c = m === 'C';
