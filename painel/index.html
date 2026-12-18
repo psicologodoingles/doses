@@ -62,7 +62,15 @@ function geral() {
     kpi(pct(r ? ok / r : null), 'acerto geral (30 dias)', 'cartão 2 · meta 85%' + (acs.length ? ' · ' + perto + ' de ' + acs.length + ' alunos entre 80 e 90%' : '')) +
     kpi(par3.length + ' · ' + par7.length, 'parados 3 a 6 dias · 7 ou mais', (par3.length || par7.length) ? nomes(par3.concat(par7)) : 'ninguém parado') +
     kpi(renov.length, 'renovações à vista', renov.length ? renov.map(x => esc((x.a.nome || '').split(' ')[0]) + ' (' + (x.p.x.fim ? 'fechou' : dataCurta(x.p.fimMod)) + ')').join(', ') : 'dose 24 ou fim em 7 dias') +
-    kpi('R$ ' + pagoMes.toLocaleString('pt-BR'), 'recebido neste mês', nPago + (nPago === 1 ? ' módulo liberado' : ' módulos liberados')) + '</div>';
+    kpi('R$ ' + pagoMes.toLocaleString('pt-BR'), 'recebido neste mês', nPago + (nPago === 1 ? ' módulo liberado' : ' módulos liberados')) + '</div>' + pendentes();
+}
+// Pagamentos do Wix cujo e-mail não tem conta no site (o robô grava em admins/<uid>.semAluno e tenta de novo a cada 10 min)
+function pendentes() {
+  const l = Object.values(semAluno || {}).sort((x, y) => (y.em || '').localeCompare(x.em || ''));
+  if (!l.length) return '';
+  return '<div class="box" style="border:2px solid #f78a2f"><h3 style="margin-top:0">Pagamentos do Wix sem aluno (' + l.length + ')</h3><table><tr><th>Data</th><th>E-mail do pagamento</th><th>Nome</th><th>Pedido</th><th class="num">Valor</th></tr>' +
+    l.map(p => '<tr><td>' + esc(p.em || '') + '</td><td>' + esc(p.email || '') + '</td><td>' + esc(p.nome || '') + '</td><td>Wix #' + esc(String(p.numero || '')) + '</td><td class="num">R$ ' + esc(String(p.valor ?? '')) + '</td></tr>').join('') +
+    '</table><p style="font-size:14px">Nenhuma conta do site tem esse e-mail. Se a pessoa criar a conta com ele, o módulo abre sozinho. Se ela usa outro e-mail, abra a ficha dela e clique em Liberar, com <b>Wix #número</b> na observação: o aviso some em até 10 minutos.</p></div>';
 }
 function estatAluno(a) {
   const d7 = E.ultimosDias(7), d30 = E.ultimosDias(30), tudo = E.todosOsDias(a), p = E.previsao(a);
@@ -108,7 +116,7 @@ function treinoHtml(a) {
 }
 const $ = id => document.getElementById(id);
 const c = $('conteudo');
-let fb, db, alunos = [];
+let fb, db, alunos = [], semAluno = {};
 
 const dia = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 function resumo(a) {
@@ -229,6 +237,7 @@ else {
   else {
     const snap = await fb.getDocs(fb.collection(db, 'alunos'));
     alunos = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    try { semAluno = (await fb.getDoc(fb.doc(db, 'admins', user.uid))).data()?.semAluno || {}; } catch (e) { semAluno = {}; }
     const alvo = alunos.find(a => a.id === location.hash.slice(1));
     alvo ? ficha(alvo) : lista();
   }

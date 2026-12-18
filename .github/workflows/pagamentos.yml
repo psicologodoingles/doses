@@ -1,0 +1,43 @@
+# Pagamento automático (etapa 4): a cada 10 minutos lê os pedidos pagos de módulo no Wix e libera o próximo
+# módulo da conta com o mesmo e-mail. Credenciais: WIX_KEY (segredo do repositório, chave de API do Wix) e
+# a federação de identidade do Google (a mesma do cofre). Detalhes em _gerador/conta/LEIA-ME.md.
+name: Pagamentos do Wix
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: pagamentos
+  cancel-in-progress: false
+jobs:
+  liberar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tem chave do Wix?
+        id: chave
+        env:
+          WIX_KEY: ${{ secrets.WIX_KEY }}
+        run: if [ -n "$WIX_KEY" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; else echo "::warning::Falta o segredo WIX_KEY: pagamentos não lidos."; fi
+      - uses: actions/checkout@v4
+        if: steps.chave.outputs.tem == '1'
+      - uses: actions/setup-node@v4
+        if: steps.chave.outputs.tem == '1'
+        with:
+          node-version: 20
+      - name: Entrar no Google (sem chave)
+        if: steps.chave.outputs.tem == '1'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/364813892270/locations/global/workloadIdentityPools/github/providers/doses
+          service_account: firebase-adminsdk-fbsvc@doses-psicologo-do-ingles.iam.gserviceaccount.com
+      - name: Ler o Wix e liberar
+        if: steps.chave.outputs.tem == '1'
+        env:
+          WIX_KEY: ${{ secrets.WIX_KEY }}
+        run: |
+          cd _gerador/pagamentos
+          npm install --no-save --no-audit --no-fund firebase-admin@13
+          node wix.mjs

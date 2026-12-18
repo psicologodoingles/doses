@@ -1,6 +1,6 @@
 // Login e progresso das doses (fase 1).
 // Carregado em todas as páginas do site. Se config.js não tiver o Firebase, não faz nada.
-import { FIREBASE, EMULADOR, CADEADO, RENOVAR } from './config.js';
+import { FIREBASE, EMULADOR, CADEADO, RENOVAR, COMPRA, PRECO } from './config.js';
 import { DOSES, SERIES, MODULOS } from './doses.js';
 
 export const LIGADO = !!FIREBASE;
@@ -109,10 +109,18 @@ export function modulo(aluno, nivel = 'A1') {
   const temProx = lib < lista.length, fim = feitas >= n;
   return { nivel, m, lib, total: lista.length, ids, n, feitas, fim, temProx, lembrete: m === lib && temProx && feitas >= n - 4 };
 }
-function lembreteHtml(x) {
+// Botão de compra (Wix) do próximo módulo; sem link no config, o texto do Pix à mão
+function compraHtml(x, email) {
+  const link = COMPRA?.[x.nivel];
+  if (!link || x.lib >= x.total) return '<p>' + esc(RENOVAR) + '</p>';
+  return '<p><a class="pdi-btn pdi-comprar" href="' + esc(link) + '" target="_blank" rel="noopener">Comprar o módulo ' + (x.lib + 1) + ' do ' + x.nivel + ' · R$ ' + PRECO + '</a></p>' +
+    '<p class="pdi-compra-nota">Pague com o mesmo e-mail da sua conta' + (email ? ' (<b>' + esc(email) + '</b>)' : '') +
+    '. O módulo abre sozinho até 15 minutos depois do pagamento (no boleto, quando ele compensar).</p>';
+}
+function lembreteHtml(x, email) {
   const faltam = x.n - x.feitas;
   return '<div class="pdi-renovar"><b>' + (x.fim ? '🎉 Você fechou o módulo ' + x.m + ' do ' + x.nivel + '!' : 'Faltam ' + faltam + (faltam === 1 ? ' dose' : ' doses') + ' para fechar o módulo ' + x.m + ' do ' + x.nivel + '.') +
-    '</b> ' + esc(RENOVAR) + '</div>';
+    '</b>' + compraHtml(x, email) + '</div>';
 }
 // cadeado em qualquer link para uma dose de módulo ainda não liberado
 function cadeados(aluno) {
@@ -131,12 +139,13 @@ function cadeados(aluno) {
   marcar();
   new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
 }
-function telaTrancada(id, logado) {
-  const x = modDe[id];
+function telaTrancada(id, user, aluno) {
+  const x = modDe[id], logado = !!user;
+  const mx = logado ? modulo(aluno, x.nivel) : null;
   const volta = encodeURIComponent(location.pathname);
   document.documentElement.classList.add('pdi-tranca');
   document.body.insertAdjacentHTML('afterbegin', '<div class="pdi-trancada-tela" role="dialog" aria-modal="true"><div><p class="pdi-cad-grande">🔒</p><h2>Esta dose é do módulo ' + x.m + ' do ' + x.nivel + '</h2>' +
-    (logado ? '<p>Ela abre quando o módulo ' + x.m + ' for liberado na sua conta.</p><p>' + esc(RENOVAR) + '</p>'
+    (logado ? '<p>Ela abre quando o módulo ' + x.m + ' for liberado na sua conta.</p>' + (mx ? compraHtml(mx, user.email) : '<p>' + esc(RENOVAR) + '</p>')
             : '<p>Entre na sua conta para ver se este módulo já está liberado para você. O módulo 1 é grátis.</p><p><a class="pdi-btn" href="/entrar/?volta=' + volta + '">Entrar</a></p>') +
     '<p><a href="/">← Voltar para todas as doses</a></p></div></div>');
 }
@@ -208,10 +217,10 @@ async function paginaDose(box) {
   const cofre = document.getElementById('pdi-cofre');
   if ((CADEADO || cofre) && modDe[id] && modDe[id].m > 1) {
     const al = user ? await lerAluno(user.uid) : null;
-    if (travada(al, id) && !(user && await souAdmin(user.uid))) { telaTrancada(id, !!user); return; }
+    if (travada(al, id) && !(user && await souAdmin(user.uid))) { telaTrancada(id, user, al); return; }
   }
   if (cofre) {                       // conteúdo guardado no Firebase: só vem para quem tem o módulo
-    if (!user || !(await abrirCofre(cofre))) { telaTrancada(id, !!user); return; }
+    if (!user || !(await abrirCofre(cofre))) { telaTrancada(id, user, user ? await lerAluno(user.uid) : null); return; }
   }
   if (!user) {
     box.innerHTML = '<p class="pdi-convite">Quer guardar o que você já leu? <a href="/entrar/?volta=' + volta + '">Entre na sua conta</a> e marque cada dose concluída.</p>';
@@ -232,7 +241,7 @@ async function paginaDose(box) {
     let extra = '';
     if (CADEADO && m.c && modDe[id]) {
       const x = modulo(Object.assign({}, aluno, { marcas: Object.assign({}, aluno.marcas, { [id]: m }) }), modDe[id].nivel);
-      if (x && x.lembrete && x.ids.includes(id)) extra = lembreteHtml(x);
+      if (x && x.lembrete && x.ids.includes(id)) extra = lembreteHtml(x, user.email);
     }
     box.innerHTML = (m.c
       ? '<div class="pdi-feito"><span>✅ Você concluiu esta dose em ' + data(m.c) + '.</span> <button type="button" class="pdi-desfazer">Desfazer</button></div>'
@@ -310,7 +319,7 @@ async function paginaInicial(slot) {
   const prox = proxima(aluno);
   const sit = situacao(aluno);
   const mod = CADEADO ? modulo(aluno, 'A1') : null;
-  const modHtml = mod ? '<p class="pdi-mod">Nível ' + mod.nivel + ' · <b>Módulo ' + mod.m + ' de ' + mod.total + '</b>: ' + mod.feitas + ' de ' + mod.n + ' doses concluídas.</p>' + (mod.lembrete ? lembreteHtml(mod) : '') : '';
+  const modHtml = mod ? '<p class="pdi-mod">Nível ' + mod.nivel + ' · <b>Módulo ' + mod.m + ' de ' + mod.total + '</b>: ' + mod.feitas + ' de ' + mod.n + ' doses concluídas.</p>' + (mod.lembrete ? lembreteHtml(mod, user.email) : '') : '';
   slot.innerHTML = '<div class="pdi-faixa"><p><b>Olá, ' + esc((aluno.nome || '').split(' ')[0] || 'tudo bem') + '!</b> ' +
     (feitas ? 'Você já concluiu ' + feitas + (feitas > 1 ? ' doses.' : ' dose.') : 'Sua primeira marcação aparece aqui.') + '</p>' +
     modHtml + (sit.length ? '<ul>' + sit.map(s => '<li class="pdi-' + s.st + '">Combinado: ' + esc(s.txt) + '</li>').join('') + '</ul>' : '') +

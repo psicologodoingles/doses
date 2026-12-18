@@ -109,3 +109,7 @@ html.pdi-tranca body{overflow:hidden}
 .pdi-pg .mapa span{width:14px;height:14px;border-radius:3px;background:var(--line)}
 .pdi-pg .mapa span.l1{background:#bfe9e9}.pdi-pg .mapa span.l2{background:#6fd0d1}.pdi-pg .mapa span.l3{background:#229293}.pdi-pg .mapa span.vazio{background:transparent}
 .pdi-pg td.num,.pdi-pg th.num{text-align:right;font-variant-numeric:tabular-nums}
+/* compra pelo Wix (etapa 4) */
+.pdi-renovar p{margin:8px 0 0}
+.pdi-renovar .pdi-btn{display:inline-block;background:#f78a2f;color:#fff;text-decoration:none;padding:10px 22px;border-radius:99px;font-weight:700}
+.pdi-compra-nota{font-size:14px;opacity:.85}
