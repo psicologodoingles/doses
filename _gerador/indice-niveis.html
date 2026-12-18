@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doses · Psicólogo do Inglês</title>
-<meta name="description" content="Doses do Psicólogo do Inglês: lições curtas de fonética, vocabulário e gramática do inglês para brasileiros, com áudio em cada exemplo.">
-<meta property="og:title" content="Aprender inglês é dose. · Psicólogo do Inglês">
+<title>Icy Tea Go! · Psicólogo do Inglês</title>
+<meta name="description" content="Icy Tea Go!, o método de inglês do Psicólogo do Inglês para brasileiros: as Doses do Inglês, para entender, e a Academia do Inglês, para treinar. Fonética, vocabulário e gramática, com áudio em cada exemplo.">
+<meta property="og:title" content="Icy Tea Go! · Psicólogo do Inglês">
 <meta property="og:description" content="{{SUB}}">
 <meta name="theme-color" content="#0b3436">
 <link rel="canonical" href="https://doses.psicologodoingles.com.br/">
@@ -40,6 +40,12 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#ffd29e 0%,var(--or) 4
 h1 .pill{display:inline-block;font-size:.62em;vertical-align:.12em;animation:wobble 4.5s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
 .lead{font-size:clamp(19px,2.3vw,23px);line-height:1.45;color:rgba(255,255,255,.86);max-width:540px;margin:0}
+.lead b{color:#fff;font-weight:900}
+.piada{margin:40px 0 8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:var(--shadow)}
+.piada h3{margin:0 0 8px;font-size:clamp(26px,4vw,34px);font-weight:900;color:var(--strong);letter-spacing:-.5px}
+.piada h3 em{font-style:normal;color:var(--or)}
+.piada .pill{display:inline-block;animation:wobble 4.5s ease-in-out infinite;transform-origin:50% 60%}
+.piada p{margin:0;color:var(--gray);font-size:18px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .facts span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:99px;backdrop-filter:blur(6px)}
 .facts b{color:var(--or-l);font-weight:900}
@@ -230,14 +236,14 @@ li.hj a{border:2px solid var(--or)}
   <div class="grain"></div>
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="./"><span class="dot">💊</span>Psicólogo do Inglês · Doses</a>
+      <a class="brand" href="./"><span class="dot">🧊</span>Icy Tea Go! · Psicólogo do Inglês</a>
       <a class="site" href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a>
     </div>
     <div class="hgrid">
       <div>
         <span class="eyebrow">Inglês, versão brasileira</span>
-        <h1>{{TITULO}}</h1>
-        <p class="lead">{{SUB}}</p>
+        <h1><span style="white-space:nowrap"><em>Icy Tea Go!</em> <span class="pill">🧊</span></span></h1>
+        <p class="lead">Um método completo de inglês para brasileiros, em duas partes que andam juntas: as <b>Doses do Inglês</b>, para entender, e a <b>Academia do Inglês</b>, para treinar.</p>
         <div class="facts"><span>🧭 do <b>A1</b> ao <b>B2</b></span><span>🗓️ uma dose por dia</span><span>🎧 áudio em cada exemplo</span></div>
       </div>
       <div class="caps" aria-hidden="true"><span class="cap a"><i></i></span><span class="cap b"><i></i></span><span class="cap c"><i></i></span><span class="cap d"><i></i></span></div>
@@ -258,8 +264,6 @@ li.hj a{border:2px solid var(--or)}
 <script>
 {
 const D={{DADOS}};
-const h1=document.querySelector('h1');
-h1.innerHTML=h1.innerHTML.replace(/dose[.?]?\s*💊?/,m=>'<span style="white-space:nowrap"><em>'+m.replace('💊','').trim()+'</em> <span class="pill">💊</span></span>');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pad=n=>String(n).padStart(3,'0');
@@ -310,6 +314,7 @@ function home(){
       const tot=L.mods.reduce((a,m)=>a+m.ids.length,0),f=L.mods.reduce((a,m)=>a+feitasEm(m.ids),0);
       return '<a class="nv" href="#'+L.id+'"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses'+(EU.logado&&f?'<br>'+f+' de '+tot+' doses feitas':'')+'</span>'+(EU.logado&&f?'<span class="bar" style="width:100%"><i style="width:'+Math.round(100*f/tot)+'%"></i></span>':'')+'<span class="tag">'+(EU.logado&&f?'continuar →':'módulo 1 grátis →')+'</span></a>';
     }).join('')+'</div>';
+  h+='<section class="piada"><h3>Aprender inglês é <em>dose?</em> <span class="pill">💊</span></h3><p>'+esc(D.piada)+'</p></section>';
   return h;
 }
 function telaMetodo(){
