@@ -134,13 +134,14 @@ DOSES.append(dict(n=5, titulo='A pressão: previsibilidade, plateia e peso', emo
   sec(1, 'A frase que trava', '🧊', 'A frase que trava', f'''
   <p>Muita gente ensaia uma apresentação em inglês e vai bem. Aí chega a hora das perguntas, alguém sai do roteiro e {K('a cabeça dá branco')}.</p>
   <p>O inglês era o mesmo cinco minutos antes. O que mudou foi {K('a pressão da situação')}, e ela tem três ingredientes que começam com P.</p>
-  {tips(('🔮', 'Previsibilidade', 'quanto você sabe do que vem'),
+  {tips(('🔮', 'Previsibilidade', 'o quanto você conhece do que vem'),
         ('👥', 'Plateia', 'quem está ouvindo'),
         ('⚖️', 'Peso', 'o que está em jogo'))}''') +
   sec(2, 'Previsibilidade', '🔮', 'Previsibilidade', f'''
-  <p>Previsibilidade é {K('quanto você sabe do que vem')}. Uma apresentação ensaiada tem previsibilidade alta, e um bate-papo livre tem previsibilidade baixa.</p>
-  {pilulas(['🎤 apresentação ensaiada', '☕ pedir um café', '💬 conversa livre'], 'da previsibilidade alta para a baixa')}
-  <p>Quanto menos previsível, mais o cérebro faz ao mesmo tempo: entender, decidir e montar a resposta. Por isso {K('perguntas livres pesam mais')} que um roteiro pronto.</p>''') +
+  <p>Previsibilidade junta duas coisas: o quanto você sabe do que vem e {K('o quanto a situação é conhecida')}. Você sabe o que vai dizer? Sabe sobre o que vão falar, ou o que vão perguntar? Quanto mais "sim", mais previsível ela é.</p>
+  <p>Pense num filme visto pela segunda vez. Você já conhece boa parte do roteiro, e {K('quase nada pega de surpresa')}. Na primeira vez, cada cena pode trazer um imprevisto.</p>
+  {pilulas(['🎤 a apresentação que você ensaiou', '❓ as perguntas livres no final'], 'do conhecido para o desconhecido')}
+  <p>O inglês das duas partes é o mesmo. O que muda é a {K('incerteza')}: você não sabe o que vem, e não ter certeza traz <u>insegurança</u>. Por isso, cinco minutos de perguntas livres costumam pesar mais que a apresentação inteira.</p>''') +
   sec(3, 'Plateia', '👥', 'Plateia', f'''
   <p>Plateia é {K('quem está ouvindo')}. Ela pesa de três jeitos ao mesmo tempo.</p>
   {tips(('🔢', 'Quantidade', 'um amigo ou uma sala cheia'),
