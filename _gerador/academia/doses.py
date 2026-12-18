@@ -40,20 +40,12 @@ DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
   sec(1, 'Antes de começar', '🧭', 'Antes de começar', f'''
   <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em seis doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
   <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia no ThiaGO! (a Academia da Mente), a página de treino do site.</p>''') +
-  sec(2, 'O seu dia', '📅', 'O seu dia', f'''
-  <div class="flow">
-    <div class="fl"><span class="ic">📖</span><span class="t">uma dose: poucos minutos de leitura</span></div>
-    <div class="fl"><span class="ic">🏋️</span><span class="t">o ThiaGO!: cartões novos e revisões</span></div>
-    <div class="fl end"><span class="ic">✅</span><span class="t">dia feito</span></div>
-  </div>
-  <p>Todo dia tem a mesma forma: uma dose e uma sessão no ThiaGO!. É {K('pouco e todo dia')}, como escovar os dentes.</p>
-  <p>Uma dose por dia rende mais que dez num domingo. A memória precisa de tempo entre uma visita e outra, e o site {K('cuida desse tempo')} por você.</p>''') +
-  sec(3, 'ThiaGO! (a Academia da Mente)', '🏋️', 'O ThiaGO!', f'''
+  sec(2, 'ThiaGO! (a Academia da Mente)', '🏋️', 'O ThiaGO!', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
   <p>O ThiaGO! é a Academia da Mente: a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
   <p>Lá dentro há {K('três treinos')}: o de fonética, o de vocabulário e o de gramática. Este manual começa pelo treino de vocabulário.</p>
   <p>São dez doses curtas. Esta primeira é a mais longa, porque {K('prepara tudo')} para o seu primeiro treino.</p>''') +
-  sec(4, 'Entre no ThiaGO!', '🔑', 'Entrar', f'''
+  sec(3, 'Entre no ThiaGO!', '🔑', 'Entrar', f'''
   <ol class="steps">
     <li>Abra o navegador Chrome, no computador ou no celular.</li>
     <li>Entre em {TREINO}.</li>
@@ -66,12 +58,12 @@ DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
     <p>Todo cartão é feito em voz alta, porque {K('é a boca que trava')} na hora de falar. Repetir só de cabeça não treina a boca.</p>
     <p>Escolha um lugar quieto, onde dê para falar. Num lugar onde você não pode falar em voz alta, {K('não é hora de treinar')}.</p>
   </aside>''') +
-  sec(5, 'Como cada palavra chega', '🧱', 'Os blocos', f'''
+  sec(4, 'Como cada palavra chega', '🧱', 'Os blocos', f'''
   <p>Cada cartão ensina uma palavra nova. Ela não vem sozinha: vem dentro de um {K('bloco curto')}, de 2 a 4 palavras que andam juntas no inglês, como <b class="en" data-say="take a break.">take a break</b>.</p>
   <p>No cartão, a palavra nova aparece <u>em laranja</u>. As outras palavras do bloco são conhecidas ou fáceis de adivinhar, e assim {K('só uma coisa é nova')} de cada vez.</p>
   <p>A ordem é sempre a mesma: primeiro o som, depois o sentido e só no fim o texto. O ouvido vem antes do olho porque quem lê antes de ouvir {K('tende a ler em português')}.</p>
   <div class="order" aria-label="Ordem do método"><span class="o">🎧 Som</span><span class="ar">→</span><span class="o">🖼️ Sentido</span><span class="ar">→</span><span class="o">📝 Texto</span></div>''') +
-  sec(6, 'O cartão 1: ouvir e repetir', '🎧', 'O cartão 1', f'''
+  sec(5, 'O cartão 1: ouvir e repetir', '🎧', 'O cartão 1', f'''
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de {K('ouvir e repetir')}, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em {ui('▶ Começar')}. Depois de uma contagem curta, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
@@ -82,7 +74,7 @@ DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
   <p>Quase todo cartão traz, embaixo, uma explicação de uma ou duas linhas. Leia antes de seguir: ela mostra {K('por que o bloco é assim')}.</p>
   ''' + cartao(1, BANHO, 'Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso.',
                'Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.')) +
-  sec(7, 'A primeira sessão e o combinado', '🤝', 'A primeira sessão', f'''
+  sec(6, 'A primeira sessão e o combinado', '🤝', 'A primeira sessão', f'''
   <div class="flow">
     <div class="fl"><span class="ic">🆕</span><span class="t">15 cartões novos</span></div>
     <div class="fl"><span class="ic">🗣️</span><span class="t">cada um: 3 vezes na frente, 3 no verso</span></div>
@@ -147,18 +139,8 @@ DOSES.append(dict(n=3, titulo='Por que o método é assim', emoji='🧠',
   <p>Um exemplo é <b class="en" data-say="said.">said</b>. Pela letra, muita gente diz /sáiᵈ/, mas o som real é /séᵈ/. Quem {K('ouviu primeiro')} não cai nessa.</p>
   <p>Ouvindo antes de ler, a memória guarda o som certo desde o começo. Por isso o cartão 1 começa pelo áudio, e o texto aparece {K('só no verso')}.</p>''') +
   sec(3, 'A pronúncia escrita', '✍️', 'A pronúncia escrita', f'''
-  <p>No verso do cartão, logo abaixo do bloco, vem a pronúncia escrita com letras do português. Esse jeito de escrever se chama Thiaguês e {K('usa letras conhecidas')}.</p>
-  <div class="anat">
-    <div class="big">/têi<span class="m">ᵏ</span> <span class="m">·</span> <span class="m">ã</span> <span class="m">·</span> b<span class="m">ɹ</span>êi<span class="m">ᵏ</span>/</div>
-    <ul>
-      <li><span class="sy">·</span><span>separa uma palavra da outra</span></li>
-      <li><span class="sy">ᵏ</span><span>consoante pequena no alto: sai sem vogal depois</span></li>
-      <li><span class="sy">ɹ</span><span>o R do inglês, que é diferente do R de "rato"</span></li>
-      <li><span class="sy">ã</span><span>vogal fraca, sem passar pelo nariz</span></li>
-    </ul>
-  </div>
-  <p>Cada palavra aparece separada por um ponto. Na fala, as palavras se juntam, e {K('o áudio é a referência')}.</p>
-  <p>Para ler bem essa escrita, acompanhe também as <a href="/#fonetica">doses de fonética</a>, no seu ritmo. Sem elas, a pronúncia escrita {K('ajuda bem menos')}.</p>''') +
+  <p>No verso do cartão, logo abaixo do bloco, vem a pronúncia escrita em Thiaguês, o mesmo jeito de escrever sons da <a href="/fonetica/003/">Fonética 3</a>. Ali você encontra {K('os cinco princípios de leitura')}.</p>
+  <p>No cartão há só um sinal a mais: o ponto <b>·</b> separa uma palavra da outra. Na fala, as palavras se juntam, e {K('o áudio é a referência')}.</p>''') +
   sec(4, 'Quando houver dúvida', '🧭', 'Quando houver dúvida', f'''
   <p>Às vezes o que você ouviu parece diferente do que está escrito. Nessa hora, {K('confie no áudio')} e repita do jeito que ouviu.</p>
   <div class="next">Na próxima dose: o que cada sessão mistura e por que ela cresce no primeiro mês.</div>''')))
