@@ -96,7 +96,8 @@ export const modDe = {};
 for (const [nivel, lista] of Object.entries(MODULOS || {}))
   lista.forEach((ids, k) => ids.forEach((id, p) => { modDe[id] = { nivel, m: k + 1, p: p + 1, n: ids.length }; }));
 export const liberados = (aluno, nivel) => Math.max(1, +(aluno?.meta?.mods?.[nivel]) || 1);
-export const travada = (aluno, id) => { const x = modDe[id]; return !!x && x.m > liberados(aluno, x.nivel); };
+// A Introdução ao método (ids m...) fica sempre aberta, mesmo quando entra num módulo pago
+export const travada = (aluno, id) => { if (/^m\d{3}$/.test(id)) return false; const x = modDe[id]; return !!x && x.m > liberados(aluno, x.nivel); };
 // Situação de um aluno num nível: módulo atual, doses feitas nele, lembrete (24ª dose) e fim (28ª)
 export function modulo(aluno, nivel = 'A1') {
   const lista = MODULOS?.[nivel] || [];

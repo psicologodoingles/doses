@@ -20,13 +20,13 @@ SERIES = {
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
     'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
-    'metodo': {'nome': 'Introdução ao método', 'emoji': '🧭', 'letra': 'm', 'desc': 'Como o método funciona: níveis, ingredientes, habilidades, passos, pressão e dimensões.', 'noindex': True},
+    'metodo': {'nome': 'Introdução ao método', 'emoji': '🧭', 'letra': 'm', 'desc': 'Como o método funciona: níveis, ingredientes, habilidades, passos, pressão, dimensões e o combinado.', 'noindex': True},
     'academia': {'nome': 'Manual da Academia da Mente', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
 # dentro de cada um, cartões menores (coleções); na Gramática, primeiro os níveis.
 SECOES = [
-    {'id': 'metodo', 'nome': 'Introdução ao método', 'emoji': '🧭', 'desc': 'Comece por aqui: como o método funciona, em seis doses curtas.', 'serie': 'metodo'},
+    {'id': 'metodo', 'nome': 'Introdução ao método', 'emoji': '🧭', 'desc': 'Comece por aqui: como o método funciona, em sete doses curtas.', 'serie': 'metodo'},
     {'id': 'fonetica', 'nome': 'Fonética', 'emoji': '🗣️', 'desc': 'Os sons do inglês e como ler cada palavra.', 'kids': [
         {'id': 'basica', 'nome': 'Fonética básica', 'emoji': '🗣️', 'desc': 'Os sons do inglês, do ritmo às vogais, em ordem.', 'serie': 'fonetica'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes'},
@@ -139,7 +139,9 @@ PARTE = 400000   # caracteres por documento do Firestore (limite de 1 MB)
 
 def trancadas():
     """id da dose -> (nível, módulo) para as doses dos módulos 2 em diante."""
-    return {i: (nivel, k + 1) for nivel, mods in modulos().items() for k, ids in enumerate(mods) if k > 0 for i in ids}
+    # A Introdução ao método (m...) fica sempre aberta, mesmo quando entra num módulo pago
+    return {i: (nivel, k + 1) for nivel, mods in modulos().items() for k, ids in enumerate(mods) if k > 0 for i in ids
+            if not (i[0] == 'm' and i[1:].isdigit())}
 
 
 def casca(pg, did, nivel, m):
