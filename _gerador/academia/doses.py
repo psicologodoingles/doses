@@ -35,11 +35,11 @@ DOSES = []
 
 # ---------------------------------------------------------------- Dose 1
 DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
-  desc='O que é o ThiaGO!, a Academia da Mente, como entrar no treino de vocabulário e como fazer a primeira sessão.',
+  desc='O que é o ThiaGO! (a Academia da Mente), como entrar no treino de vocabulário e como fazer a primeira sessão.',
   main=
   sec(1, 'Antes de começar', '🧭', 'Antes de começar', f'''
   <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em seis doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
-  <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia no ThiaGO!, a Academia da Mente do site.</p>''') +
+  <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia no ThiaGO! (a Academia da Mente), a página de treino do site.</p>''') +
   sec(2, 'O seu dia', '📅', 'O seu dia', f'''
   <div class="flow">
     <div class="fl"><span class="ic">📖</span><span class="t">uma dose: poucos minutos de leitura</span></div>
@@ -48,7 +48,7 @@ DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
   </div>
   <p>Todo dia tem a mesma forma: uma dose e uma sessão no ThiaGO!. É {K('pouco e todo dia')}, como escovar os dentes.</p>
   <p>Uma dose por dia rende mais que dez num domingo. A memória precisa de tempo entre uma visita e outra, e o site {K('cuida desse tempo')} por você.</p>''') +
-  sec(3, 'ThiaGO!: a Academia da Mente', '🏋️', 'O ThiaGO!', f'''
+  sec(3, 'ThiaGO! (a Academia da Mente)', '🏋️', 'O ThiaGO!', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
   <p>O ThiaGO! é a Academia da Mente: a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
   <p>Lá dentro há {K('três treinos')}: o de fonética, o de vocabulário e o de gramática. Este manual começa pelo treino de vocabulário.</p>

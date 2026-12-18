@@ -108,6 +108,11 @@ NAV_CSS = """<style id="pdi-nav-css">
 .pdi-nav a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-align:center;border:2px solid #2bb7b8;color:#1A6E6E;background:transparent}
 .pdi-nav a small{display:block;font-weight:600;font-size:14px;opacity:.85}
 .pdi-nav a.pdi-next{background:#f78a2f;border-color:#f78a2f;color:#fff}
+.pdi-partiu{max-width:716px;margin:36px auto 0;padding:0 18px;font-family:'Nunito',system-ui,sans-serif}
+.pdi-partiu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:12px 16px;border-radius:16px;text-decoration:none;font-weight:900;font-size:21px;line-height:1.2;text-align:center;color:#fff;background:linear-gradient(120deg,#1A6E6E,#2bb7b8)}
+.pdi-partiu a small{font-weight:700;font-size:14px;opacity:.9}
+.pdi-partiu a:hover,.pdi-partiu a:focus-visible{filter:brightness(1.05);outline:none;transform:translateY(-1px)}
+.pdi-partiu+.pdi-nav{margin-top:14px}
 .pdi-nav a:hover,.pdi-nav a:focus-visible{filter:brightness(.95);outline:none;transform:translateY(-1px)}
 </style>"""
 
@@ -183,6 +188,8 @@ def pagina_dose(serie, i, doses):
         q, tq, _ = doses[i + 1]
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
     nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
+    # chamada para o treino (pedido do Thiago, 18/12)
+    nav = '<div class="pdi-partiu"><a href="/treino/">Partiu ThiaGO!? 🧠<small>A Academia da Mente</small></a></div>\n' + nav
     # caixa do login/progresso (só aparece com o Firebase ligado em conta/config.js)
     nav = '<div id="pdi-conta" data-dose="%s%03d" hidden></div>\n' % (letra, n) + nav
     if '<footer' in src:
