@@ -203,7 +203,41 @@ async function ligarMic() {
 function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
 // Microfone SEM filtro de eco: com o filtro, o Android entra em "modo chamada" e trava o botão de volume (teste do Thiago, 18/12).
 function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
+// Escuta pelo reconhecimento de voz do Google: ouve voz baixa sem o ganho do microfone e não trava o volume do Android.
+// Só segue quando a pessoa fala (nunca sozinho). Sem reconhecimento no navegador, usa o volume.
 function esperarFala(gravar, aoComecar) {
+  if (!SR) return esperarFalaVolume(gravar, aoComecar);
+  let acabou = false, r = null, fimT = null;
+  const parar = () => { clearTimeout(fimT); if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} r = null; } };
+  return new Promise(res => {
+    const acabar = v => { if (acabou) return; acabou = true; parar(); res(v); };
+    escuta = { cancelar: () => { acabou = true; parar(); } };
+    let ouviu = false;
+    const comecar = () => {
+      if (acabou) return;
+      r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true;
+      r.onresult = ev => {
+        const t = [...ev.results].map(x => x[0].transcript).join(' ').trim();
+        if (!t) return;
+        if (!ouviu) { ouviu = true; if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; }
+        clearTimeout(fimT);
+        fimT = setTimeout(() => acabar(true), ev.results[ev.results.length - 1].isFinal ? 150 : 1200);
+      };
+      r.onend = () => { if (acabou) return; if (ouviu) acabar(true); else comecar(); };   // ainda não falou: continua esperando
+      try { r.start(); } catch (e) {}
+    };
+    comecar();
+  });
+}
+// Saiu da tela (outro app, outra aba): cala e pausa. Ao voltar, toque em Continuar.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || !lado || !atual) return;
+  limpar(); pararSR(); if (som) { som.onended = som.onerror = null; som.pause(); }
+  lado = 'pausa';
+  app.innerHTML = topo() + '<div class="cardbox"><div class="status1">Pausado ⏸️</div><button class="btn" id="retomar">Continuar</button></div>';
+  ligar(atual); $('#retomar').onclick = () => mostrar();
+});
+function esperarFalaVolume(gravar, aoComecar) {
   let cancelado = false, it, gr = null, pedacos = [];
   escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); desligarMic(); } };
   return (async () => {
@@ -212,13 +246,12 @@ function esperarFala(gravar, aoComecar) {
     return new Promise(res => {
       if (mic.ctx.state === 'suspended') mic.ctx.resume();
       if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
-      let falando = 0, calado = 0, comecou = false, inicioFala = 0; const t0 = Date.now();
+      let falando = 0, calado = 0, comecou = false, inicioFala = 0;
       it = setInterval(() => {
         if (cancelado) return;
         const v = volume();
         chao = v < chao ? v : Math.min(0.05, chao * 1.003);
         const limiar = Math.max(0.0012, 3 * chao);   // sem o ganho automático do microfone, a voz chega baixa no celular
-        if (!comecou && Date.now() - t0 > 6000) { clearInterval(it); desligarMic(); return res(true); }   // não ouviu nada em 6 s: segue assim mesmo, ninguém precisa gritar
         if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
         else { calado = v > limiar ? 0 : calado + 1;
           if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
