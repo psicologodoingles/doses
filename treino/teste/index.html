@@ -217,7 +217,7 @@ function esperarFala(gravar, aoComecar) {
         if (cancelado) return;
         const v = volume();
         chao = v < chao ? v : Math.min(0.05, chao * 1.003);
-        const limiar = Math.max(0.012, 4 * chao);
+        const limiar = Math.max(0.003, 3 * chao);   // sem o ganho automático do microfone, a voz chega baixa no celular
         if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
         else { calado = v > limiar ? 0 : calado + 1;
           if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
@@ -442,7 +442,5 @@ try {
 ref = reforco();
 inicio();
 </script>
-<div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div><a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg><span>Início</span></a>
-<style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);opacity:.94;transition:transform .15s,opacity .15s}#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}@media print{#pdi-inicio{display:none}}</style>
 </body>
 </html>
