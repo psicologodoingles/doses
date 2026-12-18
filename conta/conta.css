@@ -8,7 +8,6 @@
 #pdi-conta .pdi-convite{font-size:16px;color:#6b7b7b;margin:0}
 #pdi-conta a{color:#f78a2f;font-weight:800}
 .pdi-erro{display:block;margin-top:8px;color:#c0392b;font-size:14px;font-weight:700}
-@media (prefers-color-scheme:dark){#pdi-conta .pdi-feito{color:#baefef}#pdi-conta .pdi-convite{color:#8fb0b0}}
 
 .pdi-check{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2bb7b8;color:#fff;font-size:12px;font-weight:900;margin-left:4px;vertical-align:middle}
 li a.pdi-feita .n{position:relative}
