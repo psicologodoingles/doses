@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Página de teste das academias do MÓDULO 1 (fonética F1-15 e gramática G61-66), sem login e sem agenda.
-Uso (na raiz do repo): ELEVEN_KEY=... python3 _gerador/treino/teste/build_m1.py
+Uso (na raiz do repo): ELEVEN_KEY=... python3 _gerador/treino/teste/build_m1.py && python3 _gerador/gen.py .
+(o gen.py põe o botão Início e os ícones)
 Dados: modulo1.py. Casca: teste.html (a mesma da página /treino/teste/), adaptada aqui por substituição."""
 import hashlib, json, os, re, shutil, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
