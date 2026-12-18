@@ -3,7 +3,7 @@ Minha conta|
 <div id="conteudo"><p>Carregando…</p></div>
 
 <script type="module">
-import { missoesHtml, albumHtml } from '/conta/reforco.js';
+import { missoesHtml, albumHtml, ligarConta, doseJaFeita } from '/conta/reforco.js';
 import { LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno, situacao, proxima, porId, nomeDose, esc, data, minutos } from '/conta/conta.js';
 const $ = id => document.getElementById(id);
 // Calendário do mês: estrelinha nos dias em que a pessoa concluiu uma dose ou treinou. Conta os dias, nunca zera.
@@ -49,6 +49,8 @@ else {
   const aluno = user && await lerAluno(user.uid);
   if (!aluno) location.replace('/entrar/?volta=/minha-conta/');
   else {
+    ligarConta(fb, refAluno(user.uid), aluno);
+    { const hj = new Date().toDateString(); if (Object.values(aluno.marcas || {}).some(m => m?.c?.toDate && m.c.toDate().toDateString() === hj)) doseJaFeita(); }
     const feitas = Object.entries(aluno.marcas || {}).filter(([id, m]) => m.c && porId[id]).sort((a, b) => b[1].c.toMillis() - a[1].c.toMillis());
     const sit = situacao(aluno), prox = proxima(aluno);
     c.innerHTML =

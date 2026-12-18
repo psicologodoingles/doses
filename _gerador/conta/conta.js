@@ -249,7 +249,7 @@ async function paginaDose(box) {
         m.c = fb.Timestamp.now();
         // marco a cada 15 doses concluídas (reforço positivo)
         const total = Object.entries(aluno.marcas || {}).filter(([k, x]) => k !== id && x?.c).length + 1;
-        import('/conta/reforco.js').then(async r => { await r.marcoDoses(total); await r.doseConcluida(); }).catch(() => {});
+        import('/conta/reforco.js').then(async r => { r.ligarConta(fb, ref, aluno); await r.marcoDoses(total); await r.doseConcluida(); }).catch(() => {});
       } else {
         await fb.updateDoc(ref, { ['marcas.' + id + '.c']: fb.deleteField() });
         delete m.c;
