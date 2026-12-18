@@ -4,7 +4,12 @@
 <style>body{font-family:system-ui,sans-serif;max-width:520px;margin:20px auto;padding:0 16px;font-size:18px;line-height:1.4;background:#0b1d1f;color:#e5e7eb}
 a.t{display:block;margin:10px 0;padding:14px;border-radius:12px;background:#1f2937;color:#5cc8c9;text-decoration:none;font-weight:700}
 button{font:inherit;font-weight:800;padding:14px 22px;border-radius:12px;border:0;background:#2b9fa0;color:#fff;width:100%}
-#st{margin-top:16px;font-weight:700;color:#f78a2f;min-height:50px}</style></head>
+#st{margin-top:16px;font-weight:700;color:#f78a2f;min-height:50px}</style><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
 <body><h2>Teste do botão de volume 🔊</h2>
 <div id="menu"><p>Faça os 4 testes, um de cada vez. Em cada um, aperte <b>Começar</b>. Quando a frase começar a repetir, aperte o botão de volume do lado do celular e veja se o som abaixa.</p>
 <a class="t" href="?m=A">Teste A · só áudio, sem microfone</a>
@@ -37,4 +42,6 @@ document.getElementById('ir').onclick = async () => {
   for (let i = 1; i <= 15; i++) { st('Tocando (' + i + ' de 15). Aperte o volume do lado do celular agora.'); a.currentTime = 0; await a.play().catch(()=>{}); await espera(2200); }
   st('Fim. O volume abaixou? Volte e faça o próximo teste.');
 };
-</script></body></html>
+</script><div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div><a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg><span>Início</span></a>
+<style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);opacity:.94;transition:transform .15s,opacity .15s}#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}@media print{#pdi-inicio{display:none}}</style>
+</body></html>

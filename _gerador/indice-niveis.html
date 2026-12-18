@@ -58,7 +58,7 @@ h1 .pill{display:inline-block;font-size:.62em;vertical-align:.12em;animation:wob
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-22px) rotate(calc(var(--r) + 8deg))}}
 
 /* CARTÕES */
-main{position:relative;margin-top:-104px}
+main{position:relative;margin-top:-160px}
 .series{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
 @media (max-width:1100px){.series{grid-template-columns:repeat(2,1fr)}}
 .card{--c:var(--teal);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 22px;min-height:290px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
@@ -155,6 +155,7 @@ footer a{color:inherit}
 .sec-h h2{font-size:28px;letter-spacing:-.5px;text-transform:none;color:var(--strong);margin:0;font-weight:900}
 .sec-h span{color:var(--gray);font-size:15px;font-weight:700}
 .sec-h .passo{color:#fff;font-size:15px}
+.sec-h.topo h2{color:#fff}
 .passo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px;font-weight:900;margin-right:10px;vertical-align:4px}
 /* hoje (aluno logado) */
 .hoje{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--card);border:2px solid var(--teal);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
@@ -301,7 +302,7 @@ function home(){
     }
   }
   const mt=D.metodo,mf=feitasEm(mt);
-  h+='<div class="sec-h"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
+  h+='<div class="sec-h topo"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
     '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o caminho.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
