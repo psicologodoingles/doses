@@ -41,7 +41,7 @@ DOSES.append(dict(n=1, titulo='Os níveis e o caminho', emoji='🗺️',
   {tips(('📅', '1 dose', 'por dia, com o treino do dia'),
         ('🧩', '28 doses', 'formam um módulo de quatro semanas'),
         ('🏁', '6 módulos', 'formam um nível, em um semestre'))}
-  <p>Uma dose por dia parece pouco, e é de propósito. A memória precisa de {K('intervalos entre as visitas')}, e por isso sete dias com um pouco rendem mais que um domingo inteiro.</p>''') +
+  <p>Uma dose por dia parece pouco, e é de propósito. A memória precisa de {K('intervalos entre as visitas')}, e por isso sete dias com um pouco rendem mais que um domingo inteiro.</p>  <p>Já estudou inglês antes? Por enquanto, {K('todo mundo começa no A1')}, porque ele arruma a base. Quem já tem bagagem encontra no começo do A2 as <u>correções</u>: os hábitos antigos que mais vale desfazer.</p>''') +
   sec(4, 'A porta do avançado', '🚪', 'A porta do avançado', f'''
   <p>Quem chega ao fim do B2 já {K('conversa sobre quase tudo')}. Trabalha, viaja, assiste a séries e se vira numa reunião, com sotaque e alguns tropeços.</p>
   <p>O avançado é outro tipo de trabalho. Ele pede {K('refinamento')}: a palavra exata, a expressão natural, o humor e o jeito de dizer de quem vive a língua.</p>
@@ -78,7 +78,14 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   sec(5, 'Os três juntos', '🔗', 'Os três juntos', f'''
   <p>Os ingredientes não esperam a vez. Num mesmo dia, você lê uma dose e treina blocos e frases, porque {K('na fala eles aparecem juntos')}.</p>
   <p>Um ajuda o outro o tempo todo. O som certo facilita guardar a palavra, e a palavra conhecida {K('deixa a gramática concreta')}.</p>
-  <p>Por isso, cada ingrediente tem {K('o seu treino')} na Academia da Mente: o de fonética, o de vocabulário e o de gramática. Quando você conclui uma dose, os cartões dela entram no treino certo.</p>
+''') +
+  sec(6, 'Os três treinos', '🏋️', 'Os três treinos', f'''
+  <p>Ler uma dose é entender. Para o inglês sair na hora certa, cada ingrediente tem {K('o seu treino')} na Academia da Mente, a página de treino do site.</p>
+  {tips(('🗣️', 'Treino de fonética', 'curto, de 3 a 5 minutos: a palavra e o palpite do português riscado; você diz do jeito do inglês'),
+        ('🧩', 'Treino de vocabulário', 'o maior: blocos novos todo dia e as revisões dos dias anteriores'),
+        ('🧱', 'Treino de gramática', 'montar e mudar frases a partir de uma situação; o alfabeto e os números treinam aqui'))}
+  <p>Os três têm algo em comum: tudo é feito {K('em voz alta')}, e o site decide o que volta e quando. Você faz um treino de cada vez, até o fim.</p>
+  <p>Quem libera os cartões é você. Quando você toca em <b>Concluí</b> no fim de uma dose, os cartões dela {K('entram no treino certo')}.</p>
   <div class="next">Na próxima dose: as três habilidades, texto, áudio e conversa.</div>''')))
 
 # ---------------------------------------------------------------- Dose 3
