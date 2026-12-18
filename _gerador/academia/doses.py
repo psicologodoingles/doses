@@ -74,7 +74,7 @@ DOSES.append(dict(n=1, titulo='A academia e a primeira sessão', emoji='🧭',
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de {K('ouvir e repetir')}, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em {ui('▶ Começar')}. Depois de uma contagem curta, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
-  <p>Depois da terceira bolinha, aparece o botão {ui('Seguir', 'go')}. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}. Amanhã, o mesmo cartão 1 volta uma segunda vez; no terceiro dia, o bloco passa para o cartão 2.</p>
+  <p>Depois da terceira bolinha, aparece o botão {ui('Seguir', 'go')}. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}. Amanhã, o mesmo cartão 1 volta uma segunda vez; a partir do terceiro dia, o bloco passa para o cartão 2.</p>
 
   <p>Enquanto fala junto com o nativo, use também os olhos. O trabalho do verso é {K('cruzar o som com o resto')}: o bloco escrito, a tradução e a pronúncia escrita.</p>
   <p>Quando o cartão tem imagem, ligue o som à cena. Quando não tem, uma pista curta, como <u>"dentro"</u>, mostra {K('em que sentido')} o bloco é usado.</p>
@@ -102,11 +102,11 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   <div class="ivs"><span class="iv">dias</span><span class="ar">→</span><span class="iv">semanas</span><span class="ar">→</span><span class="iv">meses</span></div>
   <p class="ivcap">O intervalo máximo é de 1 ano.</p>''') +
   sec(2, 'O cartão 2: você fala primeiro', '🗣️', 'O cartão 2', f'''
-  <p>No terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e {K('quem fala primeiro é você')}.</p>
+  <p>A partir do terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e {K('quem fala primeiro é você')}.</p>
   <p>A pista pode ser o bloco com <u>um buraco</u> no lugar da palavra nova, junto com a tradução. Também pode ser uma imagem; nesse caso, a tradução aparece embaixo {K('depois de 3 segundos')}.</p>
   <ol class="steps">
     <li>Olhe a pista. Uma contagem de 3 segundos dá tempo de lembrar.</li>
-    <li>Quando aparecer <b>Fale agora!</b>, diga o bloco inteiro em inglês, em voz alta. Você tem 7 segundos.</li>
+    <li>Quando aparecer {ui('Fale agora!')}, diga o bloco inteiro em inglês, em voz alta. Você tem 7 segundos.</li>
     <li>O microfone confere a sua fala. Se ele entender o bloco, o cartão vira na hora e conta como acerto.</li>
     <li>No verso, o nativo fala o bloco. Compare com o que você disse e toque em {ui('Próximo')}.</li>
   </ol>
@@ -118,13 +118,13 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   <p>O esforço de tentar lembrar é justamente o que fixa o bloco. O site traz de volta o que você errou, {K('sem você fazer nada')}.</p>
   <aside class="box-tip">
     <h3>✋ Acredito que acertei</h3>
-    <p>Às vezes você diz o bloco certo, e o microfone não entende. Nesse caso, toque em {ui('Acredito que acertei')}, embaixo do botão, e o cartão {K('conta como acerto')}. A Dose 7 fala mais do microfone.</p>
+    <p>Às vezes você diz o bloco certo, e o microfone não entende. Nesse caso, toque em {ui('Acredito que acertei')}, embaixo do botão, e o cartão {K('conta como acerto')}. Mais adiante, uma dose inteira fala do microfone.</p>
   </aside>''') +
   sec(4, 'Os próximos dias', '📆', 'Os próximos dias', f'''
   <p>Cada bloco faz o mesmo caminho. Você ouve o bloco em dois dias seguidos e {K('só depois fala')} sozinho:</p>
   <div class="ivs"><span class="iv">dia 1 · ouvir</span><span class="ar">→</span><span class="iv">dia 2 · ouvir de novo</span><span class="ar">→</span><span class="iv">dia 3 · falar</span><span class="ar">→</span><span class="iv">revisões</span></div>
-  <p class="ivcap">Quase todo bloco segue esse caminho.</p>
-  <p>Como entram blocos novos todo dia, a sessão {K('mistura blocos')} em pontos diferentes do caminho. A Dose 4 mostra esse ritmo.</p>''') +
+  <p class="ivcap">Num dia cheio, a estreia do cartão 2 pode ficar para o dia seguinte.</p>
+  <p>Como entram blocos novos todo dia, a sessão {K('mistura blocos')} em pontos diferentes do caminho. Mais adiante, o manual mostra como fica essa mistura.</p>''') +
   sec(5, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia. O site calcula a data de cada cartão {K('contando com você')} nesse dia.</p>
   <div class="next">Na próxima dose: por que o método usa blocos, por que o som vem antes do texto e como ler a pronúncia escrita.</div>''')))
@@ -160,7 +160,7 @@ DOSES.append(dict(n=3, titulo='Por que o método é assim', emoji='🧠',
   <p>Para ler bem essa escrita, acompanhe também as <a href="/#fonetica">doses de fonética</a>, no seu ritmo. Sem elas, a pronúncia escrita {K('ajuda bem menos')}.</p>''') +
   sec(4, 'Quando houver dúvida', '🧭', 'Quando houver dúvida', f'''
   <p>Às vezes o que você ouviu parece diferente do que está escrito. Nessa hora, {K('confie no áudio')} e repita do jeito que ouviu.</p>
-  <div class="next">Na próxima dose: o ritmo das primeiras semanas, numa linha do tempo.</div>''')))
+  <div class="next">Na próxima dose: o que cada sessão mistura e por que ela cresce no primeiro mês.</div>''')))
 
 # ---------------------------------------------------------------- Dose 4
 DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
@@ -268,7 +268,7 @@ DOSES.append(dict(n=7, titulo='O microfone que confere', emoji='🎙️',
     <div class="tp"><span class="ic">🎧</span><span><span class="t">Fone com microfone</span><span class="d">a voz chega mais limpa</span></span></div>
     <div class="tp"><span class="ic">🗣️</span><span><span class="t">Voz normal</span><span class="d">nem sussurro, nem grito</span></span></div>
   </div>
-  <p>No cartão 2, comece a falar quando aparecer <b>Fale agora!</b>, e não antes. Quem começa cedo {K('perde o começo')} do bloco.</p>
+  <p>No cartão 2, comece a falar quando aparecer {ui('Fale agora!')}, e não antes. Quem começa cedo {K('perde o começo')} do bloco.</p>
   <div class="next">Na próxima dose: o que a ciência descobriu sobre esquecer e lembrar, e por que cada cartão volta no dia certo.</div>''')))
 
 # ---------------------------------------------------------------- Dose 8
@@ -349,14 +349,14 @@ DOSES.append(dict(n=10, titulo='Problemas comuns', emoji='🚑',
   <p>Antes de qualquer solução, uma boa notícia: o seu progresso está guardado na sua conta. Recarregar a página ou trocar de aparelho {K('não apaga nada')}.</p>''') +
   sec(2, 'Entrar e microfone', '🎙️', 'Entrar e microfone', '<div class="accs">' +
   acc('🔒 O treino não começa', 'aparece o aviso “O treino precisa do microfone”', '''<ol class="steps">
-    <li>Clique no cadeado, ao lado do endereço da página.</li>
+    <li>Toque no ícone à esquerda do endereço da página.</li>
     <li>Permita o microfone para o site.</li>
-    <li>Recarregue a página e toque em Começar de novo.</li></ol>''') +
+    <li>Recarregue a página e toque outra vez em {ui('Começar')}.</li></ol>''') +
   acc('👂 O microfone não entende nada', 'todo cartão 2 conta como erro', '''<ol class="steps">
     <li>Confira se você está no Chrome. Em outros navegadores, o cartão 2 não confere a sua fala.</li>
     <li>Feche outros programas que usam o microfone, como uma chamada de vídeo.</li>
-    <li>No cadeado, ao lado do endereço, confira se o microfone escolhido é o certo: o do fone ou o do aparelho.</li>
-    <li>Fale no volume normal, logo depois do “Fale agora!”.</li></ol>''') +
+    <li>No ícone à esquerda do endereço, confira se o microfone escolhido é o certo: o do fone ou o do aparelho.</li>
+    <li>Fale no volume normal, logo depois do {ui('Fale agora!')}.</li></ol>''') +
   acc('🔄 O progresso parece ter voltado', 'cartões já feitos aparecem de novo', '''<ol class="steps">
     <li>Confira se entrou com a mesma conta de sempre, Google ou e-mail.</li>
     <li>Recarregue a página do treino.</li>
