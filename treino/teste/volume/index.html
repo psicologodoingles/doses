@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Teste do volume</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:20px auto;padding:0 16px;font-size:18px;line-height:1.4;background:#0b1d1f;color:#e5e7eb}
+a.t{display:block;margin:10px 0;padding:14px;border-radius:12px;background:#1f2937;color:#5cc8c9;text-decoration:none;font-weight:700}
+button{font:inherit;font-weight:800;padding:14px 22px;border-radius:12px;border:0;background:#2b9fa0;color:#fff;width:100%}
+#st{margin-top:16px;font-weight:700;color:#f78a2f;min-height:50px}</style></head>
+<body><h2>Teste do botão de volume 🔊</h2>
+<div id="menu"><p>Faça os 4 testes, um de cada vez. Em cada um, aperte <b>Começar</b>. Quando a frase começar a repetir, aperte o botão de volume do lado do celular e veja se o som abaixa.</p>
+<a class="t" href="?m=A">Teste A · só áudio, sem microfone</a>
+<a class="t" href="?m=B">Teste B · microfone simples</a>
+<a class="t" href="?m=C">Teste C · microfone com filtro de eco (o jeito atual)</a>
+<a class="t" href="?m=D">Teste D · reconhecimento de voz do Google</a>
+<p>Depois me diga em quais o botão lateral funcionou.</p></div>
+<div id="teste" hidden><h3 id="nome"></h3><button id="ir">Começar</button><div id="st"></div><p><a href="./" style="color:#9ca3af">Voltar aos testes</a></p></div>
+<script>
+const m = new URLSearchParams(location.search).get('m');
+const nomes = {A:'Teste A · só áudio',B:'Teste B · microfone simples',C:'Teste C · microfone com filtro de eco',D:'Teste D · reconhecimento de voz do Google'};
+const st = t => document.getElementById('st').textContent = t;
+const espera = ms => new Promise(r => setTimeout(r, ms));
+if (m) { document.getElementById('menu').hidden = true; document.getElementById('teste').hidden = false; document.getElementById('nome').textContent = nomes[m]; }
+document.getElementById('ir').onclick = async () => {
+  document.getElementById('ir').disabled = true;
+  try {
+    if (m === 'B' || m === 'C') {
+      const c = m === 'C';
+      st('Microfone ligado: fale qualquer coisa…');
+      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: c, noiseSuppression: c, autoGainControl: c } });
+      await espera(3000); s.getTracks().forEach(t => t.stop()); st('Microfone desligado.'); await espera(800);
+    }
+    if (m === 'D') {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) { st('Reconhecimento ligado: diga "hello"…'); const r = new SR(); r.lang = 'en-US'; r.start(); await espera(3500); try { r.abort(); } catch (e) {} st('Reconhecimento desligado.'); await espera(800); }
+    }
+  } catch (e) { st('Erro: ' + e.message); }
+  const a = new Audio('/treino/teste/audio/030a7863cb33.mp3');
+  for (let i = 1; i <= 15; i++) { st('Tocando (' + i + ' de 15). Aperte o volume do lado do celular agora.'); a.currentTime = 0; await a.play().catch(()=>{}); await espera(2200); }
+  st('Fim. O volume abaixou? Volte e faça o próximo teste.');
+};
+</script></body></html>
