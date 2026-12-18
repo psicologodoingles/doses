@@ -264,7 +264,7 @@ def montar(d):
            '<style>%s</style>\n</head>\n<body>\n') % (SERIE, nome, desc.replace('"', '&quot;'), css)
     out += TOPO % dict(deco=DECO, n=n, serie=SERIE, grupo=grupo, titulo=d['titulo'], emoji=d['emoji'], min=minutos)
     out += '\n<main class="wrap">\n%s\n</main>\n' % main.strip()
-    out += '<footer>Psicólogo do Inglês<span class="dot"></span>%s · Dose %d</footer>\n' % (RODAPE, n)
+    out += '<footer>Icy Tea Go!<span class="dot"></span>Psicólogo do Inglês<span class="dot"></span>%s · Dose %d</footer>\n' % (RODAPE, n)
     out += JS % dict(audio=json.dumps(audio), nome=json.dumps(nome, ensure_ascii=False), extra=extra)
     out += '</body>\n</html>\n'
     return out, minutos
