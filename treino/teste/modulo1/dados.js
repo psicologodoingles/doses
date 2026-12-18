@@ -3,6 +3,8 @@ export const DOSES = [
 {
 "n": "Dia 4 · 🔊 Treino de fonética",
 "nome": "Fonética 1 · Por que começar pelos sons",
+"dia": 4,
+"ac": "fon",
 "S": [
 {
 "en": "caught",
@@ -132,6 +134,8 @@ export const DOSES = [
 {
 "n": "Dia 5 · 🔊 Treino de fonética",
 "nome": "Fonética 2 · O português fala por você",
+"dia": 5,
+"ac": "fon",
 "S": [
 {
 "en": "hotel",
@@ -261,6 +265,8 @@ export const DOSES = [
 {
 "n": "Dia 6 · 🔊 Treino de fonética",
 "nome": "Fonética 3 · Thiaguês",
+"dia": 6,
+"ac": "fon",
 "S": [
 {
 "en": "teacher",
@@ -394,6 +400,8 @@ export const DOSES = [
 {
 "n": "Dia 8 · 🧩 Treino de gramática",
 "nome": "Gramática 61 · Soletrar em inglês",
+"dia": 8,
+"ac": "gra",
 "S": [
 {
 "en": "How do you spell that?",
@@ -551,6 +559,8 @@ export const DOSES = [
 {
 "n": "Dia 9 · 🧩 Treino de gramática",
 "nome": "Gramática 62 · Telefone e código",
+"dia": 9,
+"ac": "gra",
 "S": [
 {
 "en": "What's your phone number?",
@@ -728,6 +738,8 @@ export const DOSES = [
 {
 "n": "Dia 10 · 🔊 Treino de fonética",
 "nome": "Fonética 4 · Ritmo: sílabas fortes e fracas",
+"dia": 10,
+"ac": "fon",
 "S": [
 {
 "en": "animal",
@@ -857,6 +869,8 @@ export const DOSES = [
 {
 "n": "Dia 12 · 🔊 Treino de fonética",
 "nome": "Fonética 5 · Palavras fortes e fracas",
+"dia": 12,
+"ac": "fon",
 "S": [
 {
 "en": "a cup of coffee",
@@ -992,6 +1006,8 @@ export const DOSES = [
 {
 "n": "Dia 13 · 🔊 Treino de fonética",
 "nome": "Fonética 6 · Schwa",
+"dia": 13,
+"ac": "fon",
 "S": [
 {
 "en": "banana",
@@ -1125,6 +1141,8 @@ export const DOSES = [
 {
 "n": "Dia 15 · 🧩 Treino de gramática",
 "nome": "Gramática 63 · Preço e quantidade",
+"dia": 15,
+"ac": "gra",
 "S": [
 {
 "en": "thirty",
@@ -1312,6 +1330,8 @@ export const DOSES = [
 {
 "n": "Dia 16 · 🔊 Treino de fonética",
 "nome": "Fonética 7 · A vogal que não está escrita",
+"dia": 16,
+"ac": "fon",
 "S": [
 {
 "en": "laptop",
@@ -1441,6 +1461,8 @@ export const DOSES = [
 {
 "n": "Dia 17 · 🔊 Treino de fonética",
 "nome": "Fonética 8 · O [e] mágico",
+"dia": 17,
+"ac": "fon",
 "S": [
 {
 "en": "hate",
@@ -1574,6 +1596,8 @@ export const DOSES = [
 {
 "n": "Dia 19 · 🔊 Treino de fonética",
 "nome": "Fonética 9 · As vogais com R",
+"dia": 19,
+"ac": "fon",
 "S": [
 {
 "en": "bird",
@@ -1707,6 +1731,8 @@ export const DOSES = [
 {
 "n": "Dia 20 · 🔊 Treino de fonética",
 "nome": "Fonética 10 · Letras mudas e consoantes dobradas",
+"dia": 20,
+"ac": "fon",
 "S": [
 {
 "en": "know",
@@ -1844,6 +1870,8 @@ export const DOSES = [
 {
 "n": "Dia 22 · 🔊 Treino de fonética",
 "nome": "Fonética 11 · O R caipira no lugar certo",
+"dia": 22,
+"ac": "fon",
 "S": [
 {
 "en": "red",
@@ -1981,6 +2009,8 @@ export const DOSES = [
 {
 "n": "Dia 23 · 🔊 Treino de fonética",
 "nome": "Fonética 12 · O R escrito com outras letras",
+"dia": 23,
+"ac": "fon",
 "S": [
 {
 "en": "water",
@@ -2110,6 +2140,8 @@ export const DOSES = [
 {
 "n": "Dia 24 · 🔊 Treino de fonética",
 "nome": "Fonética 13 · O sopro do /p/, do /t/ e do /k/",
+"dia": 24,
+"ac": "fon",
 "S": [
 {
 "en": "pie",
@@ -2243,6 +2275,8 @@ export const DOSES = [
 {
 "n": "Dia 25 · 🧩 Treino de gramática",
 "nome": "Gramática 64 · Idade e ano",
+"dia": 25,
+"ac": "gra",
 "S": [
 {
 "en": "How old are you?",
@@ -2432,6 +2466,8 @@ export const DOSES = [
 {
 "n": "Dia 26 · 🔊 Treino de fonética",
 "nome": "Fonética 14 · Palavras que se conectam",
+"dia": 26,
+"ac": "fon",
 "S": [
 {
 "en": "get up",
@@ -2567,6 +2603,8 @@ export const DOSES = [
 {
 "n": "Dia 27 · 🔊 Treino de fonética",
 "nome": "Fonética 15 · Emendar sem pressa",
+"dia": 27,
+"ac": "fon",
 "S": [
 {
 "en": "black cat",
@@ -2700,6 +2738,8 @@ export const DOSES = [
 {
 "n": "🧩 Treino de gramática",
 "nome": "Gramática 65 · As horas (módulo 2, se a ordem nova passar)",
+"dia": null,
+"ac": "gra",
 "S": [
 {
 "en": "What time is it?",
@@ -2867,6 +2907,8 @@ export const DOSES = [
 {
 "n": "🧩 Treino de gramática",
 "nome": "Gramática 66 · Datas e posições (módulo 2, se a ordem nova passar)",
+"dia": null,
+"ac": "gra",
 "S": [
 {
 "en": "fourth",
