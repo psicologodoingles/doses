@@ -81,7 +81,7 @@ DOSES.append(dict(n=1, titulo='A Academia da Mente e a primeira sessão', emoji=
     <div class="fl end"><span class="ic">🎉</span><span class="t">Pronto por hoje!</span></div>
   </div>
   <p>Hoje entram 15 cartões novos, todos do cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
-  <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em meia hora')} por dia, mais ou menos.</p>  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}: o site já calcula a dose de cada dia, como um treinador que monta a sua série.</p>
+  <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em uns 15 minutos')} por dia, mais ou menos.</p>  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}: o site já calcula a dose de cada dia, como um treinador que monta a sua série.</p>
   <p>No seu primeiro dia, o botão do treino não diz "Começar", e sim {K("Let's ThiaGO!")}. É um trocadilho com o meu nome e o <b class="en" data-say="let's go!">let's go</b> do inglês. Do segundo dia em diante, ele volta a ser só "Começar", e a brincadeira reaparece de vez em quando para comemorar com você.</p>
   <div class="next">Na próxima dose: as revisões e o cartão 2, o cartão em que você fala primeiro.</div>''')))
 
@@ -161,7 +161,7 @@ DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
   <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com {K('uns 90% de chance')}.</p>
   <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>''') +
   sec(2, 'O tempo vai crescer', '⏱️', 'O tempo cresce', f'''
-  <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para {K('perto de meia hora')}.</p>
+  <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para em {K('uns 15 minutos')}.</p>
   <p>Esse é o tamanho normal do treino, {K('não um atraso')}. O primeiro mês é o período em que a sessão mais cresce.</p>''') +
   sec(3, 'Errar o mesmo cartão várias vezes', '🔁', 'Errar de novo', f'''
   <p>Errar várias vezes o mesmo cartão 2 é normal. Ele volta uns 3 minutos depois e de novo nos próximos dias, {K('até ficar firme')}.</p>
@@ -356,7 +356,7 @@ DOSES.append(dict(n=10, titulo='Problemas comuns', emoji='🚑',
     <li>Depois de repetir, fique um instante em silêncio. O site espera essa pausa para seguir.</li>
     <li>Se continuar parado, recarregue a página.</li></ol>''') +
   acc('🎉 Aparece “Nada para hoje”', 'nenhum cartão no baralho', '''<p>Você já fez tudo o que o dia pedia. Os próximos cartões chegam amanhã, e <span class="k">está tudo certo</span>.</p>''') +
-  acc('🐢 A sessão passa muito de meia hora', 'todo dia, e não só depois de um dia pulado', '''<p>Na maioria das vezes, a causa está nas pausas longas entre um cartão e outro. Treine de uma vez, <span class="k">sem pausas longas</span>.</p>
+  acc('🐢 A sessão passa muito de 20 minutos', 'todo dia, e não só depois de um dia pulado', '''<p>Na maioria das vezes, a causa está nas pausas longas entre um cartão e outro. Treine de uma vez, <span class="k">sem pausas longas</span>.</p>
     <p>Se mesmo assim a sessão continuar grande por uma semana, fale comigo pela página de contato, e a gente olha junto.</p>''') + '</div>') +
   sec(4, 'O combinado', '🤝', 'O combinado', f'''
   <p>Treine todo dia e faça tudo o que o site pedir. Quase todo problema {K('fica pequeno')} quando a constância continua.</p>
