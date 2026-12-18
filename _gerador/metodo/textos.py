@@ -2,7 +2,7 @@
 # Convenções: <span class="k"> = frase-chave em negrito; <u> = segundo destaque curto.
 from doses import sec, K
 
-ACADEMIA = '<a href="/academia/001/">Manual da academia do vocabulário</a>'
+ACADEMIA = '<a href="/academia/001/">Manual da Academia da Mente</a>'
 SITE = '<a href="https://www.psicologodoingles.com.br" target="_top">psicologodoingles.com.br</a>'
 
 
@@ -69,8 +69,8 @@ DOSES.append(dict(n=2, titulo='Os três ingredientes', emoji='🍲',
   sec(3, 'Vocabulário: os blocos', '🧩', 'Vocabulário', f'''
   <p>Sem palavras não há frase, e o vocabulário é o ingrediente {K('mais numeroso')}. Por nível, são cerca de 1.200 blocos novos.</p>
   <p>As palavras não saem do acaso, e sim de {K('cinco fontes')}. São elas: a lista Oxford 3000, das palavras mais importantes do inglês; a Oxford Phrase List, das expressões de várias palavras mais importantes; o alfabeto; os números; e os verbos irregulares.</p>
-  <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada na academia do vocabulário, a página de cartões do site.</p>
-  <p>Na academia, entram {K('15 cartões novos por dia')}. O site decide quando cada um volta, pouco antes de você esquecer. O {ACADEMIA} mostra tudo isso passo a passo.</p>''') +
+  <p>Nenhuma palavra chega sozinha. Cada uma vem dentro de um {K('bloco curto')}, como <b class="en" data-say="take a break.">take a break</b>, e é treinada na Academia da Mente, a página de treino do site.</p>
+  <p>No treino de vocabulário, entram {K('15 cartões novos por dia')}. O site decide quando cada um volta, pouco antes de você esquecer. O {ACADEMIA} mostra tudo isso passo a passo.</p>''') +
   sec(4, 'Gramática: as frases', '🧱', 'Gramática', f'''
   <p>A gramática transforma uma lista de palavras em {K('uma frase com sentido')}. Ela diz quem fez o quê, quando e como.</p>
   <p>Aqui ela começa por um atalho prático: {K('as 100 palavras mais usadas')} do inglês. Palavras como <b>the</b>, <b>do</b> e <b>can</b> aparecem em quase toda frase, e entender o trabalho delas destrava muita coisa.</p>
@@ -98,7 +98,7 @@ DOSES.append(dict(n=3, titulo='As três habilidades', emoji='🎧',
   sec(3, 'Áudio: ouvir e falar', '🎧', 'Áudio', f'''
   <p>O áudio é {K('o foco do método')}. Ouvir é a habilidade que o dia a dia mais pede, e falar é a que mais trava o brasileiro.</p>
   <p>O áudio não espera: a frase passa uma vez, rápida, e some. Para dar conta, o ouvido e a boca precisam de {K('muita repetição')}, e não de mais teoria.</p>
-  <p>Por isso quase tudo no site tem som. Cada exemplo das doses tem um botão para ouvir, e todo cartão da academia é feito {K('em voz alta')}.</p>''') +
+  <p>Por isso quase tudo no site tem som. Cada exemplo das doses tem um botão para ouvir, e todo cartão da Academia da Mente é feito {K('em voz alta')}.</p>''') +
   sec(4, 'Conversa: ao vivo', '💬', 'Conversa', f'''
   <p>A conversa junta tudo e acrescenta uma peça: {K('a outra pessoa')}. Você não escolhe o assunto nem o ritmo, e precisa responder na hora.</p>
   <p>Uma conversa de verdade depende de alguém do outro lado. O que o método faz é {K('preparar a base')}: sons, blocos e frases tão treinados que saem sem esforço.</p>
@@ -119,7 +119,7 @@ DOSES.append(dict(n=4, titulo='Entender, ensaiar e encarar', emoji='🪜',
   <p>Entender é necessário, mas não basta. Perceber como se faz {K('não muda o comportamento')}, e quem só lê sobre o ritmo do inglês continua falando com o ritmo do português.</p>''') +
   sec(3, 'Ensaiar: a prática controlada', '🏋️', 'Ensaiar', f'''
   <p>Ensaiar é repetir {K('num ambiente seguro')}, sem plateia e sem pressa. Você já sabe o que vai dizer, e o trabalho é fazer a boca obedecer.</p>
-  <p>É o trabalho da academia: cartões falados, todos os dias, com o site escolhendo o que volta. É ali que o que você entendeu {K('vira hábito')}.</p>
+  <p>É o trabalho da Academia da Mente: cartões falados, todos os dias, com o site escolhendo o que volta. É ali que o que você entendeu {K('vira hábito')}.</p>
   <p>Por isso o ensaio leva a maior parte do tempo. Algo entre 60% e 80% do estudo deveria ser {K('prática')}, e não leitura.</p>''') +
   sec(4, 'Encarar: a prática livre', '💬', 'Encarar', f'''
   <p>Encarar é usar o inglês {K('sem roteiro')}: numa conversa, numa reunião, numa viagem. Ninguém avisa antes o que vai perguntar.</p>
