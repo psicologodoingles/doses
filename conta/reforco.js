@@ -109,7 +109,8 @@ function estilo() {
   s.textContent = `
 .pdi-ref{max-width:640px;margin:8px auto;background:var(--bg,#fff);color:var(--fg,#111827);border-radius:20px;box-shadow:0 2px 12px rgba(17,24,39,.08);padding:26px 24px 28px;text-align:center;font-family:inherit;animation:pdiRefIn .45s cubic-bezier(.2,1.4,.4,1)}
 .pdi-ref .foto{display:flex;align-items:center;justify-content:center;margin:4px auto 16px;max-width:420px;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#fff4ea,#e8f7f7)}
-.pdi-ref .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pdi-ref .foto.img{background:#fff}
+.pdi-ref .foto img{width:100%;height:100%;object-fit:contain;display:block}
 .pdi-ref .foto span{font-size:clamp(110px,30vw,170px);line-height:1;animation:pdiRefPulo 1.6s ease-in-out infinite}
 .pdi-ref .msg{font-size:clamp(20px,5vw,25px);font-weight:800;line-height:1.3;margin:0 0 6px}
 .pdi-ref .sub{font-size:16px;color:var(--muted,#6b7280);margin:0}
@@ -140,7 +141,7 @@ function estilo() {
 .pdi-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}
 .pdi-album div{aspect-ratio:1/1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#fff4ea,#e8f7f7)}
 .pdi-album div.vazio{background:rgba(127,127,127,.12);font-size:22px;color:#9ca3af}
-.pdi-album img{width:100%;height:100%;object-fit:cover;display:block}
+.pdi-album img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 @keyframes pdiRefIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @keyframes pdiRefPulo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes pdiRefConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
@@ -160,7 +161,7 @@ async function cartaoRecompensa(alvo, { msg, sub = '', botoes, marco = false }) 
   const f = await umaFoto();
   const fino = matchMedia('(pointer:fine)').matches;
   alvo.innerHTML = '<div class="pdi-ref' + (marco ? ' marco' : '') + '" role="dialog" aria-live="polite">' + (marco ? confete() : '') +
-    '<div class="foto">' + (f.src ? '<img src="' + f.src + '" alt="Um filhote fofo">' : '<span aria-hidden="true">' + f.emoji + '</span>') + '</div>' +
+    '<div class="foto' + (f.src ? ' img' : '') + '">' + (f.src ? '<img src="' + f.src + '" alt="Sticker de recompensa">' : '<span aria-hidden="true">' + f.emoji + '</span>') + '</div>' +
     '<p class="msg">' + msg + '</p>' + (sub ? '<p class="sub">' + sub + '</p>' : '') +
     '<div class="acoes">' + botoes.map((b, i) => '<div><button type="button" data-i="' + i + '"' + (b.alt ? ' class="alt"' : '') + '>' + b.txt + '</button>' + (i === 0 && fino ? '<span class="tecla">espaço</span>' : '') + '</div>').join('') + '</div>' +
     '<button type="button" class="somb">' + (somLigado() ? '🔔 som ligado' : '🔕 som desligado') + '</button></div>';
@@ -337,6 +338,6 @@ export async function albumHtml() {
   estilo();
   const al = album(), fs = await fotos(), todos = fs.length ? fs : EMOJIS;
   const tem = todos.filter(x => al[x]);
-  const cel = todos.map(x => !al[x] ? '<div class="vazio">?</div>' : fs.length ? '<div><img src="/conta/fofos/' + x + '" alt="Filhote" loading="lazy"></div>' : '<div>' + x + '</div>').join('');
-  return '<p style="margin-top:0"><b>' + tem.length + ' de ' + todos.length + ' filhotes no seu álbum.</b> Cada filhote que aparece no treino fica guardado aqui, neste aparelho.</p><div class="pdi-album">' + cel + '</div>';
+  const cel = todos.map(x => !al[x] ? '<div class="vazio">?</div>' : fs.length ? '<div><img src="/conta/fofos/' + x + '" alt="Sticker" loading="lazy"></div>' : '<div>' + x + '</div>').join('');
+  return '<p style="margin-top:0"><b>' + tem.length + ' de ' + todos.length + ' stickers no seu álbum.</b> Cada sticker que aparece no treino fica guardado aqui, na sua conta.</p><div class="pdi-album">' + cel + '</div>';
 }
