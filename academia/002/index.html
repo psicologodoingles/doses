@@ -298,7 +298,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   <div class="wrap">
     <span class="kicker">Manual da academia do vocabulário · Informações essenciais</span>
     <h1><span class="dose">DOSE 2</span>Revisões e o cartão 2 🖼️</h1>
-    <div class="time">Leitura de uns 3 minutos</div>
+    <div class="time">Leitura de uns 4 minutos</div>
   </div>
 </header>
 
@@ -315,11 +315,11 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 <section id="s2" data-title="O cartão 2" data-emoji="🗣️">
   <h2><span class="n">Etapa 2</span>O cartão 2: você fala primeiro 🗣️</h2>
 
-  <p>No terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e <span class="k">quem fala primeiro é você</span>.</p>
+  <p>A partir do terceiro dia de cada bloco, aparece o cartão 2. Agora não há áudio na frente: há uma pista, e <span class="k">quem fala primeiro é você</span>.</p>
   <p>A pista pode ser o bloco com <u>um buraco</u> no lugar da palavra nova, junto com a tradução. Também pode ser uma imagem; nesse caso, a tradução aparece embaixo <span class="k">depois de 3 segundos</span>.</p>
   <ol class="steps">
     <li>Olhe a pista. Uma contagem de 3 segundos dá tempo de lembrar.</li>
-    <li>Quando aparecer <b>Fale agora!</b>, diga o bloco inteiro em inglês, em voz alta. Você tem 7 segundos.</li>
+    <li>Quando aparecer <span class="ui">Fale agora!</span>, diga o bloco inteiro em inglês, em voz alta. Você tem 7 segundos.</li>
     <li>O microfone confere a sua fala. Se ele entender o bloco, o cartão vira na hora e conta como acerto.</li>
     <li>No verso, o nativo fala o bloco. Compare com o que você disse e toque em <span class="ui">Próximo</span>.</li>
   </ol>
@@ -334,7 +334,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   <p>O esforço de tentar lembrar é justamente o que fixa o bloco. O site traz de volta o que você errou, <span class="k">sem você fazer nada</span>.</p>
   <aside class="box-tip">
     <h3>✋ Acredito que acertei</h3>
-    <p>Às vezes você diz o bloco certo, e o microfone não entende. Nesse caso, toque em <span class="ui">Acredito que acertei</span>, embaixo do botão, e o cartão <span class="k">conta como acerto</span>. A Dose 7 fala mais do microfone.</p>
+    <p>Às vezes você diz o bloco certo, e o microfone não entende. Nesse caso, toque em <span class="ui">Acredito que acertei</span>, embaixo do botão, e o cartão <span class="k">conta como acerto</span>. Mais adiante, uma dose inteira fala do microfone.</p>
   </aside>
 </section>
 <section id="s4" data-title="Os próximos dias" data-emoji="📆">
@@ -342,8 +342,8 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
 
   <p>Cada bloco faz o mesmo caminho. Você ouve o bloco em dois dias seguidos e <span class="k">só depois fala</span> sozinho:</p>
   <div class="ivs"><span class="iv">dia 1 · ouvir</span><span class="ar">→</span><span class="iv">dia 2 · ouvir de novo</span><span class="ar">→</span><span class="iv">dia 3 · falar</span><span class="ar">→</span><span class="iv">revisões</span></div>
-  <p class="ivcap">Quase todo bloco segue esse caminho.</p>
-  <p>Como entram blocos novos todo dia, a sessão <span class="k">mistura blocos</span> em pontos diferentes do caminho. A Dose 4 mostra esse ritmo.</p>
+  <p class="ivcap">Num dia cheio, a estreia do cartão 2 pode ficar para o dia seguinte.</p>
+  <p>Como entram blocos novos todo dia, a sessão <span class="k">mistura blocos</span> em pontos diferentes do caminho. Mais adiante, o manual mostra como fica essa mistura.</p>
 </section>
 <section id="s5" data-title="O combinado" data-emoji="🤝">
   <h2><span class="n">Etapa 5</span>O combinado 🤝</h2>
@@ -441,7 +441,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. No dia seguinte, ele estreia no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. Depois, ele passa para o cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }

@@ -357,7 +357,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de <span class="k">ouvir e repetir</span>, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
   <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site <span class="k">espera a sua voz</span> para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
   <p>No verso, toque em <span class="ui">▶ Começar</span>. Depois de uma contagem curta, o nativo fala, e você <span class="k">fala junto com ele</span>, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
-  <p>Depois da terceira bolinha, aparece o botão <span class="ui go">Seguir</span>. O cartão 1 não tem certo nem errado: ele <span class="k">apresenta o bloco</span>. Amanhã, o mesmo cartão 1 volta uma segunda vez; no terceiro dia, o bloco passa para o cartão 2.</p>
+  <p>Depois da terceira bolinha, aparece o botão <span class="ui go">Seguir</span>. O cartão 1 não tem certo nem errado: ele <span class="k">apresenta o bloco</span>. Amanhã, o mesmo cartão 1 volta uma segunda vez; a partir do terceiro dia, o bloco passa para o cartão 2.</p>
 
   <p>Enquanto fala junto com o nativo, use também os olhos. O trabalho do verso é <span class="k">cruzar o som com o resto</span>: o bloco escrito, a tradução e a pronúncia escrita.</p>
   <p>Quando o cartão tem imagem, ligue o som à cena. Quando não tem, uma pista curta, como <u>"dentro"</u>, mostra <span class="k">em que sentido</span> o bloco é usado.</p>
@@ -467,7 +467,7 @@ u{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thic
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. No dia seguinte, ele estreia no cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. Depois, ele passa para o cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }
