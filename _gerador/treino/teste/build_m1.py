@@ -12,7 +12,7 @@ from modulo1 import DOSES
 
 OUT = os.path.join(RAIZ, 'treino', 'teste', 'modulo1')
 PA = os.path.join(OUT, 'audio')
-ROT = {'fon': '🔊 Academia da fonética', 'gra': '🧩 Academia da gramática'}
+ROT = {'fon': '🔊 Treino de fonética', 'gra': '🧩 Treino de gramática'}
 
 def audio(texto):
     fn = tts.tts(texto)
@@ -43,8 +43,8 @@ def main():
     pag = open(os.path.join(AQUI, 'teste.html'), encoding='utf-8').read().replace('{{CSS}}', css)
     v = hashlib.md5(open(os.path.join(OUT, 'dados.js'), 'rb').read()).hexdigest()[:8]
     pag = troca(pag, "'/treino/teste/dados.js'", "'/treino/teste/modulo1/dados.js?v=" + v + "'")
-    pag = re.sub(r'<title>.*?</title>', '<title>Teste das academias · Módulo 1</title>', pag)
-    pag = re.sub(r'<h1>.*?</h1>', '<h1>Teste das academias do módulo 1 🧪</h1>', pag)
+    pag = re.sub(r'<title>.*?</title>', '<title>Teste da Academia da Mente · Módulo 1</title>', pag)
+    pag = re.sub(r'<h1>.*?</h1>', '<h1>Academia da Mente · teste do módulo 1 🧪</h1>', pag)
     pag = troca(pag, "cri: 'CRIE E FALE' }", "cri: 'CRIE E FALE', ler: 'LEIA E FALE' }")
     pag = troca(pag, "const pista = c.op === 'add' ? c.pista.replace('___', '<span class=\"gap\"></span>') : esc(c.pista);",
                 "const pista = c.pista.replace('___', '<span class=\"gap\"></span>');")

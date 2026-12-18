@@ -1,7 +1,7 @@
 // Gerado por _gerador/treino/teste/build_m1.py
 export const DOSES = [
 {
-"n": "Dia 4 · 🔊 Academia da fonética",
+"n": "Dia 4 · 🔊 Treino de fonética",
 "nome": "Fonética 1 · Por que começar pelos sons",
 "S": [
 {
@@ -130,7 +130,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 5 · 🔊 Academia da fonética",
+"n": "Dia 5 · 🔊 Treino de fonética",
 "nome": "Fonética 2 · O português fala por você",
 "S": [
 {
@@ -259,7 +259,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 6 · 🔊 Academia da fonética",
+"n": "Dia 6 · 🔊 Treino de fonética",
 "nome": "Fonética 3 · Thiaguês",
 "S": [
 {
@@ -392,7 +392,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 8 · 🧩 Academia da gramática",
+"n": "Dia 8 · 🧩 Treino de gramática",
 "nome": "Gramática 61 · Soletrar em inglês",
 "S": [
 {
@@ -549,7 +549,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 9 · 🧩 Academia da gramática",
+"n": "Dia 9 · 🧩 Treino de gramática",
 "nome": "Gramática 62 · Telefone e código",
 "S": [
 {
@@ -726,7 +726,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 10 · 🔊 Academia da fonética",
+"n": "Dia 10 · 🔊 Treino de fonética",
 "nome": "Fonética 4 · Ritmo: sílabas fortes e fracas",
 "S": [
 {
@@ -855,7 +855,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 12 · 🔊 Academia da fonética",
+"n": "Dia 12 · 🔊 Treino de fonética",
 "nome": "Fonética 5 · Palavras fortes e fracas",
 "S": [
 {
@@ -990,7 +990,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 13 · 🔊 Academia da fonética",
+"n": "Dia 13 · 🔊 Treino de fonética",
 "nome": "Fonética 6 · Schwa",
 "S": [
 {
@@ -1123,7 +1123,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 15 · 🧩 Academia da gramática",
+"n": "Dia 15 · 🧩 Treino de gramática",
 "nome": "Gramática 63 · Preço e quantidade",
 "S": [
 {
@@ -1310,7 +1310,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 16 · 🔊 Academia da fonética",
+"n": "Dia 16 · 🔊 Treino de fonética",
 "nome": "Fonética 7 · A vogal que não está escrita",
 "S": [
 {
@@ -1439,7 +1439,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 17 · 🔊 Academia da fonética",
+"n": "Dia 17 · 🔊 Treino de fonética",
 "nome": "Fonética 8 · O [e] mágico",
 "S": [
 {
@@ -1572,7 +1572,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 19 · 🔊 Academia da fonética",
+"n": "Dia 19 · 🔊 Treino de fonética",
 "nome": "Fonética 9 · As vogais com R",
 "S": [
 {
@@ -1705,7 +1705,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 20 · 🔊 Academia da fonética",
+"n": "Dia 20 · 🔊 Treino de fonética",
 "nome": "Fonética 10 · Letras mudas e consoantes dobradas",
 "S": [
 {
@@ -1842,7 +1842,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 22 · 🔊 Academia da fonética",
+"n": "Dia 22 · 🔊 Treino de fonética",
 "nome": "Fonética 11 · O R caipira no lugar certo",
 "S": [
 {
@@ -1979,7 +1979,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 23 · 🔊 Academia da fonética",
+"n": "Dia 23 · 🔊 Treino de fonética",
 "nome": "Fonética 12 · O R escrito com outras letras",
 "S": [
 {
@@ -2108,7 +2108,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 24 · 🔊 Academia da fonética",
+"n": "Dia 24 · 🔊 Treino de fonética",
 "nome": "Fonética 13 · O sopro do /p/, do /t/ e do /k/",
 "S": [
 {
@@ -2241,7 +2241,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 25 · 🧩 Academia da gramática",
+"n": "Dia 25 · 🧩 Treino de gramática",
 "nome": "Gramática 64 · Idade e ano",
 "S": [
 {
@@ -2430,7 +2430,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 26 · 🔊 Academia da fonética",
+"n": "Dia 26 · 🔊 Treino de fonética",
 "nome": "Fonética 14 · Palavras que se conectam",
 "S": [
 {
@@ -2565,7 +2565,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "Dia 27 · 🔊 Academia da fonética",
+"n": "Dia 27 · 🔊 Treino de fonética",
 "nome": "Fonética 15 · Emendar sem pressa",
 "S": [
 {
@@ -2698,7 +2698,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "🧩 Academia da gramática",
+"n": "🧩 Treino de gramática",
 "nome": "Gramática 65 · As horas (módulo 2, se a ordem nova passar)",
 "S": [
 {
@@ -2865,7 +2865,7 @@ export const DOSES = [
 "D": []
 },
 {
-"n": "🧩 Academia da gramática",
+"n": "🧩 Treino de gramática",
 "nome": "Gramática 66 · Datas e posições (módulo 2, se a ordem nova passar)",
 "S": [
 {

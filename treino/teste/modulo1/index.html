@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teste das academias · Módulo 1</title>
+<title>Teste da Academia da Mente · Módulo 1</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b3436">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,12 +167,12 @@ body.sessao .w{max-width:1100px}
 <body class="pdi-pg">
 <header><div class="w"><a href="/">💊 Psicólogo do Inglês · Doses</a></div></header>
 <main><div class="w">
-<h1>Teste das academias do módulo 1 🧪</h1>
+<h1>Academia da Mente · teste do módulo 1 🧪</h1>
 <div id="app" class="ak"><p>Carregando…</p></div>
 </div></main>
 <footer><a href="/">Todas as doses</a> · <a href="/treino/">Treino</a></footer>
 <script type="module">
-import { DOSES } from '/treino/teste/modulo1/dados.js?v=16056e43';
+import { DOSES } from '/treino/teste/modulo1/dados.js?v=e029b490';
 import { normal } from '/treino/srs.js';
 import { treino as reforco, resumoHtml, animarResumo, ligarConta } from '/conta/reforco.js';
 import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
@@ -184,7 +184,6 @@ const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado vo
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE', ler: 'LEIA E FALE' };
-let VOL = +(localStorage.getItem('teste-vol') || 1);
 let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
@@ -196,20 +195,20 @@ function tocar(url) {
   return new Promise(res => {
     if (!url) return res();
     if (som) { som.onended = som.onerror = null; som.pause(); }
-    som = new Audio(url); som.volume = VOL; som.onended = som.onerror = () => res();
+    som = new Audio(url); som.onended = som.onerror = () => res();
     som.play().catch(() => res());
   });
 }
 async function ligarMic() {
   if (mic) return mic;
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analisador);
   return mic = { stream, ctx, analisador };
 }
 function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
-// O microfone só fica ligado enquanto escuta: no Android, microfone aberto põe o celular em "modo chamada" e trava o volume.
+// Microfone SEM filtro de eco: com o filtro, o Android entra em "modo chamada" e trava o botão de volume (teste do Thiago, 18/12).
 function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
 function esperarFala(gravar, aoComecar) {
   let cancelado = false, it, gr = null, pedacos = [];
@@ -251,10 +250,9 @@ function inicio() {
   });
 }
 function alertaMic() { app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>'); }
-const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><label class="vol">🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="' + VOL + '" aria-label="Volume"></label><a href="#" id="parar">Parar</a></div>';
+const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><a href="#" id="parar">Parar</a></div>';
 function ligar(c) {
   $('#parar').onclick = e => { e.preventDefault(); inicio(); };
-  const v = $('#vol'); if (v) { v.onclick = e => e.stopPropagation(); v.oninput = () => { VOL = +v.value; localStorage.setItem('teste-vol', VOL); if (som) som.volume = VOL; }; }
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(b.id === 'voce' ? gravacao : c.audio));
 }
 
@@ -453,7 +451,5 @@ try {
 ref = reforco();
 inicio();
 </script>
-<div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div><a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg><span>Início</span></a>
-<style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);opacity:.94;transition:transform .15s,opacity .15s}#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}@media print{#pdi-inicio{display:none}}</style>
 </body>
 </html>
