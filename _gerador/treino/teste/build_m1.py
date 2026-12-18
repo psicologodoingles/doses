@@ -29,7 +29,7 @@ def main():
     saida = []
     for d in sorted(DOSES, key=lambda d: d['dia'] or 99):
         dia = ('Dia %d · ' % d['dia']) if d['dia'] else ''
-        b = {'n': dia + ROT[d['ac']], 'nome': d['nome'], 'S': [], 'T': [], 'D': []}
+        b = {'n': dia + ROT[d['ac']], 'nome': d['nome'], 'dia': d['dia'], 'ac': d['ac'], 'S': [], 'T': [], 'D': []}
         for op, pista, en, thg, glosa, mini, aceitas in d['C']:
             a = audio(en)
             b['S'].append({'en': en, 'thg': thg, 'glosa': glosa, 'mini': mini, 'audio': a, 'aceitas': aceitas})
@@ -70,6 +70,7 @@ def main():
                 ".ak .sit{font-size:clamp(22px,5.5vw,28px);font-weight:800;line-height:1.3}\n"
                 ".ak .inst2{font-size:17px;color:var(--muted);font-weight:800;margin-bottom:6px}\n"
                 "</style>\n<link rel=\"icon\"")
+    pag = troca(pag, 'function alertaMic()', open(os.path.join(AQUI, 'sim_m1.js'), encoding='utf-8').read() + '\nfunction alertaMic()')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(pag)
     print('módulo 1:', sum(len(b['T']) for b in saida), 'cartões em', len(saida), 'doses')
 
