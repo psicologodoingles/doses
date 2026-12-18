@@ -193,8 +193,9 @@ function esperarFala(gravar) {
       if (cancelado) return;
       const v = volume();
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);           // ruído da sala: o mínimo recente, sobe devagar
-      const limiar = Math.max(0.003, 3 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
+      const limiar = Math.max(0.0012, 3 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
       if (!comecou) {
+        if (Date.now() - t0 > 6000) { clearInterval(it); return res(true); }   // não ouviu nada em 6 s: segue, nunca trava
         falando = v > limiar ? falando + 1 : 0;
         if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
       } else {
