@@ -1,4 +1,4 @@
-# Texto das 10 doses do Manual do ThiaGO! (a Academia da Mente) (começa pelo treino de vocabulário). Cada dose: n, titulo, emoji, desc, main (HTML das seções).
+# Texto das 10 doses do Manual da Academia da Mente (a Academia da Mente) (começa pelo treino de vocabulário). Cada dose: n, titulo, emoji, desc, main (HTML das seções).
 # Convenções: <span class="k"> = frase-chave em negrito; <u> = segundo destaque curto; <span class="ui"> = botão da tela.
 import html, json
 
@@ -34,18 +34,18 @@ CONTATO = '<a href="https://www.psicologodoingles.com.br/contato" target="_top">
 DOSES = []
 
 # ---------------------------------------------------------------- Dose 1
-DOSES.append(dict(n=1, titulo='O ThiaGO! e a primeira sessão', emoji='🧭',
-  desc='O que é o ThiaGO! (a Academia da Mente), como entrar no treino de vocabulário e como fazer a primeira sessão.',
+DOSES.append(dict(n=1, titulo='A Academia da Mente e a primeira sessão', emoji='🧭',
+  desc='O que é a Academia da Mente, como entrar no treino de vocabulário e como fazer a primeira sessão.',
   main=
   sec(1, 'Antes de começar', '🧭', 'Antes de começar', f'''
   <p>Este manual parte do mapa do método. Se você ainda não leu, a <a href="/metodo/001/">Introdução ao método</a> mostra em seis doses curtas {K('como tudo se encaixa')}: os níveis, os ingredientes, as habilidades e os passos.</p>
-  <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia no ThiaGO! (a Academia da Mente), a página de treino do site.</p>''') +
-  sec(2, 'ThiaGO! (a Academia da Mente)', '🏋️', 'O ThiaGO!', f'''
+  <p>Aqui o assunto é o ensaio, e em especial {K('o ensaio do vocabulário')}. Ele acontece todo dia na Academia da Mente, a página de treino do site.</p>''') +
+  sec(2, 'Academia da Mente', '🏋️', 'A Academia da Mente', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
-  <p>O ThiaGO! é a Academia da Mente: a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
+  <p>A Academia da Mente é a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
   <p>Lá dentro há {K('três treinos')}: o de fonética, o de vocabulário e o de gramática. Este manual começa pelo treino de vocabulário.</p>
   <p>São dez doses curtas. Esta primeira é a mais longa, porque {K('prepara tudo')} para o seu primeiro treino.</p>''') +
-  sec(3, 'Entre no ThiaGO!', '🔑', 'Entrar', f'''
+  sec(3, 'Entre na Academia da Mente', '🔑', 'Entrar', f'''
   <ol class="steps">
     <li>Abra o navegador Chrome, no computador ou no celular.</li>
     <li>Entre em {TREINO}.</li>
