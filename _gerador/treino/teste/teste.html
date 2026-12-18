@@ -82,7 +82,6 @@ const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado vo
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE' };
-let VOL = +(localStorage.getItem('teste-vol') || 1);
 let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
 let mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
@@ -94,20 +93,20 @@ function tocar(url) {
   return new Promise(res => {
     if (!url) return res();
     if (som) { som.onended = som.onerror = null; som.pause(); }
-    som = new Audio(url); som.volume = VOL; som.onended = som.onerror = () => res();
+    som = new Audio(url); som.onended = som.onerror = () => res();
     som.play().catch(() => res());
   });
 }
 async function ligarMic() {
   if (mic) return mic;
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analisador);
   return mic = { stream, ctx, analisador };
 }
 function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
-// O microfone só fica ligado enquanto escuta: no Android, microfone aberto põe o celular em "modo chamada" e trava o volume.
+// Microfone SEM filtro de eco: com o filtro, o Android entra em "modo chamada" e trava o botão de volume (teste do Thiago, 18/12).
 function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
 function esperarFala(gravar, aoComecar) {
   let cancelado = false, it, gr = null, pedacos = [];
@@ -149,10 +148,9 @@ function inicio() {
   });
 }
 function alertaMic() { app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>'); }
-const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><label class="vol">🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="' + VOL + '" aria-label="Volume"></label><a href="#" id="parar">Parar</a></div>';
+const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><a href="#" id="parar">Parar</a></div>';
 function ligar(c) {
   $('#parar').onclick = e => { e.preventDefault(); inicio(); };
-  const v = $('#vol'); if (v) { v.onclick = e => e.stopPropagation(); v.oninput = () => { VOL = +v.value; localStorage.setItem('teste-vol', VOL); if (som) som.volume = VOL; }; }
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(b.id === 'voce' ? gravacao : c.audio));
 }
 

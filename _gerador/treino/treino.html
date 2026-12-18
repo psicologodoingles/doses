@@ -166,7 +166,7 @@ function tocar(url) {
 // ---------- Microfone: só mede o volume, nada sai do aparelho ----------
 async function ligarMic() {
   if (mic) return mic;
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analisador);
