@@ -82,6 +82,7 @@ DOSES.append(dict(n=1, titulo='A Academia da Mente e a primeira sessão', emoji=
   </div>
   <p>Hoje entram 15 cartões novos, todos do cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
   <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em meia hora')} por dia, mais ou menos.</p>  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}: o site já calcula a dose de cada dia, como um treinador que monta a sua série.</p>
+  <p>No seu primeiro dia, o botão do treino não diz "Começar", e sim {K("Let's ThiaGO!")}. É um trocadilho com o meu nome e o <b class="en" data-say="let's go!">let's go</b> do inglês. Do segundo dia em diante, ele volta a ser só "Começar", e a brincadeira reaparece de vez em quando para comemorar com você.</p>
   <div class="next">Na próxima dose: as revisões e o cartão 2, o cartão em que você fala primeiro.</div>''')))
 
 # ---------------------------------------------------------------- Dose 2
