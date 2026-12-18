@@ -122,7 +122,7 @@
 import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
 import { BARALHOS } from '/treino/baralhos.js';
 import { temChave, preparar, html as notaHtml } from '/treino/nota.js';
-import { treino as reforco, missoesHtml, resumoHtml, animarResumo, doseJaFeita, ligarConta } from '/conta/reforco.js';
+import { treino as reforco, missoesHtml, resumoHtml, animarResumo, doseJaFeita, ligarConta, marcoSemana } from '/conta/reforco.js';
 import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
@@ -132,6 +132,11 @@ const VEZES = 3;          // cartão 1: ouve e repete 3 vezes
 // Nomes dos botões (fáceis de trocar)
 const BOTAO = { nao: 'De novo', sim: 'Seguir', nao1: 'ficou longe do nativo', sim1: 'ficou perto do nativo (85%)',
   proximo: 'Próximo', contesto: 'Acredito que acertei' };
+// Brincadeiras com o nome (ThiaGO!), combinadas com o Thiago em 18/12/2026: poucas, só em momentos de emoção.
+// Let's ThiaGO! no botão da primeira sessão da vida; ThiaGO GO! na volta depois de 2 dias ou mais sem treino;
+// ThiaGOU! a cada 7 dias de treino (reforco.js). false = tudo neutro (por exemplo, numa licença).
+const BRINCADEIRAS = true;
+let diasTreino = [];   // dias com pelo menos uma resposta no treino (treino.d.<dia>.r)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const AZ = temChave();          // nota de pronúncia da Azure (só com chave salva neste navegador)
 const MIC2 = !!(SR || AZ);      // cartão 2 conferido pelo microfone
@@ -212,13 +217,22 @@ function filaDo(b) {
   return { rev: f.rev.length, novos: f.novos.length, lista: misturar(f.rev, f.novos) };
 }
 
+function semTreino() {   // dias inteiros sem treino desde o último, contando até ontem
+  const ult = diasTreino.filter(d => d < hoje).sort().pop();
+  if (!ult || diasTreino.includes(hoje)) return 0;
+  return Math.round((new Date(hoje + 'T12:00') - new Date(ult + 'T12:00')) / 864e5) - 1;
+}
+
 function inicio() {
   limpar(); pararSR(); lado = null;
-  app.innerHTML = BARALHOS.map((b, i) => {
+  const estreia = BRINCADEIRAS && !diasTreino.length && !Object.keys(estados).length;
+  const volta = BRINCADEIRAS && semTreino() >= 2;
+  app.innerHTML = (volta ? '<div class="box" style="border-color:#f78a2f"><p style="margin:0"><b>ThiaGO GO! 📣</b> Que bom te ver de volta. Hoje é só retomar, um cartão de cada vez.</p></div>' : '') +
+  BARALHOS.map((b, i) => {
     const f = filaDo(b), r = resumo(b.cartoes, estados, hoje);
     const lim = b.modo === 'anki' ? ANKI.novosPorDia : NOVOS_POR_DIA;
     return '<div class="box"><div class="baralho"><b>' + esc(b.nome) + '</b>' +
-      ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">Começar</button>' : '<span>Nada para hoje. 🎉</span>') + '</div>' +
+      ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">' + (estreia ? "Let's ThiaGO! 🚀" : 'Começar') + '</button>' : '<span>Nada para hoje. 🎉</span>') + '</div>' +
       '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev + '</b></li><li>Cartões novos: <b>' + f.novos + '</b> (até ' + lim + ' por dia)</li>' +
       '<li>Já vistos: ' + r.vistos + ' de ' + r.total + (b.modo === 'anki' ? '' : ' · aposentados: ' + r.aposentados) + '</li></ul></div>';
   }).join('') +
@@ -503,6 +517,8 @@ function fim() {
     (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<button class="btn" id="voltar">Voltar ao treino</button></div>';
   animarResumo(app);
   $('#voltar').onclick = inicio;
+  if (feitos && !diasTreino.includes(hoje)) diasTreino.push(hoje);
+  if (BRINCADEIRAS && feitos) marcoSemana(diasTreino.length);
 }
 
 if (!LIGADO) app.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
@@ -513,6 +529,7 @@ else {
   if (!aluno) location.replace('/entrar/?volta=/treino/');
   else {
     estados = aluno.treino?.c || {};
+    diasTreino = Object.entries(aluno.treino?.d || {}).filter(([, v]) => v?.r > 0).map(([d]) => d);
     ligarConta(fb, refAluno(user.uid), aluno); ref = reforco();
     if (Object.values(aluno.marcas || {}).some(m => m?.c?.toDate && dia(m.c.toDate()) === hoje)) doseJaFeita();
     inicio();

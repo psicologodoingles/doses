@@ -333,6 +333,27 @@ export async function marcoDoses(total) {
   fundo.remove();
 }
 
+// ---------- ThiaGOU!: semana de treino fechada (18/12/2026, com o Thiago) ----------
+// A cada 7 dias com treino (7, 14, 21, 28...), uma vez só. A cada 28, a versão do módulo.
+// É uma das poucas brincadeiras com o nome (ThiaGO!); quem chama decide se elas estão ligadas.
+export async function marcoSemana(dias) {
+  if (!dias || dias % 7) return;
+  const vistos = L.get('semanas', []);
+  if (vistos.includes(dias)) return;
+  L.set('semanas', [...vistos, dias]);
+  estilo();
+  const fundo = document.createElement('div'); fundo.className = 'pdi-ref-fundo';
+  document.body.appendChild(fundo);
+  const modulo = dias % 28 === 0;
+  await cartaoRecompensa(fundo, {
+    marco: true,
+    msg: 'ThiaGOU! 🎉',
+    sub: modulo ? dias + ' dias de treino: um módulo inteiro de academia.' : 'Semana fechada: ' + dias + ' dias de treino.',
+    botoes: [{ txt: 'Valeu!' }]
+  });
+  fundo.remove();
+}
+
 // ---------- álbum (Minha conta) ----------
 export async function albumHtml() {
   estilo();
