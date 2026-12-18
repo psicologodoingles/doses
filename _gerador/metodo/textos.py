@@ -165,15 +165,22 @@ DOSES.append(dict(n=6, titulo='As três dimensões', emoji='🧭',
   <p>Quem não fala inglês depois de anos de curso quase sempre ouve a mesma explicação: faltou esforço. Na maior parte das vezes, {K('não é isso')}.</p>
   <p>O método olha para o problema de {K('três lados')}. Cada um tem um nome difícil e uma ideia simples.</p>
   {tips(('🎓', 'Andragógica', 'como o adulto aprende'),
-        ('🧠', 'Psicológica', 'o que trava por dentro'),
+        ('🧠', 'Psicológica', 'o que se passa por dentro e o que você faz'),
         ('🧭', 'Estratégica', 'como planejar o caminho'))}''') +
   sec(2, 'Andragógica: como o adulto aprende', '🎓', 'Andragógica', f'''
   <p>Andragogia é {K('o ensino para adultos')}, assim como pedagogia é o ensino para crianças. O adulto aprende de um jeito próprio, e o método respeita esse jeito.</p>
   <p>O adulto quer saber {K('por que e para quê')} antes de se dedicar a algo. Por isso cada dose começa pelo problema e pela utilidade, e só depois explica.</p>
   <p>O adulto também tem pouco tempo e muita vida acontecendo. Por isso tudo vem em {K('doses curtas')}, uma por dia, que cabem numa rotina cheia.</p>''') +
-  sec(3, 'Psicológica: o que trava por dentro', '🧠', 'Psicológica', f'''
-  <p>Às vezes a pessoa sabe o inglês e, mesmo assim, {K('o corpo trava')}. O coração dispara, a voz some e a frase pronta não sai.</p>
-  <p>Vergonha, medo de errar e experiências ruins com o inglês pesam muito. O método cuida disso no dia a dia: ensaio antes da pressão, {K('o erro como parte do treino')} e a meta de ser entendido, e não perfeito.</p>
+  sec(3, 'Psicológica: a mente e o comportamento', '🧠', 'Psicológica', f'''
+  <p>O lado psicológico é {K('tudo o que acontece com você')} enquanto aprende e usa o inglês. Ele tem quatro frentes, e cada uma pode ajudar ou atrapalhar.</p>
+  <div class="cmp">
+    <div class="cm"><span class="tag">💭 PENSAMENTOS</span><span class="q">crenças, memória, lógica e a sobrecarga de pensar em tudo ao mesmo tempo</span></div>
+    <div class="cm"><span class="tag">❤️ EMOÇÕES</span><span class="q">medo, vergonha, ansiedade, frustração e, às vezes, tristeza ou raiva</span></div>
+    <div class="cm"><span class="tag">🫀 CORPO</span><span class="q">o coração que acelera, a garganta seca, o frio na barriga, a voz que some</span></div>
+    <div class="cm"><span class="tag">🔁 COMPORTAMENTO</span><span class="q">hábitos, organização e constância, e também a evitação e a resistência</span></div>
+  </div>
+  <p>As três primeiras aparecem na hora de falar. A pessoa sabe o inglês e, mesmo assim, {K('a frase pronta não sai')}. O método cuida disso com ensaio antes da pressão, o erro como parte do treino e a meta de ser entendido, e não perfeito.</p>
+  <p>A quarta aparece antes, no dia a dia. Estudar é {K('um comportamento')}, e muita gente sabe o que fazer, mas adia, evita ou começa forte e para. Por isso a rotina simples, de uma dose por dia, é parte do método.</p>
   <p>Quando a trava é forte, ela merece {K('um cuidado próprio')}. Eu sou psicólogo, e a terapia pode ajudar; você encontra mais em {SITE}.</p>''') +
   sec(4, 'Estratégica: o plano', '🧭', 'Estratégica', f'''
   <p>A dimensão estratégica é {K('o plano')}: o que estudar, em que ordem, quanto por dia e como saber se está funcionando.</p>
