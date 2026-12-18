@@ -44,7 +44,7 @@ def main():
     v = hashlib.md5(open(os.path.join(OUT, 'dados.js'), 'rb').read()).hexdigest()[:8]
     pag = troca(pag, "'/treino/teste/dados.js'", "'/treino/teste/modulo1/dados.js?v=" + v + "'")
     pag = re.sub(r'<title>.*?</title>', '<title>ThiaGO! · teste do módulo 1</title>', pag)
-    pag = re.sub(r'<h1>.*?</h1>', '<h1>ThiaGO!: A Academia da Mente · teste do módulo 1 🧪</h1>', pag)
+    pag = re.sub(r'<h1>.*?</h1>', '<h1>ThiaGO! (A Academia da Mente) · teste do módulo 1 🧪</h1>', pag)
     pag = troca(pag, "cri: 'CRIE E FALE' }", "cri: 'CRIE E FALE', ler: 'LEIA E FALE' }")
     pag = troca(pag, "const pista = c.op === 'add' ? c.pista.replace('___', '<span class=\"gap\"></span>') : esc(c.pista);",
                 "const pista = c.pista.replace('___', '<span class=\"gap\"></span>');")
