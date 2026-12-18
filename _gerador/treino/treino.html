@@ -183,7 +183,7 @@ function volume() {
   let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length);
 }
 // Espera a pessoa falar e calar. Resolve quando termina a fala (ou cancela). gravar: devolve a URL do áudio.
-function esperarFala(gravar) {
+function esperarFalaVolume(gravar) {
   let cancelado = false, it, gr = null, pedacos = [];
   const p = new Promise(res => {
     if (mic.ctx.state === 'suspended') mic.ctx.resume();
@@ -195,7 +195,6 @@ function esperarFala(gravar) {
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);           // ruído da sala: o mínimo recente, sobe devagar
       const limiar = Math.max(0.0012, 3 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
       if (!comecou) {
-        if (Date.now() - t0 > 6000) { clearInterval(it); return res(true); }   // não ouviu nada em 6 s: segue, nunca trava
         falando = v > limiar ? falando + 1 : 0;
         if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
       } else {
@@ -210,6 +209,42 @@ function esperarFala(gravar) {
   escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); } };
   return p;
 }
+
+// Escuta pelo reconhecimento de voz do Google: ouve voz baixa e não trava o volume do Android.
+// Só segue quando a pessoa fala (nunca sozinho). Com a Azure (microfone aberto) ou sem reconhecimento, usa o volume.
+function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
+async function esperarFala(gravar) {
+  if (!SR || AZ) { if (!mic) { try { await ligarMic(); } catch (e) { return false; } } return esperarFalaVolume(gravar); }
+  let acabou = false, r = null, fimT = null;
+  const parar = () => { clearTimeout(fimT); if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} r = null; } };
+  return new Promise(res => {
+    const acabar = v => { if (acabou) return; acabou = true; parar(); res(v); };
+    escuta = { cancelar: () => { acabou = true; parar(); } };
+    let ouviu = false;
+    const comecar = () => {
+      if (acabou) return;
+      r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = true;
+      r.onresult = ev => {
+        const t = [...ev.results].map(x => x[0].transcript).join(' ').trim();
+        if (!t) return;
+        if (!ouviu) { ouviu = true; const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
+        clearTimeout(fimT);
+        fimT = setTimeout(() => acabar(true), ev.results[ev.results.length - 1].isFinal ? 150 : 1200);
+      };
+      r.onend = () => { if (acabou) return; if (ouviu) acabar(true); else comecar(); };   // ainda não falou: continua esperando
+      try { r.start(); } catch (e) {}
+    };
+    comecar();
+  });
+}
+// Saiu da tela (outro app, outra aba): cala e pausa. Ao voltar, toque em Continuar.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || !lado || !atual) return;
+  limpar(); pararSR(); if (som) { som.onended = som.onerror = null; som.pause(); }
+  lado = 'pausa';
+  app.innerHTML = topo() + '<div class="cardbox"><div class="status1">Pausado ⏸️</div><button class="btn" id="retomar">Continuar</button></div>';
+  ligar(atual); $('#retomar').onclick = () => mostrar();
+});
 
 function filaDo(b) {
   if (b.modo === 'anki') { const f = filaAnki(b.cartoes, estados, hoje); return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...misturar(f.rev, f.novos)] }; }
@@ -240,7 +275,7 @@ function inicio() {
   missoesHtml() +
   '<div class="box"><p style="margin:0">🎙️ O treino é falado. Faça num lugar quieto, onde dê para falar em voz alta, e permita o microfone quando o navegador pedir.</p></div>';
   app.querySelectorAll('[data-bar]').forEach(btn => btn.onclick = async () => {
-    try { await ligarMic(); } catch (e) {
+    try { await ligarMic(); if (SR && !AZ) desligarMic(); } catch (e) {
       app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>');
       return;
     }
