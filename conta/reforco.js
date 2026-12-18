@@ -5,10 +5,48 @@
 // Elogio fala do que a pessoa fez, nunca de quem ela é. Nada aqui depende do login: fica no aparelho (localStorage).
 // Fotos: arquivos em _gerador/conta/fofos/ (o gen.py gera /conta/fofos/lista.json). Sem fotos, usa um bicho em emoji.
 
-const L = {
+// Guardado na CONTA do aluno (Firestore, dentro de "treino", que o aluno já pode gravar), para valer no celular,
+// no computador e num aparelho novo: treino.ref.{album, marcos, vistas, som, falta} e treino.d.<dia>.rf (o dia).
+// Sem login (ou antes de ligarConta), usa o aparelho (localStorage).
+const local = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem('pdi-ref-' + k)); return v ?? d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('pdi-ref-' + k, JSON.stringify(v)); } catch (e) {} }
 };
+let C = null, R = {}, D = {};   // conta: { fb, ref }; R = treino.ref; D = { dia: rf }
+const chave = item => 'k' + Array.from(item).map(c => c.codePointAt(0).toString(36)).join('_');
+function gravar(campos) { if (C && Object.keys(campos).length) C.fb.updateDoc(C.ref, campos).catch(e => console.error('reforço', e)); }
+const L = {
+  get(k, d) {
+    if (!C) return local.get(k, d);
+    if (k === 'dia') { const hj = diaHoje(); return D[hj] ? Object.assign({ d: hj }, D[hj]) : d; }
+    return R[k] ?? d;
+  },
+  set(k, v) {
+    if (!C) return local.set(k, v);
+    const campos = {};
+    if (k === 'dia') {
+      D[v.d] = Object.assign({}, v); delete D[v.d].d;
+      for (const f of ['n', 'ok', 'ms', 'maior']) campos['treino.d.' + v.d + '.rf.' + f] = v[f] || 0;
+      for (const f of ['dose', 'missoes', 'pausa']) if (v[f]) campos['treino.d.' + v.d + '.rf.' + f] = true;   // nunca desmarca o que outro aparelho marcou
+    } else if (k === 'album') {
+      for (const [item, dia] of Object.entries(v)) if (!R.album?.[item]) campos['treino.ref.album.' + chave(item)] = { i: item, d: dia };
+      R.album = v;
+    } else { R[k] = v; campos['treino.ref.' + k] = v; }
+    gravar(campos);
+  }
+};
+// Liga o reforço à conta. Traz para a conta o que já estava guardado neste aparelho (álbum e marcos).
+export function ligarConta(fb, refDoc, aluno) {
+  C = { fb, ref: refDoc };
+  const tr = aluno?.treino || {}, raw = tr.ref || {};
+  R = Object.assign({}, raw, { album: Object.fromEntries(Object.values(raw.album || {}).filter(x => x?.i).map(x => [x.i, x.d])) });
+  D = {}; for (const [k, v] of Object.entries(tr.d || {})) if (v?.rf) D[k] = Object.assign({}, v.rf);
+  const alLocal = local.get('album', {}), alNovo = Object.assign({}, alLocal, R.album);
+  if (Object.keys(alNovo).length > Object.keys(R.album).length) L.set('album', alNovo);
+  const mLocal = local.get('marcos', []), mConta = R.marcos || [];
+  if (mLocal.some(m => !mConta.includes(m))) L.set('marcos', [...new Set([...mConta, ...mLocal])]);
+  if (R.som === undefined && local.get('som', null) === false) L.set('som', false);
+}
 const diaHoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const sorteio = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 export const MIN_CARTOES = 7, MAX_CARTOES = 13, PAUSA_MIN = 25, OCIOSO_MS = 2 * 60 * 1000, DOSES_POR_MARCO = 15;
@@ -23,7 +61,7 @@ async function fotos() {
 }
 // Sorteia sem repetir as últimas que a pessoa viu.
 function guardarNoAlbum(item) {
-  const al = L.get('album', {});
+  const al = Object.assign({}, L.get('album', {}));
   if (!al[item]) { al[item] = diaHoje(); L.set('album', al); }
 }
 export const album = () => L.get('album', {});

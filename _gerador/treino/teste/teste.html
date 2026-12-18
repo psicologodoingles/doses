@@ -72,8 +72,9 @@ body.sessao .w{max-width:1100px}
 <script type="module">
 import { DOSES } from '/treino/teste/dados.js';
 import { normal } from '/treino/srs.js';
-import { treino as reforco, resumoHtml, animarResumo } from '/conta/reforco.js';
-const ref = reforco();
+import { treino as reforco, resumoHtml, animarResumo, ligarConta } from '/conta/reforco.js';
+import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
+let ref;   // reforço positivo: guardado na conta quando a pessoa está logada
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -342,6 +343,10 @@ function fim() {
   animarResumo(app);
   $('#voltar').onclick = inicio;
 }
+try {
+  if (LIGADO) { const fb = await firebase(), u = await usuario(), a = u && await lerAluno(u.uid); if (a) ligarConta(fb, refAluno(u.uid), a); }
+} catch (e) { console.error('reforço', e); }
+ref = reforco();
 inicio();
 </script>
 </body>
