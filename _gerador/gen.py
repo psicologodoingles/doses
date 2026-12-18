@@ -21,7 +21,7 @@ SERIES = {
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
     'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
     'metodo': {'nome': 'Introdução ao método', 'emoji': '🧭', 'letra': 'm', 'desc': 'Como o método funciona: níveis, ingredientes, habilidades, passos, pressão e dimensões.', 'noindex': True},
-    'academia': {'nome': 'Manual do ThiaGO!', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'noindex': True, 'secao': 'vocabulario'},
+    'academia': {'nome': 'Manual da Academia da Mente', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'noindex': True, 'secao': 'vocabulario'},
 }
 # Página inicial em camadas (pedido do Thiago, 16/12): 3 cartões na entrada;
 # dentro de cada um, cartões menores (coleções); na Gramática, primeiro os níveis.
@@ -31,8 +31,8 @@ SECOES = [
         {'id': 'basica', 'nome': 'Fonética básica', 'emoji': '🗣️', 'desc': 'Os sons do inglês, do ritmo às vogais, em ordem.', 'serie': 'fonetica'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez correções de pronúncia que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes'},
     ]},
-    {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o treino de vocabulário do ThiaGO!.', 'kids': [
-        {'id': 'academia', 'nome': 'Manual do ThiaGO!', 'emoji': '🏋️', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'serie': 'academia'},
+    {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o treino de vocabulário da Academia da Mente.', 'kids': [
+        {'id': 'academia', 'nome': 'Manual da Academia da Mente', 'emoji': '🏋️', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'serie': 'academia'},
         {'id': 'palavras', 'nome': 'Como o vocabulário funciona', 'emoji': '🧩', 'desc': 'As classes de palavras e o que muda do português para o inglês.', 'serie': 'vocabulario'},
         {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.', 'serie': 'verbos'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes-vocabulario'},
@@ -189,7 +189,7 @@ def pagina_dose(serie, i, doses):
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
     nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
     # chamada para o treino (pedido do Thiago, 18/12)
-    nav = '<div class="pdi-partiu"><a href="/treino/">Partiu ThiaGO!? 🧠<small>A Academia da Mente</small></a></div>\n' + nav
+    nav = '<div class="pdi-partiu"><a href="/treino/">Partiu treino? 🧠<small>Academia da Mente</small></a></div>\n' + nav
     # caixa do login/progresso (só aparece com o Firebase ligado em conta/config.js)
     nav = '<div id="pdi-conta" data-dose="%s%03d" hidden></div>\n' % (letra, n) + nav
     if '<footer' in src:
@@ -434,7 +434,7 @@ def main(out):
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
             '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
             '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="https://%s%s">'
-            '<script>location.replace(%r+location.hash)</script><a href="%s">Manual do ThiaGO!</a></html>' % (novo, DOMINIO, novo, novo, novo))
+            '<script>location.replace(%r+location.hash)</script><a href="%s">Manual da Academia da Mente</a></html>' % (novo, DOMINIO, novo, novo, novo))
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Dose não encontrada</title><body style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 18px;color:#404040">'

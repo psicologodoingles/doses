@@ -23,7 +23,7 @@ inicio = function () {
       (f.fila.length ? '<button class="btn" data-ac="' + ac + '" style="margin-top:0">Começar</button>' : '<span>Nada para hoje. 🎉</span>') + '</div>' +
       '<ul class="lista"><li>Cartões novos: <b>' + f.novos + '</b></li><li>Revisões: <b>' + f.rev + '</b></li></ul></div>';
   }).join('');
-  const sim = '<div class="box"><h2 style="margin-top:0">ThiaGO! no dia ' + DIA + ' do módulo 1</h2>' +
+  const sim = '<div class="box"><h2 style="margin-top:0">Academia da Mente no dia ' + DIA + ' do módulo 1</h2>' +
     '<div class="btns" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="menos" style="margin-top:0">◀ dia anterior</button>' +
     '<button class="btn" id="mais" style="margin-top:0">dia seguinte ▶</button></div>' +
     '<p style="margin-bottom:0">Dose do dia: <b>' + (doseDoDia ? esc(doseDoDia.nome) : 'Método ou manual da academia (sem cartões)') + '</b>. ' +
