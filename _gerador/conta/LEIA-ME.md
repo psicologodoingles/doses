@@ -33,3 +33,17 @@ id da dose = letra da série + 3 dígitos (f005, g015, a007, c003).
 - Envio: `.github/workflows/cofre.yml` roda a cada push no `_gerador/` (ou à mão em Actions), gera o conteúdo com `COFRE_DIR` e roda `_gerador/cofre/enviar.mjs`. Só reenvia o que mudou. A organização do Google do Thiago proíbe chaves de conta de serviço, então o login é SEM CHAVE: federação de identidade (pool `github`, provedor `doses`, só o repositório psicologodoingles/doses) agindo como firebase-adminsdk-fbsvc@doses-psicologo-do-ingles.iam.gserviceaccount.com.
 - Ordem para ligar: (1) comandos da federação no Cloud Shell (uma vez); (2) regras novas publicadas no console; (3) rodar o workflow e conferir "Cofre: N doses enviadas"; (4) `COFRE = True` e gen.py.
 - Sem `.nojekyll`, o GitHub Pages não publica mais as pastas que começam com `_` (como `_gerador/`). O código continua visível no repositório enquanto ele for público.
+
+## Pagamento automático pelo Wix (etapa 4, 18/12/2026)
+
+- Link de pagamento no Wix (app Pay Links): "Módulo do A1 · Psicólogo do Inglês", R$ 100, Pix/cartão/boleto.
+  Endereço em `config.js` (`COMPRA.A1`). Sem link (`''`), volta o texto do Pix à mão (`RENOVAR`).
+- Tela do cadeado e lembrete da 24ª dose mostram "Comprar o módulo N" (N = próximo módulo) e o e-mail da conta.
+- Robô: `.github/workflows/pagamentos.yml` a cada 10 min roda `_gerador/pagamentos/wix.mjs`: lê no Wix os pedidos
+  pagos (35 dias) com item que começa com "Módulo"; nível pelo nome (A1, A2...); acha a conta pelo e-mail
+  (Auth ou campo email do aluno); libera `meta.mods.<nível>` + quantidade e grava `meta.pagos['<nível>-<N>']`
+  com nota "Wix #<pedido>". Cada pedido fica em `pagamentos/<id>` (sem acesso pelo site), não libera duas vezes.
+- Sem conta com o e-mail: status "sem aluno", tentado de novo a cada rodada; aparece no painel
+  (`admins/<uid>.semAluno`). Some quando a conta aparece ou quando o Thiago libera à mão com "Wix #<pedido>" na observação.
+- Para outro nível: novo link com "A2" no nome do item e `COMPRA.A2` no config.
+- Credenciais: segredo `WIX_KEY` no GitHub (chave de API do Wix com permissão de ler pedidos) + a federação do Google do cofre.
