@@ -193,7 +193,7 @@ function esperarFalaVolume(gravar) {
       if (cancelado) return;
       const v = volume();
       chao = v < chao ? v : Math.min(0.05, chao * 1.003);           // ruído da sala: o mínimo recente, sobe devagar
-      const limiar = Math.max(0.0012, 3 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
+      const limiar = Math.max(0.0008, 2.5 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
       if (!comecou) {
         falando = v > limiar ? falando + 1 : 0;
         if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
@@ -214,7 +214,9 @@ function esperarFalaVolume(gravar) {
 // Só segue quando a pessoa fala (nunca sozinho). Com a Azure (microfone aberto) ou sem reconhecimento, usa o volume.
 function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
 async function esperarFala(gravar) {
-  if (!SR || AZ) { if (!mic) { try { await ligarMic(); } catch (e) { return false; } } return esperarFalaVolume(gravar); }
+  // Pelo volume, não pelo reconhecimento: no Android o reconhecimento apita a cada vez que liga (Thiago, 18/12).
+  if (!mic) { try { await ligarMic(); } catch (e) { return false; } }
+  return esperarFalaVolume(gravar);
   let acabou = false, r = null, fimT = null;
   const parar = () => { clearTimeout(fimT); if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} r = null; } };
   return new Promise(res => {
@@ -275,7 +277,7 @@ function inicio() {
   missoesHtml() +
   '<div class="box"><p style="margin:0">🎙️ O treino é falado. Faça num lugar quieto, onde dê para falar em voz alta, e permita o microfone quando o navegador pedir.</p></div>';
   app.querySelectorAll('[data-bar]').forEach(btn => btn.onclick = async () => {
-    try { await ligarMic(); if (SR && !AZ) desligarMic(); } catch (e) {
+    try { await ligarMic(); } catch (e) {
       app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>');
       return;
     }
