@@ -135,14 +135,14 @@ DOSES = [
 
  # ================= ACADEMIA DA GRAMÁTICA =================
  {'id': 'g061', 'dia': 9, 'ac': 'gra', 'nome': 'Gramática 61 · Soletrar em inglês', 'C': [
-  ('cri', '<div class="sit">Você não entendeu como se escreve o nome. Pergunte.</div>', 'How do you spell that?', "/rráu dã yu 'spél dhéᵗ/", 'Como se escreve?', 'O <b>do</b> fica fraco: /dã/.', []),
+  ('cri', '<div class="sit">Peça para a pessoa soletrar.</div>', 'Spell it, please.', "/'spé liᵗ 'plííz/", 'Soletre, por favor.', 'O <b>it</b> se cola no <b>spell</b>: uma palavra só no ouvido.', ['spell it please']),
   ('mod', '<div class="inst2">Soletre com double.</div>ANNA', 'A, double N, A', "/êi 'dâ bãl én êi/", 'A, N, N, A', 'Duas letras iguais seguidas: <b>double</b>.', ['a double n a', 'a double na', 'a double and a']),
-  ('mod', '<div class="inst2">Soletre com double.</div>BELLA', 'B, E, double L, A', "/bíí íí 'dâ bãl él êi/", 'B, E, L, L, A', 'O E soa /íí/, como o nosso "i".', ['b e double l a', 'be double l a', 'b e double la']),
+  ('mod', '<div class="inst2">Soletre com double.</div>LL', 'double L', "/'dâ bãl 'él/", 'L, L', 'O L soletrado soa /él/.', ['double l', 'double el']),
   ('mod', '<div class="inst2">Soletre com double.</div>EGG', 'E, double G', "/íí 'dâ bãl djíí/", 'E, G, G', 'O G é /djíí/, ao contrário do português.', ['e double g', 'e double gee']),
-  ('cri', '<div class="inst2">Diga o e-mail.</div>ana.lima@gmail.com', 'ana dot lima at gmail dot com', "/'é nã dáᵗ 'lí mã ãᵗ 'djíí mêil dáᵗ kám/", 'ana.lima@gmail.com', 'O arroba é <b>at</b>, e o ponto é <b>dot</b>.', ['ana.lima@gmail.com', 'anna dot lima at gmail dot com']),
-  ('cri', '<div class="sit">Peça desculpa e pergunte de novo como se escreve.</div>', 'Sorry, how do you spell that?', "/'sá ɹi rráu dã yu 'spél dhéᵗ/", 'Desculpe, como se escreve?', '<b>sorry</b> tem o R caipira, como <b>very</b>.', [])]},
+  ('cri', '<div class="inst2">Diga o fim do e-mail.</div>.com', 'dot com', "/dáᵗ 'kám/", 'ponto com', 'O ponto do e-mail é <b>dot</b>.', ['.com', 'dotcom', 'dot calm']),
+  ('cri', '<div class="sit">Você não entendeu o que a pessoa disse. Peça para repetir.</div>', 'Sorry?', "/'sá ɹi/", 'Como? (Desculpe?)', '<b>sorry</b> tem o R caipira, como <b>very</b>.', [])]},
  {'id': 'g062', 'dia': 10, 'ac': 'gra', 'nome': 'Gramática 62 · Telefone e código', 'C': [
-  ('cri', '<div class="sit">Pergunte o telefone da pessoa.</div>', "What's your phone number?", "/wâᵗs yãr 'fôun nâm bãr/", 'Qual é o seu telefone?', 'O <b>your</b> fica fraco, e a força vai no <b>phone</b>.', ['what is your phone number']),
+  ('cri', '<div class="sit">Pergunte o número de telefone da pessoa.</div>', "What's your number?", "/wâᵗs yãr 'nâm bãr/", 'Qual é o seu número?', 'O <b>your</b> fica fraco, e a força vai no <b>number</b>.', ['what is your number']),
   ('cri', '<div class="inst2">Diga o código.</div>404', 'four oh four', "/'fór ôu 'fór/", 'quatro, zero, quatro', 'No código, o zero vira <b>oh</b>, o nome da letra O.', ['404', '4 0 4', '4 o 4', 'four zero four']),
   ('cri', '<div class="inst2">Diga o código.</div>3021', 'three oh two one', '/thɹíí ôu túú wân/', 'três, zero, dois, um', '<b>three</b> pede a língua entre os dentes; com /t/, vira <b>tree</b>.', ['3021', '3 0 2 1', '3 o 2 1', 'three zero two one']),
   ('cri', '<div class="inst2">Diga o código.</div>55', 'five five', '/fáiv fáiv/', 'cinco, cinco', 'Nada de /i/ entre eles: /fáiv fáiv/, e não /\'fái vi/.', ['55', '5 5', 'double five']),
@@ -152,7 +152,7 @@ DOSES = [
   ('mod', '<div class="inst2">Mude para a dezena.</div>thirteen', 'thirty', "/'thâr ɾi/", '30', 'No 30, a força vai no começo, e o final quase some.', ['30']),
   ('mod', '<div class="inst2">Mude para a dezena.</div>fifteen', 'fifty', "/'fîf ti/", '50', 'Os dois começam com /fîf/, e não com o <b>five</b>.', ['50']),
   ('mod', '<div class="inst2">Mude para o teen.</div>forty', 'fourteen', "/fór 'tíín/", '14', 'No teen, a força vai no fim, longa.', ['14']),
-  ('cri', '<div class="sit">Pergunte quanto custa.</div>', 'How much is it?', "/rráu 'mâ tchî ziᵗ/", 'Quanto é?', 'Tudo ligado: o <b>is</b> e o <b>it</b> se colam no <b>much</b>.', []),
+  ('cri', '<div class="sit">Pergunte o preço.</div>', 'How much?', "/rráu 'mâtch/", 'Quanto custa?', 'Na loja, só isso já basta.', []),
   ('cri', '<div class="sit">Responda que custa 20 dólares.</div>', "It's twenty dollars.", "/îts 'twé ni 'dá lãrz/", 'É vinte dólares.', 'Em <b>twenty</b>, o [t] do meio some: /\'twé ni/.', ["it's 20 dollars", "it's $20", 'it is twenty dollars', 'it is 20 dollars']),
   ('cri', '<div class="inst2">Diga o preço do jeito curto.</div>US$ 4.99', 'four ninety-nine', "/'fór 'náin ni 'náin/", 'quatro e noventa e nove', 'Na loja, o mais comum é dizer só os números.', ['4 99', '499', '$4.99', '4.99', 'four ninety nine']),
   ('cor', riscada('three hundreds'), 'three hundred', "/'thɹíí 'rrân dɹãd/", 'trezentos', 'Depois de um número, <b>hundred</b> não ganha plural.', ['300'])]},

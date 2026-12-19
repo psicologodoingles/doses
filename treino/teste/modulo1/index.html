@@ -174,7 +174,7 @@ body.sessao .w{max-width:1100px}
 </div></main>
 <footer><a href="/">Todas as doses</a> · <a href="/treino/">Treino</a></footer>
 <script type="module">
-import { DOSES } from '/treino/teste/modulo1/dados.js?v=fac65413';
+import { DOSES } from '/treino/teste/modulo1/dados.js?v=a6dae8cc';
 import { normal } from '/treino/srs.js';
 import { treino as reforco, resumoHtml, animarResumo, ligarConta } from '/conta/reforco.js';
 import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
@@ -277,7 +277,7 @@ function esperarFalaVolume(gravar, aoComecar) {
 
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
-  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 7 · fim da fala mais esperto</small></p></div>' +
+  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 8 · verso com tempo de leitura e fale junto 3x</small></p></div>' +
     DOSES.map((d, i) => '<div class="box dose"><span style="font-size:14px;color:var(--muted)">' + esc(d.n) + '</span><b>' + esc(d.nome) + '</b><div class="btns">' +
       (d.S.length ? '<button class="btn" data-i="' + i + '" data-f="S">Dias 1 e 2 · ouvir e repetir (' + d.S.length + ')</button>' : '') +
       (d.T.length ? '<button class="btn" data-i="' + i + '" data-f="T">Dia 3 em diante · treino (' + d.T.length + ')</button>' : '') +
@@ -466,8 +466,12 @@ function verso() {
   if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
 }
+// Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
+// ~3 s para se situar + ~3,5 palavras por segundo; entre 7 e 10 s. Cartão 2: 3 s (comentário recolhido).
 function tempoLeitura(c) {
-  return 3;
+  if (c.f !== 'S') return 3;
+  const txt = [c.en, c.thg, c.glosa, (c.mini || '').replace(/<[^>]+>/g, '')].join(' ');
+  return Math.min(10, Math.max(7, Math.round(3 + txt.split(/\s+/).length / 3.5)));
 }
 async function automatico(c, t1) {
   let pausado = false;
@@ -489,6 +493,17 @@ async function automatico(c, t1) {
     await esperar(1000);
   }
   if (!vivo()) return;
+  if (t1) {   // shadowing raiz: o nativo fala 3 vezes e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
+    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
+    $('#status').textContent = 'FALE JUNTO · 3X'; $('#status').classList.add('go');
+    for (let k = 0; k < 3; k++) {
+      if (!vivo()) return;
+      $('#sub').textContent = (k + 1) + ' de 3';
+      await tocar(c.audio); await esperar(300);
+    }
+    if (vivo()) responde(true);
+    return;
+  }
   const r = $('#ring'); r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
   $('#status').textContent = bom ? 'REPITA PARA SEGUIR' : 'REPITA O CERTO PARA SEGUIR'; $('#status').classList.add(bom ? 'go' : 'erro');
   let falou = false;
