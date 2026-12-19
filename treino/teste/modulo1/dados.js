@@ -404,12 +404,14 @@ export const DOSES = [
 "ac": "gra",
 "S": [
 {
-"en": "How do you spell that?",
-"thg": "/rráu dã yu 'spél dhéᵗ/",
-"glosa": "Como se escreve?",
-"mini": "O <b>do</b> fica fraco: /dã/.",
-"audio": "/treino/teste/modulo1/audio/f56156241dca.mp3",
-"aceitas": []
+"en": "Spell it, please.",
+"thg": "/'spé liᵗ 'plííz/",
+"glosa": "Soletre, por favor.",
+"mini": "O <b>it</b> se cola no <b>spell</b>: uma palavra só no ouvido.",
+"audio": "/treino/teste/modulo1/audio/da0d0d540d96.mp3",
+"aceitas": [
+"spell it please"
+]
 },
 {
 "en": "A, double N, A",
@@ -424,15 +426,14 @@ export const DOSES = [
 ]
 },
 {
-"en": "B, E, double L, A",
-"thg": "/bíí íí 'dâ bãl él êi/",
-"glosa": "B, E, L, L, A",
-"mini": "O E soa /íí/, como o nosso \"i\".",
-"audio": "/treino/teste/modulo1/audio/3b79c831c899.mp3",
+"en": "double L",
+"thg": "/'dâ bãl 'él/",
+"glosa": "L, L",
+"mini": "O L soletrado soa /él/.",
+"audio": "/treino/teste/modulo1/audio/1896feed1cef.mp3",
 "aceitas": [
-"b e double l a",
-"be double l a",
-"b e double la"
+"double l",
+"double el"
 ]
 },
 {
@@ -447,22 +448,23 @@ export const DOSES = [
 ]
 },
 {
-"en": "ana dot lima at gmail dot com",
-"thg": "/'é nã dáᵗ 'lí mã ãᵗ 'djíí mêil dáᵗ kám/",
-"glosa": "ana.lima@gmail.com",
-"mini": "O arroba é <b>at</b>, e o ponto é <b>dot</b>.",
-"audio": "/treino/teste/modulo1/audio/0508a6aa7d83.mp3",
+"en": "dot com",
+"thg": "/dáᵗ 'kám/",
+"glosa": "ponto com",
+"mini": "O ponto do e-mail é <b>dot</b>.",
+"audio": "/treino/teste/modulo1/audio/d81eec3be73b.mp3",
 "aceitas": [
-"ana.lima@gmail.com",
-"anna dot lima at gmail dot com"
+".com",
+"dotcom",
+"dot calm"
 ]
 },
 {
-"en": "Sorry, how do you spell that?",
-"thg": "/'sá ɹi rráu dã yu 'spél dhéᵗ/",
-"glosa": "Desculpe, como se escreve?",
+"en": "Sorry?",
+"thg": "/'sá ɹi/",
+"glosa": "Como? (Desculpe?)",
 "mini": "<b>sorry</b> tem o R caipira, como <b>very</b>.",
-"audio": "/treino/teste/modulo1/audio/ff127fdf06c1.mp3",
+"audio": "/treino/teste/modulo1/audio/7b0701064b9e.mp3",
 "aceitas": []
 }
 ],
@@ -470,14 +472,16 @@ export const DOSES = [
 {
 "op": "cri",
 "instr": "",
-"pista": "<div class=\"sit\">Você não entendeu como se escreve o nome. Pergunte.</div>",
+"pista": "<div class=\"sit\">Peça para a pessoa soletrar.</div>",
 "opcoes": "",
-"en": "How do you spell that?",
-"thg": "/rráu dã yu 'spél dhéᵗ/",
-"glosa": "Como se escreve?",
-"mini": "O <b>do</b> fica fraco: /dã/.",
-"audio": "/treino/teste/modulo1/audio/f56156241dca.mp3",
-"aceitas": []
+"en": "Spell it, please.",
+"thg": "/'spé liᵗ 'plííz/",
+"glosa": "Soletre, por favor.",
+"mini": "O <b>it</b> se cola no <b>spell</b>: uma palavra só no ouvido.",
+"audio": "/treino/teste/modulo1/audio/da0d0d540d96.mp3",
+"aceitas": [
+"spell it please"
+]
 },
 {
 "op": "mod",
@@ -498,17 +502,16 @@ export const DOSES = [
 {
 "op": "mod",
 "instr": "",
-"pista": "<div class=\"inst2\">Soletre com double.</div>BELLA",
+"pista": "<div class=\"inst2\">Soletre com double.</div>LL",
 "opcoes": "",
-"en": "B, E, double L, A",
-"thg": "/bíí íí 'dâ bãl él êi/",
-"glosa": "B, E, L, L, A",
-"mini": "O E soa /íí/, como o nosso \"i\".",
-"audio": "/treino/teste/modulo1/audio/3b79c831c899.mp3",
+"en": "double L",
+"thg": "/'dâ bãl 'él/",
+"glosa": "L, L",
+"mini": "O L soletrado soa /él/.",
+"audio": "/treino/teste/modulo1/audio/1896feed1cef.mp3",
 "aceitas": [
-"b e double l a",
-"be double l a",
-"b e double la"
+"double l",
+"double el"
 ]
 },
 {
@@ -529,28 +532,29 @@ export const DOSES = [
 {
 "op": "cri",
 "instr": "",
-"pista": "<div class=\"inst2\">Diga o e-mail.</div>ana.lima@gmail.com",
+"pista": "<div class=\"inst2\">Diga o fim do e-mail.</div>.com",
 "opcoes": "",
-"en": "ana dot lima at gmail dot com",
-"thg": "/'é nã dáᵗ 'lí mã ãᵗ 'djíí mêil dáᵗ kám/",
-"glosa": "ana.lima@gmail.com",
-"mini": "O arroba é <b>at</b>, e o ponto é <b>dot</b>.",
-"audio": "/treino/teste/modulo1/audio/0508a6aa7d83.mp3",
+"en": "dot com",
+"thg": "/dáᵗ 'kám/",
+"glosa": "ponto com",
+"mini": "O ponto do e-mail é <b>dot</b>.",
+"audio": "/treino/teste/modulo1/audio/d81eec3be73b.mp3",
 "aceitas": [
-"ana.lima@gmail.com",
-"anna dot lima at gmail dot com"
+".com",
+"dotcom",
+"dot calm"
 ]
 },
 {
 "op": "cri",
 "instr": "",
-"pista": "<div class=\"sit\">Peça desculpa e pergunte de novo como se escreve.</div>",
+"pista": "<div class=\"sit\">Você não entendeu o que a pessoa disse. Peça para repetir.</div>",
 "opcoes": "",
-"en": "Sorry, how do you spell that?",
-"thg": "/'sá ɹi rráu dã yu 'spél dhéᵗ/",
-"glosa": "Desculpe, como se escreve?",
+"en": "Sorry?",
+"thg": "/'sá ɹi/",
+"glosa": "Como? (Desculpe?)",
 "mini": "<b>sorry</b> tem o R caipira, como <b>very</b>.",
-"audio": "/treino/teste/modulo1/audio/ff127fdf06c1.mp3",
+"audio": "/treino/teste/modulo1/audio/7b0701064b9e.mp3",
 "aceitas": []
 }
 ],
@@ -563,13 +567,13 @@ export const DOSES = [
 "ac": "gra",
 "S": [
 {
-"en": "What's your phone number?",
-"thg": "/wâᵗs yãr 'fôun nâm bãr/",
-"glosa": "Qual é o seu telefone?",
-"mini": "O <b>your</b> fica fraco, e a força vai no <b>phone</b>.",
-"audio": "/treino/teste/modulo1/audio/b2372d86a146.mp3",
+"en": "What's your number?",
+"thg": "/wâᵗs yãr 'nâm bãr/",
+"glosa": "Qual é o seu número?",
+"mini": "O <b>your</b> fica fraco, e a força vai no <b>number</b>.",
+"audio": "/treino/teste/modulo1/audio/7c43500f3455.mp3",
 "aceitas": [
-"what is your phone number"
+"what is your number"
 ]
 },
 {
@@ -639,15 +643,15 @@ export const DOSES = [
 {
 "op": "cri",
 "instr": "",
-"pista": "<div class=\"sit\">Pergunte o telefone da pessoa.</div>",
+"pista": "<div class=\"sit\">Pergunte o número de telefone da pessoa.</div>",
 "opcoes": "",
-"en": "What's your phone number?",
-"thg": "/wâᵗs yãr 'fôun nâm bãr/",
-"glosa": "Qual é o seu telefone?",
-"mini": "O <b>your</b> fica fraco, e a força vai no <b>phone</b>.",
-"audio": "/treino/teste/modulo1/audio/b2372d86a146.mp3",
+"en": "What's your number?",
+"thg": "/wâᵗs yãr 'nâm bãr/",
+"glosa": "Qual é o seu número?",
+"mini": "O <b>your</b> fica fraco, e a força vai no <b>number</b>.",
+"audio": "/treino/teste/modulo1/audio/7c43500f3455.mp3",
 "aceitas": [
-"what is your phone number"
+"what is your number"
 ]
 },
 {
@@ -1040,11 +1044,11 @@ export const DOSES = [
 ]
 },
 {
-"en": "How much is it?",
-"thg": "/rráu 'mâ tchî ziᵗ/",
-"glosa": "Quanto é?",
-"mini": "Tudo ligado: o <b>is</b> e o <b>it</b> se colam no <b>much</b>.",
-"audio": "/treino/teste/modulo1/audio/6ca7524a641b.mp3",
+"en": "How much?",
+"thg": "/rráu 'mâtch/",
+"glosa": "Quanto custa?",
+"mini": "Na loja, só isso já basta.",
+"audio": "/treino/teste/modulo1/audio/6362cf5662c3.mp3",
 "aceitas": []
 },
 {
@@ -1131,13 +1135,13 @@ export const DOSES = [
 {
 "op": "cri",
 "instr": "",
-"pista": "<div class=\"sit\">Pergunte quanto custa.</div>",
+"pista": "<div class=\"sit\">Pergunte o preço.</div>",
 "opcoes": "",
-"en": "How much is it?",
-"thg": "/rráu 'mâ tchî ziᵗ/",
-"glosa": "Quanto é?",
-"mini": "Tudo ligado: o <b>is</b> e o <b>it</b> se colam no <b>much</b>.",
-"audio": "/treino/teste/modulo1/audio/6ca7524a641b.mp3",
+"en": "How much?",
+"thg": "/rráu 'mâtch/",
+"glosa": "Quanto custa?",
+"mini": "Na loja, só isso já basta.",
+"audio": "/treino/teste/modulo1/audio/6362cf5662c3.mp3",
 "aceitas": []
 },
 {

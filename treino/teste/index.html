@@ -412,8 +412,12 @@ function verso() {
   if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
 }
+// Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
+// ~3 s para se situar + ~3,5 palavras por segundo; entre 7 e 10 s. Cartão 2: 3 s (comentário recolhido).
 function tempoLeitura(c) {
-  return 3;
+  if (c.f !== 'S') return 3;
+  const txt = [c.en, c.thg, c.glosa, (c.mini || '').replace(/<[^>]+>/g, '')].join(' ');
+  return Math.min(10, Math.max(7, Math.round(3 + txt.split(/\s+/).length / 3.5)));
 }
 async function automatico(c, t1) {
   let pausado = false;
@@ -435,6 +439,17 @@ async function automatico(c, t1) {
     await esperar(1000);
   }
   if (!vivo()) return;
+  if (t1) {   // shadowing raiz: o nativo fala 3 vezes e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
+    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
+    $('#status').textContent = 'FALE JUNTO · 3X'; $('#status').classList.add('go');
+    for (let k = 0; k < 3; k++) {
+      if (!vivo()) return;
+      $('#sub').textContent = (k + 1) + ' de 3';
+      await tocar(c.audio); await esperar(300);
+    }
+    if (vivo()) responde(true);
+    return;
+  }
   const r = $('#ring'); r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
   $('#status').textContent = bom ? 'REPITA PARA SEGUIR' : 'REPITA O CERTO PARA SEGUIR'; $('#status').classList.add(bom ? 'go' : 'erro');
   let falou = false;
