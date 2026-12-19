@@ -201,7 +201,7 @@ function mostrar() {
   lado = 'frente'; ouvido = null; acertou = false;
   if (gravacao) { URL.revokeObjectURL(gravacao); gravacao = null; }
   if (c.f === 'S') {
-    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">REPITA DEPOIS · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
       '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div><div class="nivel" title="o que o microfone ouve"><i id="nivel"></i></div></div>';
     ligar(c); sombra(c);
   } else if (c.f === 'D') {
@@ -303,10 +303,11 @@ function verso() {
   const audios = '<div class="audio">' + botaoAudio() + '</div>';
   const ouvi = '';
   const contesto = !t1 && SR && !acertou ? '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>' : '';
-  const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">LEIA E OUÇA</div><div id="sub" class="sub">toque no cartão para pausar</div></div></div>';
+  const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE: REPITA DEPOIS · 1X</div><div id="sub" class="sub">ouça e, quando o círculo ficar laranja, fale</div></div></div>' +
+    '<div class="trilha" id="trilha"><b><span></span><span></span><span></span><span></span></b></div>';
   const nJ = vezesJunto(c);
   const timerT1 = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">' +
-    (nJ > 1 ? 'PREPARE-SE PARA REPETIR 3 VEZES' : 'PREPARE-SE PARA REPETIR') + '</div><div id="sub" class="sub">junto com o áudio · toque no cartão para pausar</div></div></div>' +
+    'PREPARE-SE: REPITA JUNTO · 3X</div><div id="sub" class="sub">fale junto com o áudio, quando o círculo ficar verde</div></div></div>' +
     '<div class="trilha" id="trilha">' + Array.from({ length: nJ * 3 - 2 }, (_, k) => k % 3 === 0 ? '<b><span></span><span></span><span></span><span></span></b>' : '<i></i>').join('') + '</div>';
   const erro = !t1 && !acertou;
   const tag = t1 ? '<div class="pilula"><div class="tag">CONFIRA O QUE VOCÊ REPETIU</div></div>'
@@ -323,7 +324,7 @@ function verso() {
 }
 // Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
 // ~3 s para se situar + ~3,5 palavras por segundo; entre 7 e 10 s. Cartão 2: 3 s (comentário recolhido).
-function vezesJunto(c) { return c.en.trim().split(/\s+/).length > 1 ? 3 : 1; }   // palavra solta: 1 vez
+function vezesJunto(c) { return 3; }   // 19/12 (Thiago): só dois modos e números fixos: cartão 1 = 3x, cartão 2 = 1x
 (function () {   // estilo da trilha do fale junto
   const st = document.createElement('style');
   st.textContent = '.trilha{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}' +
@@ -332,13 +333,16 @@ function vezesJunto(c) { return c.en.trim().split(/\s+/).length > 1 ? 3 : 1; }  
     '.trilha b span{width:4px;height:8px;border-radius:2px;background:#7d8d97}.trilha b.on{border-color:#2fbf71}.trilha b.on span{background:#2fbf71}' +
     '.trilha b.tocando span{animation:onda .6s ease-in-out infinite}.trilha b.tocando span:nth-child(2){animation-delay:.15s}' +
     '.trilha b.tocando span:nth-child(3){animation-delay:.3s}.trilha b.tocando span:nth-child(4){animation-delay:.45s}' +
-    '@keyframes onda{0%,100%{height:6px}50%{height:20px}}';
+    '@keyframes onda{0%,100%{height:6px}50%{height:20px}}' +
+    '.trilha b.ouvindo{border-color:#7d8d97}.trilha b.ouvindo span{background:#7d8d97}' +
+    '.trilha b.suavez{border-color:#f28c28;animation:pulsa 1s ease-in-out infinite}.trilha b.suavez span{background:#f28c28}' +
+    '@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}';
   document.head.appendChild(st);
 })();
 function tempoLeitura(c) {
   if (c.f !== 'S') return 3;
   const txt = [c.en, c.thg, c.glosa, (c.mini || '').replace(/<[^>]+>/g, '')].join(' ');
-  return Math.min(10, Math.max(7, Math.round(3 + txt.split(/\s+/).length / 3.5)));
+  return Math.min(10, Math.max(5, Math.round(2 + txt.split(/\s+/).length / 4)));   // 19/12: palavra curta 5 s, mais texto 6-7, frase longa até 10
 }
 async function automatico(c, t1) {
   let pausado = false;
@@ -353,7 +357,6 @@ async function automatico(c, t1) {
   };
   app.querySelector('.cardbox').addEventListener('click', pausar);
   const cm = $('#coment'); if (cm) cm.addEventListener('toggle', () => { if (cm.open) pausar(); });
-  await tocar(c.audio);
   for (let n = tempoLeitura(c); n > 0; n--) {
     if (!vivo()) return;
     $('#ring').textContent = n;
@@ -380,13 +383,22 @@ async function automatico(c, t1) {
     if (vivo()) responde(true);
     return;
   }
-  const r = $('#ring'); r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
-  $('#status').textContent = bom ? 'REPITA PARA SEGUIR' : 'REPITA O CERTO PARA SEGUIR'; $('#status').classList.add(bom ? 'go' : 'erro');
+  const b1 = app.querySelector('#trilha b');
+  const r = $('#ring'); r.textContent = '👂'; $('#status').textContent = 'OUÇA…'; $('#sub').textContent = '';
+  if (b1) b1.classList.add('ouvindo', 'tocando');
+  await tocar(c.audio);
+  if (b1) b1.classList.remove('ouvindo', 'tocando');
+  if (!vivo()) return;
+  if (b1) b1.classList.add('suavez');
+  r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
+  $('#status').textContent = bom ? 'SUA VEZ: REPITA' : 'SUA VEZ: REPITA O CERTO'; $('#status').classList.add(bom ? 'go' : 'erro');
+  $('#sub').textContent = 'o cartão segue quando você fala';
   let falou = false;
   timers.push(setTimeout(() => { if (!falou && vivo()) pausar(); }, 7000));
   await esperarFala(false, () => { falou = true; });
   escuta = null;
-  if (vivo()) responde(bom);
+  if (b1) { b1.classList.remove('suavez'); b1.classList.add('on'); }
+  if (vivo()) { await esperar(300); responde(bom); }
 }
 function escolher(c, o) {
   const certo = o === c.certa;
