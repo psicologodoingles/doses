@@ -196,7 +196,7 @@ function tocar(url) {
 }
 async function ligarMic() {
   if (mic) return mic;
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analisador);
@@ -248,14 +248,14 @@ function esperarFalaVolume(gravar, aoComecar) {
     return new Promise(res => {
       if (mic.ctx.state === 'suspended') mic.ctx.resume();
       if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
-      let falando = 0, calado = 0, comecou = false, inicioFala = 0;
+      let falando = 0, calado = 0, comecou = false, inicioFala = 0, ultimos = [];
       it = setInterval(() => {
         if (cancelado) return;
         const v = volume();
-        const nv = document.getElementById('nivel'); if (nv) nv.style.width = Math.min(100, Math.round(v / Math.max(0.0008, 2.5 * chao) * 50)) + '%';
-        chao = v < chao ? v : Math.min(0.05, chao * 1.003);
-        const limiar = Math.max(0.0008, 2.5 * chao);   // sem o ganho automático do microfone, a voz chega baixa no celular
-        if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
+        const nv = document.getElementById('nivel'); const limiar = Math.max(0.004, 2 * chao);   // ganho automático + redução de ruído (teste do Thiago, 18/12: voz normal chega bem, volume do lado funciona)
+        if (nv) nv.style.width = Math.min(100, Math.round(v / limiar * 50)) + '%';
+        if (v < limiar) chao = v < chao ? v : Math.min(0.02, chao * 1.003);   // o piso só aprende no silêncio, nunca com a voz
+        if (!comecou) { ultimos.push(v > limiar); if (ultimos.length > 5) ultimos.shift(); falando = ultimos.filter(Boolean).length; if (falando >= 3) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
         else { calado = v > limiar ? 0 : calado + 1;
           if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
             const fim = r => { desligarMic(); res(r); };
