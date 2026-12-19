@@ -277,7 +277,7 @@ function esperarFalaVolume(gravar, aoComecar) {
 
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
-  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 9 · fale junto com aviso; pronúncia sem palpite</small></p></div>' +
+  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 10 · trilha do fale junto</small></p></div>' +
     DOSES.map((d, i) => '<div class="box dose"><span style="font-size:14px;color:var(--muted)">' + esc(d.n) + '</span><b>' + esc(d.nome) + '</b><div class="btns">' +
       (d.S.length ? '<button class="btn" data-i="' + i + '" data-f="S">Dias 1 e 2 · ouvir e repetir (' + d.S.length + ')</button>' : '') +
       (d.T.length ? '<button class="btn" data-i="' + i + '" data-f="T">Dia 3 em diante · treino (' + d.T.length + ')</button>' : '') +
@@ -453,6 +453,10 @@ function verso() {
   const ouvi = '';
   const contesto = !t1 && SR && !acertou ? '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>' : '';
   const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">LEIA E OUÇA</div><div id="sub" class="sub">toque no cartão para pausar</div></div></div>';
+  const nJ = vezesJunto(c);
+  const timerT1 = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">' +
+    (nJ > 1 ? 'PREPARE-SE PARA REPETIR 3 VEZES' : 'PREPARE-SE PARA REPETIR') + '</div><div id="sub" class="sub">junto com o áudio · toque no cartão para pausar</div></div></div>' +
+    '<div class="trilha" id="trilha">' + Array.from({ length: nJ * 3 - 2 }, (_, k) => k % 3 === 0 ? '<b><span></span><span></span><span></span><span></span></b>' : '<i></i>').join('') + '</div>';
   const erro = !t1 && !acertou;
   const tag = t1 ? '<div class="pilula"><div class="tag">CONFIRA O QUE VOCÊ REPETIU</div></div>'
     : erro ? '<div class="pilula"><div class="tag tag-erro">✗ ERROU · VOLTA DAQUI A POUCO</div></div>'
@@ -461,13 +465,25 @@ function verso() {
   app.innerHTML = topo(true) + '<div class="cardbox largo' + (erro ? ' erro' : '') + '"><div class="vgrid">' +
     '<div class="vesq"><div class="bloco">' + esc(c.en) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios +
     '<div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div></div>' +
-    '<div class="vdir">' + tag + coment + timer + '</div></div></div>' + contesto;
+    '<div class="vdir">' + tag + coment + (t1 ? timerT1 : timer) + '</div></div></div>' + contesto;
   ligar(c);
   if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
   automatico(c, t1);
 }
 // Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
 // ~3 s para se situar + ~3,5 palavras por segundo; entre 7 e 10 s. Cartão 2: 3 s (comentário recolhido).
+function vezesJunto(c) { return c.en.trim().split(/\s+/).length > 1 ? 3 : 1; }   // palavra solta: 1 vez
+(function () {   // estilo da trilha do fale junto
+  const st = document.createElement('style');
+  st.textContent = '.trilha{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}' +
+    '.trilha i{width:9px;height:9px;border-radius:50%;background:#7d8d97;transition:background .2s}.trilha i.on{background:#2fbf71}' +
+    '.trilha b{width:40px;height:40px;border-radius:50%;border:2px solid #7d8d97;display:flex;align-items:center;justify-content:center;gap:3px;transition:border-color .2s}' +
+    '.trilha b span{width:4px;height:8px;border-radius:2px;background:#7d8d97}.trilha b.on{border-color:#2fbf71}.trilha b.on span{background:#2fbf71}' +
+    '.trilha b.tocando span{animation:onda .6s ease-in-out infinite}.trilha b.tocando span:nth-child(2){animation-delay:.15s}' +
+    '.trilha b.tocando span:nth-child(3){animation-delay:.3s}.trilha b.tocando span:nth-child(4){animation-delay:.45s}' +
+    '@keyframes onda{0%,100%{height:6px}50%{height:20px}}';
+  document.head.appendChild(st);
+})();
 function tempoLeitura(c) {
   if (c.f !== 'S') return 3;
   const txt = [c.en, c.thg, c.glosa, (c.mini || '').replace(/<[^>]+>/g, '')].join(' ');
@@ -494,21 +510,22 @@ async function automatico(c, t1) {
   }
   if (!vivo()) return;
   if (t1) {   // shadowing raiz: o nativo fala e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
-    // 19/12 (Thiago): avisar antes, mostrar qual repetição é qual; palavra solta = 1 vez, frase = 3 vezes.
-    const vezes = c.en.trim().split(/\s+/).length > 1 ? 3 : 1;
-    const r1 = $('#ring'); r1.classList.add('go'); r1.textContent = '🗣️';
-    $('#status').textContent = vezes > 1 ? 'AGORA, FALE JUNTO 3 VEZES' : 'AGORA, FALE JUNTO'; $('#status').classList.add('go');
-    $('#sub').textContent = 'junto com o áudio · prepare-se';
-    await esperar(1500);
-    for (let k = 0; k < vezes; k++) {
+    // 19/12 (Thiago): trilha na base do cartão. Círculo grande = toca o áudio (fale junto); pontinhos acendem a cada 0,5 s até o próximo.
+    const tr = [...app.querySelectorAll('#trilha > *')];
+    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
+    $('#status').textContent = 'REPITA JUNTO COM O ÁUDIO'; $('#status').classList.add('go'); $('#sub').textContent = 'siga a trilha';
+    for (let k = 0; k < vezesJunto(c); k++) {
       if (!vivo()) return;
-      r1.textContent = vezes > 1 ? (k + 1) + 'ª' : '🗣️';
-      $('#sub').textContent = vezes > 1 ? 'fale junto: ' + (k + 1) + 'ª de 3' : 'fale junto agora';
+      const b = tr[k * 3]; b.classList.add('on', 'tocando');
       await tocar(c.audio);
+      b.classList.remove('tocando');
       if (!vivo()) return;
-      if (k < vezes - 1) { $('#sub').textContent = 'a ' + (k + 2) + 'ª já vem…'; await esperar(900); }
+      if (k < vezesJunto(c) - 1) {
+        for (let j = 1; j <= 2; j++) { await esperar(500); if (!vivo()) return; tr[k * 3 + j].classList.add('on'); }
+        await esperar(500);
+      }
     }
-    await esperar(400);
+    await esperar(600);
     if (vivo()) responde(true);
     return;
   }

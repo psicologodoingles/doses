@@ -62,7 +62,7 @@ def main():
     pag = troca(pag, "nome = 'Dose ' + d.n;", "nome = d.nome.split(' · ')[0];")
     pag = re.sub(r"app\.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste:.*?</p></div>' \+",
                  "app.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. "
-                 "<b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 9 · fale junto com aviso; pronúncia sem palpite</small></p></div>' +", pag, flags=re.S)
+                 "<b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 10 · trilha do fale junto</small></p></div>' +", pag, flags=re.S)
     pag = troca(pag, "</style>\n<link rel=\"icon\"",
                 ".ak .bloco .pal{font-size:clamp(30px,7vw,40px);font-weight:900}\n"
                 ".ak .palpite{margin-top:10px;font-size:clamp(20px,5vw,24px);color:var(--again);font-weight:700}\n"
