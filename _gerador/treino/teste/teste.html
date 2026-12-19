@@ -344,14 +344,22 @@ async function automatico(c, t1) {
     await esperar(1000);
   }
   if (!vivo()) return;
-  if (t1) {   // shadowing raiz: o nativo fala 3 vezes e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
-    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
-    $('#status').textContent = 'FALE JUNTO · 3X'; $('#status').classList.add('go');
-    for (let k = 0; k < 3; k++) {
+  if (t1) {   // shadowing raiz: o nativo fala e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
+    // 19/12 (Thiago): avisar antes, mostrar qual repetição é qual; palavra solta = 1 vez, frase = 3 vezes.
+    const vezes = c.en.trim().split(/\s+/).length > 1 ? 3 : 1;
+    const r1 = $('#ring'); r1.classList.add('go'); r1.textContent = '🗣️';
+    $('#status').textContent = vezes > 1 ? 'AGORA, FALE JUNTO 3 VEZES' : 'AGORA, FALE JUNTO'; $('#status').classList.add('go');
+    $('#sub').textContent = 'junto com o áudio · prepare-se';
+    await esperar(1500);
+    for (let k = 0; k < vezes; k++) {
       if (!vivo()) return;
-      $('#sub').textContent = (k + 1) + ' de 3';
-      await tocar(c.audio); await esperar(300);
+      r1.textContent = vezes > 1 ? (k + 1) + 'ª' : '🗣️';
+      $('#sub').textContent = vezes > 1 ? 'fale junto: ' + (k + 1) + 'ª de 3' : 'fale junto agora';
+      await tocar(c.audio);
+      if (!vivo()) return;
+      if (k < vezes - 1) { $('#sub').textContent = 'a ' + (k + 2) + 'ª já vem…'; await esperar(900); }
     }
+    await esperar(400);
     if (vivo()) responde(true);
     return;
   }

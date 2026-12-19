@@ -9,16 +9,16 @@
 #   aceitas: outras transcrições que o microfone pode devolver (números em algarismos, letras soltas).
 # Fase 1 de todo cartão (dias 1 e 2) = ouvir e repetir a resposta. Fase 2 (dias 3, 5, 12, 28) = a pista.
 
-COR = 'O português diria assim. Diga do jeito do inglês.'
+COR = 'Como se lê a palavra abaixo?'   # 19/12 (Thiago): sem o palpite inventado; neutro
 LER = 'Leia o Thiaguês em voz alta.'
 ADD = 'Complete e diga a frase inteira.'
 MAIS_E = 'Ponha o [e] no fim e diga a palavra nova.'
 
 
 def p(palavra, palpite, nota=''):
-    """Pista de fonética: a palavra escrita e o palpite do português, riscado."""
-    return ('<div class="pal">%s</div><div class="palpite"><s>%s</s>%s</div>'
-            % (palavra, palpite, (' <span>%s</span>' % nota) if nota else ''))
+    """Pista de fonética: só a palavra escrita. O palpite fica guardado aqui, mas NÃO aparece
+    (19/12, Thiago: o "jeito do português" era inventado, ninguém fala assim)."""
+    return '<div class="pal">%s</div>' % palavra
 
 
 def riscada(frase):

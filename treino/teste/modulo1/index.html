@@ -174,7 +174,7 @@ body.sessao .w{max-width:1100px}
 </div></main>
 <footer><a href="/">Todas as doses</a> · <a href="/treino/">Treino</a></footer>
 <script type="module">
-import { DOSES } from '/treino/teste/modulo1/dados.js?v=a6dae8cc';
+import { DOSES } from '/treino/teste/modulo1/dados.js?v=e1ba5ea0';
 import { normal } from '/treino/srs.js';
 import { treino as reforco, resumoHtml, animarResumo, ligarConta } from '/conta/reforco.js';
 import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
@@ -185,7 +185,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado volta 3 cartões depois (no site, 3 minutos)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
-const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE', ler: 'LEIA E FALE' };
+const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE', ler: 'LEIA E FALE', pro: '⚠️ OLHO NO SOM' };
 let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
 let historico = [], mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
@@ -277,7 +277,7 @@ function esperarFalaVolume(gravar, aoComecar) {
 
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
-  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 8 · verso com tempo de leitura e fale junto 3x</small></p></div>' +
+  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 9 · fale junto com aviso; pronúncia sem palpite</small></p></div>' +
     DOSES.map((d, i) => '<div class="box dose"><span style="font-size:14px;color:var(--muted)">' + esc(d.n) + '</span><b>' + esc(d.nome) + '</b><div class="btns">' +
       (d.S.length ? '<button class="btn" data-i="' + i + '" data-f="S">Dias 1 e 2 · ouvir e repetir (' + d.S.length + ')</button>' : '') +
       (d.T.length ? '<button class="btn" data-i="' + i + '" data-f="T">Dia 3 em diante · treino (' + d.T.length + ')</button>' : '') +
@@ -493,14 +493,22 @@ async function automatico(c, t1) {
     await esperar(1000);
   }
   if (!vivo()) return;
-  if (t1) {   // shadowing raiz: o nativo fala 3 vezes e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
-    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
-    $('#status').textContent = 'FALE JUNTO · 3X'; $('#status').classList.add('go');
-    for (let k = 0; k < 3; k++) {
+  if (t1) {   // shadowing raiz: o nativo fala e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
+    // 19/12 (Thiago): avisar antes, mostrar qual repetição é qual; palavra solta = 1 vez, frase = 3 vezes.
+    const vezes = c.en.trim().split(/\s+/).length > 1 ? 3 : 1;
+    const r1 = $('#ring'); r1.classList.add('go'); r1.textContent = '🗣️';
+    $('#status').textContent = vezes > 1 ? 'AGORA, FALE JUNTO 3 VEZES' : 'AGORA, FALE JUNTO'; $('#status').classList.add('go');
+    $('#sub').textContent = 'junto com o áudio · prepare-se';
+    await esperar(1500);
+    for (let k = 0; k < vezes; k++) {
       if (!vivo()) return;
-      $('#sub').textContent = (k + 1) + ' de 3';
-      await tocar(c.audio); await esperar(300);
+      r1.textContent = vezes > 1 ? (k + 1) + 'ª' : '🗣️';
+      $('#sub').textContent = vezes > 1 ? 'fale junto: ' + (k + 1) + 'ª de 3' : 'fale junto agora';
+      await tocar(c.audio);
+      if (!vivo()) return;
+      if (k < vezes - 1) { $('#sub').textContent = 'a ' + (k + 2) + 'ª já vem…'; await esperar(900); }
     }
+    await esperar(400);
     if (vivo()) responde(true);
     return;
   }
