@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do microfone</title><meta name="robots" content="noindex">
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1f22;color:#eef;margin:0;padding:18px;max-width:560px;margin:auto}
+.t{background:#16323a;border-radius:14px;padding:14px;margin:14px 0}
+button{font:inherit;font-weight:800;font-size:18px;padding:12px 18px;border-radius:12px;border:0;background:#2aa198;color:#fff}
+.bar{height:22px;background:#0b1f22;border-radius:8px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:#4ade80}
+.n{font-size:15px;color:#9bb;margin-top:6px}
+</style><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head><body>
+<h2>Teste do microfone (1 minuto)</h2>
+<p>Em cada teste, aperte Começar. A frase toca, e depois vem "Fale agora" por 4 segundos: diga <b>caught</b> em voz normal, sem gritar. Isso repete 3 vezes. Enquanto a frase toca, aperte o volume do lado do celular.</p>
+<p>Depois me diga, para cada letra: <b>a barra subiu bem?</b> e <b>o volume do lado funcionou?</b></p>
+<div id="lista"></div>
+<script>
+const AUDIO='/treino/teste/modulo1/audio/00c35bee5b6d.mp3';
+const T={A:['Teste A · microfone puro',{echoCancellation:false,noiseSuppression:false,autoGainControl:false}],
+ B:['Teste B · com ganho automático',{echoCancellation:false,noiseSuppression:false,autoGainControl:true}],
+ C:['Teste C · ganho + redução de ruído',{echoCancellation:false,noiseSuppression:true,autoGainControl:true}]};
+const L=document.getElementById('lista');
+for(const k in T) L.insertAdjacentHTML('beforeend','<div class="t"><b>'+T[k][0]+'</b><br><br><button data-k="'+k+'">Começar</button><div class="bar"><i id="b'+k+'"></i></div><div class="n" id="n'+k+'">&nbsp;</div></div>');
+const tocar=()=>new Promise(r=>{const a=new Audio(AUDIO);a.onended=a.onerror=()=>r();a.play().catch(()=>r());});
+const esp=ms=>new Promise(r=>setTimeout(r,ms));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{
+  const k=b.dataset.k, bar=document.getElementById('b'+k), n=document.getElementById('n'+k); b.disabled=true; let max=0;
+  for(let i=0;i<3;i++){
+    n.textContent='Ouça…'; await tocar(); await tocar();
+    n.textContent='Fale agora: caught';
+    const s=await navigator.mediaDevices.getUserMedia({audio:T[k][1]});
+    const ctx=new AudioContext(), an=ctx.createAnalyser(); an.fftSize=2048; ctx.createMediaStreamSource(s).connect(an);
+    const d=new Float32Array(2048), t0=Date.now();
+    while(Date.now()-t0<4000){ an.getFloatTimeDomainData(d); let q=0; for(const x of d)q+=x*x; const v=Math.sqrt(q/d.length); max=Math.max(max,v);
+      bar.style.width=Math.min(100,Math.round(Math.sqrt(v/0.1)*100))+'%'; await esp(50); }
+    s.getTracks().forEach(t=>t.stop()); ctx.close(); bar.style.width='0';
+  }
+  n.textContent='Pronto. Pico: '+Math.round(Math.sqrt(max/0.1)*100)+'% ('+max.toFixed(4)+')'; b.disabled=false;
+});
+</script><div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div><a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg><span>Início</span></a>
+<style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);opacity:.94;transition:transform .15s,opacity .15s}#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}@media print{#pdi-inicio{display:none}}</style>
+</body></html>
