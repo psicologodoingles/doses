@@ -150,6 +150,8 @@ body.sessao .w{max-width:1100px}
 .ak .auto{margin:14px auto 0;text-align:center;font-size:16px;color:var(--fg2);display:flex;gap:14px;justify-content:center;align-items:center}
 .ak .auto b{color:var(--teal);font-size:18px}
 .ak .auto a{color:var(--fg2);font-weight:700}
+.ak .nivel{width:120px;height:6px;border-radius:3px;background:var(--line);margin:10px auto 0;overflow:hidden}
+.ak .nivel i{display:block;height:100%;width:0;background:var(--teal);transition:width .05s}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -206,7 +208,7 @@ function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t
 // Escuta pelo reconhecimento de voz do Google: ouve voz baixa sem o ganho do microfone e não trava o volume do Android.
 // Só segue quando a pessoa fala (nunca sozinho). Sem reconhecimento no navegador, usa o volume.
 function esperarFala(gravar, aoComecar) {
-  if (!SR) return esperarFalaVolume(gravar, aoComecar);
+  return esperarFalaVolume(gravar, aoComecar);   // sem bipe: o Google só liga no cartão de resposta (cada vez que ele liga, o Android apita)
   let acabou = false, r = null, fimT = null;
   const parar = () => { clearTimeout(fimT); if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} r = null; } };
   return new Promise(res => {
@@ -250,8 +252,9 @@ function esperarFalaVolume(gravar, aoComecar) {
       it = setInterval(() => {
         if (cancelado) return;
         const v = volume();
+        const nv = document.getElementById('nivel'); if (nv) nv.style.width = Math.min(100, Math.round(v / Math.max(0.0008, 2.5 * chao) * 50)) + '%';
         chao = v < chao ? v : Math.min(0.05, chao * 1.003);
-        const limiar = Math.max(0.0012, 3 * chao);   // sem o ganho automático do microfone, a voz chega baixa no celular
+        const limiar = Math.max(0.0008, 2.5 * chao);   // sem o ganho automático do microfone, a voz chega baixa no celular
         if (!comecou) { falando = v > limiar ? falando + 1 : 0; if (falando >= 4) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
         else { calado = v > limiar ? 0 : calado + 1;
           if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
@@ -291,7 +294,7 @@ function mostrar() {
   if (gravacao) { URL.revokeObjectURL(gravacao); gravacao = null; }
   if (c.f === 'S') {
     app.innerHTML = topo() + '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
-      '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div></div>';
+      '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div><div class="nivel" title="o que o microfone ouve"><i id="nivel"></i></div></div>';
     ligar(c); sombra(c);
   } else if (c.f === 'D') {
     app.innerHTML = topo() + '<div class="cardbox"><div class="tag tag-teal">O QUE VOCÊ ACHA?</div><div class="perg">' + esc(c.perg) + '</div><div class="ops">' +
