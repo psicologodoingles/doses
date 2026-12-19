@@ -187,7 +187,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
 const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE', ler: 'LEIA E FALE' };
 let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
-let mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
+let historico = [], mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
 const esperar = ms => new Promise(r => timers.push(setTimeout(r, ms)));
 function limpar() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; if (escuta) { escuta.cancelar(); escuta = null; } }
@@ -255,15 +255,18 @@ function esperarFalaVolume(gravar, aoComecar) {
     return new Promise(res => {
       if (mic.ctx.state === 'suspended') mic.ctx.resume();
       if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
-      let falando = 0, calado = 0, comecou = false, inicioFala = 0, ultimos = [];
+      let falando = 0, calado = 0, comecou = false, inicioFala = 0, ultimos = [], ticks = 0, pico = 0;
       it = setInterval(() => {
         if (cancelado) return;
         const v = volume();
-        const nv = document.getElementById('nivel'); const limiar = Math.max(0.004, 2 * chao);   // ganho automático + redução de ruído (teste do Thiago, 18/12: voz normal chega bem, volume do lado funciona)
+        const nv = document.getElementById('nivel'); // Piso de ruído = o nível que fica abaixo de 80% das últimas ~5 s (ventilador, AGC). Aprende com o ruído e não com a voz.
+        historico.push(v); if (historico.length > 100) historico.shift();
+        chao = [...historico].sort((a, b) => a - b)[Math.floor(historico.length * 0.2)];
+        const limiar = Math.max(0.004, 2.5 * chao);
         if (nv) nv.style.width = Math.min(100, Math.round(v / limiar * 50)) + '%';
-        if (v < limiar) chao = v < chao ? v : Math.min(0.02, chao * 1.003);   // o piso só aprende no silêncio, nunca com a voz
+        if (++ticks <= 6 && historico.length < 30) return;   // primeiros 0,3 s: só mede o ambiente
         if (!comecou) { ultimos.push(v > limiar); if (ultimos.length > 5) ultimos.shift(); falando = ultimos.filter(Boolean).length; if (falando >= 3) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
-        else { calado = v > limiar ? 0 : calado + 1;
+        else { pico = Math.max(pico, v); calado = v > Math.max(limiar, 0.15 * pico) ? 0 : calado + 1;
           if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
             const fim = r => { desligarMic(); res(r); };
             if (gr) { gr.onstop = () => fim(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else fim(true); } }
@@ -274,7 +277,7 @@ function esperarFalaVolume(gravar, aoComecar) {
 
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
-  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 6 · microfone com ganho automático</small></p></div>' +
+  app.innerHTML = '<div class="box"><p style="margin:0">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. <b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 7 · fim da fala mais esperto</small></p></div>' +
     DOSES.map((d, i) => '<div class="box dose"><span style="font-size:14px;color:var(--muted)">' + esc(d.n) + '</span><b>' + esc(d.nome) + '</b><div class="btns">' +
       (d.S.length ? '<button class="btn" data-i="' + i + '" data-f="S">Dias 1 e 2 · ouvir e repetir (' + d.S.length + ')</button>' : '') +
       (d.T.length ? '<button class="btn" data-i="' + i + '" data-f="T">Dia 3 em diante · treino (' + d.T.length + ')</button>' : '') +
