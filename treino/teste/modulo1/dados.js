@@ -57,9 +57,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">caught</div><div class=\"palpite\"><s>/'káu gui ti/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">caught</div>",
 "opcoes": "",
 "en": "caught",
 "thg": "/kóᵗ/",
@@ -69,9 +69,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">sugar</div><div class=\"palpite\"><s>/'su gar/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">sugar</div>",
 "opcoes": "",
 "en": "sugar",
 "thg": "/'shô gãr/",
@@ -81,9 +81,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">ocean</div><div class=\"palpite\"><s>/o 'se ã/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">ocean</div>",
 "opcoes": "",
 "en": "ocean",
 "thg": "/'ôu shãn/",
@@ -93,9 +93,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">boat</div><div class=\"palpite\"><s>/'bo a tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">boat</div>",
 "opcoes": "",
 "en": "boat",
 "thg": "/bôuᵗ/",
@@ -105,9 +105,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">learn</div><div class=\"palpite\"><s>/'le ar ni/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">learn</div>",
 "opcoes": "",
 "en": "learn",
 "thg": "/lârn/",
@@ -117,9 +117,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">ball</div><div class=\"palpite\"><s>/báu/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">ball</div>",
 "opcoes": "",
 "en": "ball",
 "thg": "/ból/",
@@ -188,9 +188,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hotel</div><div class=\"palpite\"><s>/o 'téu/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">hotel</div>",
 "opcoes": "",
 "en": "hotel",
 "thg": "/rrou 'tél/",
@@ -200,9 +200,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">internet</div><div class=\"palpite\"><s>/în ter 'né tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">internet</div>",
 "opcoes": "",
 "en": "internet",
 "thg": "/'în tãr neᵗ/",
@@ -212,9 +212,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">chocolate</div><div class=\"palpite\"><s>/sho ko 'la tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">chocolate</div>",
 "opcoes": "",
 "en": "chocolate",
 "thg": "/'tchó klãᵗ/",
@@ -224,9 +224,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">Brazil</div><div class=\"palpite\"><s>/bra 'ziu/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">Brazil</div>",
 "opcoes": "",
 "en": "Brazil",
 "thg": "/bɹã 'zîl/",
@@ -236,9 +236,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">doctor</div><div class=\"palpite\"><s>/'dó ki tor/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">doctor</div>",
 "opcoes": "",
 "en": "doctor",
 "thg": "/'dák tãr/",
@@ -248,9 +248,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">milk</div><div class=\"palpite\"><s>/'miu ki/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">milk</div>",
 "opcoes": "",
 "en": "milk",
 "thg": "/mîlᵏ/",
@@ -796,9 +796,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">animal</div><div class=\"palpite\"><s>/a ni 'mau/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">animal</div>",
 "opcoes": "",
 "en": "animal",
 "thg": "/'é nã mãl/",
@@ -808,9 +808,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">natural</div><div class=\"palpite\"><s>/na tu 'rau/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">natural</div>",
 "opcoes": "",
 "en": "natural",
 "thg": "/'né tchã ɹãl/",
@@ -820,9 +820,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hospital</div><div class=\"palpite\"><s>/os pi 'tau/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">hospital</div>",
 "opcoes": "",
 "en": "hospital",
 "thg": "/'rrás pi ɾãl/",
@@ -832,9 +832,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">Europe</div><div class=\"palpite\"><s>/eu 'ro pi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">Europe</div>",
 "opcoes": "",
 "en": "Europe",
 "thg": "/'yú ɹãᵖ/",
@@ -844,9 +844,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">Canada</div><div class=\"palpite\"><s>/ka na 'dá/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">Canada</div>",
 "opcoes": "",
 "en": "Canada",
 "thg": "/'ké nã dã/",
@@ -856,9 +856,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">photography</div><div class=\"palpite\"><s>/fo to gra 'fi a/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">photography</div>",
 "opcoes": "",
 "en": "photography",
 "thg": "/fã 'tá gɹã fi/",
@@ -1255,9 +1255,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">banana</div><div class=\"palpite\"><s>/ba 'na na/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">banana</div>",
 "opcoes": "",
 "en": "banana",
 "thg": "/bã 'né nã/",
@@ -1267,9 +1267,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">today</div><div class=\"palpite\"><s>/tu 'dêi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">today</div>",
 "opcoes": "",
 "en": "today",
 "thg": "/tã 'dêi/",
@@ -1279,9 +1279,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">chicken</div><div class=\"palpite\"><s>/'tchi kein/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">chicken</div>",
 "opcoes": "",
 "en": "chicken",
 "thg": "/'tchî kãn/",
@@ -1291,9 +1291,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">seven</div><div class=\"palpite\"><s>/'sé vein/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">seven</div>",
 "opcoes": "",
 "en": "seven",
 "thg": "/'sé vãn/",
@@ -1305,9 +1305,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">problem</div><div class=\"palpite\"><s>/'pro blein/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">problem</div>",
 "opcoes": "",
 "en": "problem",
 "thg": "/'pɹá blãm/",
@@ -1317,9 +1317,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">breakfast</div><div class=\"palpite\"><s>/'brék fést/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">breakfast</div>",
 "opcoes": "",
 "en": "breakfast",
 "thg": "/'bɹék fãsᵗ/",
@@ -1388,9 +1388,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">laptop</div><div class=\"palpite\"><s>/'lé pi 'tó pi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">laptop</div>",
 "opcoes": "",
 "en": "laptop",
 "thg": "/'lép taᵖ/",
@@ -1400,9 +1400,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">club</div><div class=\"palpite\"><s>/'klâ bi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">club</div>",
 "opcoes": "",
 "en": "club",
 "thg": "/klâᵇ/",
@@ -1412,9 +1412,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">speak</div><div class=\"palpite\"><s>/is 'pí ki/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">speak</div>",
 "opcoes": "",
 "en": "speak",
 "thg": "/spíᵏ/",
@@ -1424,9 +1424,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">desk</div><div class=\"palpite\"><s>/'dés ki/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">desk</div>",
 "opcoes": "",
 "en": "desk",
 "thg": "/désᵏ/",
@@ -1436,9 +1436,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">big</div><div class=\"palpite\"><s>/'bî gui/</s> <span>soa como biggie</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">big</div>",
 "opcoes": "",
 "en": "big",
 "thg": "/bîᵍ/",
@@ -1448,9 +1448,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">help</div><div class=\"palpite\"><s>/'rréu pi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">help</div>",
 "opcoes": "",
 "en": "help",
 "thg": "/rrélᵖ/",
@@ -1656,9 +1656,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">bird</div><div class=\"palpite\"><s>/bírᵈ/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">bird</div>",
 "opcoes": "",
 "en": "bird",
 "thg": "/bârᵈ/",
@@ -1668,9 +1668,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">work</div><div class=\"palpite\"><s>/wórᵏ/</s> <span>soa como walk</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">work</div>",
 "opcoes": "",
 "en": "work",
 "thg": "/wârᵏ/",
@@ -1680,9 +1680,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">turn</div><div class=\"palpite\"><s>/'tur ni/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">turn</div>",
 "opcoes": "",
 "en": "turn",
 "thg": "/târn/",
@@ -1692,9 +1692,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">first</div><div class=\"palpite\"><s>/fírsᵗ/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">first</div>",
 "opcoes": "",
 "en": "first",
 "thg": "/fârsᵗ/",
@@ -1706,9 +1706,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">more</div><div class=\"palpite\"><s>/'mó ri/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">more</div>",
 "opcoes": "",
 "en": "more",
 "thg": "/mór/",
@@ -1718,9 +1718,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">number</div><div class=\"palpite\"><s>/'num ber/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">number</div>",
 "opcoes": "",
 "en": "number",
 "thg": "/'nâm bãr/",
@@ -1793,9 +1793,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">know</div><div class=\"palpite\"><s>/kã 'nôu/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">know</div>",
 "opcoes": "",
 "en": "know",
 "thg": "/nôu/",
@@ -1807,9 +1807,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">listen</div><div class=\"palpite\"><s>/'lis tein/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">listen</div>",
 "opcoes": "",
 "en": "listen",
 "thg": "/'lî sãn/",
@@ -1819,9 +1819,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">walk</div><div class=\"palpite\"><s>/'wal ki/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">walk</div>",
 "opcoes": "",
 "en": "walk",
 "thg": "/wóᵏ/",
@@ -1831,9 +1831,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">write</div><div class=\"palpite\"><s>/'wrái tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">write</div>",
 "opcoes": "",
 "en": "write",
 "thg": "/ɹáiᵗ/",
@@ -1845,9 +1845,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">half</div><div class=\"palpite\"><s>/'ráu fi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">half</div>",
 "opcoes": "",
 "en": "half",
 "thg": "/rréf/",
@@ -1857,9 +1857,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">summer</div><div class=\"palpite\"><s>/'sum mer/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">summer</div>",
 "opcoes": "",
 "en": "summer",
 "thg": "/'sâ mãr/",
@@ -1932,9 +1932,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">red</div><div class=\"palpite\"><s>/rréᵈ/</s> <span>soa como head</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">red</div>",
 "opcoes": "",
 "en": "red",
 "thg": "/ɹéᵈ/",
@@ -1944,9 +1944,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">right</div><div class=\"palpite\"><s>/rráiᵗ/</s> <span>soa como height</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">right</div>",
 "opcoes": "",
 "en": "right",
 "thg": "/ɹáiᵗ/",
@@ -1958,9 +1958,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">rope</div><div class=\"palpite\"><s>/rrôuᵖ/</s> <span>soa como hope</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">rope</div>",
 "opcoes": "",
 "en": "rope",
 "thg": "/ɹôuᵖ/",
@@ -1970,9 +1970,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">rat</div><div class=\"palpite\"><s>/rréᵗ/</s> <span>soa como hat</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">rat</div>",
 "opcoes": "",
 "en": "rat",
 "thg": "/ɹéᵗ/",
@@ -1982,9 +1982,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">rose</div><div class=\"palpite\"><s>/rrôuz/</s> <span>soa como hose</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">rose</div>",
 "opcoes": "",
 "en": "rose",
 "thg": "/ɹôuz/",
@@ -1996,9 +1996,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">very</div><div class=\"palpite\"><s>/'vé ri/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">very</div>",
 "opcoes": "",
 "en": "very",
 "thg": "/'vé ɹi/",
@@ -2067,9 +2067,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">water</div><div class=\"palpite\"><s>/'uó ter/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">water</div>",
 "opcoes": "",
 "en": "water",
 "thg": "/'wó ɾãr/",
@@ -2079,9 +2079,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">city</div><div class=\"palpite\"><s>/'si tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">city</div>",
 "opcoes": "",
 "en": "city",
 "thg": "/'sî ɾi/",
@@ -2091,9 +2091,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">party</div><div class=\"palpite\"><s>/'par tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">party</div>",
 "opcoes": "",
 "en": "party",
 "thg": "/'pár ɾi/",
@@ -2103,9 +2103,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">better</div><div class=\"palpite\"><s>/'bé ter/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">better</div>",
 "opcoes": "",
 "en": "better",
 "thg": "/'bé ɾãr/",
@@ -2115,9 +2115,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">computer</div><div class=\"palpite\"><s>/kom 'pu ter/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">computer</div>",
 "opcoes": "",
 "en": "computer",
 "thg": "/kãm 'pyú ɾãr/",
@@ -2127,9 +2127,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hand</div><div class=\"palpite\"><s>/'rén dji/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">hand</div>",
 "opcoes": "",
 "en": "hand",
 "thg": "/rrénᵈ/",
@@ -2200,9 +2200,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">pie</div><div class=\"palpite\"><s>/pái/ sem sopro</s> <span>soa como buy</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">pie</div>",
 "opcoes": "",
 "en": "pie",
 "thg": "/pái/",
@@ -2212,9 +2212,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">pig</div><div class=\"palpite\"><s>/pîᵍ/ sem sopro</s> <span>soa como big</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">pig</div>",
 "opcoes": "",
 "en": "pig",
 "thg": "/pîᵍ/",
@@ -2224,9 +2224,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">town</div><div class=\"palpite\"><s>/táun/ sem sopro</s> <span>soa como down</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">town</div>",
 "opcoes": "",
 "en": "town",
 "thg": "/táun/",
@@ -2236,9 +2236,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">coat</div><div class=\"palpite\"><s>/kôuᵗ/ sem sopro</s> <span>soa como goat</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">coat</div>",
 "opcoes": "",
 "en": "coat",
 "thg": "/kôuᵗ/",
@@ -2248,9 +2248,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">pear</div><div class=\"palpite\"><s>/pér/ sem sopro</s> <span>soa como bear</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">pear</div>",
 "opcoes": "",
 "en": "pear",
 "thg": "/pér/",
@@ -2262,9 +2262,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">cold</div><div class=\"palpite\"><s>/kôulᵈ/ sem sopro</s> <span>soa como gold</span></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">cold</div>",
 "opcoes": "",
 "en": "cold",
 "thg": "/kôulᵈ/",
@@ -2336,9 +2336,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">get up</div><div class=\"palpite\"><s>/'gé tchi 'âᵖ/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">get up</div>",
 "opcoes": "",
 "en": "get up",
 "thg": "/gé 'ɾâᵖ/",
@@ -2348,9 +2348,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">come on</div><div class=\"palpite\"><s>/'kâm 'ón/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">come on</div>",
 "opcoes": "",
 "en": "come on",
 "thg": "/kâ 'máán/",
@@ -2363,9 +2363,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">check it out</div><div class=\"palpite\"><s>/'tché ki 'i tchi 'áu tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">check it out</div>",
 "opcoes": "",
 "en": "check it out",
 "thg": "/tché kî 'ɾáuᵗ/",
@@ -2375,9 +2375,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">a lot of</div><div class=\"palpite\"><s>/a 'ló tchi 'óv/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">a lot of</div>",
 "opcoes": "",
 "en": "a lot of",
 "thg": "/ã 'lá ɾãv/",
@@ -2387,9 +2387,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">not at all</div><div class=\"palpite\"><s>/'nó tchi 'é tchi 'ól/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">not at all</div>",
 "opcoes": "",
 "en": "not at all",
 "thg": "/ná ɾã 'ɾól/",
@@ -2399,9 +2399,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hold on</div><div class=\"palpite\"><s>/'rról dji 'ón/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">hold on</div>",
 "opcoes": "",
 "en": "hold on",
 "thg": "/rrôul 'dáán/",
@@ -2472,9 +2472,9 @@ export const DOSES = [
 ],
 "T": [
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">black cat</div><div class=\"palpite\"><s>/'blé ki 'ké tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">black cat</div>",
 "opcoes": "",
 "en": "black cat",
 "thg": "/bléᵏ 'kéᵗ/",
@@ -2484,9 +2484,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">hot dog</div><div class=\"palpite\"><s>/'ró tchi 'dó gui/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">hot dog</div>",
 "opcoes": "",
 "en": "hot dog",
 "thg": "/'rráᵗ dóᵍ/",
@@ -2498,9 +2498,9 @@ export const DOSES = [
 ]
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">good job</div><div class=\"palpite\"><s>/'gu dji 'djó bi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">good job</div>",
 "opcoes": "",
 "en": "good job",
 "thg": "/gôᵈ 'djáᵇ/",
@@ -2510,9 +2510,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">next week</div><div class=\"palpite\"><s>/'néks tchi 'uí ki/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">next week</div>",
 "opcoes": "",
 "en": "next week",
 "thg": "/néks 'wíík/",
@@ -2522,9 +2522,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">ask him</div><div class=\"palpite\"><s>/'ésk 'rrîm/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">ask him</div>",
 "opcoes": "",
 "en": "ask him",
 "thg": "/'és kim/",
@@ -2534,9 +2534,9 @@ export const DOSES = [
 "aceitas": []
 },
 {
-"op": "cor",
-"instr": "O português diria assim. Diga do jeito do inglês.",
-"pista": "<div class=\"pal\">black and white</div><div class=\"palpite\"><s>/'blé ki 'énd 'uái tchi/</s></div>",
+"op": "pro",
+"instr": "Como se lê a palavra abaixo?",
+"pista": "<div class=\"pal\">black and white</div>",
 "opcoes": "",
 "en": "black and white",
 "thg": "/'blé kãn 'wáiᵗ/",

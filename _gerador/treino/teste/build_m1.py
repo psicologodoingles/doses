@@ -34,6 +34,7 @@ def main():
         for op, pista, en, thg, glosa, mini, aceitas in d['C']:
             a = audio(en)
             b['S'].append({'en': en, 'thg': thg, 'glosa': glosa, 'mini': mini, 'audio': a, 'aceitas': aceitas})
+            if d['ac'] == 'fon' and op == 'cor': op = 'pro'   # pílula própria de correção de pronúncia
             b['T'].append({'op': op, 'instr': d.get('instr') or {'add': 'Complete e diga a frase inteira.', 'cor': 'Corrija e diga a frase certa.'}.get(op, ''),
                            'pista': pista, 'opcoes': '', 'en': en, 'thg': thg, 'glosa': glosa, 'mini': mini,
                            'audio': a, 'aceitas': aceitas})
@@ -46,7 +47,7 @@ def main():
     pag = troca(pag, "'/treino/teste/dados.js'", "'/treino/teste/modulo1/dados.js?v=" + v + "'")
     pag = re.sub(r'<title>.*?</title>', '<title>Academia do Inglês · teste do módulo 1</title>', pag)
     pag = re.sub(r'<h1>.*?</h1>', '<h1>Academia do Inglês · teste do módulo 1 🧪</h1>', pag)
-    pag = troca(pag, "cri: 'CRIE E FALE' }", "cri: 'CRIE E FALE', ler: 'LEIA E FALE' }")
+    pag = troca(pag, "cri: 'CRIE E FALE' }", "cri: 'CRIE E FALE', ler: 'LEIA E FALE', pro: '⚠️ OLHO NO SOM' }")
     pag = troca(pag, "const pista = c.op === 'add' ? c.pista.replace('___', '<span class=\"gap\"></span>') : esc(c.pista);",
                 "const pista = c.pista.replace('___', '<span class=\"gap\"></span>');")
     # conferência: aceita também as outras transcrições (números em algarismos, letras soltas)
@@ -61,7 +62,7 @@ def main():
     pag = troca(pag, "nome = 'Dose ' + d.n;", "nome = d.nome.split(' · ')[0];")
     pag = re.sub(r"app\.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste:.*?</p></div>' \+",
                  "app.innerHTML = '<div class=\"box\"><p style=\"margin:0\">Página de teste, sem agenda e sem nada salvo. São as doses do módulo 1 na ordem aprovada. "
-                 "<b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 8 · verso com tempo de leitura e fale junto 3x</small></p></div>' +", pag, flags=re.S)
+                 "<b>Dias 1 e 2</b> = ouvir e repetir. <b>Dia 3 em diante</b> = o cartão de treino. Use o Chrome e permita o microfone.<br><small>Versão 9 · fale junto com aviso; pronúncia sem palpite</small></p></div>' +", pag, flags=re.S)
     pag = troca(pag, "</style>\n<link rel=\"icon\"",
                 ".ak .bloco .pal{font-size:clamp(30px,7vw,40px);font-weight:900}\n"
                 ".ak .palpite{margin-top:10px;font-size:clamp(20px,5vw,24px);color:var(--again);font-weight:700}\n"
