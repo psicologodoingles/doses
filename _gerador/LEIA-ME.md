@@ -12,3 +12,5 @@ Dose nova: salvar o HTML em fontes/, acrescentar a linha em doses.json, rodar ge
 Botão "Início": o gen.py põe um botão fixo no canto de baixo, à esquerda, em todas as páginas `.html` do site (menos a página inicial), com a mesma passada dos ícones. Página nova feita fora do gen.py ganha o botão na próxima vez que ele rodar.
 
 Versão para convidados (22/12/2026): `/convite-cha-gelado/` é uma cópia sem login, só com a Introdução ao método e as doses de fonética abertas; o resto aparece com cadeado. O miolo da página inicial dela está em `convite-inicio.html`; as doses saem das mesmas fontes (função `convite` no gen.py). Fora do Google e do sitemap. Para tirar do ar: `CONVITE = ''` no gen.py e apagar a pasta.
+
+Páginas abertas fora das séries: um HTML em `paginas/` vira uma página na raiz (ex.: `paginas/ingles-se-escreve-como-se-fala.html` → /ingles-se-escreve-como-se-fala/), entra no sitemap e não conta na jornada.

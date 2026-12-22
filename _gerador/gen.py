@@ -481,6 +481,30 @@ def convite(out, lista):
     open(os.path.join(out, CONVITE, 'index.html'), 'w', encoding='utf-8').write(pg)
 
 
+# Páginas abertas fora das séries (não contam na jornada): paginas/<endereço>.html vira /<endereço>/
+def paginas_soltas(out):
+    urls = []
+    orig = os.path.join(AQUI, 'paginas')
+    for f in sorted(os.listdir(orig)):
+        if not f.endswith('.html'):
+            continue
+        src = open(os.path.join(orig, f), encoding='utf-8').read()
+        titulo = html.unescape(re.search(r'<title>(.*?)</title>', src).group(1))
+        m = re.search(r'<meta name="claude:search" content="([^"]*)"', src)
+        desc = html.unescape(m.group(1)) if m else titulo
+        src = re.sub(r'\s*<meta name="claude:[^"]*"[^>]*>', '', src)
+        url = 'https://%s/%s/' % (DOMINIO, f[:-5])
+        head = ('\n<link rel="canonical" href="%s">\n<meta name="description" content="%s">\n'
+                '<meta property="og:type" content="article">\n<meta property="og:site_name" content="Psicólogo do Inglês">\n'
+                '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+                '<meta property="og:url" content="%s">\n') % (url, esc(desc), esc(titulo), esc(desc), url)
+        d = os.path.join(out, f[:-5])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(src.replace('</head>', head + '</head>', 1))
+        urls.append(url)
+    return urls
+
+
 def main(out):
     data, lista = carregar()
     ONDE.update(arvore(data)[1])
@@ -508,6 +532,7 @@ def main(out):
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
+    urls += paginas_soltas(out)
     if PAGINA_NIVEIS:
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(indice_niveis(data, lista))
     else:
