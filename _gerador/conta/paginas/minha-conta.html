@@ -4,7 +4,7 @@ Minha conta|
 
 <script type="module">
 import { missoesHtml, albumHtml, ligarConta, doseJaFeita } from '/conta/reforco.js';
-import { LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno, situacao, proxima, porId, nomeDose, esc, data, minutos } from '/conta/conta.js';
+import { ACADEMIA_BREVE, LIGADO, firebase, getAuthDb, usuario, lerAluno, refAluno, situacao, proxima, porId, nomeDose, esc, data, minutos } from '/conta/conta.js';
 const $ = id => document.getElementById(id);
 // Calendário do mês: estrelinha nos dias em que a pessoa concluiu uma dose ou treinou. Conta os dias, nunca zera.
 function estrelas(aluno) {
@@ -58,7 +58,7 @@ else {
       (sit.length ? '<h2>Combinado com o Thiago</h2><ul>' + sit.map(s => '<li><span class="tag ' + s.st + '">' + esc(s.txt) + '</span></li>').join('') + '</ul>' : '') +
       (aluno.meta?.nota ? '<p>' + esc(aluno.meta.nota) + '</p>' : '') +
       (prox ? '<a class="btn" href="' + prox.url + '">Próxima: ' + esc(nomeDose(prox.id)) + ' →</a>' : '') + '</div>' +
-      '<h2>Hoje</h2>' + missoesHtml() +
+      (ACADEMIA_BREVE ? '' : '<h2>Hoje</h2>' + missoesHtml()) +
       estrelas(aluno) +
       '<h2>Seu álbum 🐾</h2><div class="box" id="album"><p>Carregando…</p></div>' +
       '<h2>Doses concluídas (' + feitas.length + ')</h2>' +

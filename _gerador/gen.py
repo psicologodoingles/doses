@@ -70,6 +70,8 @@ def arvore(data):
                     count=sum(len(x[1]) for x in gs))
     tree = []
     for sec in SECOES:
+        if BREVE:
+            sec = dict(sec, desc=sec['desc'].replace(', com o treino de vocabulário da Academia do Inglês', ''))
         if 'serie' in sec:
             tree.append(folha('', sec, sec['serie'], data.get(sec['serie'], [])))
             continue
@@ -115,6 +117,58 @@ NAV_CSS = """<style id="pdi-nav-css">
 .pdi-partiu+.pdi-nav{margin-top:14px}
 .pdi-nav a:hover,.pdi-nav a:focus-visible{filter:brightness(.95);outline:none;transform:translateY(-1px)}
 </style>"""
+
+
+# Academia do Inglês "em breve" (pedido do Thiago, 22/12/2026): a chave é ACADEMIA_BREVE em conta/config.js.
+BREVE = 'ACADEMIA_BREVE = true' in open(os.path.join(AQUI, 'conta', 'config.js'), encoding='utf-8').read()
+PASTAS_BREVE = ('treino', 'pratica', 'academia')   # páginas cobertas por conta/embreve.js
+# Trechos das doses que prometem o treino, trocados enquanto a academia está "em breve": (dose, trecho, troca)
+QUADRO = r'[ \t]*<div class="box"><span class="t1">[^<]*Seu primeiro treino de %s</span>.*?</div>\n'
+TROCAS_BREVE = [
+    ('f001', re.compile(QUADRO % 'fonética', re.S), ''),
+    ('g061', re.compile(QUADRO % 'gramática', re.S), ''),
+    ('f002', 'na Academia do Inglês, um pouco por dia, logo depois de cada dose.', 'na Academia do Inglês, que chega em breve ao site.'),
+    ('m002', 'e é treinada na Academia do Inglês, a página de treino do site.', 'e será treinada na Academia do Inglês, a página de treino que chega em breve ao site.'),
+    ('m002', re.compile(r'[ \t]*<p>O <a href="/academia/001/">Manual da Academia do Inglês</a>.*?</p>\n'), ''),
+    ('m002', '<span class="k">o seu treino</span> na Academia do Inglês, a página de treino do site.', '<span class="k">o seu treino</span> na Academia do Inglês, que chega em breve ao site.'),
+    ('m002', 'Quem libera os cartões é você. Quando você toca em <b>Concluí</b> no fim de uma dose, os cartões dela <span class="k">entram no treino certo</span>.',
+     'Quem vai liberar os cartões é você. Com a academia aberta, quando você tocar em <b>Concluí</b> no fim de uma dose, os cartões dela vão <span class="k">entrar no treino certo</span>.'),
+    ('m003', 'todo cartão da Academia do Inglês é feito', 'todo cartão da Academia do Inglês, que chega em breve, será feito'),
+    ('m004', 'É o trabalho da Academia do Inglês: cartões', 'É o trabalho da Academia do Inglês, que chega em breve ao site: cartões'),
+    ('m006', 'O site libera uma dose por dia, escolhe os cartões de cada treino e <span class="k">guarda o seu progresso</span>.',
+     'O site <span class="k">guarda o seu progresso</span> e, em breve, vai escolher os cartões de cada treino.'),
+    ('m007', 'Ele marca a dose como feita e <span class="k">libera os cartões dela</span> na Academia do Inglês.',
+     'Ele marca a dose como feita e, em breve, vai <span class="k">liberar os cartões dela</span> na Academia do Inglês.'),
+    ('m007', 'os cartões daquela dose não chegam.', 'os cartões daquela dose não vão chegar.'),
+    ('m007', 'As revisões da Academia do Inglês também continuam abertas,', 'As revisões da Academia do Inglês, que chega em breve, também vão continuar abertas,'),
+    ('m007', 'A seguir: o <a href="/academia/001/">Manual da Academia do Inglês</a>, para preparar o seu primeiro treino.',
+     'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
+]
+
+
+def trocar(src, velho, novo):
+    """Troca um trecho que tem de aparecer uma única vez (texto ou expressão regular)."""
+    n = len(velho.findall(src)) if hasattr(velho, 'findall') else src.count(velho)
+    assert n == 1, 'trecho encontrado %d vezes: %r' % (n, velho)
+    return velho.sub(novo, src) if hasattr(velho, 'sub') else src.replace(velho, novo)
+
+
+# Cobertura "em breve": vai no <head> das páginas de treino e do manual; sai sozinha quando BREVE = False
+CAPA_BREVE = ('<!--pdi-breve--><meta name="robots" content="noindex"><script>document.documentElement.classList.add("pdi-em-breve")</script>'
+              '<style>#pdi-breve{display:none}.pdi-em-breve body>*:not(#pdi-breve){display:none!important}'
+              '.pdi-em-breve,.pdi-em-breve body{background:#0b3436!important}'
+              '.pdi-em-breve #pdi-breve{display:block;max-width:560px;margin:0 auto;padding:16vh 24px;text-align:center;color:#fff;'
+              "font:18px/1.55 'Nunito',system-ui,sans-serif}#pdi-breve h1{font-size:34px;line-height:1.15;color:#fff;margin:10px 0}"
+              '#pdi-breve a{color:#ffb36b}#pdi-breve a.b{display:inline-block;background:#f78a2f;color:#fff;font-weight:900;'
+              'text-decoration:none;padding:13px 24px;border-radius:16px;margin-top:10px}</style>'
+              '<script type="module" src="/conta/embreve.js"></script><!--/pdi-breve-->')
+
+
+def com_breve(src, caminho):
+    src = re.sub(r'<!--pdi-breve-->.*?<!--/pdi-breve-->', '', src, flags=re.S)
+    if BREVE and caminho.split(os.sep)[0] in PASTAS_BREVE and '</head>' in src:
+        src = src.replace('</head>', CAPA_BREVE + '</head>', 1)
+    return src
 
 
 def esc(s):
@@ -164,6 +218,10 @@ def pagina_dose(serie, i, doses):
     n, titulo, _ = doses[i]
     letra = SERIES[serie]['letra']
     src = open(os.path.join(AQUI, 'fontes', '%s%02d.html' % (letra, n)), encoding='utf-8').read()
+    if BREVE:
+        for d, velho, novo in TROCAS_BREVE:
+            if d == '%s%03d' % (letra, n):
+                src = trocar(src, velho, novo)
     # metadados para Google e para a prévia do link no WhatsApp
     m = re.search(r'<meta name="claude:search" content="([^"]*)"', src)
     desc = html.unescape(m.group(1)) if m else titulo
@@ -191,7 +249,8 @@ def pagina_dose(serie, i, doses):
         partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
     nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
     # chamada para o treino (pedido do Thiago, 18/12)
-    nav = '<div class="pdi-partiu"><a href="/treino/">Partiu treino? 🏋️<small>Academia do Inglês</small></a></div>\n' + nav
+    if not BREVE:
+        nav = '<div class="pdi-partiu"><a href="/treino/">Partiu treino? 🏋️<small>Academia do Inglês</small></a></div>\n' + nav
     # caixa do login/progresso (só aparece com o Firebase ligado em conta/config.js)
     nav = '<div id="pdi-conta" data-dose="%s%03d" hidden></div>\n' % (letra, n) + nav
     if '<footer' in src:
@@ -245,10 +304,10 @@ def indice_niveis(data, lista):
             ms.append(dict(nome=nomes[k] if k < len(nomes) else 'Módulo %d' % (k + 1), ids=[porid[i] for i in ids if i in porid]))
         niveis.append(dict(id=nv.lower(), nivel=nv, desc=desc, mods=ms, dias=28 * len(ms)))
     renovar = re.search(r"RENOVAR = '([^']*)'", open(os.path.join(AQUI, 'conta', 'config.js'), encoding='utf-8').read())
-    dados = dict(metodo=[porid[k] for k in porid if k.startswith('m') and porid[k][1] == 'metodo'],
+    dados = dict(breve=BREVE, metodo=[porid[k] for k in porid if k.startswith('m') and porid[k][1] == 'metodo'],
                  niveis=niveis, piada=SUB, biblioteca=tree, soltas=list(porid.values()),
                  series={s: SERIES[s]['nome'] for s in SERIES}, renovar=renovar.group(1) if renovar else '')
-    return (t.replace('{{DADOS}}', json.dumps(dados, ensure_ascii=False)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB))
+    return (t.replace('{{BREVE}}', ' (em breve)' if BREVE else '').replace('{{DADOS}}', json.dumps(dados, ensure_ascii=False)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB))
              .replace('</body>', SCRIPT_CONTA + '</body>', 1))
 
 
@@ -301,7 +360,7 @@ def conta(out, lista):
     orig = os.path.join(AQUI, 'conta')
     d = os.path.join(out, 'conta')
     os.makedirs(d, exist_ok=True)
-    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js', 'reforco.js', 'estatisticas.js'):
+    for f in ('conta.js', 'conta.css', 'config.js', 'fb.js', 'reforco.js', 'estatisticas.js', 'embreve.js'):
         shutil.copy(os.path.join(orig, f), os.path.join(d, f))
     # fotos do reforço positivo (filhotes): tudo o que estiver em conta/fofos/ vai para o site, com a lista
     ff, fd = os.path.join(orig, 'fofos'), os.path.join(d, 'fofos')
@@ -384,7 +443,7 @@ def icones(out):
             if f.endswith('.html'):
                 c = os.path.join(raiz, f)
                 src = open(c, encoding='utf-8').read()
-                novo = com_icones(src)
+                novo = com_icones(com_breve(src, os.path.relpath(c, out)))
                 if os.path.abspath(c) not in (os.path.abspath(os.path.join(out, 'index.html')), os.path.abspath(os.path.join(out, 'previa', 'index.html')),
                                               os.path.abspath(os.path.join(out, CONVITE, 'index.html'))):
                     novo = com_inicio(novo)
@@ -410,11 +469,6 @@ def convite(out, lista):
     base = '/%s/' % CONVITE
     fila = [(s, i) for s in CONVITE_SERIES for i in range(len(lista[s]))]
 
-    def trocar(src, velho, novo):
-        n = len(velho.findall(src)) if hasattr(velho, 'findall') else src.count(velho)
-        assert n == 1, 'convite: trecho encontrado %d vezes: %r' % (n, velho)
-        return velho.sub(novo, src) if hasattr(velho, 'sub') else src.replace(velho, novo)
-
     def botao(k, classe, texto):
         s, i = fila[k]
         n, titulo, _ = lista[s][i]
@@ -438,7 +492,7 @@ def convite(out, lista):
         pg = pg[:a] + '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>' % nav + pg[b:]
         pg = trocar(pg, SCRIPT_CONTA, '')
         for d, velho, novo in CONVITE_TROCAS:
-            if d == did:
+            if d == did and not BREVE:   # com BREVE, as trocas de TROCAS_BREVE já cobrem estes trechos
                 pg = trocar(pg, velho, novo)
         for s in CONVITE_SERIES:
             pg = pg.replace('https://%s/%s/' % (DOMINIO, s), 'https://%s%s%s/' % (DOMINIO, base, s))
@@ -452,7 +506,7 @@ def convite(out, lista):
 
     # página inicial: o visual (cabeçalho e estilos) é o da oficial; o miolo é convite-inicio.html
     t = open(os.path.join(AQUI, 'indice-niveis.html'), encoding='utf-8').read()
-    topo = t[:t.index('<main>')].replace('{{SUB}}', esc(SUB))
+    topo = t[:t.index('<main>')].replace('{{SUB}}', esc(SUB)).replace('{{BREVE}}', ' (em breve)' if BREVE else '')
     topo = trocar(topo, '<link rel="canonical" href="https://%s/">' % DOMINIO, '<meta name="robots" content="noindex">')
     miolo = open(os.path.join(AQUI, 'convite-inicio.html'), encoding='utf-8').read()
 

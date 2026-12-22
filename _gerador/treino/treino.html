@@ -564,7 +564,7 @@ else {
   fb = await firebase();
   user = await usuario();
   const aluno = user && await lerAluno(user.uid);
-  if (!aluno) location.replace('/entrar/?volta=/treino/');
+  if (!aluno) { if (!document.documentElement.classList.contains('pdi-em-breve')) location.replace('/entrar/?volta=/treino/'); }
   else {
     estados = aluno.treino?.c || {};
     diasTreino = Object.entries(aluno.treino?.d || {}).filter(([, v]) => v?.r > 0).map(([d]) => d);

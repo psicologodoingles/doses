@@ -1,7 +1,7 @@
 // Estatísticas do painel (etapa 2 dos módulos pagos, 17/12/2026). Funções puras sobre o documento do aluno.
 // Dados usados: dias.<data> (segundos lendo doses), marcas.<id>.c (concluiu), treino.d.<data> = { r, n, ok, mic, ct,
 //   k: { v1|v2|g1|g2: { r, ok } }, ses: { HHMMSS: { t: segundos, n: cartões } } }, treino.c.<id> (estado do cartão).
-import { hoje, modulo, modDe } from './conta.js';
+import { hoje, modulo, modDe, emBreve } from './conta.js';
 import { MODULOS } from './doses.js';
 
 export const META = 0.85;
@@ -63,7 +63,7 @@ export function ritmo(a) {
 export function previsao(a, nivel = 'A1') {
   const x = modulo(a, nivel); if (!x) return null;
   const r = ritmo(a);
-  const todas = (MODULOS[nivel] || []).flat(), faltaNivel = todas.filter(id => !a?.marcas?.[id]?.c).length;
+  const todas = (MODULOS[nivel] || []).flat().filter(id => !emBreve(id)), faltaNivel = todas.filter(id => !a?.marcas?.[id]?.c).length;
   const quando = n => r > 0 ? somaDias(new Date(), Math.ceil(n / r)) : null;
   return { x, r, faltaMod: x.n - x.feitas, fimMod: x.fim ? null : quando(x.n - x.feitas), faltaNivel, fimNivel: faltaNivel ? quando(faltaNivel) : null };
 }
