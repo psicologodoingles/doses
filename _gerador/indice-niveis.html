@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Icy Tea Go! · Psicólogo do Inglês</title>
-<meta name="description" content="Icy Tea Go!, o método de inglês do Psicólogo do Inglês para brasileiros: as Doses do Inglês, para entender, e a Academia do Inglês, para treinar. Fonética, vocabulário e gramática, com áudio em cada exemplo.">
+<meta name="description" content="Icy Tea Go!, o método de inglês do Psicólogo do Inglês para brasileiros: as Doses do Inglês, para entender, e a Academia do Inglês, para treinar{{BREVE}}. Fonética, vocabulário e gramática, com áudio em cada exemplo.">
 <meta property="og:title" content="Icy Tea Go! · Psicólogo do Inglês">
 <meta property="og:description" content="{{SUB}}">
 <meta name="theme-color" content="#0b3436">
@@ -227,6 +227,7 @@ li.hj a{border:2px solid var(--or)}
 .lib{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
 @media (max-width:760px){.lib{grid-template-columns:1fr}}
 .lib .kid{min-height:0}
+.piada .rot i{font-style:normal;letter-spacing:.4px;background:var(--or);color:#fff;border-radius:99px;padding:3px 10px;margin-left:6px;white-space:nowrap}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -246,7 +247,7 @@ li.hj a{border:2px solid var(--or)}
       <div>
         <span class="eyebrow">Inglês, versão brasileira</span>
         <h1><span style="white-space:nowrap"><em>Icy Tea Go!</em> <span class="pill">🧊</span></span></h1>
-        <p class="lead">Um método completo de inglês para brasileiros, em duas partes que andam juntas: as <b>Doses do Inglês</b>, para entender, e a <b>Academia do Inglês</b>, para treinar.</p>
+        <p class="lead">Um método completo de inglês para brasileiros, em duas partes que andam juntas: as <b>Doses do Inglês</b>, para entender, e a <b>Academia do Inglês</b>, para treinar{{BREVE}}.</p>
         <div class="facts"><span>🧭 do <b>A1</b> ao <b>B2</b></span><span>🗓️ uma dose por dia</span><span>🎧 áudio em cada exemplo</span></div>
       </div>
       <div class="caps" aria-hidden="true"><span class="cap a"><i></i></span><span class="cap b"><i></i></span><span class="cap c"><i></i></span><span class="cap d"><i></i></span></div>
@@ -277,6 +278,9 @@ const app=document.getElementById('app'),list=document.getElementById('list'),q=
 let EU={logado:false,admin:false,lib:{},feitas:{}};
 const libDe=nv=>EU.admin?99:Math.max(1,+EU.lib[nv]||1);
 const aberto=(nv,m)=>m<=libDe(nv);
+// Academia "em breve": as doses do manual (a001...) aparecem sem link e não entram na conta
+const breve=x=>D.breve&&/^a\d{3}$/.test(x[0]);
+const valem=ids=>ids.filter(x=>!breve(x));
 const feitasEm=ids=>ids.filter(x=>EU.feitas[x[0]]).length;
 const nivel=id=>D.niveis.find(n=>n.id===id);
 // onde o aluno está: primeiro módulo aberto que não terminou, e a primeira dose não feita nele
@@ -284,17 +288,19 @@ function agora(nv){
   const L=nivel(nv);if(!L||!L.mods.length)return null;
   let dia=0;
   for(let k=0;k<L.mods.length;k++){const ids=L.mods[k].ids;
-    for(let p=0;p<ids.length;p++){dia++;if(!EU.feitas[ids[p][0]])return {m:k+1,dose:ids[p],dia,aberto:aberto(L.nivel,k+1),L};}}
+    for(let p=0;p<ids.length;p++){dia++;if(!breve(ids[p])&&!EU.feitas[ids[p][0]])return {m:k+1,dose:ids[p],dia,aberto:aberto(L.nivel,k+1),L};}}
   return {m:L.mods.length,dose:null,dia,aberto:true,L};
 }
 function crumb(trail){
   return '<nav class="crumb"><a href="#">Início</a>'+trail.map((t,i)=>'<span class="sep">›</span>'+(t[1]?'<a href="#'+t[1]+'">'+esc(t[0])+'</a>':'<span>'+esc(t[0])+'</span>')).join('')+'</nav>';
 }
+function linhaBreve(x,num){return '<li><div class="fake"><span class="n">'+num+'</span><span class="t">'+esc(x[3])+'</span><span style="font-size:14px;font-weight:800;white-space:nowrap">em breve</span></div></li>';}
 function linha(x,num,extra){
+  if(breve(x)&&!EU.admin)return linhaBreve(x,num);
   const [id,s,n,t]=x;
   return '<li'+(extra||'')+'><a href="'+url(s,n)+'"><span class="n">'+num+'</span><span class="t">'+esc(t)+'</span><span class="tg">'+esc(CURTO[s]||D.series[s]||s)+'</span><span class="go">›</span></a></li>';
 }
-function linhaTrancada(x,num){return '<li><div class="fake"><span class="n">'+num+'</span><span class="t">'+esc(x[3])+'</span><span>🔒</span></div></li>';}
+function linhaTrancada(x,num){if(breve(x))return linhaBreve(x,num);return '<li><div class="fake"><span class="n">'+num+'</span><span class="t">'+esc(x[3])+'</span><span>🔒</span></div></li>';}
 
 // ---------- telas ----------
 function home(){
@@ -302,38 +308,38 @@ function home(){
   if(EU.logado){
     const a=agora('a1');
     if(a&&a.dose){
-      const ids=a.L.mods[a.m-1].ids,f=feitasEm(ids);
+      const ids=valem(a.L.mods[a.m-1].ids),f=feitasEm(ids);
       h+='<section class="hoje"><div><span class="ola">Olá, '+esc(EU.nome||'tudo bem')+'!</span><h3>Dia '+a.dia+' de '+a.L.dias+' · '+esc(a.dose[3])+'</h3>'+
         '<p>Nível '+a.L.nivel+' · Módulo '+a.m+' · '+f+' de '+ids.length+' doses feitas neste módulo.</p><div class="bar"><i style="width:'+Math.round(100*f/ids.length)+'%"></i></div></div>'+
         (a.aberto?'<a class="btn" href="'+url(a.dose[1],a.dose[2])+'">Fazer a dose de hoje →</a>':'<a class="btn sec" href="#a1/m'+a.m+'">🔒 Módulo '+a.m+'</a>')+'</section>';
     }
   }
   h+='<div class="partes"><section class="piada"><span class="rot">Doses do Inglês</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>dose?</em> <span class="pill">💊</span></span></h3><p>'+esc(D.piada)+'</p></section>'+
-    '<section class="piada"><span class="rot">Academia do Inglês</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>pesado?</em> <span class="pill">🏋️</span></span></h3><p>Muita gente acha. Eu também. Por isso, aqui a carga sobe aos poucos: um treino curto por dia, montado para render o máximo.</p></section></div>';
+    '<section class="piada"><span class="rot">Academia do Inglês'+(D.breve?' <i>em breve</i>':'')+'</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>pesado?</em> <span class="pill">🏋️</span></span></h3><p>Muita gente acha. Eu também. Por isso, aqui a carga sobe aos poucos: um treino curto por dia, montado para render o máximo.</p></section></div>';
   const mt=D.metodo,mf=feitasEm(mt);
   h+='<div class="sec-h"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
     '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o caminho.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
       if(!L.mods.length)return '<div class="nv off"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag">em breve</span></div>';
-      const tot=L.mods.reduce((a,m)=>a+m.ids.length,0),f=L.mods.reduce((a,m)=>a+feitasEm(m.ids),0);
+      const tot=L.mods.reduce((a,m)=>a+valem(m.ids).length,0),f=L.mods.reduce((a,m)=>a+feitasEm(valem(m.ids)),0);
       return '<a class="nv" href="#'+L.id+'"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses'+(EU.logado&&f?'<br>'+f+' de '+tot+' doses feitas':'')+'</span>'+(EU.logado&&f?'<span class="bar" style="width:100%"><i style="width:'+Math.round(100*f/tot)+'%"></i></span>':'')+'<span class="tag">'+(EU.logado&&f?'continuar →':'módulo 1 grátis →')+'</span></a>';
     }).join('')+'</div>';
   return h;
 }
 function telaMetodo(){
-  return crumb([['Introdução ao método']])+'<h2 class="cur">🧭 Introdução ao método</h2><p style="color:var(--gray);margin-top:-8px">Seis doses curtas para entender o caminho antes de começar. Todas abertas.</p><ol>'+D.metodo.map(x=>linha(x,x[2])).join('')+'</ol>';
+  return crumb([['Introdução ao método']])+'<h2 class="cur">🧭 Introdução ao método</h2><p style="color:var(--gray);margin-top:-8px">'+D.metodo.length+' doses curtas para entender o caminho antes de começar. Todas abertas.</p><ol>'+D.metodo.map(x=>linha(x,x[2])).join('')+'</ol>';
 }
 function telaNivel(L){
   const a=EU.logado?agora(L.id):null;
   let h=crumb([['Nível '+L.nivel]])+'<h2 class="cur">Nível '+L.nivel+' · '+esc(L.desc)+'</h2><p style="color:var(--gray);margin-top:-8px">6 módulos · 24 semanas · 168 doses, uma por dia. O módulo 1 é grátis.</p>';
   if(EU.admin)h+='<div class="aviso adm"><p>👀 Visão do Thiago: todos os módulos aparecem abertos para você.</p></div>';
   h+='<div class="mods">'+L.mods.map((M,k)=>{
-    const m=k+1,ab=aberto(L.nivel,m),f=feitasEm(M.ids),n=M.ids.length,s1=4*k+1;
+    const m=k+1,ab=aberto(L.nivel,m),ids=valem(M.ids),f=feitasEm(ids),n=M.ids.length,t=ids.length,s1=4*k+1;
     let st=m===1?'<span class="st free">grátis</span>':(ab?'<span class="st">liberado</span>':'<span class="st lock">🔒 bloqueado</span>');
-    if(EU.logado&&f===n)st='<span class="st">✅ concluído</span>';
-    const atual=a&&a.m===m&&f<n;
-    return '<a class="md'+(ab?'':' lock')+(atual?' atual':'')+'" href="#'+L.id+'/m'+m+'"><span class="k">Módulo '+m+st+'</span><b>'+esc(M.nome)+'</b><span class="d">Semanas '+s1+' a '+(s1+3)+' · '+n+' doses'+(n<28?' (as outras '+(28-n)+' chegam em breve)':'')+'</span>'+(EU.logado&&f?'<span class="bar"><i style="width:'+Math.round(100*f/n)+'%"></i></span>':'')+'</a>';
+    if(EU.logado&&f===t)st='<span class="st">✅ concluído</span>';
+    const atual=a&&a.m===m&&f<t;
+    return '<a class="md'+(ab?'':' lock')+(atual?' atual':'')+'" href="#'+L.id+'/m'+m+'"><span class="k">Módulo '+m+st+'</span><b>'+esc(M.nome)+'</b><span class="d">Semanas '+s1+' a '+(s1+3)+' · '+n+' doses'+(n<28?' (as outras '+(28-n)+' chegam em breve)':'')+'</span>'+(EU.logado&&f?'<span class="bar"><i style="width:'+Math.round(100*f/t)+'%"></i></span>':'')+'</a>';
   }).join('')+'</div>';
   return h;
 }
@@ -352,10 +358,10 @@ function telaModulo(L,m){
 }
 // biblioteca: a árvore antiga (séries › coleções › doses)
 function findB(p){let n={kids:D.biblioteca},trail=[];for(const id of p){const k=(n.kids||[]).find(x=>x.id===id);if(!k)return null;trail.push(k);n=k;}return {node:n,trail};}
-function olB(f){return '<ol>'+f.map(([p,n,t])=>'<li><a href="'+url(p,n)+'"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
+function olB(f){return '<ol>'+f.map(([p,n,t])=>D.breve&&p==='academia'&&!EU.admin?linhaBreve([0,0,0,t],n):'<li><a href="'+url(p,n)+'"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="go">›</span></a></li>').join('')+'</ol>';}
 function kidCard(k,h){
   const ic=k.badge?esc(k.badge):k.emoji;
-  if(!k.count)return '<div class="kid off"><span class="ic">'+ic+'</span><span class="bd"><b>'+esc(k.nome)+'</b><span class="d">'+esc(k.desc||'')+'</span><span class="c">em breve</span></span></div>';
+  if(!k.count||(D.breve&&k.id==='academia'&&!EU.admin))return '<div class="kid off"><span class="ic">'+ic+'</span><span class="bd"><b>'+esc(k.nome)+'</b><span class="d">'+esc(k.desc||'')+'</span><span class="c">em breve</span></span></div>';
   return '<a class="kid" href="#'+h+'"><span class="ic">'+ic+'</span><span class="bd"><b>'+esc(k.nome)+'</b><span class="d">'+esc(k.desc||'')+'</span><span class="c">'+k.count+(k.count>1?' doses':' dose')+' →</span></span></a>';
 }
 function telaBib(p){

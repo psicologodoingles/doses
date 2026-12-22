@@ -1,6 +1,6 @@
 // Login e progresso das doses (fase 1).
 // Carregado em todas as páginas do site. Se config.js não tiver o Firebase, não faz nada.
-import { FIREBASE, EMULADOR, CADEADO, RENOVAR, COMPRA, PRECO } from './config.js';
+import { FIREBASE, EMULADOR, CADEADO, ACADEMIA_BREVE, RENOVAR, COMPRA, PRECO } from './config.js';
 import { DOSES, SERIES, MODULOS } from './doses.js';
 
 export const LIGADO = !!FIREBASE;
@@ -37,6 +37,10 @@ export async function lerAluno(uid) {
 export async function souAdmin(uid) {
   try { return (await fb.getDoc(fb.doc(db, 'admins', uid))).exists(); } catch (e) { return false; }
 }
+
+// Doses do Manual da Academia (a001...) ficam fora da conta enquanto a academia está "em breve"
+export { ACADEMIA_BREVE };
+export const emBreve = id => ACADEMIA_BREVE && /^a\d{3}$/.test(id);
 
 // ---------- utilidades ----------
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,13 +83,13 @@ export function proxima(aluno) {
   const marcas = aluno?.marcas || {};
   if (CADEADO) { // com módulos: a primeira dose não concluída na ordem dos módulos liberados
     const x = modulo(aluno, 'A1');
-    if (x) { const id = (MODULOS.A1 || []).slice(0, x.lib).flat().find(k => !marcas[k]?.c && porId[k]); if (id) return porId[id]; }
+    if (x) { const id = (MODULOS.A1 || []).slice(0, x.lib).flat().find(k => !emBreve(k) && !marcas[k]?.c && porId[k]); if (id) return porId[id]; }
   }
   let ult = null;
   for (const [id, m] of Object.entries(marcas)) if (m.c?.toMillis && porId[id] && (!ult || m.c.toMillis() > ult.t)) ult = { id, t: m.c.toMillis() };
   if (!ult) return DOSES[0];
   const d = porId[ult.id];
-  return DOSES.find(x => x.serie === d.serie && x.n > d.n && !marcas[x.id]?.c) || null;
+  return DOSES.find(x => x.serie === d.serie && x.n > d.n && !marcas[x.id]?.c && !emBreve(x.id)) || null;
 }
 
 
@@ -100,7 +104,7 @@ export const liberados = (aluno, nivel) => Math.max(1, +(aluno?.meta?.mods?.[niv
 export const travada = (aluno, id) => { if (/^m\d{3}$/.test(id)) return false; const x = modDe[id]; return !!x && x.m > liberados(aluno, x.nivel); };
 // Situação de um aluno num nível: módulo atual, doses feitas nele, lembrete (24ª dose) e fim (28ª)
 export function modulo(aluno, nivel = 'A1') {
-  const lista = MODULOS?.[nivel] || [];
+  const lista = (MODULOS?.[nivel] || []).map(ids => ids.filter(id => !emBreve(id)));
   if (!lista.length) return null;
   const lib = Math.min(liberados(aluno, nivel), lista.length);
   const feitasEm = ids => ids.filter(id => aluno?.marcas?.[id]?.c).length;
