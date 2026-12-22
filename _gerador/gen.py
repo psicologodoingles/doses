@@ -385,10 +385,100 @@ def icones(out):
                 c = os.path.join(raiz, f)
                 src = open(c, encoding='utf-8').read()
                 novo = com_icones(src)
-                if os.path.abspath(c) not in (os.path.abspath(os.path.join(out, 'index.html')), os.path.abspath(os.path.join(out, 'previa', 'index.html'))):
+                if os.path.abspath(c) not in (os.path.abspath(os.path.join(out, 'index.html')), os.path.abspath(os.path.join(out, 'previa', 'index.html')),
+                                              os.path.abspath(os.path.join(out, CONVITE, 'index.html'))):
                     novo = com_inicio(novo)
                 if novo != src:
                     open(c, 'w', encoding='utf-8').write(novo)
+
+
+# Versão para convidados (pedido do Thiago, 22/12/2026): página inicial própria, sem login, só com a
+# Introdução ao método e as doses de fonética abertas; todo o resto aparece com cadeado e sem link.
+# São cópias em /<CONVITE>/, fora do Google e do sitemap. Para tirar do ar: CONVITE = '' e apagar a pasta.
+CONVITE = 'convite-cha-gelado'
+CONVITE_SERIES = ('metodo', 'fonetica')
+# Trechos das doses que falam do treino ou levam para a parte fechada: (dose, trecho, troca)
+CONVITE_TROCAS = [
+    ('f001', re.compile(r'[ \t]*<div class="box"><span class="t1">[^<]*Seu primeiro treino de fonética</span>.*?</div>\n', re.S), ''),
+    ('m002', '<a href="/academia/001/">Manual da Academia do Inglês</a>', 'Manual da Academia do Inglês'),
+    ('m007', 'A seguir: o <a href="/academia/001/">Manual da Academia do Inglês</a>, para preparar o seu primeiro treino.',
+     'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
+]
+
+
+def convite(out, lista):
+    base = '/%s/' % CONVITE
+    fila = [(s, i) for s in CONVITE_SERIES for i in range(len(lista[s]))]
+
+    def trocar(src, velho, novo):
+        n = len(velho.findall(src)) if hasattr(velho, 'findall') else src.count(velho)
+        assert n == 1, 'convite: trecho encontrado %d vezes: %r' % (n, velho)
+        return velho.sub(novo, src) if hasattr(velho, 'sub') else src.replace(velho, novo)
+
+    def botao(k, classe, texto):
+        s, i = fila[k]
+        n, titulo, _ = lista[s][i]
+        return '<a class="%s" href="%s%s/%03d/">%s</a>' % (classe, base, s, n, texto(n, esc(titulo)))
+
+    for k, (serie, i) in enumerate(fila):
+        n = lista[serie][i][0]
+        did = '%s%03d' % (SERIES[serie]['letra'], n)
+        pg, _ = pagina_dose(serie, i, lista[serie])
+        # sem login, sem treino e com botões que ficam dentro do convite
+        a = pg.index('<div id="pdi-conta"')
+        b = pg.index('</nav>', a) + len('</nav>')
+        nav = ''
+        if k > 0:
+            antes = 'Método · Dose' if fila[k - 1][0] != serie else 'Dose'
+            nav += botao(k - 1, 'pdi-prev', lambda m, t: '← %s %d' % (antes, m))
+        nav += '<a class="pdi-all" href="%s#%s">Todas as doses</a>' % (base, serie)
+        if k + 1 < len(fila):
+            nome = 'Fonética · Dose' if fila[k + 1][0] != serie else 'Dose'
+            nav += botao(k + 1, 'pdi-next', lambda m, t: '<span>%s %d →<small>%s</small></span>' % (nome, m, t))
+        pg = pg[:a] + '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>' % nav + pg[b:]
+        pg = trocar(pg, SCRIPT_CONTA, '')
+        for d, velho, novo in CONVITE_TROCAS:
+            if d == did:
+                pg = trocar(pg, velho, novo)
+        for s in CONVITE_SERIES:
+            pg = pg.replace('https://%s/%s/' % (DOMINIO, s), 'https://%s%s%s/' % (DOMINIO, base, s))
+            pg = pg.replace('href="/%s/' % s, 'href="%s%s/' % (base, s))
+        if '<meta name="robots" content="noindex">' not in pg:
+            pg = pg.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
+        pg = trocar(com_inicio(pg), '<a id="pdi-inicio" href="/"', '<a id="pdi-inicio" href="%s"' % base)
+        d = os.path.join(out, CONVITE, serie, '%03d' % n)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
+
+    # página inicial: o visual (cabeçalho e estilos) é o da oficial; o miolo é convite-inicio.html
+    t = open(os.path.join(AQUI, 'indice-niveis.html'), encoding='utf-8').read()
+    topo = t[:t.index('<main>')].replace('{{SUB}}', esc(SUB))
+    topo = trocar(topo, '<link rel="canonical" href="https://%s/">' % DOMINIO, '<meta name="robots" content="noindex">')
+    miolo = open(os.path.join(AQUI, 'convite-inicio.html'), encoding='utf-8').read()
+
+    def lista_html(serie, grupos):
+        h = ''
+        for g in grupos:
+            h += '<h2>%s</h2>' % esc(g['grupo']) if len(grupos) > 1 else ''
+            h += '<ol>%s</ol>' % ''.join(
+                '<li><a href="%s%s/%03d/"><span class="n">%d</span><span class="t">%s</span><span class="go">›</span></a></li>'
+                % (base, serie, x[0], x[0], esc(x[1])) for x in g['doses'])
+        return h
+
+    partes = ''.join('<div class="md lock"><span class="k">%s<span class="st lock">🔒 bloqueado</span></span><b>%s</b><span class="d">%s</span></div>' % x for x in [
+        ('🗂️', 'Vocabulário', 'As palavras e os blocos que você leva para a vida.'),
+        ('🧱', 'Gramática', 'Como montar as frases, começando pelas 100 palavras mais usadas.'),
+        ('🏋️', 'Academia do Inglês', 'O treino curto de cada dia, com áudio e voz.')])
+    niveis = ''.join('<div class="nv off"><span class="sig">%s</span><b>%s</b><span class="d">6 módulos · 24 semanas · 168 doses</span>'
+                     '<span class="tag" style="white-space:nowrap;padding:5px 8px;letter-spacing:0">🔒 bloqueado</span></div>' % x for x in NIVEIS)
+    data = carregar()[0]
+    pg = topo + miolo
+    for chave, valor in {'SUB': esc(SUB), 'N_METODO': str(len(lista['metodo'])), 'N_FONETICA': str(len(lista['fonetica'])),
+                         'PARTES': partes, 'NIVEIS': niveis, 'LISTA_METODO': lista_html('metodo', data['metodo']),
+                         'LISTA_FONETICA': lista_html('fonetica', data['fonetica'])}.items():
+        pg = pg.replace('{{%s}}' % chave, valor)
+    assert '{{' not in pg
+    open(os.path.join(out, CONVITE, 'index.html'), 'w', encoding='utf-8').write(pg)
 
 
 def main(out):
@@ -428,6 +518,8 @@ def main(out):
             indice_niveis(data, lista).replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
             .replace('<link rel="canonical" href="https://doses.psicologodoingles.com.br/">\n', ''))
     conta(out, lista)
+    if CONVITE:
+        convite(out, lista)
     # endereços antigos: /anki/NNN/ (Manual do Anki) leva para /academia/NNN/ (pedido do Thiago, 17/12)
     for n, _, _ in lista.get('academia', []):
         d = os.path.join(out, 'anki', '%03d' % n)

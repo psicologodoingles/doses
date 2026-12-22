@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icy Tea Go! · Psicólogo do Inglês</title>
+<meta name="description" content="Icy Tea Go!, o método de inglês do Psicólogo do Inglês para brasileiros: as Doses do Inglês, para entender, e a Academia do Inglês, para treinar. Fonética, vocabulário e gramática, com áudio em cada exemplo.">
+<meta property="og:title" content="Icy Tea Go! · Psicólogo do Inglês">
+<meta property="og:description" content="Muita gente acha. Eu também. Por isso, aqui é uma dose por vez, sem overdose.">
+<meta name="theme-color" content="#0b3436">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#2bb7b8;--teal-d:#229293;--teal-xd:#1A6E6E;--deep:#0b3436;--or:#f78a2f;--or-l:#ffb36b;
+--bg:light-dark(#f6fbfb,#0a1d1e);--card:light-dark(#ffffff,#112a2b);--line:light-dark(#d8eeee,#1f4444);--ink:light-dark(#3c4a4a,#dceeee);--gray:light-dark(#6b7b7b,#8fb0b0);--strong:light-dark(#142222,#ffffff);
+--shadow:light-dark(0 1px 2px rgba(11,52,54,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 12px 32px -12px rgba(11,52,54,.18),0 16px 40px -14px rgba(0,0,0,.6))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:34px 0 206px}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.75}
+.hero::before{width:620px;height:620px;left:-160px;top:-260px;background:radial-gradient(circle,#2bb7b8 0%,rgba(43,183,184,0) 70%);animation:drift 18s ease-in-out infinite alternate}
+.hero::after{width:520px;height:520px;right:-140px;top:40px;background:radial-gradient(circle,#f78a2f 0%,rgba(247,138,47,0) 68%);opacity:.45;animation:drift 22s ease-in-out infinite alternate-reverse}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+@keyframes drift{to{transform:translate(90px,60px) scale(1.12)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.2px}
+.brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--or));display:grid;place-items:center;font-size:16px;box-shadow:0 6px 18px -6px rgba(247,138,47,.7)}
+.top a.site{color:rgba(255,255,255,.75);text-decoration:none;font-size:15px;font-weight:700;border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:99px;transition:background .2s,color .2s}
+.top a.site:hover{background:rgba(255,255,255,.1);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;margin-top:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--or-l)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+h1{font-size:clamp(44px,8.2vw,92px);line-height:.98;letter-spacing:-2px;margin:18px 0 22px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ffd29e 0%,var(--or) 45%,#ff6b3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+h1 .pill{display:inline-block;font-size:.62em;vertical-align:.12em;animation:wobble 4.5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
+.lead{font-size:clamp(19px,2.3vw,23px);line-height:1.45;color:rgba(255,255,255,.86);max-width:540px;margin:0}
+.lead b{color:#fff;font-weight:900}
+.partes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 8px}
+@media (max-width:760px){.partes{grid-template-columns:1fr}}
+.piada{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.piada .rot{display:block;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;font-weight:900;color:var(--teal-d);margin-bottom:8px}
+.piada h3{margin:0 0 8px;font-size:clamp(24px,3.2vw,30px);font-weight:900;color:var(--strong);letter-spacing:-.5px}
+.piada h3 em{font-style:normal;color:var(--or)}
+.piada .pill{display:inline-block;animation:wobble 4.5s ease-in-out infinite;transform-origin:50% 60%}
+.piada p{margin:0;color:var(--gray);font-size:17px;line-height:1.5}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+.facts b{color:var(--or-l);font-weight:900}
+
+/* cápsulas flutuando */
+.caps{position:relative;height:340px}
+.cap{position:absolute;width:150px;height:56px;border-radius:99px;overflow:hidden;box-shadow:0 22px 40px -16px rgba(0,0,0,.55),inset 0 -6px 12px rgba(0,0,0,.15),inset 0 6px 10px rgba(255,255,255,.35);animation:float 7s ease-in-out infinite}
+.cap::before,.cap::after{content:"";position:absolute;top:0;bottom:0;width:50%}
+.cap::before{left:0;background:linear-gradient(180deg,#5fd6d7,var(--teal) 55%,#1c8f90)}
+.cap::after{right:0;background:linear-gradient(180deg,#ffc08a,var(--or) 55%,#d96a12)}
+.cap i{position:absolute;left:16px;right:16px;top:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.55);z-index:1;filter:blur(1px)}
+.cap.a{left:8%;top:30px;transform:rotate(-28deg);--r:-28deg}
+.cap.b{left:44%;top:130px;width:120px;height:46px;--r:22deg;animation-delay:-2.5s;animation-duration:8.5s}
+.cap.c{left:4%;top:230px;width:96px;height:38px;--r:-8deg;animation-delay:-4s;animation-duration:6.5s;opacity:.9}
+.cap.d{left:66%;top:10px;width:70px;height:28px;--r:48deg;animation-delay:-1s;opacity:.7;filter:blur(1px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-22px) rotate(calc(var(--r) + 8deg))}}
+
+/* CARTÕES */
+main{position:relative;margin-top:-160px}
+.series{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.series{grid-template-columns:repeat(2,1fr)}}
+.card{--c:var(--teal);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 22px;min-height:290px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.card:nth-child(2){animation-delay:.12s;--c:var(--or)}
+.card:nth-child(3){animation-delay:.24s;--c:light-dark(#1A6E6E,#4fc9ca)}
+@keyframes rise{to{opacity:1;transform:none}}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--c);outline:none;box-shadow:var(--shadow),0 24px 50px -20px var(--c)}
+.card[aria-current=true]{border-color:var(--c);box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.card .em{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 14%,transparent);margin-bottom:10px}
+.card b{font-size:27px;line-height:1.1;font-weight:900;color:var(--strong);letter-spacing:-.4px}
+.card .d{font-size:16px;color:var(--gray);max-width:30ch}
+.card small{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:800;color:var(--gray)}
+.card small strong{font-size:30px;font-weight:900;color:var(--c);letter-spacing:-1px}
+.card small i{font-style:normal;margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:19px;transition:transform .3s}
+.card:hover small i{transform:translateX(4px)}
+/* ilustrações animadas */
+.ill{position:absolute;right:-6px;top:18px;width:150px;height:110px;opacity:.9;pointer-events:none}
+.wave{position:absolute;right:26px;top:26px;display:flex;align-items:center;gap:5px;height:64px}
+.wave i{width:6px;border-radius:6px;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 40%,transparent));animation:eq 1.2s ease-in-out infinite;height:30%}
+@keyframes eq{0%,100%{height:22%}50%{height:100%}}
+.flash{position:absolute;right:26px;top:26px;width:82px;height:58px}
+.flash i{position:absolute;inset:0;border-radius:10px;background:var(--card);border:2px solid var(--or);box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+.flash i:nth-child(1){transform:rotate(-12deg) translate(-10px,6px);opacity:.45}
+.flash i:nth-child(2){transform:rotate(-4deg) translate(-4px,2px);opacity:.7}
+.flash i:nth-child(3){animation:flip 4s ease-in-out infinite;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--or);font-size:15px}
+@keyframes flip{0%,55%{transform:rotate(6deg) rotateY(0)}75%,100%{transform:rotate(6deg) rotateY(360deg)}}
+.blocks{position:absolute;right:28px;top:24px;width:96px;height:72px}
+.blocks i{position:absolute;width:30px;height:22px;border-radius:6px;background:var(--teal-xd)}
+.blocks i:nth-child(1){left:0;bottom:0}.blocks i:nth-child(2){left:33px;bottom:0;background:var(--teal)}.blocks i:nth-child(3){left:66px;bottom:0}
+.blocks i:nth-child(4){left:16px;bottom:25px;background:var(--teal)}.blocks i:nth-child(5){left:49px;bottom:25px}
+.blocks i:nth-child(6){left:33px;bottom:50px;background:var(--or);animation:drop 3.2s cubic-bezier(.5,0,.3,1.4) infinite}
+@keyframes drop{0%,15%{transform:translateY(-34px);opacity:0}35%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+
+
+/* CAMADAS: cartões menores dentro de cada seção */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--gray);margin:30px 0 4px}
+.crumb a{color:var(--teal-d);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb span.sep{opacity:.6}
+h2.cur{font-size:28px;letter-spacing:-.4px;text-transform:none;color:var(--strong);margin:2px 0 16px}
+.kids{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-bottom:26px}
+.kid{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+a.kid:hover,a.kid:focus-visible{transform:translateY(-4px);border-color:var(--or);outline:none}
+.kid .ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--teal) 14%,transparent);font-weight:900;color:var(--teal-d)}
+.kid .bd{flex:1;display:flex;flex-direction:column;gap:2px}
+.kid b{font-size:20px;font-weight:900;color:var(--strong);line-height:1.2}
+.kid .d{font-size:15px;color:var(--gray)}
+.kid .c{font-size:14px;font-weight:800;color:var(--or);margin-top:6px}
+.kid.off{opacity:.55;box-shadow:none}
+.kid.off .c{color:var(--gray)}
+@media (max-width:640px){.kids{grid-template-columns:1fr}}
+
+/* LISTA */
+.how{margin:34px auto 0;max-width:620px;text-align:center;color:var(--gray);font-size:16px}
+.panel{max-width:760px;margin:26px auto 0}
+.search{position:relative}
+.search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--gray)}
+input{width:100%;font:inherit;font-size:16px;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:border-color .2s}
+input:focus{outline:none;border-color:var(--or)}
+h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-d);font-weight:900;margin:30px 0 10px}
+h2.s{font-size:26px;letter-spacing:-.4px;text-transform:none;color:var(--strong);margin:40px 0 0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;min-height:60px;transition:border-color .2s,transform .2s,box-shadow .2s}
+li a:hover,li a:focus-visible{border-color:var(--or);outline:none;transform:translateX(4px);box-shadow:var(--shadow)}
+.n{flex:none;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal-d);display:grid;place-items:center;font-weight:900;font-size:17px}
+li a:hover .n{background:var(--teal);color:#fff}
+.t{flex:1;font-weight:800;color:var(--strong)}
+.go{flex:none;color:var(--or);font-weight:900;font-size:20px}
+.empty{color:var(--gray);display:none;margin-top:16px;text-align:center}
+footer{color:var(--gray);font-size:14px;padding:60px 0 40px;text-align:center}
+footer a{color:inherit}
+
+@media (max-width:880px){
+  .hgrid{grid-template-columns:1fr;margin-top:44px}
+  .caps{position:absolute;right:-40px;top:40px;height:200px;width:220px;opacity:.55;pointer-events:none}
+  .cap.b,.cap.d{display:none}
+  .hero{padding-bottom:186px}
+  .series{grid-template-columns:1fr}
+  .card{min-height:0}
+}
+@media (max-width:520px){
+  .top a.site{display:none}
+  h1{letter-spacing:-1px}
+  .caps{right:-70px;top:10px;opacity:.4}
+  .ill,.flash,.blocks{transform:scale(.8);transform-origin:top right}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+
+/* ===== PÁGINA POR NÍVEIS (17/12) ===== */
+#pdi-faixa{display:none!important}
+/* dentro de um nível, módulo ou da biblioteca: só a barra de cima, sem o título grande */
+.dentro .hgrid{display:none}.dentro .hero{padding-bottom:26px}.dentro main{margin-top:0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin:46px 0 14px}
+.sec-h h2{font-size:28px;letter-spacing:-.5px;text-transform:none;color:var(--strong);margin:0;font-weight:900}
+.sec-h span{color:var(--gray);font-size:15px;font-weight:700}
+.sec-h .passo{color:#fff;font-size:15px}
+.sec-h.topo h2{color:#fff}
+.passo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px;font-weight:900;margin-right:10px;vertical-align:4px}
+/* hoje (aluno logado) */
+.hoje{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--card);border:2px solid var(--teal);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.hoje .ola{font-size:15px;font-weight:800;color:var(--teal-d);text-transform:uppercase;letter-spacing:1.2px}
+.hoje h3{margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--strong);font-weight:900;letter-spacing:-.4px}
+.hoje p{margin:0;color:var(--gray);font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:14px 22px;border-radius:16px;box-shadow:0 10px 24px -10px var(--or);transition:transform .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+.btn.sec{background:transparent;color:var(--teal-d);border:2px solid var(--teal);box-shadow:none}
+.bar{height:8px;border-radius:8px;background:color-mix(in srgb,var(--teal) 16%,transparent);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--or));border-radius:8px}
+@media (max-width:640px){.hoje{grid-template-columns:1fr}.hoje .btn{justify-content:center}}
+/* comece por aqui */
+.start{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,color-mix(in srgb,var(--or) 12%,var(--card)),var(--card) 60%);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.start:hover,.start:focus-visible{transform:translateY(-4px);border-color:var(--or);outline:none}
+.start .em{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:color-mix(in srgb,var(--or) 18%,transparent)}
+.start b{display:block;font-size:24px;font-weight:900;color:var(--strong);letter-spacing:-.3px}
+.start .d{color:var(--gray);font-size:16px}
+.start .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#fff;font-size:20px;font-weight:900}
+@media (max-width:640px){.start{grid-template-columns:1fr;gap:12px;padding:20px}.start .em{width:52px;height:52px;font-size:28px;border-radius:16px}.start .go{display:none}}
+/* níveis */
+.niveis{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.niveis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.niveis{grid-template-columns:1fr 1fr;gap:12px}.nv:not(.off){grid-column:1/-1}.nv.off{min-height:0;padding:16px}.nv.off .sig{font-size:34px}.nv.off b{font-size:16px}.nv.off .d{display:none}.sec-h span{flex-basis:100%}.tg{display:none}}
+.nv{--c:var(--teal);position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;min-height:230px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+a.nv:hover,a.nv:focus-visible{transform:translateY(-5px);border-color:var(--c);outline:none;box-shadow:var(--shadow),0 22px 44px -20px var(--c)}
+.nv .sig{font-size:46px;font-weight:900;letter-spacing:-2px;line-height:1;color:var(--c)}
+.nv b{font-size:20px;color:var(--strong);font-weight:900}
+.nv .d{font-size:15px;color:var(--gray)}
+.nv .tag{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.nv.off{opacity:.6;box-shadow:none;background:transparent;border-style:dashed}
+.nv.off .sig{color:var(--gray)}
+.nv.off .tag{background:transparent;color:var(--gray);border:1px solid var(--line)}
+/* módulos */
+.mods{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:880px){.mods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.mods{grid-template-columns:1fr}}
+.md{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+a.md:hover,a.md:focus-visible{transform:translateY(-4px);border-color:var(--or);outline:none}
+.md .k{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal-d)}
+.md .st{font-size:13px;letter-spacing:.2px;text-transform:none;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--teal) 14%,transparent)}
+.md .st.free{background:var(--or);color:#fff}
+.md .st.lock{background:transparent;border:1px solid var(--line);color:var(--gray)}
+.md b{font-size:20px;color:var(--strong);font-weight:900;line-height:1.2;margin-top:4px}
+.md .d{font-size:14px;color:var(--gray)}
+.md.lock{background:color-mix(in srgb,var(--card) 60%,transparent)}
+.md.lock b{color:var(--gray)}
+.md.atual{border:2px solid var(--or)}
+/* dentro do módulo */
+.aviso{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:18px 22px;margin:6px 0 18px}
+.aviso p{margin:0 0 10px}
+.aviso.adm{border-style:solid;border-color:var(--teal);font-size:15px;padding:10px 16px}
+.aviso.adm p{margin:0}
+.sem{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-d);font-weight:900;margin:26px 0 10px}
+.tg{flex:none;font-size:12px;font-weight:800;color:var(--gray);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+li .fake{display:flex;align-items:center;gap:14px;color:var(--gray);background:transparent;border:1px dashed var(--line);border-radius:16px;padding:10px 16px 10px 10px;min-height:60px}
+li .fake .t{color:var(--gray);font-weight:700}
+li .fake .n{background:transparent;border:1px solid var(--line);color:var(--gray)}
+li.hj a{border:2px solid var(--or)}
+.lib{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.lib{grid-template-columns:1fr}}
+.lib .kid{min-height:0}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<header class="hero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><span class="dot">🧊</span>Icy Tea Go! · Psicólogo do Inglês</a>
+      <a class="site" href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a>
+    </div>
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow">Inglês, versão brasileira</span>
+        <h1><span style="white-space:nowrap"><em>Icy Tea Go!</em> <span class="pill">🧊</span></span></h1>
+        <p class="lead">Um método completo de inglês para brasileiros, em duas partes que andam juntas: as <b>Doses do Inglês</b>, para entender, e a <b>Academia do Inglês</b>, para treinar.</p>
+        <div class="facts"><span>🧭 do <b>A1</b> ao <b>B2</b></span><span>🗓️ uma dose por dia</span><span>🎧 áudio em cada exemplo</span></div>
+      </div>
+      <div class="caps" aria-hidden="true"><span class="cap a"><i></i></span><span class="cap b"><i></i></span><span class="cap c"><i></i></span><span class="cap d"><i></i></span></div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+  <div id="inicio">
+    <div class="partes"><section class="piada"><span class="rot">Doses do Inglês</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>dose?</em> <span class="pill">💊</span></span></h3><p>Muita gente acha. Eu também. Por isso, aqui é uma dose por vez, sem overdose.</p></section><section class="piada"><span class="rot">Academia do Inglês</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>pesado?</em> <span class="pill">🏋️</span></span></h3><p>Muita gente acha. Eu também. Por isso, aqui a carga sobe aos poucos: um treino curto por dia, montado para render o máximo.</p></section></div>
+    <div class="sec-h"><h2><span class="passo">1</span>Comece por aqui</h2></div>
+    <a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em 7 doses curtas: os níveis, os ingredientes, as habilidades e o caminho.</span></span><span class="go">→</span></a>
+    <div class="sec-h"><h2><span class="passo">2</span>Doses de fonética</h2></div>
+    <a class="start" href="#fonetica"><span class="em">🗣️</span><span><b>Fonética</b><span class="d">Os sons do inglês e como ler cada palavra, em 30 doses com áudio, do ritmo às vogais.</span></span><span class="go">→</span></a>
+    <div class="sec-h"><h2>O resto do método</h2><span>fechado por enquanto</span></div>
+    <div class="mods"><div class="md lock"><span class="k">🗂️<span class="st lock">🔒 bloqueado</span></span><b>Vocabulário</b><span class="d">As palavras e os blocos que você leva para a vida.</span></div><div class="md lock"><span class="k">🧱<span class="st lock">🔒 bloqueado</span></span><b>Gramática</b><span class="d">Como montar as frases, começando pelas 100 palavras mais usadas.</span></div><div class="md lock"><span class="k">🏋️<span class="st lock">🔒 bloqueado</span></span><b>Academia do Inglês</b><span class="d">O treino curto de cada dia, com áudio e voz.</span></div></div>
+    <div class="sec-h"><h2>Os quatro níveis</h2><span>uma dose por dia, 24 semanas por nível</span></div>
+    <div class="niveis"><div class="nv off"><span class="sig">A1</span><b>Básico inicial</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag" style="white-space:nowrap;padding:5px 8px;letter-spacing:0">🔒 bloqueado</span></div><div class="nv off"><span class="sig">A2</span><b>Básico final</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag" style="white-space:nowrap;padding:5px 8px;letter-spacing:0">🔒 bloqueado</span></div><div class="nv off"><span class="sig">B1</span><b>Intermediário inicial</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag" style="white-space:nowrap;padding:5px 8px;letter-spacing:0">🔒 bloqueado</span></div><div class="nv off"><span class="sig">B2</span><b>Intermediário final</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag" style="white-space:nowrap;padding:5px 8px;letter-spacing:0">🔒 bloqueado</span></div></div>
+  </div>
+  <div id="metodo-lista" hidden>
+    <nav class="crumb"><a href="#">Início</a><span class="sep">›</span><span>Introdução ao método</span></nav>
+    <h2 class="cur">🧭 Introdução ao método</h2>
+    <ol><li><a href="/convite-cha-gelado/metodo/001/"><span class="n">1</span><span class="t">Os níveis e o caminho</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/002/"><span class="n">2</span><span class="t">Os três ingredientes</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/003/"><span class="n">3</span><span class="t">As três habilidades</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/004/"><span class="n">4</span><span class="t">Entender, ensaiar e encarar</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/005/"><span class="n">5</span><span class="t">A pressão: previsibilidade, plateia e peso</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/006/"><span class="n">6</span><span class="t">As três dimensões</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/metodo/007/"><span class="n">7</span><span class="t">O combinado</span><span class="go">›</span></a></li></ol>
+  </div>
+  <div id="fonetica-lista" hidden>
+    <nav class="crumb"><a href="#">Início</a><span class="sep">›</span><span>Fonética</span></nav>
+    <h2 class="cur">🗣️ Doses de fonética</h2>
+    <h2>Antes de tudo</h2><ol><li><a href="/convite-cha-gelado/fonetica/001/"><span class="n">1</span><span class="t">Por que começar pelos sons</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/002/"><span class="n">2</span><span class="t">O português fala por você</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/003/"><span class="n">3</span><span class="t">Thiaguês: um jeito de escrever sons</span><span class="go">›</span></a></li></ol><h2>Diferenças essenciais</h2><ol><li><a href="/convite-cha-gelado/fonetica/004/"><span class="n">4</span><span class="t">Ritmo: sílabas fortes e fracas</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/005/"><span class="n">5</span><span class="t">Palavras fortes e fracas</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/006/"><span class="n">6</span><span class="t">Schwa: a vogal econômica</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/007/"><span class="n">7</span><span class="t">A vogal que não está escrita</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/008/"><span class="n">8</span><span class="t">O [e] mágico</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/009/"><span class="n">9</span><span class="t">As vogais com R</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/010/"><span class="n">10</span><span class="t">Letras mudas e consoantes dobradas</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/011/"><span class="n">11</span><span class="t">O R caipira no lugar certo</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/012/"><span class="n">12</span><span class="t">O R escrito com outras letras</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/013/"><span class="n">13</span><span class="t">O sopro do /p/, do /t/ e do /k/</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/014/"><span class="n">14</span><span class="t">Palavras que se conectam</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/015/"><span class="n">15</span><span class="t">Emendar sem pressa</span><span class="go">›</span></a></li></ol><h2>Diferenças complementares</h2><ol><li><a href="/convite-cha-gelado/fonetica/016/"><span class="n">16</span><span class="t">Vogais e ditongos que já são seus</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/017/"><span class="n">17</span><span class="t">Vogais que esticam e encolhem</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/018/"><span class="n">18</span><span class="t">Vogais do meio do caminho</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/019/"><span class="n">19</span><span class="t">Os dois sons do [th]</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/020/"><span class="n">20</span><span class="t">Finais que vão até o fim</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/021/"><span class="n">21</span><span class="t">Da letra ao som</span><span class="go">›</span></a></li></ol><h2>Da letra ao som: as vogais</h2><ol><li><a href="/convite-cha-gelado/fonetica/022/"><span class="n">22</span><span class="t">O [a] sozinho</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/023/"><span class="n">23</span><span class="t">O [a] acompanhado</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/024/"><span class="n">24</span><span class="t">O [e] sozinho</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/025/"><span class="n">25</span><span class="t">O [e] acompanhado</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/026/"><span class="n">26</span><span class="t">O [i] e o [y]</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/027/"><span class="n">27</span><span class="t">O [o] sozinho</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/028/"><span class="n">28</span><span class="t">O [o] acompanhado</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/029/"><span class="n">29</span><span class="t">O [u]</span><span class="go">›</span></a></li><li><a href="/convite-cha-gelado/fonetica/030/"><span class="n">30</span><span class="t">Do som à letra</span><span class="go">›</span></a></li></ol>
+  </div>
+</div></main>
+<footer><div class="wrap">Icy Tea Go! · Psicólogo do Inglês · <a href="https://www.psicologodoingles.com.br/">psicologodoingles.com.br</a></div></footer>
+<script>
+{
+const telas={metodo:'metodo-lista',fonetica:'fonetica-lista'};
+function rota(){
+  const id=telas[location.hash.slice(1)]||'inicio';
+  for(const t of ['inicio','metodo-lista','fonetica-lista'])document.getElementById(t).hidden=t!==id;
+  document.body.classList.toggle('dentro',id!=='inicio');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',rota);
+rota();
+}
+</script>
+</body>
+</html>
