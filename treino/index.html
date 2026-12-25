@@ -177,10 +177,10 @@ body.sessao .w{max-width:1100px}
 // Academia do Inglês (lançada em 25/12/2026, pedido do Thiago): três treinos do módulo 1, cada um com UM baralho.
 // Fonética e gramática: os cartões de uma dose entram quando a pessoa toca em Concluí no fim dela.
 // Vocabulário: 15 cartões novos por dia (FSRS). O progresso fica na conta (alunos/<uid>.treino).
-import { BARALHOS } from '/treino/baralhos.js?v=b2fb3250';
+import { BARALHOS } from '/treino/baralhos.js?v=0117f705';
 import { normal, responder, filaDeHoje, responderAnki, filaAnki, ANKI, NOVOS_POR_DIA, dia } from '/treino/srs.js';
 import { treino as reforco, resumoHtml, animarResumo, ligarConta, missoesHtml, doseJaFeita, marcoSemana } from '/conta/reforco.js';
-import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
+import { LIGADO, firebase, usuario, lerAluno, refAluno, modulo, CADEADO } from '/conta/conta.js';
 let fb, user, aluno, estados = {}, hoje = dia(), pend = [], bar = null, diasTreino = [], sessao = null, erradosHoje = new Set();
 let ref;   // reforço positivo: guardado na conta quando a pessoa está logada
 const app = document.getElementById('app');
@@ -281,7 +281,9 @@ function esperarFalaVolume(gravar, aoComecar) {
 
 const PRIMEIRA = { fon: 'Fonética 1', gra: 'Gramática 61' };
 const concluida = id => !!(aluno && aluno.marcas && aluno.marcas[id] && aluno.marcas[id].c);
-const cartoesDe = b => b.modo === 'anki' ? b.cartoes : b.cartoes.filter(c => concluida(c.dose));
+// Vocabulário: cada módulo liberado abre um lote de palavras; o que já foi visto continua sempre (revisões nunca trancam)
+const modLib = () => CADEADO ? ((aluno && modulo(aluno, 'A1')) || { lib: 1 }).lib : 99;
+const cartoesDe = b => b.modo === 'anki' ? b.cartoes.filter(c => !c.m || c.m <= modLib() || estados[c.id]) : b.cartoes.filter(c => concluida(c.dose));
 function embaralhar(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 // Fila do dia: cartões novos primeiro, depois as revisões, misturadas (decisão do Thiago, 18/12).
 function filaDo(b) {
@@ -302,7 +304,8 @@ function inicio() {
     let corpo;
     if (!liberados) corpo = '<p style="margin:8px 0 0">Os cartões chegam quando você tocar em <b>Concluí</b> no fim da ' + PRIMEIRA[b.id] + '.</p>';
     else corpo = '<ul class="lista"><li>Cartões novos: <b>' + f.novos + '</b></li><li>Revisões para hoje: <b>' + f.rev + '</b></li>' +
-      '<li>Já vistos: ' + vistos + ' de ' + (b.modo === 'anki' ? b.cartoes.length : liberados) + '</li></ul>';
+      '<li>Já vistos: ' + vistos + ' de ' + liberados + '</li></ul>' +
+      (b.modo === 'anki' && !f.novos && vistos >= liberados && liberados < b.cartoes.length ? '<p style="margin:8px 0 0">As próximas palavras chegam com o módulo ' + (modLib() + 1) + '.</p>' : '');
     return '<div class="box"><div class="baralho"><b>' + esc(b.nome) + '</b>' +
       ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">Começar</button>' : (liberados ? '<span>Nada para hoje. 🎉</span>' : '')) + '</div>' + corpo + '</div>';
   }).join('') + missoesHtml() +
