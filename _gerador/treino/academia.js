@@ -4,7 +4,7 @@
 // Vocabulário: 15 cartões novos por dia (FSRS). O progresso fica na conta (alunos/<uid>.treino).
 import { BARALHOS } from '{{BARALHOS}}';
 import { normal, responder, filaDeHoje, responderAnki, filaAnki, ANKI, NOVOS_POR_DIA, dia } from '/treino/srs.js';
-import { treino as reforco, resumoHtml, animarResumo, ligarConta, missoesHtml, doseJaFeita, marcoSemana } from '/conta/reforco.js';
+import { treino as reforco, resumoHtml, animarResumo, ligarConta, missoesHtml, doseJaFeita, marcoSemana, cartoes2Hoje } from '/conta/reforco.js';
 import { LIGADO, firebase, usuario, lerAluno, refAluno, modulo, CADEADO } from '/conta/conta.js';
 let fb, user, aluno, estados = {}, hoje = dia(), pend = [], bar = null, diasTreino = [], sessao = null, erradosHoje = new Set();
 //@@ inicio
@@ -27,6 +27,7 @@ function filaDo(b) {
 }
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
+  cartoes2Hoje(BARALHOS.reduce((n, b) => n + filaDo(b).lista.filter(c => c.tipo === 2).length, 0));   // a missão "de primeira" só aparece com cartão 2
   app.innerHTML = BARALHOS.map((b, i) => {
     const f = filaDo(b), liberados = cartoesDe(b).length;
     const vistos = b.cartoes.filter(c => estados[c.id]).length;
