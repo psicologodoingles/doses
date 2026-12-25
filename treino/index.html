@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Academia do Inglês · Icy Tea Go!</title>
+<title>Academia do Inglês</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b3436">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,60 +105,98 @@
 .nota-palavras small{display:block;font-size:11px;opacity:.8}
 .nota .bom{background:rgba(22,163,74,.18)}.nota .medio{background:rgba(247,138,47,.22)}.nota .ruim{background:rgba(220,38,38,.22)}
 </style>
+<style>
+.ak .instr{font-size:clamp(20px,4.8vw,24px);font-weight:800;color:var(--teal);margin-top:22px}
+.ak .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ak .chips span{background:var(--chip);border-radius:999px;padding:4px 14px;font-weight:700;font-size:18px}
+.ak .ops{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:26px auto 0}
+.ak .ops button{font:inherit;font-weight:800;font-size:22px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.ak .ops button.certa{border-color:var(--good);color:var(--good)}
+.ak .ops button.errada{border-color:var(--again);color:var(--again)}
+.ak .perg{font-size:clamp(21px,5vw,26px);font-weight:800;color:var(--fg2);margin-top:22px;line-height:1.3}
+.ak .expl{margin-top:22px;font-size:18px;line-height:1.45;background:var(--chip);border-radius:12px;padding:12px 14px;text-align:left}
+.ak .dose{display:flex;flex-direction:column;gap:8px}
+.ak .dose .btns{display:flex;gap:8px;flex-wrap:wrap}
+.ak .dose .btn{margin-top:0}
+body.sessao main h1{display:none}
+body.sessao .w{max-width:1100px}
+.ak .cardbox.largo{max-width:960px}
+.ak .coment div{font-size:16px;color:var(--muted);background:transparent;border:1px dashed var(--line)}
+.ak .coment .rot{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ak details.coment summary::before{content:"💡"}
+.ak details.coment summary{font-size:0}
+.ak .topo.largo{max-width:960px}
+.ak .tag-ok{color:var(--good);background:rgba(22,163,74,.13)}
+.ak .tag-erro{color:var(--again);background:rgba(220,38,38,.13)}
+.ak .cardbox.erro{box-shadow:0 0 0 3px var(--again)}
+.ak .ring.erro{border-color:var(--again);color:var(--again)}
+.ak .status.erro{color:var(--again)}
+.ak .vgrid .bloco{margin-top:16px}
+.ak .vgrid .divider{margin:14px 0}
+.ak .vgrid .mini{margin-top:12px}
+.ak .vgrid .timer{margin-top:18px}
+@media (min-width:760px){
+
+}
+.ak .pilula{margin-bottom:4px}
+.ak .topo{align-items:center;gap:12px}.ak .topo span{flex:1;text-align:left}.ak .vol{display:flex;align-items:center;gap:4px;font-size:15px}.ak .vol input{width:110px;accent-color:var(--teal)}
+@media (min-width:760px){
+ .ak .vgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;align-items:center}
+ .ak .vesq{padding-right:28px}
+ .ak .vdir{border-left:1px solid var(--line);padding-left:28px;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px}
+ .ak .vesq .bloco{margin-top:0}
+}
+@media (max-width:759px){.ak .vgrid{display:flex;flex-direction:column}.ak .vdir{display:contents}.ak .pilula{order:-1}.ak .vgrid .ring{width:56px;height:56px;font-size:22px}.ak .vgrid .audio{margin-top:10px}}
+.ak .auto{margin:14px auto 0;text-align:center;font-size:16px;color:var(--fg2);display:flex;gap:14px;justify-content:center;align-items:center}
+.ak .auto b{color:var(--teal);font-size:18px}
+.ak .auto a{color:var(--fg2);font-weight:700}
+.ak .nivel{width:120px;height:6px;border-radius:3px;background:var(--line);margin:10px auto 0;overflow:hidden}
+.ak .nivel i{display:block;height:100%;width:0;background:var(--teal);transition:width .05s}
+.ak .bloco .pal{font-size:clamp(30px,7vw,40px);font-weight:900}
+.ak .palpite{margin-top:10px;font-size:clamp(20px,5vw,24px);color:var(--again);font-weight:700}
+.ak .palpite span{display:block;font-size:15px;color:var(--muted);font-weight:700;margin-top:2px}
+.ak .palpite.frase{font-size:clamp(24px,6vw,30px)}
+.ak .thg-pista{font-size:clamp(32px,8vw,44px);font-weight:900;color:var(--teal)}
+.ak .sit{font-size:clamp(22px,5.5vw,28px);font-weight:800;line-height:1.3}
+.ak .inst2{font-size:17px;color:var(--muted);font-weight:800;margin-bottom:6px}
+</style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!--pdi-breve--><meta name="robots" content="noindex"><script>document.documentElement.classList.add("pdi-em-breve")</script><style>#pdi-breve{display:none}.pdi-em-breve body>*:not(#pdi-breve){display:none!important}.pdi-em-breve,.pdi-em-breve body{background:#0b3436!important}.pdi-em-breve #pdi-breve{display:block;max-width:560px;margin:0 auto;padding:16vh 24px;text-align:center;color:#fff;font:18px/1.55 'Nunito',system-ui,sans-serif}#pdi-breve h1{font-size:34px;line-height:1.15;color:#fff;margin:10px 0}#pdi-breve a{color:#ffb36b}#pdi-breve a.b{display:inline-block;background:#f78a2f;color:#fff;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:16px;margin-top:10px}</style><script type="module" src="/conta/embreve.js"></script><!--/pdi-breve--></head>
+</head>
 <body class="pdi-pg">
 <header><div class="w"><a href="/">🧊 Icy Tea Go! · Psicólogo do Inglês</a></div></header>
 <main><div class="w">
 <h1>Academia do Inglês 🏋️</h1>
 <div id="app" class="ak"><p>Carregando…</p></div>
 </div></main>
-<footer><a href="/">Todas as doses</a> · <a href="/minha-conta/">Minha conta</a> · <a href="/privacidade/">Privacidade</a></footer>
+<footer><a href="/">Todas as doses</a> · <a href="/treino/">Treino</a></footer>
 <script type="module">
-import { LIGADO, firebase, usuario, lerAluno, refAluno, esc } from '/conta/conta.js';
-import { BARALHOS } from '/treino/baralhos.js';
-import { temChave, preparar, html as notaHtml } from '/treino/nota.js';
-import { treino as reforco, missoesHtml, resumoHtml, animarResumo, doseJaFeita, ligarConta, marcoSemana } from '/conta/reforco.js';
-import { responder, filaDeHoje, misturar, resumo, dia, NOVOS_POR_DIA, responderAnki, filaAnki, ANKI, normal } from '/treino/srs.js';
+// Academia do Inglês (lançada em 25/12/2026, pedido do Thiago): três treinos do módulo 1, cada um com UM baralho.
+// Fonética e gramática: os cartões de uma dose entram quando a pessoa toca em Concluí no fim dela.
+// Vocabulário: 15 cartões novos por dia (FSRS). O progresso fica na conta (alunos/<uid>.treino).
+import { BARALHOS } from '/treino/baralhos.js?v=0289771f';
+import { normal, responder, filaDeHoje, responderAnki, filaAnki, ANKI, NOVOS_POR_DIA, dia } from '/treino/srs.js';
+import { treino as reforco, resumoHtml, animarResumo, ligarConta, missoesHtml, doseJaFeita, marcoSemana } from '/conta/reforco.js';
+import { LIGADO, firebase, usuario, lerAluno, refAluno } from '/conta/conta.js';
+let fb, user, aluno, estados = {}, hoje = dia(), pend = [], bar = null, diasTreino = [], sessao = null, erradosHoje = new Set();
+let ref;   // reforço positivo: guardado na conta quando a pessoa está logada
 const app = document.getElementById('app');
 const $ = s => app.querySelector(s);
-const SPEAK_WINDOW = 7;   // cartão 2: 3 s de preparo, 7 s para falar
-const GLOSA_DELAY = 3;    // cartão 2 com imagem: glosa depois de 3 s
-const VEZES = 3;          // cartão 1: ouve e repete 3 vezes
-// Nomes dos botões (fáceis de trocar)
-const BOTAO = { nao: 'De novo', sim: 'Seguir', nao1: 'ficou longe do nativo', sim1: 'ficou perto do nativo (85%)',
-  proximo: 'Próximo', contesto: 'Acredito que acertei' };
-// Brincadeiras com o nome (ThiaGO!), combinadas com o Thiago em 18/12/2026: poucas, só em momentos de emoção.
-// Let's ThiaGO! no botão da primeira sessão da vida; ThiaGO GO! na volta depois de 2 dias ou mais sem treino;
-// ThiaGOU! a cada 7 dias de treino (reforco.js). false = tudo neutro (por exemplo, numa licença).
-const BRINCADEIRAS = true;
-let diasTreino = [];   // dias com pelo menos uma resposta no treino (treino.d.<dia>.r)
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const PREP = 3, FALA = 10, VEZES = 3, VOLTA = 3;   // VOLTA: o cartão errado volta 3 cartões depois (no site, 3 minutos)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const AZ = temChave();          // nota de pronúncia da Azure (só com chave salva neste navegador)
-const MIC2 = !!(SR || AZ);      // cartão 2 conferido pelo microfone
 const PLAY = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M56.502,32.301l-37.502,20.101l0.329,-40.804l37.173,20.703Z"/></svg>';
-let fb, user, estados = {}, hoje = dia();
-let ref;   // reforço positivo: criado depois do login, para ler e gravar na conta
-let pend = [];   // cartões errados que voltam em alguns minutos: { c, at }
-let sessao = null, inicioSessao = 0;   // sessão atual (para o painel medir a duração)
-let bar = null, fila = [], feitos = 0, totalSessao = 0, erradosHoje = new Set(), som = null, timers = [], lado = null, atual = null;
-let mic = null, chao = 0.005;   // microfone e nível de ruído da sala
-let escuta = null;         // detector de voz do cartão 1 em andamento
-let gravacao = null;       // URL da 3ª tentativa
-let rec = null, ouvido = null, acertou = false;   // reconhecimento do cartão 2
-let az = null, nota = null, azPend = null;        // Azure: reconhecedor pronto, resultado, espera
+const TAG = { add: 'COMPLETE E FALE', mod: 'MODIFIQUE E FALE', cor: 'CORRIJA E FALE', cri: 'CRIE E FALE', ler: 'LEIA E FALE', pro: '⚠️ RECALL DE FÁBRICA', voc: 'OLHE A PISTA E FALE' };
+let fila = [], feitos = 0, acertos = 0, total = 0, nome = '', som = null, timers = [], lado = null, atual = null;
+let historico = [], mic = null, chao = 0.005, escuta = null, gravacao = null, rec = null, ouvido = null, acertou = false;
 
 const esperar = ms => new Promise(r => timers.push(setTimeout(r, ms)));
 function limpar() { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; if (escuta) { escuta.cancelar(); escuta = null; } }
 function pararSR() { if (rec) { rec.onend = rec.onresult = null; try { rec.abort(); } catch (e) {} rec = null; } }
-const semTags = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
-const alvoDe = c => normal(semTags(c.en || c.bloco));
 const botaoAudio = (id = '') => '<button class="replay-button" data-play' + (id ? ' id="' + id + '"' : '') + ' aria-label="Ouvir">' + PLAY + '</button>';
-
 function tocar(url) {
   return new Promise(res => {
     if (!url) return res();
@@ -167,56 +205,21 @@ function tocar(url) {
     som.play().catch(() => res());
   });
 }
-
-// ---------- Microfone: só mede o volume, nada sai do aparelho ----------
 async function ligarMic() {
   if (mic) return mic;
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const analisador = ctx.createAnalyser(); analisador.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analisador);
-  mic = { stream, ctx, analisador };
-  return mic;
+  return mic = { stream, ctx, analisador };
 }
-function volume() {
-  const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d);
-  let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length);
-}
-// Espera a pessoa falar e calar. Resolve quando termina a fala (ou cancela). gravar: devolve a URL do áudio.
-function esperarFalaVolume(gravar) {
-  let cancelado = false, it, gr = null, pedacos = [];
-  const p = new Promise(res => {
-    if (mic.ctx.state === 'suspended') mic.ctx.resume();
-    if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
-    let falando = 0, calado = 0, comecou = false, t0 = Date.now(), inicioFala = 0;
-    it = setInterval(() => {
-      if (cancelado) return;
-      const v = volume();
-      chao = v < chao ? v : Math.min(0.05, chao * 1.003);           // ruído da sala: o mínimo recente, sobe devagar
-      const limiar = Math.max(0.0008, 2.5 * chao);   // microfone sem ganho automático (Android): a voz chega baixa
-      if (!comecou) {
-        falando = v > limiar ? falando + 1 : 0;
-        if (falando >= 4) { comecou = true; inicioFala = Date.now(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
-      } else {
-        calado = v > limiar ? 0 : calado + 1;
-        if (calado >= 14 || Date.now() - inicioFala > 8000) {   // 700 ms de silêncio encerra a tentativa
-          clearInterval(it);
-          if (gr) { gr.onstop = () => res(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else res(true);
-        }
-      }
-    }, 50);
-  });
-  escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); } };
-  return p;
-}
-
-// Escuta pelo reconhecimento de voz do Google: ouve voz baixa e não trava o volume do Android.
-// Só segue quando a pessoa fala (nunca sozinho). Com a Azure (microfone aberto) ou sem reconhecimento, usa o volume.
+function volume() { const d = new Float32Array(mic.analisador.fftSize); mic.analisador.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); }
+// Microfone SEM filtro de eco: com o filtro, o Android entra em "modo chamada" e trava o botão de volume (teste do Thiago, 18/12).
 function desligarMic() { if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.ctx.close(); } catch (e) {} mic = null; }
-async function esperarFala(gravar) {
-  // Pelo volume, não pelo reconhecimento: no Android o reconhecimento apita a cada vez que liga (Thiago, 18/12).
-  if (!mic) { try { await ligarMic(); } catch (e) { return false; } }
-  return esperarFalaVolume(gravar);
+// Escuta pelo reconhecimento de voz do Google: ouve voz baixa sem o ganho do microfone e não trava o volume do Android.
+// Só segue quando a pessoa fala (nunca sozinho). Sem reconhecimento no navegador, usa o volume.
+function esperarFala(gravar, aoComecar) {
+  return esperarFalaVolume(gravar, aoComecar);   // sem bipe: o Google só liga no cartão de resposta (cada vez que ele liga, o Android apita)
   let acabou = false, r = null, fimT = null;
   const parar = () => { clearTimeout(fimT); if (r) { r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} r = null; } };
   return new Promise(res => {
@@ -229,7 +232,7 @@ async function esperarFala(gravar) {
       r.onresult = ev => {
         const t = [...ev.results].map(x => x[0].transcript).join(' ').trim();
         if (!t) return;
-        if (!ouviu) { ouviu = true; const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; }
+        if (!ouviu) { ouviu = true; if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; }
         clearTimeout(fimT);
         fimT = setTimeout(() => acabar(true), ev.results[ev.results.length - 1].isFinal ? 150 : 1200);
       };
@@ -247,79 +250,87 @@ document.addEventListener('visibilitychange', () => {
   app.innerHTML = topo() + '<div class="cardbox"><div class="status1">Pausado ⏸️</div><button class="btn" id="retomar">Continuar</button></div>';
   ligar(atual); $('#retomar').onclick = () => mostrar();
 });
+function esperarFalaVolume(gravar, aoComecar) {
+  let cancelado = false, it, gr = null, pedacos = [];
+  escuta = { cancelar: () => { cancelado = true; clearInterval(it); if (gr && gr.state !== 'inactive') gr.stop(); desligarMic(); } };
+  return (async () => {
+    try { await ligarMic(); } catch (e) { return false; }
+    if (cancelado) { desligarMic(); return false; }
+    return new Promise(res => {
+      if (mic.ctx.state === 'suspended') mic.ctx.resume();
+      if (gravar && window.MediaRecorder) { gr = new MediaRecorder(mic.stream); gr.ondataavailable = e => pedacos.push(e.data); gr.start(); }
+      let falando = 0, calado = 0, comecou = false, inicioFala = 0, ultimos = [], ticks = 0, pico = 0;
+      it = setInterval(() => {
+        if (cancelado) return;
+        const v = volume();
+        const nv = document.getElementById('nivel'); // Piso de ruído = o nível que fica abaixo de 80% das últimas ~5 s (ventilador, AGC). Aprende com o ruído e não com a voz.
+        historico.push(v); if (historico.length > 100) historico.shift();
+        chao = [...historico].sort((a, b) => a - b)[Math.floor(historico.length * 0.2)];
+        const limiar = Math.max(0.004, 2.5 * chao);
+        if (nv) nv.style.width = Math.min(100, Math.round(v / limiar * 50)) + '%';
+        if (++ticks <= 6 && historico.length < 30) return;   // primeiros 0,3 s: só mede o ambiente
+        if (!comecou) { ultimos.push(v > limiar); if (ultimos.length > 5) ultimos.shift(); falando = ultimos.filter(Boolean).length; if (falando >= 3) { comecou = true; inicioFala = Date.now(); if (aoComecar) aoComecar(); const st = $('#status1'); if (st) st.textContent = 'Ouvindo… 🎙️'; if (lado === 'verso' && $('#sub')) $('#sub').textContent = 'ouvindo…'; } }
+        else { pico = Math.max(pico, v); calado = v > Math.max(limiar, 0.15 * pico) ? 0 : calado + 1;
+          if (calado >= 14 || Date.now() - inicioFala > 8000) { clearInterval(it);
+            const fim = r => { desligarMic(); res(r); };
+            if (gr) { gr.onstop = () => fim(URL.createObjectURL(new Blob(pedacos, { type: gr.mimeType }))); gr.stop(); } else fim(true); } }
+      }, 50);
+    });
+  })();
+}
 
+const PRIMEIRA = { fon: 'Fonética 1', gra: 'Gramática 61' };
+const concluida = id => !!(aluno && aluno.marcas && aluno.marcas[id] && aluno.marcas[id].c);
+const cartoesDe = b => b.modo === 'anki' ? b.cartoes : b.cartoes.filter(c => concluida(c.dose));
+function embaralhar(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Fila do dia: cartões novos primeiro, depois as revisões, misturadas (decisão do Thiago, 18/12).
 function filaDo(b) {
-  if (b.modo === 'anki') { const f = filaAnki(b.cartoes, estados, hoje); return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...misturar(f.rev, f.novos)] }; }
-  const novosHoje = b.cartoes.filter(c => c.tipo === 1 && estados[c.id]?.v === hoje).length;
-  const f = filaDeHoje(b.cartoes, estados, hoje, novosHoje);
-  return { rev: f.rev.length, novos: f.novos.length, lista: misturar(f.rev, f.novos) };
+  const cs = cartoesDe(b);
+  if (b.modo === 'anki') {
+    const f = filaAnki(cs, estados, hoje);
+    return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...f.novos, ...embaralhar(f.rev)] };
+  }
+  const novosHoje = cs.filter(c => c.tipo === 1 && estados[c.id] && estados[c.id].v === hoje).length;
+  const f = filaDeHoje(cs, estados, hoje, novosHoje);
+  return { rev: f.rev.length, novos: f.novos.length, lista: [...f.novos, ...embaralhar(f.rev)] };
 }
-
-function semTreino() {   // dias inteiros sem treino desde o último, contando até ontem
-  const ult = diasTreino.filter(d => d < hoje).sort().pop();
-  if (!ult || diasTreino.includes(hoje)) return 0;
-  return Math.round((new Date(hoje + 'T12:00') - new Date(ult + 'T12:00')) / 864e5) - 1;
-}
-
 function inicio() {
-  limpar(); pararSR(); lado = null;
-  const estreia = BRINCADEIRAS && !diasTreino.length && !Object.keys(estados).length;
-  const volta = BRINCADEIRAS && semTreino() >= 2;
-  app.innerHTML = (volta ? '<div class="box" style="border-color:#f78a2f"><p style="margin:0"><b>ThiaGO GO! 📣</b> Que bom te ver de volta. Hoje é só retomar, um cartão de cada vez.</p></div>' : '') +
-  BARALHOS.map((b, i) => {
-    const f = filaDo(b), r = resumo(b.cartoes, estados, hoje);
-    const lim = b.modo === 'anki' ? ANKI.novosPorDia : NOVOS_POR_DIA;
+  limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');
+  app.innerHTML = BARALHOS.map((b, i) => {
+    const f = filaDo(b), liberados = cartoesDe(b).length;
+    const vistos = b.cartoes.filter(c => estados[c.id]).length;
+    let corpo;
+    if (!liberados) corpo = '<p style="margin:8px 0 0">Os cartões chegam quando você tocar em <b>Concluí</b> no fim da ' + PRIMEIRA[b.id] + '.</p>';
+    else corpo = '<ul class="lista"><li>Cartões novos: <b>' + f.novos + '</b></li><li>Revisões para hoje: <b>' + f.rev + '</b></li>' +
+      '<li>Já vistos: ' + vistos + ' de ' + (b.modo === 'anki' ? b.cartoes.length : liberados) + '</li></ul>';
     return '<div class="box"><div class="baralho"><b>' + esc(b.nome) + '</b>' +
-      ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">' + (estreia ? "Let's ThiaGO! 🚀" : 'Começar') + '</button>' : '<span>Nada para hoje. 🎉</span>') + '</div>' +
-      '<ul class="lista"><li>Revisões para hoje: <b>' + f.rev + '</b></li><li>Cartões novos: <b>' + f.novos + '</b> (até ' + lim + ' por dia)</li>' +
-      '<li>Já vistos: ' + r.vistos + ' de ' + r.total + (b.modo === 'anki' ? '' : ' · aposentados: ' + r.aposentados) + '</li></ul></div>';
-  }).join('') +
-  missoesHtml() +
-  '<div class="box"><p style="margin:0">🎙️ O treino é falado. Faça num lugar quieto, onde dê para falar em voz alta, e permita o microfone quando o navegador pedir.</p></div>';
+      ((f.rev + f.novos) ? '<button class="btn" data-bar="' + i + '" style="margin-top:0">Começar</button>' : (liberados ? '<span>Nada para hoje. 🎉</span>' : '')) + '</div>' + corpo + '</div>';
+  }).join('') + missoesHtml() +
+    '<div class="box"><p style="margin:0">🎙️ O treino é falado. Faça um treino de cada vez, num lugar onde dê para falar em voz normal, e permita o microfone quando o navegador pedir. Funciona melhor no Chrome.</p></div>';
   app.querySelectorAll('[data-bar]').forEach(btn => btn.onclick = async () => {
-    try { await ligarMic(); } catch (e) {
-      app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>');
-      return;
-    }
-    bar = BARALHOS[+btn.dataset.bar]; if (!sessao) inicioSessao = Date.now(); fila = filaDo(bar).lista; pend = []; totalSessao = fila.length; feitos = 0; erradosHoje = new Set(); mostrar();
+    try { await ligarMic(); desligarMic(); } catch (e) { alertaMic(); return; }
+    bar = BARALHOS[+btn.dataset.bar]; nome = bar.nome;
+    fila = filaDo(bar).lista.map(c => ({ ...c, f: c.tipo === 1 ? 'S' : 'T' }));
+    pend = []; total = fila.length; feitos = 0; acertos = 0; erradosHoje = new Set();
+    document.body.classList.add('sessao'); mostrar();
   });
 }
-
-function topo() {
-  return '<div class="topo"><span>' + esc(bar.nome) + ' · ' + Math.min(feitos + 1, totalSessao) + ' de ' + totalSessao + '</span><a href="#" id="parar">Parar</a></div>';
+// Só faltam cartões que voltam daqui a pouco (3 minutos depois do erro): mostra a contagem e retoma sozinho.
+function aguardar() {
+  lado = null;
+  const prox = Math.min(...pend.map(x => x.at));
+  app.innerHTML = topo() + '<div class="box" style="text-align:center"><p>Falta só revisar o que você errou.</p><p style="font-size:28px;font-weight:800" id="espera"></p><p>O cartão volta sozinho.</p></div>';
+  $('#parar').onclick = e => { e.preventDefault(); inicio(); };
+  const t = setInterval(() => {
+    const el = $('#espera'); if (!el) return clearInterval(t);
+    const seg = Math.max(0, Math.ceil((prox - Date.now()) / 1000));
+    el.textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
+    if (seg <= 0) { clearInterval(t); mostrar(); }
+  }, 250);
+  timers.push(t);
 }
-const ctx = c => c.contexto ? '<div class="contexto">' + c.contexto + '</div>' : '';
-
-function frente1() {
-  return '<div class="cardbox"><div class="tag">OUÇA E REPITA EM SEQUÊNCIA · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
-    '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div></div>';
-}
-function frente2(c) {
-  let pista;
-  if (c.lacuna) pista = '<div class="bloco lacuna">' + c.lacuna + '</div><div class="glosa">' + c.glosa + '</div>' + ctx(c);
-  else if (c.imagem) pista = '<div class="img img-big">' + c.imagem + '</div><div id="glosaHint" class="glosa glosa-hint">' + c.glosa + '</div>';
-  else pista = '<div class="bloco">' + c.glosa + '</div>';
-  return '<div class="cardbox"><div class="tag">OLHE A PISTA E FALE</div>' + pista +
-    '<div class="timer"><div id="ring" class="ring">3</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div>' +
-    (MIC2 ? '<div class="mic" id="mic"></div>' : '') + '</div>';
-}
-function verso(c) {
-  const t1 = c.tipo === 1;
-  const audios = t1
-    ? '<div class="tres" id="tres"><i></i><span></span><i></i><span></span><i></i></div><div class="cont" id="cont"></div>'
-    : '<div class="audio">' + botaoAudio() + '</div>';
-  return '<div class="cardbox"><div class="tag' + (t1 ? '' : ' tag-teal') + '">' + (t1 ? 'OUÇA E REPITA JUNTO · 3X' : 'COMPARE COM O NATIVO') + '</div>' +
-    '<div class="bloco">' + c.bloco + '</div><div class="thiagues">' + c.thiagues + '</div>' + audios + '<div class="divider"></div>' +
-    '<div class="glosa">' + c.glosa + '</div>' + ctx(c) +
-    (c.mini ? (t1 ? '<div class="mini"><div>' + c.mini + '</div></div>' : '<details class="mini"><summary>gramática</summary><div>' + c.mini + '</div></details>') : '') +
-    (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') +
-    (nota ? notaHtml(nota) : !t1 && SR ? ouviHtml() : '') + '</div>';
-}
-function ouviHtml() {
-  if (acertou) return '<div class="ouvi ok">🎤 Ouvi: <b>' + esc(ouvido) + '</b> ✓</div>';
-  return '<div class="ouvi nao">🎤 ' + (ouvido ? 'Ouvi: <b>' + esc(ouvido) + '</b> ✗' : 'Não ouvi a frase.') + '</div>';
-}
-
+function alertaMic() { app.insertAdjacentHTML('afterbegin', '<div class="box" style="border-color:var(--again)"><b>O treino precisa do microfone.</b> Clique no cadeado ao lado do endereço, permita o microfone e recarregue a página.</div>'); }
+const topo = (largo) => '<div class="topo' + (largo ? ' largo' : '') + '"><span>' + esc(nome) + ' · ' + Math.min(feitos + 1, total) + ' de ' + total + '</span><a href="#" id="parar">Parar</a></div>';
 function ligar(c) {
   $('#parar').onclick = e => { e.preventDefault(); inicio(); };
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(b.id === 'voce' ? gravacao : c.audio));
@@ -332,22 +343,31 @@ function mostrar() {
   if (!fila.length && pend.length) return aguardar();
   if (!fila.length) return fim();
   const c = atual = fila[0];
-  lado = 'frente'; ouvido = null; acertou = false; nota = null; azPend = null;
-  if (az) { az.then(x => x.fechar()).catch(() => {}); az = null; }
-  if (AZ && mic) { az = preparar(semTags(c.en || c.bloco).replace(/\s+/g, ' ').trim(), mic.stream); az.catch(() => {}); }
+  lado = 'frente'; ouvido = null; acertou = false;
   if (gravacao) { URL.revokeObjectURL(gravacao); gravacao = null; }
-  if (c.tipo === 1) {
-    app.innerHTML = topo() + frente1(c);
+  if (c.f === 'S') {
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">REPITA DEPOIS · 3X</div><div class="audio audio-big">' + botaoAudio() + '</div>' +
+      '<div class="vezes" id="vezes">' + '<i></i>'.repeat(VEZES) + '</div><div class="status1" id="status1">Ouça…</div><div class="nivel" title="o que o microfone ouve"><i id="nivel"></i></div></div>';
     ligar(c); sombra(c);
-  } else {
-    app.innerHTML = topo() + frente2(c) + (MIC2 ? '' : '<div class="barra"><button id="virar">Mostrar resposta</button></div>');
+  } else if (c.f === 'D') {
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag tag-teal">O QUE VOCÊ ACHA?</div><div class="perg">' + esc(c.perg) + '</div><div class="ops">' +
+      c.ops.map(o => '<button data-op="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div><div id="res"></div></div>';
     ligar(c);
-    if (!MIC2) $('#virar').onclick = () => mostrarVerso();
+    app.querySelectorAll('[data-op]').forEach(b => b.onclick = () => escolher(c, b.dataset.op));
+  } else {
+    const pista = c.pista.replace('___', '<span class="gap"></span>');
+    app.innerHTML = topo() + '<div class="cardbox"><div class="tag">' + TAG[c.op] + '</div><div class="instr">' + esc(c.instr) + '</div>' +
+      '<div class="bloco">' + pista + '</div>' +
+      (c.opcoes ? '<div class="chips">' + c.opcoes.split('·').map(o => '<span>' + esc(o.trim()) + '</span>').join('') + '</div>' : '') +
+      (c.op === 'add' || c.op === 'voc' ? '<div class="glosa">' + esc(c.glosa) + '</div>' : '') + (c.op === 'voc' && c.contexto ? '<div class="contexto">' + c.contexto + '</div>' : '') +
+      '<div class="timer"><div id="ring" class="ring">' + PREP + '</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE...</div><div id="sub" class="sub">&nbsp;</div></div></div>' +
+      (SR ? '<div class="mic" id="mic"></div>' : '') + '</div>' + (SR ? '' : '<div class="barra"><button id="virar">Mostrar resposta</button></div>');
+    ligar(c);
+    if (!SR) $('#virar').onclick = () => verso();
     contagem(c);
   }
 }
 
-// Cartão 1: toca, espera a fala; 3 vezes. Na 3ª, grava e vira sozinho.
 async function sombra(c) {
   const eu = c;
   for (let k = 0; k < VEZES; k++) {
@@ -358,79 +378,64 @@ async function sombra(c) {
     await esperar(250);
     const st2 = $('#status1'); if (!st2) return;
     st2.textContent = 'Sua vez: repita em voz alta 🗣️';
-    const ultima = k === VEZES - 1;
-    const pn = ultima && az ? az.then(x => x.ouvir()).catch(e => ({ erro: String(e) })) : null;
-    await esperarFala(false);
-    if (pn) { const st3 = $('#status1'); if (st3) st3.textContent = 'Conferindo…'; nota = await Promise.race([pn, new Promise(ok => setTimeout(() => ok({ erro: 'demorou demais' }), 5000))]); }
+    const r = await esperarFala(false);
     escuta = null;
     if (atual !== eu || lado !== 'frente') return;
+    if (typeof r === 'string') gravacao = r;
     const v = app.querySelectorAll('#vezes i'); if (v[k]) v[k].classList.add('ok');
   }
-  mostrarVerso();
+  verso();
 }
 
-// Cartão 2: contagem, microfone nos 7 s; acerto vira na hora.
 function contagem(c) {
-  const g = $('#glosaHint');
-  if (g) timers.push(setTimeout(() => g.classList.add('show'), GLOSA_DELAY * 1000));
-  let n = 3;
+  let n = PREP;
   const t = setInterval(() => {
     const ring = $('#ring'); if (!ring) return clearInterval(t);
     n--;
     if (n > 0) { ring.textContent = n; return; }
     clearInterval(t);
     $('#status').textContent = 'FALE AGORA! 🗣️'; $('#status').classList.add('go'); ring.classList.add('go');
-    let left = SPEAK_WINDOW; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
-    if (AZ && az) avaliar(c); else if (SR) reconhecer(c);
+    let left = FALA; ring.textContent = left; $('#sub').textContent = 'segundos restantes';
+    if (SR) reconhecer(c);
     const t2 = setInterval(() => {
       const r = $('#ring'); if (!r) return clearInterval(t2);
       left--;
       if (left > 0) { r.textContent = left; return; }
       clearInterval(t2);
       r.textContent = '–'; r.classList.remove('go'); r.classList.add('end');
-      $('#status').textContent = 'TEMPO ESGOTADO'; $('#status').classList.remove('go'); $('#status').classList.add('end');
-      if (MIC2) fimDoTempo(c);
-      else $('#sub').textContent = matchMedia('(pointer:fine)').matches ? 'Aperte espaço para conferir.' : 'Toque em Mostrar resposta.';
+      $('#status').textContent = 'TEMPO ESGOTADO'; $('#status').classList.remove('go');
+      if (SR) fimDoTempo(c); else $('#sub').textContent = 'Toque em Mostrar resposta.';
     }, 1000);
     timers.push(t2);
   }, 1000);
   timers.push(t);
 }
+const norm2 = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
+const bate = (a, c) => [c.en, ...(c.aceitas || [])].some(t => normal(a) === normal(t) || norm2(a) === norm2(t));
 function reconhecer(c) {
-  const alvo = alvoDe(c), m = $('#mic');
+  const alvo = normal(c.en), m = $('#mic');
   rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = true;
   if (m) m.textContent = '🎤 ouvindo…';
   rec.onresult = ev => {
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
       const alts = [...ev.results[i]].map(x => x.transcript.trim());
-      const certo = alts.find(a => normal(a) === alvo);
-      if (certo) { ouvido = certo; acertou = true; pararSR(); return mostrarVerso(); }
+      const certo = alts.find(a => bate(a, c));
+      if (certo) { ouvido = certo; acertou = true; pararSR(); return verso(); }
       if (ev.results[i].isFinal || !ouvido) ouvido = alts[0];
     }
     if (m && ouvido) m.textContent = '🎤 ' + ouvido;
   };
-  rec.onend = () => { if (rec && lado === 'frente') { try { rec.start(); } catch (e) {} } };   // reinicia se o Chrome parar antes do tempo
+  rec.onend = () => { if (rec && lado === 'frente') { try { rec.start(); } catch (e) {} } };
   try { rec.start(); } catch (e) {}
 }
-function avaliar(c) {
-  const m = $('#mic'), eu = c; if (m) m.textContent = '🎤 ouvindo…';
-  azPend = az.then(x => x.ouvir()).catch(e => ({ erro: String(e) })).then(a => {
-    azPend = null;
-    if (atual !== eu || (lado !== 'frente' && lado !== 'esperando')) return;
-    nota = a; ouvido = a.texto || ''; acertou = !!a.passou;
-    if (a.nada && lado === 'frente') return;   // não ouviu: espera o tempo acabar
-    mostrarVerso();
-  });
-}
 function fimDoTempo(c) {
-  if (AZ && az) { if (!azPend) return mostrarVerso(); lado = 'esperando'; timers.push(setTimeout(() => { if (lado === 'esperando') mostrarVerso(); }, 4000)); return; }
-  if (!rec) return mostrarVerso();
+  if (!rec) return verso();
   const r = rec; rec = null; lado = 'esperando';
-  let feito = false; const segue = () => { if (feito) return; feito = true; mostrarVerso(); };
-  r.onend = segue; r.onresult = ev => {   // último resultado depois do stop
+  let feito = false; const segue = () => { if (feito) return; feito = true; verso(); };
+  r.onend = segue; r.onresult = ev => {
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
       const alts = [...ev.results[i]].map(x => x.transcript.trim());
-      const certo = alts.find(a => normal(a) === alvoDe(c));
+      const certo = alts.find(a => bate(a, c));
       if (certo) { ouvido = certo; acertou = true; } else if (ev.results[i].isFinal) ouvido = alts[0];
     }
   };
@@ -438,85 +443,138 @@ function fimDoTempo(c) {
   timers.push(setTimeout(segue, 1500));
 }
 
-function mostrarVerso() {
+function verso() {
   limpar();
   const c = atual; lado = 'verso';
-  let barra;
-  if (c.tipo === 1) {
-    barra = '<div class="barra" id="barra1"><div class="col"><button class="good" id="comecar">▶ Começar<small>ouça e repita junto · 3x</small></button><span class="tecla">espaço</span></div></div>';
-  } else if (!MIC2) {
-    barra = '<div class="barra"><div class="col"><button class="again" id="denovo">' + BOTAO.nao + (c.tipo === 1 ? '<small>' + BOTAO.nao1 + '</small>' : '') + '</button><span class="tecla">tecla Z</span></div>' +
-      '<div class="col"><button class="good" id="bom">' + BOTAO.sim + (c.tipo === 1 ? '<small>' + BOTAO.sim1 + '</small>' : '') + '</button><span class="tecla">espaço</span></div></div>';
-  } else {
-    barra = '<div class="barra"><div class="col"><button class="' + (acertou ? 'good' : 'again') + '" id="proximo">' + BOTAO.proximo +
-      '<small>' + (acertou ? 'conta como acerto' : 'conta como erro') + '</small></button><span class="tecla">espaço</span></div></div>' +
-      (acertou ? '' : '<p class="contesto"><a href="#" id="contesto">' + BOTAO.contesto + '</a></p>');
-  }
-  app.innerHTML = topo() + verso(c) + barra;
+  const t1 = c.f === 'S';
+  const audios = '<div class="audio">' + botaoAudio() + '</div>';
+  const ouvi = '';
+  const contesto = !t1 && SR && !acertou ? '<p class="contesto"><a href="#" id="contesto">Acredito que acertei</a></p>' : '';
+  const timer = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">PREPARE-SE: REPITA DEPOIS · 1X</div><div id="sub" class="sub">ouça e, quando o círculo ficar laranja, fale</div></div></div>' +
+    '<div class="trilha" id="trilha"><b><span></span><span></span><span></span><span></span></b></div>';
+  const nJ = vezesJunto(c);
+  const timerT1 = '<div class="timer" id="vtimer"><div id="ring" class="ring">' + tempoLeitura(c) + '</div><div class="timer-txt"><div id="status" class="status">' +
+    'PREPARE-SE: REPITA JUNTO · 3X</div><div id="sub" class="sub">fale junto com o áudio, quando o círculo ficar verde</div></div></div>' +
+    '<div class="trilha" id="trilha">' + Array.from({ length: nJ * 3 - 2 }, (_, k) => k % 3 === 0 ? '<b><span></span><span></span><span></span><span></span></b>' : '<i></i>').join('') + '</div>';
+  const erro = !t1 && !acertou;
+  const tag = t1 ? '<div class="pilula"><div class="tag">CONFIRA O QUE VOCÊ REPETIU</div></div>'
+    : erro ? '<div class="pilula"><div class="tag tag-erro">✗ ERROU · VOLTA DAQUI A POUCO</div></div>'
+    : '<div class="pilula"><div class="tag tag-ok">✓ ACERTOU</div></div>';
+  const coment = c.mini ? (t1 ? '<div class="mini coment"><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></div>' : '<details class="mini coment" id="coment"><summary>💡</summary><div><span class="rot">💡 Comentário</span>' + c.mini + '</div></details>') : '';
+  app.innerHTML = topo(true) + '<div class="cardbox largo' + (erro ? ' erro' : '') + '"><div class="vgrid">' +
+    '<div class="vesq"><div class="bloco">' + (c.bloco || esc(c.en)) + '</div><div class="thiagues">' + esc(c.thg) + '</div>' + audios +
+    '<div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div>' + (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') + '</div>' +
+    '<div class="vdir">' + tag + coment + (t1 ? timerT1 : timer) + '</div></div></div>' + contesto;
   ligar(c);
-  if (c.tipo !== 1) tocar(c.audio);
-  if (!matchMedia('(pointer:fine)').matches) app.querySelectorAll('.tecla').forEach(t => t.remove());
-  if ($('#comecar')) $('#comecar').onclick = () => junto(c);
-  else if ($('#proximo')) {
-    $('#proximo').onclick = () => responde(c, acertou);
-    if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(c, true, true); };
-  } else {
-    $('#denovo').onclick = () => responde(c, false);
-    $('#bom').onclick = () => responde(c, true);
-  }
+  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
+  automatico(c, t1);
 }
-// Verso do cartão 1: contagem de 2 s, nativo, 3 vezes; os botões só aparecem depois da 3ª.
-async function junto(c) {
-  lado = 'junto';
-  const b = $('#barra1'); if (b) b.style.visibility = 'hidden';
-  for (let k = 0; k < VEZES; k++) {
-    for (const n of [2, 1]) { const ct = $('#cont'); if (!ct || atual !== c) return; ct.textContent = n; await esperar(1000); }
-    const ct = $('#cont'); if (!ct || atual !== c) return;
-    ct.textContent = 'Repita junto 🗣️';
-    await tocar(c.audio);
-    if (atual !== c || lado !== 'junto') return;
-    const bol = app.querySelectorAll('#tres i'), lin = app.querySelectorAll('#tres span');
-    if (bol[k]) { bol[k].classList.add('ok'); bol[k].textContent = '✓'; }
-    if (lin[k]) lin[k].classList.add('ok');
+// Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
+// ~3 s para se situar + ~3,5 palavras por segundo; entre 7 e 10 s. Cartão 2: 3 s (comentário recolhido).
+function vezesJunto(c) { return 3; }   // 19/12 (Thiago): só dois modos e números fixos: cartão 1 = 3x, cartão 2 = 1x
+(function () {   // estilo da trilha do fale junto
+  const st = document.createElement('style');
+  st.textContent = '.trilha{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}' +
+    '.trilha i{width:9px;height:9px;border-radius:50%;background:#7d8d97;transition:background .2s}.trilha i.on{background:#2fbf71}' +
+    '.trilha b{width:40px;height:40px;border-radius:50%;border:2px solid #7d8d97;display:flex;align-items:center;justify-content:center;gap:3px;transition:border-color .2s}' +
+    '.trilha b span{width:4px;height:8px;border-radius:2px;background:#7d8d97}.trilha b.on{border-color:#2fbf71}.trilha b.on span{background:#2fbf71}' +
+    '.trilha b.tocando span{animation:onda .6s ease-in-out infinite}.trilha b.tocando span:nth-child(2){animation-delay:.15s}' +
+    '.trilha b.tocando span:nth-child(3){animation-delay:.3s}.trilha b.tocando span:nth-child(4){animation-delay:.45s}' +
+    '@keyframes onda{0%,100%{height:6px}50%{height:20px}}' +
+    '.trilha b.ouvindo{border-color:#7d8d97}.trilha b.ouvindo span{background:#7d8d97}' +
+    '.trilha b.suavez{border-color:#f28c28;animation:pulsa 1s ease-in-out infinite}.trilha b.suavez span{background:#f28c28}' +
+    '@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}';
+  document.head.appendChild(st);
+})();
+function tempoLeitura(c) {
+  if (c.f !== 'S') return 3;
+  const txt = [c.en, c.thg, c.glosa, (c.mini || '').replace(/<[^>]+>/g, '')].join(' ');
+  return Math.min(10, Math.max(5, Math.round(2 + txt.split(/\s+/).length / 4)));   // 19/12: palavra curta 5 s, mais texto 6-7, frase longa até 10
+}
+async function automatico(c, t1) {
+  let pausado = false;
+  const bom = t1 || acertou;
+  const vivo = () => atual === c && lado === 'verso' && !pausado;
+  const pausar = () => {
+    if (pausado) return; pausado = true; limpar();
+    const r = $('#ring'); if (r) { r.textContent = '❚❚'; r.className = 'ring end'; r.style.fontSize = '18px'; }
+    $('#status').textContent = 'PAUSADO'; $('#status').classList.remove('go'); $('#sub').textContent = '';
+    app.insertAdjacentHTML('beforeend', '<div class="barra"><div class="col"><button class="' + (bom ? 'good' : 'again') + '" id="seguir">Seguir</button></div></div>');
+    $('#seguir').onclick = () => responde(bom);
+  };
+  app.querySelector('.cardbox').addEventListener('click', pausar);
+  const cm = $('#coment'); if (cm) cm.addEventListener('toggle', () => { if (cm.open) pausar(); });
+  for (let n = tempoLeitura(c); n > 0; n--) {
+    if (!vivo()) return;
+    $('#ring').textContent = n;
+    await esperar(1000);
   }
-  $('#cont').textContent = '';
+  if (!vivo()) return;
+  if (t1) {   // shadowing raiz: o nativo fala e a pessoa fala JUNTO (o microfone não separa as duas vozes, então não confere)
+    // 19/12 (Thiago): trilha na base do cartão. Círculo grande = toca o áudio (fale junto); pontinhos acendem a cada 0,5 s até o próximo.
+    const tr = [...app.querySelectorAll('#trilha > *')];
+    const r1 = $('#ring'); r1.textContent = '🗣️'; r1.classList.add('go');
+    $('#status').textContent = 'REPITA JUNTO COM O ÁUDIO'; $('#status').classList.add('go'); $('#sub').textContent = 'siga a trilha';
+    for (let k = 0; k < vezesJunto(c); k++) {
+      if (!vivo()) return;
+      const b = tr[k * 3]; b.classList.add('on', 'tocando');
+      await tocar(c.audio);
+      b.classList.remove('tocando');
+      if (!vivo()) return;
+      if (k < vezesJunto(c) - 1) {
+        for (let j = 1; j <= 2; j++) { await esperar(500); if (!vivo()) return; tr[k * 3 + j].classList.add('on'); }
+        await esperar(500);
+      }
+    }
+    await esperar(600);
+    if (vivo()) responde(true);
+    return;
+  }
+  const b1 = app.querySelector('#trilha b');
+  const r = $('#ring'); r.textContent = '👂'; $('#status').textContent = 'OUÇA…'; $('#sub').textContent = '';
+  if (b1) b1.classList.add('ouvindo', 'tocando');
+  await tocar(c.audio);
+  if (b1) b1.classList.remove('ouvindo', 'tocando');
+  if (!vivo()) return;
+  if (b1) b1.classList.add('suavez');
+  r.textContent = '🎙'; r.classList.add(bom ? 'go' : 'erro');
+  $('#status').textContent = bom ? 'SUA VEZ: REPITA' : 'SUA VEZ: REPITA O CERTO'; $('#status').classList.add(bom ? 'go' : 'erro');
+  $('#sub').textContent = 'o cartão segue quando você fala';
+  let falou = false;
+  timers.push(setTimeout(() => { if (!falou && vivo()) pausar(); }, 7000));
+  await esperarFala(false, () => { falou = true; });
+  escuta = null;
+  if (b1) { b1.classList.remove('suavez'); b1.classList.add('on'); }
+  if (vivo()) { await esperar(300); responde(bom); }
+}
+function escolher(c, o) {
+  const certo = o === c.certa;
+  app.querySelectorAll('[data-op]').forEach(b => { b.disabled = true; if (b.dataset.op === c.certa) b.classList.add('certa'); else if (b.dataset.op === o) b.classList.add('errada'); });
+  $('#res').innerHTML = '<div class="expl">' + (certo ? '✓ Isso mesmo. ' : '✗ Não é essa. ') + c.expl + '</div>' +
+    (c.audio ? '<div class="audio">' + botaoAudio() + '</div>' : '');
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => tocar(c.audio));
+  if (c.audio) tocar(c.audio);
+  app.insertAdjacentHTML('beforeend', '<div class="barra"><div class="col"><button class="good" id="proximo">Próximo</button></div></div>');
   lado = 'verso';
-  const t = matchMedia('(pointer:fine)').matches;
-  // Cartão 1 não tem erro: a repetição já vem da agenda. Só Seguir.
-  $('#barra1').outerHTML = '<div class="barra"><div class="col"><button class="good" id="bom">' + BOTAO.sim + '</button>' + (t ? '<span class="tecla">espaço</span>' : '') + '</div></div>';
-  $('#bom').onclick = () => responde(c, true);
+  $('#proximo').onclick = () => responde(certo, true);
 }
-
-document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (lado === 'frente' && !MIC2 && atual?.tipo === 2 && (k === ' ' || k === 'enter')) { e.preventDefault(); mostrarVerso(); }
-  else if (lado === 'verso' && (k === ' ' || k === 'enter')) { e.preventDefault(); ($('#comecar') || $('#proximo') || $('#bom')).click(); }
-  else if (lado === 'verso' && k === 'z' && $('#denovo')) { e.preventDefault(); $('#denovo').click(); }
-  else if (lado === 'verso' && k === '1' && !$('#comecar')) { e.preventDefault(); tocar(atual.audio); }          // nativo
-});
-
-function responde(c, bom, contestou = false) {
+function responde(bom) {
   lado = null; limpar(); pararSR();
-  const antes = estados[c.id];
-  const novo = !antes;
-  let s, volta;
-  if (bar.modo === 'anki') { s = responderAnki(antes, bom, hoje, c.tipo); volta = !!s.d; }
-  else { s = responder(antes, bom, hoje, c.tipo); volta = !!s.d; }
-  if (c.tipo === 2 && MIC2) { s.o = (ouvido || '').slice(0, 120); if (contestou) s.ct = (s.ct || 0) + 1; }   // o que o site ouviu
+  const c = fila.shift();
+  const antes = estados[c.id], novo = !antes;
+  const s = bar.modo === 'anki' ? responderAnki(antes, bom, hoje, c.tipo) : responder(antes, bom, hoje, c.tipo);
+  if (c.tipo === 2) s.o = (ouvido || '').slice(0, 120);   // o que o site ouviu (para medir erros)
   estados[c.id] = s;
-  fila.shift();
-  if (!bom) erradosHoje.add(c.id);
-  if (volta) pend.push({ c, at: s.d || Date.now() }); else feitos++;
-  totalSessao = Math.max(totalSessao, feitos + fila.length + pend.length);
+  if (!bom) { c.errou = true; erradosHoje.add(c.id); }
+  if (s.d) pend.push({ c, at: s.d }); else { feitos++; if (bom && !c.errou) acertos++; }
+  total = Math.max(total, feitos + fila.length + pend.length);
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
-  // estatísticas do painel: respostas e acertos por tipo (v = vocabulário, g = gramática; 1 ou 2 = cartão)
-  // e tempo de cada sessão (segundos entre respostas, no máximo 2 min por cartão)
-  const k = (bar.modo === 'anki' ? 'v' : 'g') + c.tipo, agoraMs = Date.now();
+  // estatísticas do painel: respostas e acertos por treino (f, v, g) e cartão (1 ou 2), e tempo de cada sessão
+  const k = { fon: 'f', voc: 'v', gra: 'g' }[bar.id] + c.tipo, agoraMs = Date.now();
   upd['treino.d.' + hoje + '.k.' + k + '.r'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.k.' + k + '.ok'] = fb.increment(1);
-  if (!sessao || agoraMs - sessao.ult > 10 * 60e3) {   // mais de 10 min parado = sessão nova
-    const d0 = new Date(); sessao = { id: String(d0.getHours()).padStart(2, '0') + String(d0.getMinutes()).padStart(2, '0') + String(d0.getSeconds()).padStart(2, '0'), ult: sessao ? agoraMs - 5000 : (inicioSessao || agoraMs) };
+  if (!sessao || agoraMs - sessao.ult > 10 * 60e3) {
+    const d0 = new Date(); sessao = { id: String(d0.getHours()).padStart(2, '0') + String(d0.getMinutes()).padStart(2, '0') + String(d0.getSeconds()).padStart(2, '0'), ult: agoraMs - 5000 };
   }
   const dt = Math.max(1, Math.min(120, Math.round((agoraMs - sessao.ult) / 1000)));
   sessao.ult = agoraMs;
@@ -524,52 +582,40 @@ function responde(c, bom, contestou = false) {
   upd['treino.d.' + hoje + '.ses.' + sessao.id + '.n'] = fb.increment(1);
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
-  if (c.tipo === 2 && MIC2) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
+  if (c.tipo === 2 && SR) upd['treino.d.' + hoje + '.mic'] = fb.increment(1);
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   // reforço positivo: filhote a cada 7-13 cartões e pausa de cuidado aos 25 min, sempre entre um cartão e outro
-  ref.cartao(bom && !contestou, c.tipo === 2);
+  ref.cartao(bom, c.tipo === 2);
   ref.entre(app).then(r => r === 'parar' ? inicio() : mostrar());
 }
-
-// Só faltam cartões que voltam daqui a pouco: mostra a contagem e retoma sozinho.
-function aguardar() {
-  lado = null;
-  const prox = Math.min(...pend.map(x => x.at));
-  app.innerHTML = topo() + '<div class="box" style="text-align:center"><p>Falta só revisar o que você errou.</p><p style="font-size:28px;font-weight:800" id="espera"></p><p>O cartão volta sozinho.</p></div>';
-  ligar(atual || {});
-  const t = setInterval(() => {
-    const el = $('#espera'); if (!el) return clearInterval(t);
-    const seg = Math.max(0, Math.ceil((prox - Date.now()) / 1000));
-    el.textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
-    if (seg <= 0) { clearInterval(t); mostrar(); }
-  }, 250);
-  timers.push(t);
-}
-
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (lado === 'verso' && (k === ' ' || k === 'enter')) { const b = $('#seguir') || $('#proximo'); if (b) { e.preventDefault(); b.click(); } }
+});
 function fim() {
-  lado = null;
+  lado = null; document.body.classList.remove('sessao');
   const prox = bar.cartoes.map(c => estados[c.id]).filter(s => s && !s.x && s.p > hoje).map(s => s.p).sort()[0];
-  const novos = bar.cartoes.filter(c => estados[c.id]?.v === hoje).length;
-  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': você fez ' + feitos + ' cartões' + (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' para revisar' : '') + '.</p>' +
-    resumoHtml({ novos }) +
-    (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') + '<button class="btn" id="voltar">Voltar ao treino</button></div>';
+  const novos = bar.cartoes.filter(c => estados[c.id] && estados[c.id].v === hoje).length;
+  app.innerHTML = '<div class="box"><h2 style="margin-top:0">Pronto por hoje! ✅</h2><p>' + esc(bar.nome) + ': ' + feitos + ' cartões, ' + acertos + ' de primeira' +
+    (erradosHoje.size ? ', e ' + erradosHoje.size + (erradosHoje.size > 1 ? ' voltaram' : ' voltou') + ' para revisar' : '') + '.</p>' +
+    resumoHtml({ novos }) + (prox ? '<p>Próxima revisão: ' + prox.split('-').reverse().slice(0, 2).join('/') + '.</p>' : '') +
+    '<button class="btn" id="voltar">Voltar à Academia</button></div>';
   animarResumo(app);
   $('#voltar').onclick = inicio;
-  if (feitos && !diasTreino.includes(hoje)) diasTreino.push(hoje);
-  if (BRINCADEIRAS && feitos) marcoSemana(diasTreino.length);
+  if (feitos && !diasTreino.includes(hoje)) { diasTreino.push(hoje); marcoSemana(diasTreino.length); }
 }
-
 if (!LIGADO) app.innerHTML = '<p>O login ainda não está ligado neste site.</p>';
 else {
   fb = await firebase();
   user = await usuario();
-  const aluno = user && await lerAluno(user.uid);
+  aluno = user && await lerAluno(user.uid);
   if (!aluno) { if (!document.documentElement.classList.contains('pdi-em-breve')) location.replace('/entrar/?volta=/treino/'); }
   else {
-    estados = aluno.treino?.c || {};
-    diasTreino = Object.entries(aluno.treino?.d || {}).filter(([, v]) => v?.r > 0).map(([d]) => d);
+    estados = (aluno.treino && aluno.treino.c) || {};
+    diasTreino = Object.entries((aluno.treino && aluno.treino.d) || {}).filter(([, v]) => v && v.r > 0).map(([d]) => d);
     ligarConta(fb, refAluno(user.uid), aluno); ref = reforco();
-    if (Object.values(aluno.marcas || {}).some(m => m?.c?.toDate && dia(m.c.toDate()) === hoje)) doseJaFeita();
+    if (Object.values(aluno.marcas || {}).some(m => m && m.c && m.c.toDate && dia(m.c.toDate()) === hoje)) doseJaFeita();
     inicio();
   }
 }
