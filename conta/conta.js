@@ -81,6 +81,9 @@ export function situacao(aluno) {
 // Próxima dose sugerida: a seguinte à última concluída (na mesma série)
 export function proxima(aluno) {
   const marcas = aluno?.marcas || {};
+  // a Introdução ao método vem antes de tudo: enquanto faltar uma dose dela, a próxima é essa
+  const intro = DOSES.find(x => x.serie === 'metodo' && !marcas[x.id]?.c);
+  if (intro) return intro;
   if (CADEADO) { // com módulos: a primeira dose não concluída na ordem dos módulos liberados
     const x = modulo(aluno, 'A1');
     if (x) { const id = (MODULOS.A1 || []).slice(0, x.lib).flat().find(k => !emBreve(k) && !marcas[k]?.c && porId[k]); if (id) return porId[id]; }

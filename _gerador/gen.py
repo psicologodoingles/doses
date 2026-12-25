@@ -141,7 +141,7 @@ TROCAS_BREVE = [
      'Ele marca a dose como feita e, em breve, vai <span class="k">liberar os cartões dela</span> na Academia do Inglês.'),
     ('m007', 'os cartões daquela dose não chegam.', 'os cartões daquela dose não vão chegar.'),
     ('m007', 'As revisões da Academia do Inglês também continuam abertas,', 'As revisões da Academia do Inglês, que chega em breve, também vão continuar abertas,'),
-    ('m007', 'A seguir: o <a href="/academia/001/">Manual da Academia do Inglês</a>, para preparar o seu primeiro treino.',
+    ('m007', 'A seguir: a primeira dose do módulo 1, que abre o <a href="/academia/001/">Manual da Academia do Inglês</a> para o seu primeiro treino.',
      'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
 ]
 
@@ -460,7 +460,7 @@ CONVITE_SERIES = ('metodo', 'fonetica')
 CONVITE_TROCAS = [
     ('f001', re.compile(r'[ \t]*<div class="box"><span class="t1">[^<]*Seu primeiro treino de fonética</span>.*?</div>\n', re.S), ''),
     ('m002', '<a href="/academia/001/">Manual da Academia do Inglês</a>', 'Manual da Academia do Inglês'),
-    ('m007', 'A seguir: o <a href="/academia/001/">Manual da Academia do Inglês</a>, para preparar o seu primeiro treino.',
+    ('m007', 'A seguir: a primeira dose do módulo 1, que abre o <a href="/academia/001/">Manual da Academia do Inglês</a> para o seu primeiro treino.',
      'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
 ]
 

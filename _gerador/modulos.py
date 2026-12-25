@@ -3,7 +3,8 @@
 Cada nível tem 6 módulos de 4 semanas (28 dias, 28 doses). O módulo 1 é grátis;
 os seguintes ficam com cadeado até o Thiago liberar no /painel/.
 
-O MÓDULO 1 segue o roteiro "Jornada do Zero · 1º mês" (versão 4, 18/12: Método no 7º dia, O combinado no dia 2, Manual 5 dentro).
+O MÓDULO 1 é só conteúdo (versão 5, 25/12): a Introdução ao método (m001-m007) fica FORA dos módulos,
+lida antes da primeira dose (pedido do Thiago); as vagas foram para G64-66 e Vocabulário 1-2.
 Os MÓDULOS 2 A 6 são PROVISÓRIOS: ordem montada aqui só para o cadeado funcionar,
 até a jornada dia a dia do A1 ser definida. Para mudar, edite as listas abaixo
 (ou troque montar_a1 por uma lista fixa) e rode: python3 modulos.py && python3 gen.py
@@ -15,8 +16,10 @@ import json, os
 AQUI = os.path.dirname(os.path.abspath(__file__))
 POR_MODULO = 28
 
-MODULO_1 = ['m001', 'm007', 'a001', 'a002', 'f001', 'f002', 'm002', 'f003', 'g061', 'g062', 'a003', 'f004', 'f005', 'm003',
-            'g063', 'f006', 'a004', 'f007', 'f008', 'a005', 'm004', 'f009', 'f010', 'f011', 'f012', 'f013', 'f014', 'f015']
+MODULO_1 = ['a001', 'f001', 'f002', 'a002', 'f003', 'g061', 'g062',
+            'a003', 'f004', 'f005', 'g063', 'f006', 'a004', 'f007',
+            'f008', 'a005', 'f009', 'g064', 'f010', 'f011', 'g065',
+            'f012', 'f013', 'g066', 'f014', 'f015', 'w001', 'w002']
 
 
 def ids(letra, a, b):
@@ -27,7 +30,7 @@ def montar_a1():
     """Provisório: gramática em ordem (100 palavras, depois Primeiras conversas, com os verbos
     irregulares junto do passado); uma dose de fonética e uma semanal (manual, depois vocabulário)
     espalhadas de forma regular."""
-    gram = ['m005', 'g064', 'g065', 'm006', 'g066'] + ids('g', 1, 40) + ids('g', 67, 101)
+    gram = ids('g', 1, 40) + ids('g', 67, 101)
     resto_passado = ids('g', 102, 112)
     vb = ids('vb', 1, 6)
     for k, v in enumerate(vb):  # um verbo irregular depois de cada dose do passado
@@ -36,7 +39,7 @@ def montar_a1():
             gram.append(resto_passado[k])
     gram += resto_passado[len(vb):]
     fon = ids('f', 16, 30)
-    sem = ids('a', 6, 10) + ids('w', 1, 12)
+    sem = ids('a', 6, 10) + ids('w', 3, 12)
     total = len(gram) + len(fon) + len(sem)
     seq = []
     pf = total / (len(fon) + 1)
