@@ -26,7 +26,7 @@ const L = {
     const campos = {};
     if (k === 'dia') {
       D[v.d] = Object.assign({}, v); delete D[v.d].d;
-      for (const f of ['n', 'ok', 'ms', 'maior']) campos['treino.d.' + v.d + '.rf.' + f] = v[f] || 0;
+      for (const f of ['n', 'ok', 'c2', 'ms', 'maior']) campos['treino.d.' + v.d + '.rf.' + f] = v[f] || 0;
       for (const f of ['dose', 'missoes', 'pausa']) if (v[f]) campos['treino.d.' + v.d + '.rf.' + f] = true;   // nunca desmarca o que outro aparelho marcou
     } else if (k === 'album') {
       for (const [item, dia] of Object.entries(v)) if (!R.album?.[item]) campos['treino.ref.album.' + chave(item)] = { i: item, d: dia };
@@ -178,7 +178,7 @@ async function cartaoRecompensa(alvo, { msg, sub = '', botoes, marco = false }) 
 }
 
 // ---------- frases: sempre o que a pessoa fez ----------
-function frase(n, ok) {
+function frase(n, ok, c2) {
   const opcoes = [
     n + ' cartões hoje 🐾',
     n + ' cartões feitos hoje. Isso é treino de verdade.',
@@ -186,23 +186,29 @@ function frase(n, ok) {
     n + ' cartões hoje. Sua boca agradece o exercício.',
     'Você já falou em voz alta ' + n + ' vezes hoje, pelo menos.'
   ];
-  const sub = ok ? ok + (ok > 1 ? ' saíram' : ' saiu') + ' de primeira.' : 'Errar faz parte do treino: o cartão volta e você pega de novo.';
+  // "de primeira" só existe no cartão 2 (lembrar e falar); o cartão 1 é shadowing e não tem acerto (Thiago, 25/12)
+  const sub = ok ? ok + (ok > 1 ? ' blocos lembrados' : ' bloco lembrado') + ' de primeira.' : c2 ? 'Errar faz parte do treino: o cartão volta e você pega de novo.' : '';
   return { msg: opcoes[Math.floor(Math.random() * opcoes.length)], sub };
 }
 
 // ---------- estado do dia (cartões, acertos, tempo ativo, dose, missões) ----------
-const novoDia = () => ({ d: diaHoje(), n: 0, ok: 0, ms: 0, pausa: false, dose: false, missoes: false, combo: 0, maior: 0 });
+const novoDia = () => ({ d: diaHoje(), n: 0, ok: 0, c2: 0, tem2: false, ms: 0, pausa: false, dose: false, missoes: false, combo: 0, maior: 0 });
 function lerDia() { const st = L.get('dia', null); return st && st.d === diaHoje() ? Object.assign(novoDia(), st) : novoDia(); }
 
 // ---------- missões do dia ----------
 export const META_CARTOES = 15, META_PRIMEIRA = 5;
+// A missão de lembrar de primeira só aparece no dia em que há cartão 2 (na fila ou já feito).
 export function missoes(st = lerDia()) {
-  return [
+  const ms = [
     { txt: 'Concluir uma dose', feito: !!st.dose, prog: st.dose ? '✓' : '' },
-    { txt: 'Treinar ' + META_CARTOES + ' cartões', feito: st.n >= META_CARTOES, prog: Math.min(st.n, META_CARTOES) + '/' + META_CARTOES },
-    { txt: 'Falar ' + META_PRIMEIRA + ' frases de primeira', feito: st.ok >= META_PRIMEIRA, prog: Math.min(st.ok, META_PRIMEIRA) + '/' + META_PRIMEIRA }
+    { txt: 'Treinar ' + META_CARTOES + ' cartões', feito: st.n >= META_CARTOES, prog: Math.min(st.n, META_CARTOES) + '/' + META_CARTOES }
   ];
+  const total = Math.max(st.tem2 || 0, st.c2), meta = Math.min(META_PRIMEIRA, total);
+  if (total) ms.push({ txt: 'Lembrar ' + meta + (meta > 1 ? ' blocos' : ' bloco') + ' de primeira', feito: st.ok >= meta, prog: Math.min(st.ok, meta) + '/' + meta });
+  return ms;
 }
+// A Academia avisa quantos cartões 2 o aluno tem para hoje (0 = só cartão 1).
+export function cartoes2Hoje(n) { const st = lerDia(); const v = st.c2 + (n || 0); if (st.tem2 !== v) { st.tem2 = v; L.set('dia', st); } }
 export function missoesHtml(st = lerDia()) {
   estilo();
   const ms = missoes(st), todas = ms.every(m => m.feito);
@@ -241,7 +247,9 @@ function brilho(n) {
 export function resumoHtml(extra = {}) {
   estilo();
   const st = lerDia(), min = Math.max(1, Math.round(st.ms / 60000));
-  const itens = [['🗂️', st.n, 'cartões hoje'], ['🎯', st.ok, 'de primeira'], ['⏱️', min, min > 1 ? 'minutos' : 'minuto']];
+  const itens = [['🗂️', st.n, 'cartões hoje']];
+  if (st.c2) itens.push(['🎯', st.ok, 'de ' + st.c2 + ' lembrados de primeira']);
+  itens.push(['⏱️', min, min > 1 ? 'minutos' : 'minuto']);
   if (extra.novos) itens.push(['🌱', extra.novos, extra.novos > 1 ? 'cartões novos' : 'cartão novo']);
   if (st.maior >= 5) itens.push(['✨', st.maior, 'seguidos de primeira']);
   return '<div class="pdi-resumo">' + itens.map(([e, v, t]) => '<div><span>' + e + '</span><b data-conta="' + v + '">0</b><small>' + t + '</small></div>').join('') + '</div>' + missoesHtml(st);
@@ -268,10 +276,11 @@ export function treino() {
   return {
     cartao(acertou, ehFala = true) {
       if (st.d !== diaHoje()) st = novoDia();
-      const disco = lerDia(); st.dose = st.dose || disco.dose; st.missoes = st.missoes || disco.missoes;   // dose concluída em outra aba
+      const disco = lerDia(); st.dose = st.dose || disco.dose; st.missoes = st.missoes || disco.missoes; st.tem2 = disco.tem2;   // dose concluída em outra aba
       ativo();
       st.n++;
       if (ehFala) {
+        st.c2++;
         if (acertou) { st.ok++; combo++; st.maior = Math.max(st.maior, combo); if (combo % 5 === 0) combo5 = combo; }
         else combo = 0;
       }
@@ -293,7 +302,7 @@ export function treino() {
       if (await festaMissoes(alvo, st)) { devido = false; ultimo = Date.now(); return 'seguir'; }
       if (!devido) return 'seguir';
       devido = false;
-      const f = frase(st.n, st.ok);
+      const f = frase(st.n, st.ok, st.c2);
       await cartaoRecompensa(alvo, { msg: f.msg, sub: f.sub, botoes: [{ txt: 'Seguir' }] });
       ultimo = Date.now();
       return 'seguir';
