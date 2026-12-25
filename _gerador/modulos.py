@@ -5,9 +5,8 @@ os seguintes ficam com cadeado até o Thiago liberar no /painel/.
 
 O MÓDULO 1 é só conteúdo (versão 5, 25/12): a Introdução ao método (m001-m007) fica FORA dos módulos,
 lida antes da primeira dose (pedido do Thiago); as vagas foram para G64-66 e Vocabulário 1-2.
-Os MÓDULOS 2 A 6 são PROVISÓRIOS: ordem montada aqui só para o cadeado funcionar,
-até a jornada dia a dia do A1 ser definida. Para mudar, edite as listas abaixo
-(ou troque montar_a1 por uma lista fixa) e rode: python3 modulos.py && python3 gen.py
+Os MÓDULOS 2 A 6 seguem o mapa v3 (DIAS_29_168). Para mudar, edite a lista e rode:
+python3 modulos.py && python3 gen.py
 
 Saída: modulos.json  {"A1": [[ids do módulo 1], [ids do módulo 2], ...]}
 """
@@ -26,48 +25,49 @@ def ids(letra, a, b):
     return ['%s%03d' % (letra, n) for n in range(a, b + 1)]
 
 
-def montar_a1():
-    """Provisório: gramática em ordem (100 palavras, depois Primeiras conversas, com os verbos
-    irregulares junto do passado); uma dose de fonética e uma semanal (manual, depois vocabulário)
-    espalhadas de forma regular."""
-    gram = ids('g', 1, 40) + ids('g', 67, 101)
-    resto_passado = ids('g', 102, 112)
-    vb = ids('vb', 1, 6)
-    for k, v in enumerate(vb):  # um verbo irregular depois de cada dose do passado
-        gram.append(v)
-        if k < len(resto_passado):
-            gram.append(resto_passado[k])
-    gram += resto_passado[len(vb):]
-    fon = ids('f', 16, 30)
-    sem = ids('a', 6, 10) + ids('w', 3, 12)
-    total = len(gram) + len(fon) + len(sem)
-    seq = []
-    pf = total / (len(fon) + 1)
-    ps = total / (len(sem) + 1)
-    fon_pos = {round(pf * (k + 1)) - 1 for k in range(len(fon))}
-    sem_pos = {round(ps * (k + 1) + ps / 2) - 1 for k in range(len(sem))}
-    sem_pos -= fon_pos
-    fi = si = gi = 0
-    for p in range(total):
-        if p in fon_pos and fi < len(fon):
-            seq.append(fon[fi]); fi += 1
-        elif p in sem_pos and si < len(sem):
-            seq.append(sem[si]); si += 1
-        elif gi < len(gram):
-            seq.append(gram[gi]); gi += 1
-        elif fi < len(fon):
-            seq.append(fon[fi]); fi += 1
-        else:
-            seq.append(sem[si]); si += 1
-    assert len(seq) == len(set(seq)) == total
-    return seq
+# Dias 29 a 168 do A1 (mapa v3, aprovado pelo Thiago em 25/12: panoramas cedo, passado perto do dia 100).
+# 'REV' = revisão a cada 2 semanas; P1-P5 = panoramas; gNNNb = metade de uma dose dividida. Enquanto uma dose
+# não existir em doses.json, ela fica de fora (o módulo encolhe), mas cada dose continua no seu módulo.
+# Mapa: /mnt/project-files/trilha/a1-168-dias-v3.html
+DIAS_29_168 = [
+    'a006', 'w003', 'g001', 'g002', 'P1', 'g003', 'f016',  # semana 5
+    'a007', 'g004', 'g005', 'g006', 'g007', 'a008', 'REV',  # semana 6
+    'g008', 'g009', 'g010', 'w006', 'g011', 'f017', 'g012',  # semana 7
+    'g013', 'a009', 'g014', 'w004', 'g015', 'g016', 'REV',  # semana 8
+    'P2', 'g017', 'a010', 'g018', 'g019', 'f018', 'g020',  # semana 9
+    'g021', 'g022', 'g023', 'g023b', 'g024', 'P3', 'REV',  # semana 10
+    'w007', 'g025', 'g025b', 'g026', 'g027', 'g028', 'g028b',  # semana 11
+    'P4', 'f019', 'P5', 'g039', 'g040', 'g067', 'REV',  # semana 12
+    'g068', 'g069', 'g070', 'g071', 'g072', 'g073', 'g074',  # semana 13
+    'g075', 'g076', 'g077', 'g078', 'g079', 'g080', 'REV',  # semana 14
+    'g081', 'g082', 'g098', 'g099', 'f020', 'g100', 'g101',  # semana 15
+    'vb001', 'g102', 'vb002', 'g103', 'vb003', 'g104', 'REV',  # semana 16
+    'g105', 'g106', 'vb004', 'g111', 'vb005', 'g112', 'vb006',  # semana 17
+    'w008', 'g029', 'g030', 'g031', 'g032', 'g033', 'REV',  # semana 18
+    'g034', 'f021', 'w005', 'g035', 'g036', 'g037', 'w009',  # semana 19
+    'g038', 'g083', 'g084', 'f022', 'g085', 'g086', 'REV',  # semana 20
+    'g087', 'g088', 'f023', 'g089', 'g090', 'g091', 'g092',  # semana 21
+    'f024', 'g093', 'g094', 'g095', 'f025', 'g096', 'REV',  # semana 22
+    'g097', 'g107', 'f026', 'g108', 'w010', 'g109', 'f027',  # semana 23
+    'g110', 'w011', 'f028', 'w012', 'f029', 'f030', 'REV',  # semana 24
+]
+
+
+def montar_a1(existe):
+    assert len(DIAS_29_168) == 140
+    return [[x for x in DIAS_29_168[k:k + POR_MODULO] if x in existe] for k in range(0, 140, POR_MODULO)]
 
 
 def main():
-    resto = montar_a1()
-    assert not set(resto) & set(MODULO_1)
-    todos = MODULO_1 + resto
-    mods = [todos[k:k + POR_MODULO] for k in range(0, len(todos), POR_MODULO)][:6]
+    letra = {'metodo': 'm', 'fonetica': 'f', 'gramatica': 'g', 'academia': 'a', 'vocabulario': 'w', 'verbos': 'vb'}
+    data = json.load(open(os.path.join(AQUI, 'doses.json'), encoding='utf-8'))
+    existe = {'%s%03d' % (l, x[0]) for serie, l in letra.items() for g in data[serie] for x in g['doses']}
+    resto = montar_a1(existe)
+    planejadas = [x for x in DIAS_29_168 if x != 'REV']
+    assert len(planejadas) == len(set(planejadas)) and not set(planejadas) & set(MODULO_1)
+    faltam = existe - set(MODULO_1) - set(planejadas) - {x for x in existe if x[0] == 'm'}
+    assert not faltam, 'doses do A1 fora do mapa: %s' % sorted(faltam)
+    mods = [MODULO_1] + resto
     out = {'A1': mods}
     json.dump(out, open(os.path.join(AQUI, 'modulos.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for i, m in enumerate(mods, 1):
