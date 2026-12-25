@@ -112,10 +112,11 @@ export function modulo(aluno, nivel = 'A1') {
   for (let k = 1; k <= lib; k++) if (feitasEm(lista[k - 1]) < lista[k - 1].length) { m = k; break; }
   const ids = lista[m - 1], feitas = feitasEm(ids), n = ids.length;
   const temProx = lib < lista.length, fim = feitas >= n;
-  return { nivel, m, lib, total: lista.length, ids, n, feitas, fim, temProx, lembrete: m === lib && temProx && feitas >= n - 4 };
+  return { nivel, m, lib, total: lista.length, ids, n, feitas, fim, temProx, lembrete: m === lib && temProx && feitas >= n - 4, paciente: !!aluno?.meta?.paciente };
 }
 // Botão de compra (Wix) do próximo módulo; sem link no config, o texto do Pix à mão
 function compraHtml(x, email) {
+  if (x.paciente) return '<p>Como você é paciente do Thiago, ele libera o próximo módulo para você, sem custo.</p>';
   const link = COMPRA?.[x.nivel];
   if (!link || x.lib >= x.total) return '<p>' + esc(RENOVAR) + '</p>';
   return '<p><a class="pdi-btn pdi-comprar" href="' + esc(link) + '" target="_blank" rel="noopener">Comprar o módulo ' + (x.lib + 1) + ' do ' + x.nivel + ' · R$ ' + PRECO + '</a></p>' +

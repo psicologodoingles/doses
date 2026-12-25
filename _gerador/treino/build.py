@@ -8,7 +8,7 @@ de verdade (login, agenda, progresso na conta) em academia.js. Cartões: teste/m
 e vocab.json (vocabulário, gerado por vocab_apkg.py a partir do .apkg do Thiago).
 Cada nota vira 2 cartões: 1 = shadowing (dias 1 e 2), 2 = recall (pista e fala, conferida pelo microfone).
 """
-import hashlib, json, os, re, shutil, sys
+import glob, hashlib, json, os, re, shutil, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
 sys.path.insert(0, os.path.join(AQUI, '..', 'pratica'))
@@ -42,26 +42,46 @@ def modulo1(ac, nome):
     return {'id': ac, 'nome': nome, 'modo': 'fim', 'cartoes': cartoes}
 
 
-def vocab():
-    """Treino de vocabulário, lido do vocab.json. Os ids dos cartões são os do piloto (v<nid>_1/_2)."""
-    v = json.load(open(os.path.join(AQUI, 'vocab.json'), encoding='utf-8'))
+def baralho_vocab(v, bid, nome, prefixo, lotes=1):
+    """Baralho no modelo do Vocabulary do Anki (cartão 1 e 2, FSRS). lotes > 1: campo m = módulo que abre a nota."""
     cartoes = []
-    lote = -(-len(v['notas']) // 6)   # 6 lotes, um por módulo do A1 (Thiago, 25/12: vocabulário com cadeado por módulo)
+    lote = -(-len(v['notas']) // lotes)
     for i, n in enumerate(v['notas']):
-        nota = 'v%d' % n['nid']
+        nota = '%s%d' % (prefixo, n['nid'])
         en = re.sub(r'<[^>]+>', '', n['bloco'])
         if n['lacuna']: pista, instr = n['lacuna'], 'Complete e diga o bloco inteiro.'
         elif n['imagem']: pista, instr = '<div class="img img-big">' + n['imagem'] + '</div>', 'Diga em inglês o que a imagem mostra.'
         else: pista, instr = '', 'Diga em inglês.'
         base = {'en': en, 'bloco': n['bloco'], 'thg': n['thiagues'], 'glosa': n['glosa'], 'mini': n['mini'], 'audio': n['audio'],
-                'imagem': n['imagem'], 'contexto': n['contexto'], 'aceitas': [], 'nota': nota, 'm': i // lote + 1}
+                'imagem': n['imagem'], 'contexto': n['contexto'], 'aceitas': [], 'nota': nota}
+        if lotes > 1: base['m'] = i // lote + 1
         for k in n['cartoes']:
             c = dict(base, id='%s_%d' % (nota, k), tipo=k)
             if k == 2:
                 c.update(op='voc', instr=instr, pista=pista)
                 if 1 in n['cartoes']: c['irmao'] = nota + '_1'   # cartão 2 só estreia depois do shadowing
             cartoes.append(c)
-    return {'id': 'voc', 'nome': 'Treino de vocabulário', 'modo': 'anki', 'cartoes': cartoes}
+    return {'id': bid, 'nome': nome, 'modo': 'anki', 'cartoes': cartoes}
+
+
+def vocab():
+    """Treino de vocabulário, lido do vocab.json. Ids v<nid>_1/_2. 6 lotes, um por módulo do A1 (Thiago, 25/12)."""
+    return baralho_vocab(json.load(open(os.path.join(AQUI, 'vocab.json'), encoding='utf-8')), 'voc', 'Treino de vocabulário', 'v', 6)
+
+
+def extras(out):
+    """Baralhos personalizados (_gerador/treino/extras/<id>.json, de vocab_apkg.py). Cada um vira treino/extras/<id>.js,
+    carregado só para quem tem o id em meta.baralhos (liberado no Painel)."""
+    pasta = os.path.join(AQUI, 'extras'); lista = []
+    for arq in sorted(glob.glob(os.path.join(pasta, '*.json'))):
+        v = json.load(open(arq, encoding='utf-8'))
+        b = baralho_vocab(v, 'x-' + v['id'], v['nome'], 'x' + re.sub(r'[^a-z0-9]', '', v['id'].lower()) + '_')
+        os.makedirs(os.path.join(out, 'extras'), exist_ok=True)
+        open(os.path.join(out, 'extras', v['id'] + '.js'), 'w', encoding='utf-8').write(
+            '// Gerado por _gerador/treino/build.py\nexport const BARALHO = %s;\n' % json.dumps(b, ensure_ascii=False, indent=0))
+        lista.append({'id': v['id'], 'nome': v['nome'], 'notas': len(v['notas'])})
+    open(os.path.join(out, 'extras.js'), 'w', encoding='utf-8').write('// Gerado por _gerador/treino/build.py\nexport const EXTRAS = %s;\n' % json.dumps(lista, ensure_ascii=False))
+    return lista
 
 
 def partes():
@@ -110,7 +130,7 @@ def main():
     gm = os.path.join(out, 'gemini'); os.makedirs(gm, exist_ok=True)   # teste do Gemini como juiz de pronúncia
     shutil.copy(os.path.join(AQUI, 'gemini.html'), os.path.join(gm, 'index.html'))
     shutil.copy(os.path.join(AQUI, 'gemini-sdk.js'), os.path.join(gm, 'sdk.js'))
-    print('academia:', ', '.join('%s %d' % (b['id'], len(b['cartoes'])) for b in bs), 'cartões')
+    print('academia:', ', '.join('%s %d' % (b['id'], len(b['cartoes'])) for b in bs), 'cartões;', len(extras(out)), 'baralhos personalizados')
 
 
 if __name__ == '__main__':
