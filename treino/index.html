@@ -466,7 +466,7 @@ function verso() {
     '<div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div>' + (c.imagem ? '<div class="img">' + c.imagem + '</div>' : '') + '</div>' +
     '<div class="vdir">' + tag + coment + (t1 ? timerT1 : timer) + '</div></div></div>' + contesto;
   ligar(c);
-  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
+  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true, true); };
   automatico(c, t1);
 }
 // Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).
@@ -558,7 +558,7 @@ function escolher(c, o) {
   lado = 'verso';
   $('#proximo').onclick = () => responde(certo, true);
 }
-function responde(bom) {
+function responde(bom, contestou) {
   lado = null; limpar(); pararSR();
   const c = fila.shift();
   const antes = estados[c.id], novo = !antes;
@@ -582,7 +582,7 @@ function responde(bom) {
   upd['treino.d.' + hoje + '.ses.' + sessao.id + '.n'] = fb.increment(1);
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
-  if (c.tipo === 2 && SR) upd['treino.d.' + hoje + '.mic'] = fb.increment(1);
+  if (c.tipo === 2 && SR) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   // reforço positivo: filhote a cada 7-13 cartões e pausa de cuidado aos 25 min, sempre entre um cartão e outro
   ref.cartao(bom, c.tipo === 2);

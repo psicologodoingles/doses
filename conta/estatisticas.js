@@ -1,6 +1,6 @@
 // Estatísticas do painel (etapa 2 dos módulos pagos, 17/12/2026). Funções puras sobre o documento do aluno.
 // Dados usados: dias.<data> (segundos lendo doses), marcas.<id>.c (concluiu), treino.d.<data> = { r, n, ok, mic, ct,
-//   k: { v1|v2|g1|g2: { r, ok } }, ses: { HHMMSS: { t: segundos, n: cartões } } }, treino.c.<id> (estado do cartão).
+//   k: { f1|f2|v1|v2|g1|g2: { r, ok } }, ses: { HHMMSS: { t: segundos, n: cartões } } }, treino.c.<id> (estado do cartão).
 import { hoje, modulo, modDe, emBreve } from './conta.js';
 import { MODULOS } from './doses.js';
 
@@ -17,7 +17,7 @@ export const ativo = (a, d) => segLeitura(a, d) >= 30 || (treinoDia(a, d)?.r || 
 export const dosesNoDia = (a, d) => Object.values(a?.marcas || {}).filter(m => m?.c?.toDate && hoje(m.c.toDate()) === d).length;
 
 // Acerto do cartão 2 (o cartão 1 é só exposição, sempre "Seguir"). Dias antigos sem a divisão por tipo ficam de fora.
-export function acerto(a, dias, tipos = ['v2', 'g2']) {
+export function acerto(a, dias, tipos = ['f2', 'v2', 'g2']) {
   let r = 0, ok = 0;
   for (const d of dias) { const k = treinoDia(a, d)?.k || {}; for (const t of tipos) { r += k[t]?.r || 0; ok += k[t]?.ok || 0; } }
   return { r, ok, taxa: r ? ok / r : null };

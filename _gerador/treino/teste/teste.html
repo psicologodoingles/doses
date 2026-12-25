@@ -319,7 +319,7 @@ function verso() {
     '<div class="divider"></div><div class="glosa">' + esc(c.glosa) + '</div></div>' +
     '<div class="vdir">' + tag + coment + (t1 ? timerT1 : timer) + '</div></div></div>' + contesto;
   ligar(c);
-  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true); };
+  if ($('#contesto')) $('#contesto').onclick = e => { e.preventDefault(); responde(true, true); };
   automatico(c, t1);
 }
 // Verso do cartão 1 (dias 1 e 2): tempo para ler tudo (pílula, palavra, Thiaguês, glosa, comentário).

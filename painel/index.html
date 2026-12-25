@@ -84,7 +84,7 @@ function estatAluno(a) {
     kpi(p ? (p.r * 7).toFixed(1).replace('.', ',') : '—', 'doses por semana (ritmo)', 'meta: 7') + '</div>';
   if (p) h += '<p>Módulo ' + p.x.m + ' do ' + p.x.nivel + ': faltam <b>' + p.faltaMod + '</b> doses' + (p.x.fim ? ' (fechou)' : p.fimMod ? ' · previsão de fim: <b>' + dataCurta(p.fimMod) + '</b>' : ' · sem ritmo para prever') +
     '. Nível ' + p.x.nivel + ': faltam ' + p.faltaNivel + ' doses' + (p.fimNivel ? ' · previsão: <b>' + p.fimNivel.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }) + '</b>' : '') + '.</p>';
-  h += '<h3>Taxa de acerto do cartão 2</h3>' + barraAc('Geral, 30 dias', E.acerto(a, d30)) + barraAc('Vocabulário, 30 dias', E.acerto(a, d30, ['v2'])) + barraAc('Gramática, 30 dias', E.acerto(a, d30, ['g2'])) + barraAc('Desde o início', E.acerto(a, tudo)) +
+  h += '<h3>Taxa de acerto do cartão 2</h3>' + barraAc('Geral, 30 dias', E.acerto(a, d30)) + barraAc('Fonética, 30 dias', E.acerto(a, d30, ['f2'])) + barraAc('Vocabulário, 30 dias', E.acerto(a, d30, ['v2'])) + barraAc('Gramática, 30 dias', E.acerto(a, d30, ['g2'])) + barraAc('Desde o início', E.acerto(a, tudo)) +
     '<p style="font-size:13px;color:var(--gray)">O cartão 1 não entra: ele é só exposição e sempre segue. A linha preta é a meta de 85%. Dias de antes de 17/12 não têm a divisão por tipo.</p>';
   // mapa de 16 semanas, como o do Anki
   const hojeD = new Date(), ini = E.somaDias(hojeD, -hojeD.getDay() - 7 * 15);
