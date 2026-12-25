@@ -217,6 +217,6 @@ DOSES.append(dict(n=7, titulo='O combinado', emoji='🤝',
   <p>O limite é de {K('sete doses abertas')}. Com sete esperando, a próxima só abre quando você fizer uma delas.</p>
   <p>Com três dias sem entrar, chega um lembrete por e-mail, e outro com sete. Eu também recebo um aviso, para poder <u>ajudar a voltar</u>.</p>''') +
   sec(5, 'Os módulos', '🧩', 'Os módulos', f'''
-  <p>As 28 primeiras doses formam o módulo 1, e ele é {K('grátis')}. Os módulos seguintes abrem quando são liberados para você.</p>
+  <p>Depois desta introdução, começa o conteúdo. As 28 primeiras doses formam o módulo 1, e ele é {K('grátis')}. Os módulos seguintes abrem quando são liberados para você.</p>
   <p>O que foi liberado {K('fica seu para sempre')}. As revisões da Academia do Inglês também continuam abertas, mesmo entre um módulo e outro.</p>
-  <div class="next">A seguir: o {ACADEMIA}, para preparar o seu primeiro treino.</div>''')))
+  <div class="next">A seguir: a primeira dose do módulo 1, que abre o {ACADEMIA} para o seu primeiro treino.</div>''')))

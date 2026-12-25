@@ -306,8 +306,13 @@ function linhaTrancada(x,num){if(breve(x))return linhaBreve(x,num);return '<li><
 function home(){
   let h='';
   if(EU.logado){
-    const a=agora('a1');
-    if(a&&a.dose){
+    const a=agora('a1'),mi=D.metodo.find(x=>!EU.feitas[x[0]]),mfe=feitasEm(D.metodo);
+    if(mi){
+      // a Introdução ao método vem antes da primeira dose do módulo 1
+      h+='<section class="hoje"><div><span class="ola">Olá, '+esc(EU.nome||'tudo bem')+'!</span><h3>Antes de tudo · Introdução ao método</h3>'+
+        '<p>São '+D.metodo.length+' doses curtas que explicam como tudo funciona. Leia as '+D.metodo.length+' antes da primeira dose do módulo 1. '+mfe+' de '+D.metodo.length+' feitas.</p><div class="bar"><i style="width:'+Math.round(100*mfe/D.metodo.length)+'%"></i></div></div>'+
+        '<a class="btn" href="'+url(mi[1],mi[2])+'">'+(mfe?'Continuar a introdução':'Começar pela introdução')+' →</a></section>';
+    }else if(a&&a.dose){
       const ids=valem(a.L.mods[a.m-1].ids),f=feitasEm(ids);
       h+='<section class="hoje"><div><span class="ola">Olá, '+esc(EU.nome||'tudo bem')+'!</span><h3>Dia '+a.dia+' de '+a.L.dias+' · '+esc(a.dose[3])+'</h3>'+
         '<p>Nível '+a.L.nivel+' · Módulo '+a.m+' · '+f+' de '+ids.length+' doses feitas neste módulo.</p><div class="bar"><i style="width:'+Math.round(100*f/ids.length)+'%"></i></div></div>'+
@@ -318,7 +323,7 @@ function home(){
     '<section class="piada"><span class="rot">Academia do Inglês'+(D.breve?' <i>em breve</i>':'')+'</span><h3>Aprender inglês é <span style="white-space:nowrap"><em>pesado?</em> <span class="pill">🏋️</span></span></h3><p>Muita gente acha. Eu também. Por isso, aqui a carga sobe aos poucos: um treino curto por dia, montado para render o máximo.</p></section></div>';
   const mt=D.metodo,mf=feitasEm(mt);
   h+='<div class="sec-h"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
-    '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o caminho.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
+    '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Leia antes da primeira dose. Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o combinado.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
       if(!L.mods.length)return '<div class="nv off"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag">em breve</span></div>';
@@ -328,7 +333,7 @@ function home(){
   return h;
 }
 function telaMetodo(){
-  return crumb([['Introdução ao método']])+'<h2 class="cur">🧭 Introdução ao método</h2><p style="color:var(--gray);margin-top:-8px">'+D.metodo.length+' doses curtas para entender o caminho antes de começar. Todas abertas.</p><ol>'+D.metodo.map(x=>linha(x,x[2])).join('')+'</ol>';
+  return crumb([['Introdução ao método']])+'<h2 class="cur">🧭 Introdução ao método</h2><p style="color:var(--gray);margin-top:-8px">'+D.metodo.length+' doses curtas para entender o caminho. Leia todas antes da primeira dose do módulo 1; elas ficam sempre abertas.</p><ol>'+D.metodo.map(x=>linha(x,x[2])).join('')+'</ol>';
 }
 function telaNivel(L){
   const a=EU.logado?agora(L.id):null;
