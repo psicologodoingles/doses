@@ -47,7 +47,10 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 export const hoje = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 export const data = t => { const d = t?.toDate ? t.toDate() : (t ? new Date(t) : null); return d ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : ''; };
 export const dataHora = t => { const d = t?.toDate ? t.toDate() : null; return d ? d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; };
-export const nomeDose = id => { const d = porId[id]; return d ? SERIES[d.serie] + ' · Dose ' + d.n : id; };
+// Na jornada do A1, a dose se chama pelo dia (o número da série não bate com o dia: pedido do Thiago, 25/12)
+const diaJornada = {};
+(MODULOS?.A1 || []).flat().forEach((k, p) => { diaJornada[k] = p + 1; });
+export const nomeDose = id => { const d = porId[id]; if (!d) return id; return diaJornada[id] ? 'Dia ' + diaJornada[id] : SERIES[d.serie] + ' · Dose ' + d.n; };
 export const minutos = s => s >= 60 ? Math.round(s / 60) + ' min' : (s ? s + ' s' : '—');
 const diaDe = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 export const diasEntre = (a, b) => Math.round((diaDe(b) - diaDe(a)) / 864e5);

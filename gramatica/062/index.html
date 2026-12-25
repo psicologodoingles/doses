@@ -146,7 +146,7 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
 <div class="topbar" aria-label="Trilha da dose">
   <div class="progress"><i id="bar"></i></div>
   <nav class="trail" id="trail"></nav>
-  <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dose 62</span></div>
+  <div class="where"><span class="step" id="step">Início</span><span class="name" id="sname">Dia 7</span></div>
 </div>
 
 <header class="hero">
@@ -155,7 +155,7 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
   </svg>
   <div class="wrap">
     <span class="kicker">Gramática · Primeiras conversas</span>
-    <h1><span class="dose">DOSE 62</span>Telefone e código ☎️</h1>
+    <h1><span class="dose">DIA 7 · MÓDULO 1</span>Telefone e código ☎️</h1>
   </div>
 </header>
 
@@ -220,7 +220,7 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
 
 <div id="pdi-conta" data-dose="g062" hidden></div>
 <div class="pdi-partiu"><a href="/treino/">Partiu treino? 🏋️<small>Academia do Inglês</small></a></div>
-<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-prev" href="../061/">← Dose 61</a><a class="pdi-all" href="../../#gramatica/a1/primeiras-conversas">Todas as doses</a><a class="pdi-next" href="../063/"><span>Dose 63 →<small>Preço e quantidade</small></span></a></nav>
+<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-prev" href="/gramatica/061/">← Dia 6</a><a class="pdi-all" href="/#a1/m1">Módulo 1</a><a class="pdi-next" href="/academia/003/"><span>Dia 8 →<small>Por que o método é assim</small></span></a></nav>
 <footer>Icy Tea Go!<span class="dot"></span>Psicólogo do Inglês<span class="dot"></span>Gramática · Dose 62</footer>
 
 <script>
@@ -261,7 +261,7 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
     secs.forEach(function(s, i){ if(s.offsetTop <= y) n = i; });
     btns.forEach(function(b, i){ b.classList.toggle('now', i === n); b.classList.toggle('done', i < n); });
     lines.forEach(function(l, i){ l.classList.toggle('done', i < n); });
-    if(n < 0){ stepEl.textContent = 'Início'; nameEl.textContent = 'Dose 62'; }
+    if(n < 0){ stepEl.textContent = 'Início'; nameEl.textContent = 'Dia 7'; }
     else { stepEl.textContent = 'Etapa ' + (n + 1); nameEl.textContent = secs[n].getAttribute('data-title'); }
   }
   window.addEventListener('scroll', onScroll, {passive:true}); window.addEventListener('resize', onScroll); onScroll();

@@ -252,6 +252,27 @@ def sem_numeros(src, letra):
     return src[:a] + ''.join(pedacos) + src[z:]
 
 
+_JORNADA = {}
+
+
+def jornada():
+    """Ordem da jornada do A1 (modulos.json): id -> (posição, módulo), url e título."""
+    if not _JORNADA:
+        lista = carregar()[1]
+        url, titulo = {}, {}
+        for serie, ds in lista.items():
+            for d in ds:
+                i = '%s%03d' % (SERIES[serie]['letra'], d[0])
+                url[i], titulo[i] = '/%s/%03d/' % (serie, d[0]), d[1]
+        ordem, pos = [], {}
+        for m, ids in enumerate(modulos().get('A1', []), 1):
+            for i in ids:
+                pos[i] = (len(ordem), m)
+                ordem.append(i)
+        _JORNADA.update(ordem=ordem, pos=pos, url=url, titulo=titulo)
+    return _JORNADA
+
+
 def pagina_dose(serie, i, doses):
     n, titulo, _ = doses[i]
     letra = SERIES[serie]['letra']
@@ -277,15 +298,35 @@ def pagina_dose(serie, i, doses):
             '<meta property="og:url" content="%s">\n%s\n') % (
         url, esc(desc), esc(nome + ': ' + titulo), esc(desc), url, NAV_CSS)
     src = src.replace('</head>', head0 + head + '</head>', 1)
-    # botões: anterior, todas as doses, próxima (links relativos)
+    # botões: anterior, todas as doses, próxima. Na jornada do A1 (módulos), seguem os DIAS da jornada,
+    # não a ordem da série, e o rótulo "DOSE 61" vira "DIA 9 · MÓDULO 1" (pedido do Thiago, 25/12)
+    did = '%s%03d' % (letra, n)
+    J = jornada()
     partes = []
-    if i > 0:
-        p = doses[i - 1][0]
-        partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-    partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % ONDE.get((serie, n), serie))
-    if i + 1 < len(doses):
-        q, tq, _ = doses[i + 1]
-        partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
+    if did in J['pos']:
+        k, m = J['pos'][did]
+        src = src.replace('>DOSE %d<' % n, '>DIA %d · MÓDULO %d<' % (k + 1, m), 1)
+        src = src.replace('id="sname">Dose %d<' % n, 'id="sname">Dia %d<' % (k + 1), 1)
+        src = src.replace("textContent = 'Dose %d'" % n, "textContent = 'Dia %d'" % (k + 1), 1)
+        if k > 0:
+            partes.append('<a class="pdi-prev" href="%s">← Dia %d</a>' % (J['url'][J['ordem'][k - 1]], k))
+        else:
+            partes.append('<a class="pdi-prev" href="/metodo/001/">← Introdução</a>')
+        partes.append('<a class="pdi-all" href="/#a1/m%d">Módulo %d</a>' % (m, m))
+        if k + 1 < len(J['ordem']):
+            q = J['ordem'][k + 1]
+            partes.append('<a class="pdi-next" href="%s"><span>Dia %d →<small>%s</small></span></a>' % (J['url'][q], k + 2, esc(J['titulo'][q])))
+    else:
+        if i > 0:
+            p = doses[i - 1][0]
+            partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
+        partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % ONDE.get((serie, n), serie))
+        if i + 1 < len(doses):
+            q, tq, _ = doses[i + 1]
+            partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
+        elif serie == 'metodo' and J['ordem']:   # fim da Introdução: segue para o dia 1 da jornada
+            q = J['ordem'][0]
+            partes.append('<a class="pdi-next" href="%s"><span>Dia 1 →<small>%s</small></span></a>' % (J['url'][q], esc(J['titulo'][q])))
     nav = '<nav class="pdi-nav" aria-label="Navegação entre doses">%s</nav>\n' % ''.join(partes)
     # chamada para o treino (pedido do Thiago, 18/12)
     if not BREVE:
