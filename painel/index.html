@@ -142,7 +142,8 @@ function modulosHtml(a) {
     '<div style="overflow-x:auto"><table><tr><th>Módulo</th><th>Situação</th><th>Concluídas</th><th>Pagamento</th></tr>' + linhas + '</table></div>' +
     (prox <= lista.length ? '<div class="grade" style="margin-top:14px"><div><label for="pvalor">Valor recebido (R$)</label><input id="pvalor" inputmode="decimal" value="' + PRECO + '"></div><div><label for="pdata">Data do pagamento</label><input type="date" id="pdata" value="' + hoje() + '"></div></div>' +
       '<label for="pnota">Observação (opcional)</label><input id="pnota" placeholder="Pix, cartão, cortesia…">' +
-      '<button class="btn" id="liberar">Liberar módulo ' + prox + '</button>' : '<p><b>Todos os módulos do ' + NIVEL + ' estão liberados.</b></p>') +
+      '<label for="pate">Liberar até o módulo</label><select id="pate">' + lista.slice(prox - 1).map((_, k) => '<option value="' + (prox + k) + '">Módulo ' + (prox + k) + (k ? ' (abre também os anteriores)' : '') + '</option>').join('') + '</select>' +
+      '<button class="btn" id="liberar">Liberar</button>' : '<p><b>Todos os módulos do ' + NIVEL + ' estão liberados.</b></p>') +
     (x.lib > 1 ? '<p><button class="link" id="travar">Trancar de novo o módulo ' + x.lib + '</button></p>' : '') + '<p class="msg" id="msgmod"></p>';
 }
 const tags = a => { const s = situacao(a); return s.length ? s.map(x => '<span class="tag ' + x.st + '">' + esc(x.txt) + '</span>').join('<br>') : '<span class="tag neutro">sem combinado</span>'; };
@@ -177,7 +178,11 @@ function ficha(a) {
     '<h2>Treino por baralho</h2><div class="box">' + treinoHtml(a) + '</div>' +
 
     '<h2>Doses abertas</h2><div class="box" style="overflow-x:auto">' + (linhas ? '<table><tr><th>Dose</th><th>1ª visita</th><th>Chegou ao fim</th><th>Concluiu</th><th>Tempo</th></tr>' + linhas + '</table>' : '<p>Nenhuma dose aberta com a conta ainda.</p>') + '</div>' +
-    '<p style="margin-top:30px"><button class="link" id="apagar" style="color:#c0392b">Apagar os dados deste aluno</button></p>';
+    '<h2>Zerar</h2><div class="box"><p style="margin-top:0;font-size:14px">O combinado, os módulos liberados e os pagamentos ficam guardados. Cada botão pede um segundo clique e não dá para desfazer.</p>' +
+    '<p><button class="link" data-zerar="treino" style="color:#c0392b">Zerar a Academia (cartões, revisões, estatísticas e filhotes)</button></p>' +
+    '<p><button class="link" data-zerar="doses" style="color:#c0392b">Zerar as doses (concluídas, visitas e tempo de leitura)</button></p>' +
+    '<p class="msg" id="msgzerar"></p></div>' +
+    '<p style="margin-top:30px"><button class="link" id="apagar" style="color:#c0392b">Apagar a conta inteira deste aluno (inclusive pagamentos)</button></p>';
   $('voltar').onclick = lista;
   $('salvar').onclick = async () => {
     const r = parseFloat($('ritmo').value.replace(',', '.'));
@@ -200,13 +205,23 @@ function ficha(a) {
     } catch (e) { $('msgmod').className = 'msg erro'; $('msgmod').textContent = 'Não salvou (' + (e.code || e) + ').'; }
   };
   if ($('liberar')) $('liberar').onclick = () => {
-    const lib = modulo(a, NIVEL).lib + 1, v = parseFloat($('pvalor').value.replace(',', '.'));
+    const lib = +$('pate').value || modulo(a, NIVEL).lib + 1, v = parseFloat($('pvalor').value.replace(',', '.'));
     const pago = { em: $('pdata').value || hoje() };
     if (v >= 0) pago.valor = v;
     if ($('pnota').value.trim()) pago.nota = $('pnota').value.trim();
-    salvarMod(lib, pago, 'Módulo ' + lib + ' liberado para ' + (a.nome || 'o aluno') + '.');
+    salvarMod(lib, pago, 'Módulos liberados até o ' + lib + ' para ' + (a.nome || 'o aluno') + '.');
   };
   if ($('travar')) $('travar').onclick = () => { const lib = modulo(a, NIVEL).lib; salvarMod(lib - 1, null, 'Módulo ' + lib + ' trancado de novo (o registro do pagamento ficou guardado).'); };
+  const ZERAR = { treino: { campos: ['treino'], nome: 'a Academia', v: 'começa' }, doses: { campos: ['marcas', 'dias'], nome: 'as doses', v: 'começam' } };
+  document.querySelectorAll('[data-zerar]').forEach(b => b.onclick = async () => {
+    const z = ZERAR[b.dataset.zerar];
+    if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'Clique de novo para zerar ' + z.nome + ' de ' + (a.nome || 'este aluno'); return; }
+    try {
+      await fb.updateDoc(refAluno(a.id), Object.fromEntries(z.campos.map(k => [k, fb.deleteField()])));
+      z.campos.forEach(k => delete a[k]); ficha(a);
+      $('msgzerar').className = 'msg ok'; $('msgzerar').textContent = 'Pronto: ' + z.nome + ' de ' + (a.nome || 'o aluno') + ' ' + z.v + ' do zero.';
+    } catch (e) { $('msgzerar').className = 'msg erro'; $('msgzerar').textContent = 'Não zerou (' + (e.code || e) + ').'; }
+  });
   let conf = false;
   $('apagar').onclick = async () => {
     if (!conf) { conf = true; $('apagar').textContent = 'Clique de novo para apagar o progresso de ' + (a.nome || 'este aluno') + ' (não dá para desfazer)'; return; }
