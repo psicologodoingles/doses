@@ -44822,6 +44822,650 @@ export const BARALHOS = [
 "op": "cor",
 "instr": "Corrija e diga a frase certa.",
 "pista": "<div class=\"palpite frase\"><s>three hundreds</s></div>"
+},
+{
+"en": "How old are you?",
+"thg": "/rráu 'wôul dãr yu/",
+"glosa": "Quantos anos você tem?",
+"mini": "Um /w/ liga o <b>how</b> ao <b>old</b>.",
+"audio": "/treino/audio/13e575be866e.mp3",
+"aceitas": [],
+"dose": "g064",
+"nota": "g064_01",
+"id": "g064_01_1",
+"tipo": 1
+},
+{
+"en": "How old are you?",
+"thg": "/rráu 'wôul dãr yu/",
+"glosa": "Quantos anos você tem?",
+"mini": "Um /w/ liga o <b>how</b> ao <b>old</b>.",
+"audio": "/treino/audio/13e575be866e.mp3",
+"aceitas": [],
+"dose": "g064",
+"nota": "g064_01",
+"id": "g064_01_2",
+"tipo": 2,
+"irmao": "g064_01_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"sit\">Pergunte a idade da pessoa.</div>"
+},
+{
+"en": "I'm thirty.",
+"thg": "/áim 'thâr ɾi/",
+"glosa": "Eu tenho trinta anos.",
+"mini": "O inglês <i>é</i> a idade: <b>I'm</b>, com o be.",
+"audio": "/treino/audio/b571c1492cc1.mp3",
+"aceitas": [
+"i'm 30",
+"i am thirty",
+"i am 30"
+],
+"dose": "g064",
+"nota": "g064_02",
+"id": "g064_02_1",
+"tipo": 1
+},
+{
+"en": "I'm thirty.",
+"thg": "/áim 'thâr ɾi/",
+"glosa": "Eu tenho trinta anos.",
+"mini": "O inglês <i>é</i> a idade: <b>I'm</b>, com o be.",
+"audio": "/treino/audio/b571c1492cc1.mp3",
+"aceitas": [
+"i'm 30",
+"i am thirty",
+"i am 30"
+],
+"dose": "g064",
+"nota": "g064_02",
+"id": "g064_02_2",
+"tipo": 2,
+"irmao": "g064_02_1",
+"op": "cor",
+"instr": "Corrija e diga a frase certa.",
+"pista": "<div class=\"palpite frase\"><s>I have thirty years.</s></div>"
+},
+{
+"en": "She's eight.",
+"thg": "/shííz 'êiᵗ/",
+"glosa": "Ela tem oito anos.",
+"mini": "Só o número já basta.",
+"audio": "/treino/audio/3834e7912ca1.mp3",
+"aceitas": [
+"she's 8",
+"she is eight",
+"she is 8"
+],
+"dose": "g064",
+"nota": "g064_03",
+"id": "g064_03_1",
+"tipo": 1
+},
+{
+"en": "She's eight.",
+"thg": "/shííz 'êiᵗ/",
+"glosa": "Ela tem oito anos.",
+"mini": "Só o número já basta.",
+"audio": "/treino/audio/3834e7912ca1.mp3",
+"aceitas": [
+"she's 8",
+"she is eight",
+"she is 8"
+],
+"dose": "g064",
+"nota": "g064_03",
+"id": "g064_03_2",
+"tipo": 2,
+"irmao": "g064_03_1",
+"op": "cor",
+"instr": "Corrija e diga a frase certa.",
+"pista": "<div class=\"palpite frase\"><s>She has eight years.</s></div>"
+},
+{
+"en": "I'm twenty years old.",
+"thg": "/áim 'twé ni 'yír zôulᵈ/",
+"glosa": "Eu tenho vinte anos.",
+"mini": "O /z/ de <b>years</b> passa para o <b>old</b>.",
+"audio": "/treino/audio/6eb5bcf4d3d3.mp3",
+"aceitas": [
+"i'm 20 years old",
+"i am twenty years old",
+"i am 20 years old"
+],
+"dose": "g064",
+"nota": "g064_04",
+"id": "g064_04_1",
+"tipo": 1
+},
+{
+"en": "I'm twenty years old.",
+"thg": "/áim 'twé ni 'yír zôulᵈ/",
+"glosa": "Eu tenho vinte anos.",
+"mini": "O /z/ de <b>years</b> passa para o <b>old</b>.",
+"audio": "/treino/audio/6eb5bcf4d3d3.mp3",
+"aceitas": [
+"i'm 20 years old",
+"i am twenty years old",
+"i am 20 years old"
+],
+"dose": "g064",
+"nota": "g064_04",
+"id": "g064_04_2",
+"tipo": 2,
+"irmao": "g064_04_1",
+"op": "add",
+"instr": "Complete e diga a frase inteira.",
+"pista": "I'm twenty ___."
+},
+{
+"en": "nineteen ninety-eight",
+"thg": "/náin 'tíín 'náin ni 'êiᵗ/",
+"glosa": "mil novecentos e noventa e oito",
+"mini": "O ano se lê em duas metades: 19 e 98.",
+"audio": "/treino/audio/aa5f92ae0fc7.mp3",
+"aceitas": [
+"1998",
+"nineteen ninety eight"
+],
+"dose": "g064",
+"nota": "g064_05",
+"id": "g064_05_1",
+"tipo": 1
+},
+{
+"en": "nineteen ninety-eight",
+"thg": "/náin 'tíín 'náin ni 'êiᵗ/",
+"glosa": "mil novecentos e noventa e oito",
+"mini": "O ano se lê em duas metades: 19 e 98.",
+"audio": "/treino/audio/aa5f92ae0fc7.mp3",
+"aceitas": [
+"1998",
+"nineteen ninety eight"
+],
+"dose": "g064",
+"nota": "g064_05",
+"id": "g064_05_2",
+"tipo": 2,
+"irmao": "g064_05_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga o ano.</div>1998"
+},
+{
+"en": "two thousand five",
+"thg": "/túú 'tháu zãnᵈ 'fáiv/",
+"glosa": "dois mil e cinco",
+"mini": "De 2000 a 2009, o ano se lê inteiro.",
+"audio": "/treino/audio/522ad2a53a84.mp3",
+"aceitas": [
+"2005",
+"two thousand and five"
+],
+"dose": "g064",
+"nota": "g064_06",
+"id": "g064_06_1",
+"tipo": 1
+},
+{
+"en": "two thousand five",
+"thg": "/túú 'tháu zãnᵈ 'fáiv/",
+"glosa": "dois mil e cinco",
+"mini": "De 2000 a 2009, o ano se lê inteiro.",
+"audio": "/treino/audio/522ad2a53a84.mp3",
+"aceitas": [
+"2005",
+"two thousand and five"
+],
+"dose": "g064",
+"nota": "g064_06",
+"id": "g064_06_2",
+"tipo": 2,
+"irmao": "g064_06_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga o ano.</div>2005"
+},
+{
+"en": "I was born in nineteen ninety.",
+"thg": "/ai wãz 'bórn în 'náin tíín 'náin ti/",
+"glosa": "Eu nasci em 1990.",
+"mini": "Frase pronta: só o ano muda.",
+"audio": "/treino/audio/da4752da3dd1.mp3",
+"aceitas": [
+"i was born in 1990"
+],
+"dose": "g064",
+"nota": "g064_07",
+"id": "g064_07_1",
+"tipo": 1
+},
+{
+"en": "I was born in nineteen ninety.",
+"thg": "/ai wãz 'bórn în 'náin tíín 'náin ti/",
+"glosa": "Eu nasci em 1990.",
+"mini": "Frase pronta: só o ano muda.",
+"audio": "/treino/audio/da4752da3dd1.mp3",
+"aceitas": [
+"i was born in 1990"
+],
+"dose": "g064",
+"nota": "g064_07",
+"id": "g064_07_2",
+"tipo": 2,
+"irmao": "g064_07_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"sit\">Diga que você nasceu em 1990.</div>"
+},
+{
+"en": "What time is it?",
+"thg": "/wâᵗ 'tái mî ziᵗ/",
+"glosa": "Que horas são?",
+"mini": "Tudo ligado, e a força fica no <b>time</b>.",
+"audio": "/treino/audio/67e07d17d43e.mp3",
+"aceitas": [],
+"dose": "g065",
+"nota": "g065_01",
+"id": "g065_01_1",
+"tipo": 1
+},
+{
+"en": "What time is it?",
+"thg": "/wâᵗ 'tái mî ziᵗ/",
+"glosa": "Que horas são?",
+"mini": "Tudo ligado, e a força fica no <b>time</b>.",
+"audio": "/treino/audio/67e07d17d43e.mp3",
+"aceitas": [],
+"dose": "g065",
+"nota": "g065_01",
+"id": "g065_01_2",
+"tipo": 2,
+"irmao": "g065_01_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"sit\">Pergunte que horas são.</div>"
+},
+{
+"en": "It's seven.",
+"thg": "/îts 'sé vãn/",
+"glosa": "São sete horas.",
+"mini": "A hora é sempre no singular, com o <b>it</b>.",
+"audio": "/treino/audio/3ef53b9aa3a7.mp3",
+"aceitas": [
+"it's 7",
+"it is seven",
+"it is 7"
+],
+"dose": "g065",
+"nota": "g065_02",
+"id": "g065_02_1",
+"tipo": 1
+},
+{
+"en": "It's seven.",
+"thg": "/îts 'sé vãn/",
+"glosa": "São sete horas.",
+"mini": "A hora é sempre no singular, com o <b>it</b>.",
+"audio": "/treino/audio/3ef53b9aa3a7.mp3",
+"aceitas": [
+"it's 7",
+"it is seven",
+"it is 7"
+],
+"dose": "g065",
+"nota": "g065_02",
+"id": "g065_02_2",
+"tipo": 2,
+"irmao": "g065_02_1",
+"op": "cor",
+"instr": "Corrija e diga a frase certa.",
+"pista": "<div class=\"palpite frase\"><s>They are seven.</s></div>"
+},
+{
+"en": "seven thirty",
+"thg": "/'sé vãn 'thâr ɾi/",
+"glosa": "sete e meia",
+"mini": "Do jeito digital: primeiro as horas, depois os minutos.",
+"audio": "/treino/audio/34a437842ddf.mp3",
+"aceitas": [
+"7:30",
+"7 30",
+"730"
+],
+"dose": "g065",
+"nota": "g065_03",
+"id": "g065_03_1",
+"tipo": 1
+},
+{
+"en": "seven thirty",
+"thg": "/'sé vãn 'thâr ɾi/",
+"glosa": "sete e meia",
+"mini": "Do jeito digital: primeiro as horas, depois os minutos.",
+"audio": "/treino/audio/34a437842ddf.mp3",
+"aceitas": [
+"7:30",
+"7 30",
+"730"
+],
+"dose": "g065",
+"nota": "g065_03",
+"id": "g065_03_2",
+"tipo": 2,
+"irmao": "g065_03_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga a hora.</div>7:30"
+},
+{
+"en": "seven oh five",
+"thg": "/'sé vãn ôu 'fáiv/",
+"glosa": "sete e cinco",
+"mini": "Minuto que começa com zero: <b>oh</b>.",
+"audio": "/treino/audio/2683e98e5b93.mp3",
+"aceitas": [
+"7:05",
+"7 05",
+"705",
+"7 o 5"
+],
+"dose": "g065",
+"nota": "g065_04",
+"id": "g065_04_1",
+"tipo": 1
+},
+{
+"en": "seven oh five",
+"thg": "/'sé vãn ôu 'fáiv/",
+"glosa": "sete e cinco",
+"mini": "Minuto que começa com zero: <b>oh</b>.",
+"audio": "/treino/audio/2683e98e5b93.mp3",
+"aceitas": [
+"7:05",
+"7 05",
+"705",
+"7 o 5"
+],
+"dose": "g065",
+"nota": "g065_04",
+"id": "g065_04_2",
+"tipo": 2,
+"irmao": "g065_04_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga a hora.</div>7:05"
+},
+{
+"en": "nine o'clock",
+"thg": "/'náin ã 'klák/",
+"glosa": "nove horas",
+"mini": "O <b>o'clock</b> soa /ã 'klák/.",
+"audio": "/treino/audio/e1c7ed40c591.mp3",
+"aceitas": [
+"9 o'clock",
+"9:00",
+"nine oclock"
+],
+"dose": "g065",
+"nota": "g065_05",
+"id": "g065_05_1",
+"tipo": 1
+},
+{
+"en": "nine o'clock",
+"thg": "/'náin ã 'klák/",
+"glosa": "nove horas",
+"mini": "O <b>o'clock</b> soa /ã 'klák/.",
+"audio": "/treino/audio/e1c7ed40c591.mp3",
+"aceitas": [
+"9 o'clock",
+"9:00",
+"nine oclock"
+],
+"dose": "g065",
+"nota": "g065_05",
+"id": "g065_05_2",
+"tipo": 2,
+"irmao": "g065_05_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga a hora.</div>9:00"
+},
+{
+"en": "The meeting is at three.",
+"thg": "/dhã 'mí ɾinʰ iz ãᵗ 'thɹíí/",
+"glosa": "A reunião é às três.",
+"mini": "Para marcar, <b>at</b>: o ponto exato no relógio.",
+"audio": "/treino/audio/c196b69046ca.mp3",
+"aceitas": [
+"the meeting is at 3"
+],
+"dose": "g065",
+"nota": "g065_06",
+"id": "g065_06_1",
+"tipo": 1
+},
+{
+"en": "The meeting is at three.",
+"thg": "/dhã 'mí ɾinʰ iz ãᵗ 'thɹíí/",
+"glosa": "A reunião é às três.",
+"mini": "Para marcar, <b>at</b>: o ponto exato no relógio.",
+"audio": "/treino/audio/c196b69046ca.mp3",
+"aceitas": [
+"the meeting is at 3"
+],
+"dose": "g065",
+"nota": "g065_06",
+"id": "g065_06_2",
+"tipo": 2,
+"irmao": "g065_06_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"sit\">Diga que a reunião é às três.</div>"
+},
+{
+"en": "fourth",
+"thg": "/fórth/",
+"glosa": "quarto",
+"mini": "Da quarta em diante: o número + th.",
+"audio": "/treino/audio/c0759f241649.mp3",
+"aceitas": [
+"4th",
+"forth"
+],
+"dose": "g066",
+"nota": "g066_01",
+"id": "g066_01_1",
+"tipo": 1
+},
+{
+"en": "fourth",
+"thg": "/fórth/",
+"glosa": "quarto",
+"mini": "Da quarta em diante: o número + th.",
+"audio": "/treino/audio/c0759f241649.mp3",
+"aceitas": [
+"4th",
+"forth"
+],
+"dose": "g066",
+"nota": "g066_01",
+"id": "g066_01_2",
+"tipo": 2,
+"irmao": "g066_01_1",
+"op": "mod",
+"instr": "",
+"pista": "<div class=\"inst2\">Mude para a posição.</div>four"
+},
+{
+"en": "fifth",
+"thg": "/fîfth/",
+"glosa": "quinto",
+"mini": "O [ve] vira [f] antes do th.",
+"audio": "/treino/audio/0883a6520e6e.mp3",
+"aceitas": [
+"5th"
+],
+"dose": "g066",
+"nota": "g066_02",
+"id": "g066_02_1",
+"tipo": 1
+},
+{
+"en": "fifth",
+"thg": "/fîfth/",
+"glosa": "quinto",
+"mini": "O [ve] vira [f] antes do th.",
+"audio": "/treino/audio/0883a6520e6e.mp3",
+"aceitas": [
+"5th"
+],
+"dose": "g066",
+"nota": "g066_02",
+"id": "g066_02_2",
+"tipo": 2,
+"irmao": "g066_02_1",
+"op": "mod",
+"instr": "",
+"pista": "<div class=\"inst2\">Mude para a posição.</div>five"
+},
+{
+"en": "twelfth",
+"thg": "/twélfth/",
+"glosa": "décimo segundo",
+"mini": "Vários sons seguidos: diga com calma.",
+"audio": "/treino/audio/0e1ac824433f.mp3",
+"aceitas": [
+"12th"
+],
+"dose": "g066",
+"nota": "g066_03",
+"id": "g066_03_1",
+"tipo": 1
+},
+{
+"en": "twelfth",
+"thg": "/twélfth/",
+"glosa": "décimo segundo",
+"mini": "Vários sons seguidos: diga com calma.",
+"audio": "/treino/audio/0e1ac824433f.mp3",
+"aceitas": [
+"12th"
+],
+"dose": "g066",
+"nota": "g066_03",
+"id": "g066_03_2",
+"tipo": 2,
+"irmao": "g066_03_1",
+"op": "mod",
+"instr": "",
+"pista": "<div class=\"inst2\">Mude para a posição.</div>twelve"
+},
+{
+"en": "May third",
+"thg": "/mêi 'thârᵈ/",
+"glosa": "3 de maio",
+"mini": "O inglês usa a posição em todos os dias do mês.",
+"audio": "/treino/audio/00c35bee5b6d.mp3",
+"aceitas": [
+"may 3rd",
+"may 3"
+],
+"dose": "g066",
+"nota": "g066_04",
+"id": "g066_04_1",
+"tipo": 1
+},
+{
+"en": "May third",
+"thg": "/mêi 'thârᵈ/",
+"glosa": "3 de maio",
+"mini": "O inglês usa a posição em todos os dias do mês.",
+"audio": "/treino/audio/00c35bee5b6d.mp3",
+"aceitas": [
+"may 3rd",
+"may 3"
+],
+"dose": "g066",
+"nota": "g066_04",
+"id": "g066_04_2",
+"tipo": 2,
+"irmao": "g066_04_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga a data.</div>3 de maio"
+},
+{
+"en": "June twenty-first",
+"thg": "/djúún 'twé ni 'fârsᵗ/",
+"glosa": "21 de junho",
+"mini": "Nos números compostos, só o último muda.",
+"audio": "/treino/audio/afce186aa317.mp3",
+"aceitas": [
+"june 21st",
+"june 21",
+"june twenty first"
+],
+"dose": "g066",
+"nota": "g066_05",
+"id": "g066_05_1",
+"tipo": 1
+},
+{
+"en": "June twenty-first",
+"thg": "/djúún 'twé ni 'fârsᵗ/",
+"glosa": "21 de junho",
+"mini": "Nos números compostos, só o último muda.",
+"audio": "/treino/audio/afce186aa317.mp3",
+"aceitas": [
+"june 21st",
+"june 21",
+"june twenty first"
+],
+"dose": "g066",
+"nota": "g066_05",
+"id": "g066_05_2",
+"tipo": 2,
+"irmao": "g066_05_1",
+"op": "cri",
+"instr": "",
+"pista": "<div class=\"inst2\">Diga a data.</div>21 de junho"
+},
+{
+"en": "My birthday is on May third.",
+"thg": "/mai 'bârth dêi î zán mêi 'thârᵈ/",
+"glosa": "Meu aniversário é em 3 de maio.",
+"mini": "Data leva <b>on</b>, como uma folha de agenda.",
+"audio": "/treino/audio/d75281646754.mp3",
+"aceitas": [
+"my birthday is on may 3rd",
+"my birthday is on may 3"
+],
+"dose": "g066",
+"nota": "g066_06",
+"id": "g066_06_1",
+"tipo": 1
+},
+{
+"en": "My birthday is on May third.",
+"thg": "/mai 'bârth dêi î zán mêi 'thârᵈ/",
+"glosa": "Meu aniversário é em 3 de maio.",
+"mini": "Data leva <b>on</b>, como uma folha de agenda.",
+"audio": "/treino/audio/d75281646754.mp3",
+"aceitas": [
+"my birthday is on may 3rd",
+"my birthday is on may 3"
+],
+"dose": "g066",
+"nota": "g066_06",
+"id": "g066_06_2",
+"tipo": 2,
+"irmao": "g066_06_1",
+"op": "cor",
+"instr": "Corrija e diga a frase certa.",
+"pista": "<div class=\"palpite frase\"><s>My birthday is in May third.</s></div>"
 }
 ]
 }
