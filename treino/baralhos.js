@@ -10900,8 +10900,8 @@ export const BARALHOS = [
 "id": "v1797359564707_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> the table",
 "irmao": "v1797359564707_1"
 },
 {
@@ -13492,8 +13492,8 @@ export const BARALHOS = [
 "id": "v1797359564788_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "work <span class=\"gap\"></span>",
 "irmao": "v1797359564788_1"
 },
 {
@@ -31380,8 +31380,8 @@ export const BARALHOS = [
 "id": "v1797359565347_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "take a <span class=\"gap\"></span>",
 "irmao": "v1797359565347_1"
 },
 {
@@ -31540,8 +31540,8 @@ export const BARALHOS = [
 "id": "v1797359565352_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "have a <span class=\"gap\"></span>",
 "irmao": "v1797359565352_1"
 },
 {
@@ -31764,8 +31764,8 @@ export const BARALHOS = [
 "id": "v1797359565359_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565359_1"
 },
 {
@@ -31924,8 +31924,8 @@ export const BARALHOS = [
 "id": "v1797359565364_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565364_1"
 },
 {
@@ -32180,8 +32180,8 @@ export const BARALHOS = [
 "id": "v1797359565372_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565372_1"
 },
 {
@@ -32372,8 +32372,8 @@ export const BARALHOS = [
 "id": "v1797359565378_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> center",
 "irmao": "v1797359565378_1"
 },
 {
@@ -32596,8 +32596,8 @@ export const BARALHOS = [
 "id": "v1797359565385_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> lesson",
 "irmao": "v1797359565385_1"
 },
 {
@@ -32788,8 +32788,8 @@ export const BARALHOS = [
 "id": "v1797359565391_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "tourist <span class=\"gap\"></span>",
 "irmao": "v1797359565391_1"
 },
 {
@@ -32980,8 +32980,8 @@ export const BARALHOS = [
 "id": "v1797359565397_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "job <span class=\"gap\"></span>",
 "irmao": "v1797359565397_1"
 },
 {
@@ -33140,8 +33140,8 @@ export const BARALHOS = [
 "id": "v1797359565402_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "on <span class=\"gap\"></span>",
 "irmao": "v1797359565402_1"
 },
 {
@@ -33300,8 +33300,8 @@ export const BARALHOS = [
 "id": "v1797359565407_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "have a good <span class=\"gap\"></span>",
 "irmao": "v1797359565407_1"
 },
 {
@@ -33556,8 +33556,8 @@ export const BARALHOS = [
 "id": "v1797359565415_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565415_1"
 },
 {
@@ -33716,8 +33716,8 @@ export const BARALHOS = [
 "id": "v1797359565420_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "take an <span class=\"gap\"></span>",
 "irmao": "v1797359565420_1"
 },
 {
@@ -33876,8 +33876,8 @@ export const BARALHOS = [
 "id": "v1797359565425_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "see a <span class=\"gap\"></span>",
 "irmao": "v1797359565425_1"
 },
 {
@@ -34036,8 +34036,8 @@ export const BARALHOS = [
 "id": "v1797359565430_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "great <span class=\"gap\"></span>",
 "irmao": "v1797359565430_1"
 },
 {
@@ -34260,8 +34260,8 @@ export const BARALHOS = [
 "id": "v1797359565437_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565437_1"
 },
 {
@@ -34420,8 +34420,8 @@ export const BARALHOS = [
 "id": "v1797359565442_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565442_1"
 },
 {
@@ -34580,8 +34580,8 @@ export const BARALHOS = [
 "id": "v1797359565447_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "tell a <span class=\"gap\"></span>",
 "irmao": "v1797359565447_1"
 },
 {
@@ -34804,8 +34804,8 @@ export const BARALHOS = [
 "id": "v1797359565454_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> group",
 "irmao": "v1797359565454_1"
 },
 {
@@ -34964,8 +34964,8 @@ export const BARALHOS = [
 "id": "v1797359565459_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565459_1"
 },
 {
@@ -35124,8 +35124,8 @@ export const BARALHOS = [
 "id": "v1797359565464_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "in the <span class=\"gap\"></span>",
 "irmao": "v1797359565464_1"
 },
 {
@@ -35284,8 +35284,8 @@ export const BARALHOS = [
 "id": "v1797359565469_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> the mistakes",
 "irmao": "v1797359565469_1"
 },
 {
@@ -35444,8 +35444,8 @@ export const BARALHOS = [
 "id": "v1797359565474_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> a line",
 "irmao": "v1797359565474_1"
 },
 {
@@ -35604,8 +35604,8 @@ export const BARALHOS = [
 "id": "v1797359565479_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> your dad",
 "irmao": "v1797359565479_1"
 },
 {
@@ -35764,8 +35764,8 @@ export const BARALHOS = [
 "id": "v1797359565484_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> your grandparents",
 "irmao": "v1797359565484_1"
 },
 {
@@ -35988,8 +35988,8 @@ export const BARALHOS = [
 "id": "v1797359565491_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> morning",
 "irmao": "v1797359565491_1"
 },
 {
@@ -36148,8 +36148,8 @@ export const BARALHOS = [
 "id": "v1797359565496_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> number",
 "irmao": "v1797359565496_1"
 },
 {
@@ -36340,8 +36340,8 @@ export const BARALHOS = [
 "id": "v1797359565502_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> Star",
 "irmao": "v1797359565502_1"
 },
 {
@@ -36532,8 +36532,8 @@ export const BARALHOS = [
 "id": "v1797359565508_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> number",
 "irmao": "v1797359565508_1"
 },
 {
@@ -36692,8 +36692,8 @@ export const BARALHOS = [
 "id": "v1797359565513_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "feel <span class=\"gap\"></span>",
 "irmao": "v1797359565513_1"
 },
 {
@@ -36884,8 +36884,8 @@ export const BARALHOS = [
 "id": "v1797359565519_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "look <span class=\"gap\"></span>",
 "irmao": "v1797359565519_1"
 },
 {
@@ -37044,8 +37044,8 @@ export const BARALHOS = [
 "id": "v1797359565524_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> weather",
 "irmao": "v1797359565524_1"
 },
 {
@@ -37236,8 +37236,8 @@ export const BARALHOS = [
 "id": "v1797359565530_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> euros",
 "irmao": "v1797359565530_1"
 },
 {
@@ -37396,8 +37396,8 @@ export const BARALHOS = [
 "id": "v1797359565535_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> cents",
 "irmao": "v1797359565535_1"
 },
 {
@@ -37556,8 +37556,8 @@ export const BARALHOS = [
 "id": "v1797359565540_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> place",
 "irmao": "v1797359565540_1"
 },
 {
@@ -37716,8 +37716,8 @@ export const BARALHOS = [
 "id": "v1797359565545_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> dollars",
 "irmao": "v1797359565545_1"
 },
 {
@@ -37908,8 +37908,8 @@ export const BARALHOS = [
 "id": "v1797359565551_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> euros",
 "irmao": "v1797359565551_1"
 },
 {
@@ -38100,8 +38100,8 @@ export const BARALHOS = [
 "id": "v1797359565557_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> dollars",
 "irmao": "v1797359565557_1"
 },
 {
@@ -38324,8 +38324,8 @@ export const BARALHOS = [
 "id": "v1797359565564_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> cents",
 "irmao": "v1797359565564_1"
 },
 {
@@ -38516,8 +38516,8 @@ export const BARALHOS = [
 "id": "v1797359565570_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> miles",
 "irmao": "v1797359565570_1"
 },
 {
@@ -38676,8 +38676,8 @@ export const BARALHOS = [
 "id": "v1797359565575_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> seconds",
 "irmao": "v1797359565575_1"
 },
 {
@@ -38836,8 +38836,8 @@ export const BARALHOS = [
 "id": "v1797359565580_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> place",
 "irmao": "v1797359565580_1"
 },
 {
@@ -39092,8 +39092,8 @@ export const BARALHOS = [
 "id": "v1797359565588_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> minutes",
 "irmao": "v1797359565588_1"
 },
 {
@@ -39284,8 +39284,8 @@ export const BARALHOS = [
 "id": "v1797359565594_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> hours",
 "irmao": "v1797359565594_1"
 },
 {
@@ -39444,8 +39444,8 @@ export const BARALHOS = [
 "id": "v1797359565599_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "look <span class=\"gap\"></span>",
 "irmao": "v1797359565599_1"
 },
 {
@@ -39604,8 +39604,8 @@ export const BARALHOS = [
 "id": "v1797359565604_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "far <span class=\"gap\"></span>",
 "irmao": "v1797359565604_1"
 },
 {
@@ -39828,8 +39828,8 @@ export const BARALHOS = [
 "id": "v1797359565611_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "lie <span class=\"gap\"></span>",
 "irmao": "v1797359565611_1"
 },
 {
@@ -39988,8 +39988,8 @@ export const BARALHOS = [
 "id": "v1797359565616_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "work <span class=\"gap\"></span>",
 "irmao": "v1797359565616_1"
 },
 {
@@ -40180,8 +40180,8 @@ export const BARALHOS = [
 "id": "v1797359565622_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "go <span class=\"gap\"></span>",
 "irmao": "v1797359565622_1"
 },
 {
@@ -40340,8 +40340,8 @@ export const BARALHOS = [
 "id": "v1797359565627_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "laugh a <span class=\"gap\"></span>",
 "irmao": "v1797359565627_1"
 },
 {
@@ -40500,8 +40500,8 @@ export const BARALHOS = [
 "id": "v1797359565632_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "lights <span class=\"gap\"></span>",
 "irmao": "v1797359565632_1"
 },
 {
@@ -40660,8 +40660,8 @@ export const BARALHOS = [
 "id": "v1797359565637_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "turn <span class=\"gap\"></span>",
 "irmao": "v1797359565637_1"
 },
 {
@@ -40820,8 +40820,8 @@ export const BARALHOS = [
 "id": "v1797359565642_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "go <span class=\"gap\"></span>",
 "irmao": "v1797359565642_1"
 },
 {
@@ -41012,8 +41012,8 @@ export const BARALHOS = [
 "id": "v1797359565648_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "go <span class=\"gap\"></span>",
 "irmao": "v1797359565648_1"
 },
 {
@@ -41172,8 +41172,8 @@ export const BARALHOS = [
 "id": "v1797359565653_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> an orange",
 "irmao": "v1797359565653_1"
 },
 {
@@ -41364,8 +41364,8 @@ export const BARALHOS = [
 "id": "v1797359565659_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> the line",
 "irmao": "v1797359565659_1"
 },
 {
@@ -41524,8 +41524,8 @@ export const BARALHOS = [
 "id": "v1797359565664_2",
 "tipo": 2,
 "op": "voc",
-"instr": "Diga em inglês.",
-"pista": "",
+"instr": "Complete e diga o bloco inteiro.",
+"pista": "<span class=\"gap\"></span> me",
 "irmao": "v1797359565664_1"
 },
 {
