@@ -66,7 +66,7 @@ function mostrar() {
   if (!fila.length && pend.length) return aguardar();
   if (!fila.length) return fim();
 //@@ responde
-function responde(bom) {
+function responde(bom, contestou) {
   lado = null; limpar(); pararSR();
   const c = fila.shift();
   const antes = estados[c.id], novo = !antes;
@@ -90,7 +90,7 @@ function responde(bom) {
   upd['treino.d.' + hoje + '.ses.' + sessao.id + '.n'] = fb.increment(1);
   if (novo) upd['treino.d.' + hoje + '.n'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.ok'] = fb.increment(1);
-  if (c.tipo === 2 && SR) upd['treino.d.' + hoje + '.mic'] = fb.increment(1);
+  if (c.tipo === 2 && SR) { upd['treino.d.' + hoje + '.mic'] = fb.increment(1); if (contestou) upd['treino.d.' + hoje + '.ct'] = fb.increment(1); }
   fb.updateDoc(refAluno(user.uid), upd).catch(e => console.error('treino', e));
   // reforço positivo: filhote a cada 7-13 cartões e pausa de cuidado aos 25 min, sempre entre um cartão e outro
   ref.cartao(bom, c.tipo === 2);

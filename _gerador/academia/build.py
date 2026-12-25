@@ -149,48 +149,53 @@ JS_DEMO = r"""
   document.querySelectorAll('.tr').forEach(function(c){
     var d=JSON.parse(c.dataset.nota), tipo=+c.dataset.tipo, vez=0;
     function verso(){
-      var h='<span class="tg'+(tipo===2?' tl2':'')+'">'+(tipo===1?'OUÇA E REPITA JUNTO · 3X':'COMPARE COM O NATIVO')+'</span>'+
+      var eu=++vez;
+      var h='<span class="tg'+(tipo===2?' tl2':'')+'">'+(tipo===1?'REPITA JUNTO · 3X':'REPITA DEPOIS · 1X')+'</span>'+
         '<div class="bk">'+d.bloco+'</div><div class="th">'+d.th+'</div>'+
-        (tipo===1?'<div class="tres"><i></i><span></span><i></i><span></span><i></i></div><div class="ct"></div>':'<button class="pl sm" type="button" aria-label="Ouvir">▶</button>')+
+        (tipo===1?'<div class="tres"><i></i><span></span><i></i><span></span><i></i></div>':'<div class="tres" style="max-width:60px"><i></i></div>')+
+        '<div class="rg">'+(tipo===1?5:3)+'</div><div class="st">'+(tipo===1?'PREPARE-SE: REPITA JUNTO · 3X':'PREPARE-SE: REPITA DEPOIS · 1X')+'</div>'+
         '<div class="dv"></div><div class="gl">'+d.glosa+'</div>'+(d.cx?'<div class="cx">'+d.cx+'</div>':'')+
-        (d.mini?(tipo===1?'<div class="mn">'+d.mini+'</div>':'<details class="mn"><summary>📖</summary><div>'+d.mini+'</div></details>'):'')+
+        (d.mini?'<div class="mn">'+d.mini+'</div>':'')+
         (d.img?'<img src="'+d.img+'" alt="">':'')+'<div class="bb"></div>';
       c.innerHTML=h;
-      var bb=q(c,'.bb');
-      if(tipo===1){
-        bb.innerHTML='<button class="bt g" type="button">▶ Começar<small>ouça e repita junto · 3x</small></button>';
-        q(bb,'button').onclick=junto;
-      } else {
-        var pl=q(c,'.pl'); pl.onclick=function(){ tocar(d.audio,pl); };
-        tocar(d.audio,pl);
-        bb.innerHTML='<button class="bt g" type="button">Próximo<small>conta como acerto</small></button><button class="lk" type="button">Acredito que acertei</button>';
-        bb.querySelectorAll('button').forEach(function(b){ b.onclick=fim; });
-        q(bb,'.lk').style.display='none';
-      }
+      (tipo===1?junto:depois)(eu);
     }
-    async function junto(){
-      var eu=++vez, bb=q(c,'.bb'); bb.style.visibility='hidden';
+    async function contar(eu,n){
+      var rg=q(c,'.rg');
+      for(;n>0;n--){ if(eu!==vez) return false; rg.textContent=n; await esp(1000); }
+      return eu===vez;
+    }
+    async function junto(eu){
+      if(!await contar(eu,5)) return;
+      var rg=q(c,'.rg'), st=q(c,'.st'); rg.textContent='🗣️'; rg.classList.add('go'); st.textContent='REPITA JUNTO COM O ÁUDIO';
+      var bo=c.querySelectorAll('.tres i'), li=c.querySelectorAll('.tres span');
       for(var k=0;k<3;k++){
-        for(var n=2;n>0;n--){ if(eu!==vez) return; q(c,'.ct').textContent=n; await esp(1000); }
-        if(eu!==vez) return; q(c,'.ct').textContent='Repita junto 🗣️';
+        if(eu!==vez) return;
+        bo[k].classList.add('ok');
         await tocar(d.audio);
         if(eu!==vez) return;
-        var bo=c.querySelectorAll('.tres i'), li=c.querySelectorAll('.tres span');
-        bo[k].classList.add('ok'); bo[k].textContent='✓'; if(li[k]) li[k].classList.add('ok');
+        if(li[k]){ await esp(500); li[k].classList.add('ok'); await esp(500); }
       }
-      q(c,'.ct').textContent='';
-      bb.innerHTML='<button class="bt g" type="button">Seguir</button>'; bb.style.visibility='visible';
-      q(bb,'button').onclick=fim;
+      await esp(600); if(eu===vez) fim();
+    }
+    async function depois(eu){
+      if(!await contar(eu,3)) return;
+      var rg=q(c,'.rg'), st=q(c,'.st'); rg.textContent='👂'; st.textContent='OUÇA…';
+      await tocar(d.audio);
+      if(eu!==vez) return;
+      rg.textContent='🎙'; rg.classList.add('go'); st.textContent='SUA VEZ: REPITA';
+      var bb=q(c,'.bb'); bb.innerHTML='<button class="bt g" type="button">Já repeti</button>'; q(bb,'button').onclick=fim;
+      await esp(4000); if(eu===vez) { q(c,'.tres i').classList.add('ok'); await esp(300); if(eu===vez) fim(); }
     }
     function fim(){
       vez++;
-      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. Este bloco volta amanhã, de novo no cartão 1. Depois, ele passa para o cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
+      c.innerHTML='<div class="fim">'+(tipo===1?'Pronto. No treino, o cartão segue sozinho. Este bloco volta amanhã, de novo no cartão 1; depois, ele passa para o cartão 2.':'Pronto. No treino, o próximo cartão já apareceria aqui.')+'</div>'+
         '<div class="bb"><button class="bt t" type="button">↺ Ver de novo</button></div>';
       q(c,'.bt').onclick=comecar;
     }
     async function frente1(){
       var eu=++vez;
-      c.innerHTML='<span class="tg">OUÇA E REPITA EM SEQUÊNCIA · 3X</span><button class="pl" type="button" aria-label="Ouvir">▶</button>'+
+      c.innerHTML='<span class="tg">REPITA DEPOIS · 3X</span><button class="pl" type="button" aria-label="Ouvir">▶</button>'+
         '<div class="vz"><i></i><i></i><i></i></div><div class="st">Ouça…</div>';
       var pl=q(c,'.pl'), st=q(c,'.st');
       for(var k=0;k<3;k++){
@@ -213,7 +218,7 @@ JS_DEMO = r"""
       if(!d.lacuna) setTimeout(function(){ var g=q(c,'.hint'); if(g) g.classList.add('show'); },3000);
       for(var n=3;n>0;n--){ if(eu!==vez) return; rg.textContent=n; await esp(1000); }
       if(eu!==vez) return; rg.classList.add('go'); st.textContent='FALE AGORA! 🗣️';
-      for(var m=7;m>0;m--){ if(eu!==vez) return; rg.textContent=m; await esp(1000); }
+      for(var m=10;m>0;m--){ if(eu!==vez) return; rg.textContent=m; await esp(1000); }
       if(eu!==vez) return; vez++; verso();
     }
     function comecar(){ if(tipo===1) frente1(); else frente2(); }

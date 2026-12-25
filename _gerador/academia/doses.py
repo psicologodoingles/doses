@@ -43,14 +43,16 @@ DOSES.append(dict(n=1, titulo='A Academia do Inglês e a primeira sessão', emoj
   sec(2, 'Academia do Inglês', '🏋️', 'A Academia do Inglês', f'''
   <p>Numa academia de ginástica, ninguém fica forte lendo sobre musculação. O músculo cresce com {K('repetição, um pouco por dia')}, e com as palavras acontece algo parecido.</p>
   <p>A Academia do Inglês é a página do site com cartões de memória. A cada dia, ela decide {K('quais cartões você vê')}, com base em quanto você lembra de cada um. Você não escolhe o que treinar: o site escolhe, e você faz.</p>
-  <p>Lá dentro há {K('três treinos')}: o de fonética, o de vocabulário e o de gramática. Este manual começa pelo treino de vocabulário.</p>
+  <p>Lá dentro há {K('três treinos')}: o de fonética, o de vocabulário e o de gramática. Cada um tem o seu botão e o seu baralho, e você faz {K('um de cada vez')}, até o fim.</p>
+  <p>Os treinos de fonética e de gramática nascem das doses. Quando você toca em <b>Concluí</b>, no fim de uma dose, {K('os cartões dela entram')} no treino. O treino de vocabulário já começa cheio, com 15 palavras novas por dia.</p>
+  <p>Os três funcionam do mesmo jeito, com o cartão 1 e o cartão 2. Este manual {K('usa o vocabulário')} como exemplo.</p>
   <p>São dez doses curtas. Esta primeira é a mais longa, porque {K('prepara tudo')} para o seu primeiro treino.</p>''') +
   sec(3, 'Entre na Academia do Inglês', '🔑', 'Entrar', f'''
   <ol class="steps">
     <li>Abra o navegador Chrome, no computador ou no celular.</li>
     <li>Entre em {TREINO}.</li>
     <li>Entre com a sua conta Google, ou com e-mail e senha.</li>
-    <li>Toque em {ui('Começar')}, ao lado do treino de vocabulário. Quando o navegador pedir, permita o microfone.</li>
+    <li>Toque em {ui('Começar')}, no quadro do treino de vocabulário. Quando o navegador pedir, permita o microfone.</li>
   </ol>
   <p>O seu progresso fica guardado {K('na sua conta')}, e não no aparelho. Por isso, dá para começar no computador e continuar no celular, sempre do mesmo ponto.</p>
   <aside class="box-tip">
@@ -65,13 +67,13 @@ DOSES.append(dict(n=1, titulo='A Academia do Inglês e a primeira sessão', emoj
   <div class="order" aria-label="Ordem do método"><span class="o">🎧 Som</span><span class="ar">→</span><span class="o">🖼️ Sentido</span><span class="ar">→</span><span class="o">📝 Texto</span></div>''') +
   sec(5, 'O cartão 1: ouvir e repetir', '🎧', 'O cartão 1', f'''
   <p>O cartão 1 treina o ouvido e a boca ao mesmo tempo. É um exercício de {K('ouvir e repetir')}, que em inglês se chama <b class="en" data-say="shadowing.">shadowing</b>.</p>
-  <p>Na frente, só há o áudio. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. São três vezes; depois da terceira, o cartão vira sozinho.</p>
-  <p>No verso, toque em {ui('▶ Começar')}. Depois de uma contagem curta, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo. Também são três vezes, e cada uma marca uma bolinha.</p>
-  <p>Depois da terceira bolinha, aparece o botão {ui('Seguir', 'go')}. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}. Amanhã, o mesmo cartão 1 volta uma segunda vez; a partir do terceiro dia, o bloco passa para o cartão 2.</p>
+  <p>Na frente, só há o áudio e o aviso {ui('REPITA DEPOIS · 3X')}. O nativo fala o bloco, você repete em voz alta, e o site {K('espera a sua voz')} para tocar de novo. Depois da terceira vez, o cartão vira sozinho.</p>
+  <p>No verso, uma contagem dá uns segundos para ler o bloco. Quando ela chega a zero, o nativo fala, e você {K('fala junto com ele')}, ao mesmo tempo: é o {ui('REPITA JUNTO · 3X')}. Uma trilha de círculos e pontinhos marca as três vezes.</p>
+  <p>Depois da terceira vez, o cartão segue sozinho, sem botão. O cartão 1 não tem certo nem errado: ele {K('apresenta o bloco')}. Amanhã, o mesmo cartão 1 volta uma segunda vez; a partir do terceiro dia, o bloco passa para o cartão 2.</p>
 
   <p>Enquanto fala junto com o nativo, use também os olhos. O trabalho do verso é {K('cruzar o som com o resto')}: o bloco escrito, a tradução e a pronúncia escrita.</p>
   <p>Quando o cartão tem imagem, ligue o som à cena. Quando não tem, uma pista curta, como <u>"dentro"</u>, mostra {K('em que sentido')} o bloco é usado.</p>
-  <p>Quase todo cartão traz, embaixo, uma explicação de uma ou duas linhas. Leia antes de seguir: ela mostra {K('por que o bloco é assim')}.</p>
+  <p>Quase todo cartão traz uma explicação de uma ou duas linhas. Leia durante a contagem: ela mostra {K('por que o bloco é assim')}. Precisa de mais tempo? Toque no cartão, e ele {K('pausa')} até você tocar em {ui('Seguir', 'go')}.</p>
   ''' + cartao(1, BANHO, 'Experimente um cartão 1 de verdade, com o som ligado. Repita em voz alta nas três vezes da frente e fale junto nas três do verso.',
                'Aqui não há microfone: a sua vez de repetir dura uns 3 segundos. No treino, o site espera você falar.')) +
   sec(6, 'A primeira sessão e o combinado', '🤝', 'A primeira sessão', f'''
@@ -82,7 +84,6 @@ DOSES.append(dict(n=1, titulo='A Academia do Inglês e a primeira sessão', emoj
   </div>
   <p>Hoje entram 15 cartões novos, todos do cartão 1. No fim aparece a mensagem {ui('Pronto por hoje! ✅', 'msg')}Nesse momento, {K('acabou por hoje')}: volte amanhã.</p>
   <p>A primeira sessão leva uns 10 minutos. Ela cresce nas próximas semanas e {K('fica em uns 15 minutos')} por dia, mais ou menos.</p>  <p>Treine todo dia. Faça tudo o que o site pedir naquele dia, e {K('nada além disso')}: o site já calcula a dose de cada dia, como um treinador que monta a sua série.</p>
-  <p>No seu primeiro dia, o botão do treino não diz "Começar", e sim {K("Let's ThiaGO!")}. É um trocadilho com o meu nome e o <b class="en" data-say="let's go!">let's go</b> do inglês. Do segundo dia em diante, ele volta a ser só "Começar", e a brincadeira reaparece de vez em quando para comemorar com você.</p>
   <div class="next">Na próxima dose: as revisões e o cartão 2, o cartão em que você fala primeiro.</div>''')))
 
 # ---------------------------------------------------------------- Dose 2
@@ -100,12 +101,12 @@ DOSES.append(dict(n=2, titulo='Revisões e o cartão 2', emoji='🖼️',
   <p>A pista pode ser o bloco com <u>um buraco</u> no lugar da palavra nova, junto com a tradução. Também pode ser uma imagem; nesse caso, a tradução aparece embaixo {K('depois de 3 segundos')}.</p>
   <ol class="steps">
     <li>Olhe a pista. Uma contagem de 3 segundos dá tempo de lembrar.</li>
-    <li>Quando aparecer {ui('Fale agora!')}, diga o bloco inteiro em inglês, em voz alta. Você tem 7 segundos.</li>
+    <li>Quando aparecer {ui('Fale agora!')}, diga o bloco inteiro em inglês, em voz alta. Você tem 10 segundos.</li>
     <li>O microfone confere a sua fala. Se ele entender o bloco, o cartão vira na hora e conta como acerto.</li>
-    <li>No verso, o nativo fala o bloco. Compare com o que você disse e toque em {ui('Próximo')}.</li>
+    <li>No verso, depois de uns segundos para ler, o nativo fala o bloco uma vez. Quando aparecer {ui('SUA VEZ: REPITA')}, repita em voz alta; o cartão segue quando você fala.</li>
   </ol>
   ''' + cartao(2, CAIXA, 'Experimente um cartão 2. Olhe a pista, espere o “Fale agora!” e diga o bloco inteiro em voz alta.',
-               'Aqui não há microfone: quando terminar de falar, toque em Já falei. No treino, o site confere e vira sozinho.')) +
+               'Aqui não há microfone: quando terminar de falar, toque em Já falei. No treino, o site confere e segue sozinho.')) +
   sec(3, 'Errar faz parte', '🎯', 'Errar faz parte', f'''
   <p>Se o tempo acaba e o microfone não entendeu o bloco, o cartão vira e {K('conta como erro')}. Ele volta uns 3 minutos depois, na mesma sessão, e de novo nos próximos dias, mais cedo do que voltaria com um acerto.</p>
   <p>Nos primeiros dias com o cartão 2, você vai errar bastante. É esperado, porque {K('falar é mais difícil')} que reconhecer.</p>
@@ -159,7 +160,11 @@ DOSES.append(dict(n=4, titulo='O ritmo das semanas', emoji='⏱️',
   </div>
   <p>Os cartões novos são {K('15 por dia, no total')}: a primeira vez de um cartão 1 conta como novo, e a estreia de um cartão 2 também. Do terceiro dia em diante, a conta fica mais ou menos <u>meio a meio</u>, uns 7 de um e 8 do outro.</p>
   <p>Junto com eles vêm as revisões, os blocos que o site marcou para hoje. O site escolhe cada data para que você ainda lembre do bloco com {K('uns 90% de chance')}.</p>
-  <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>''') +
+  <p>Por isso, a sessão de cada dia é diferente da anterior, e {K('está tudo certo')}. Nos primeiros dois dias, ainda não há cartão 2 nenhum.</p>
+  <aside class="box-tip">
+    <h3>🔤 Fonética e gramática</h3>
+    <p>Nesses dois treinos, o caminho é curto e fixo. O cartão 1 aparece em dois dias seguidos, logo depois do <b>Concluí</b> da dose; o cartão 2, no 3º, no 5º, no 12º e no 28º dia. Depois disso, o cartão {K('se aposenta')}, porque o assunto continua nas doses seguintes.</p>
+  </aside>''') +
   sec(2, 'O tempo vai crescer', '⏱️', 'O tempo cresce', f'''
   <p>A cada dia, os cartões novos se somam às revisões dos dias anteriores. Por isso a sessão cresce nas primeiras semanas e para em {K('uns 15 minutos')}.</p>
   <p>Esse é o tamanho normal do treino, {K('não um atraso')}. O primeiro mês é o período em que a sessão mais cresce.</p>''') +
@@ -205,18 +210,16 @@ DOSES.append(dict(n=6, titulo='Funções úteis do treino', emoji='🛠️',
   desc='Ouvir o nativo de novo, usar o teclado, parar no meio e treinar em mais de um aparelho.',
   main=
   sec(1, 'Ouvir o nativo de novo', '🔊', 'Ouvir de novo', f'''
-  <p>Às vezes o áudio passa rápido, e um pedaço do bloco escapa. No verso do cartão 2, você pode ouvir {K('quantas vezes quiser')} antes de seguir.</p>
+  <p>Às vezes o áudio passa rápido, e um pedaço do bloco escapa. No verso, você pode ouvir {K('quantas vezes quiser')}.</p>
   <ul class="dots">
-    <li><span class="lab">No celular:</span> toque no botão de play, logo abaixo da pronúncia escrita.</li>
-    <li><span class="lab">No computador:</span> clique no botão de play ou aperte a tecla <span class="kb">1</span>.</li>
+    <li>Toque no cartão para pausar. A contagem para, e aparece o botão {ui('Seguir', 'go')}.</li>
+    <li>Toque no botão de play, logo abaixo da pronúncia escrita, quantas vezes precisar.</li>
+    <li>Quando estiver pronto, toque em {ui('Seguir', 'go')}.</li>
   </ul>
   <p>Ouvir de novo não é trapaça. Repita em voz alta a cada vez, {K('imitando o ritmo')} de quem fala.</p>''') +
   sec(2, 'O teclado do computador', '⌨️', 'O teclado', f'''
-  <p>No computador, o teclado poupa cliques e deixa o treino {K('mais rápido')}.</p>
-  <ul class="dots">
-    <li><span class="kb">espaço</span> aperta o botão principal da tela: {ui('Começar')}, {ui('Seguir', 'go')} ou {ui('Próximo')}.</li>
-    <li><span class="kb">1</span> toca o nativo de novo, no verso.</li>
-  </ul>''') +
+  <p>No computador, o teclado poupa um clique. Quando o cartão está pausado, a tecla <span class="kb">espaço</span> ou <span class="kb">Enter</span> {K('aperta o botão')} {ui('Seguir', 'go')}.</p>
+  <p>No resto do tempo, o treino anda sozinho: {K('quem manda é a sua voz')}.</p>''') +
   sec(3, 'Parar no meio da sessão', '⏸️', 'Parar no meio', f'''
   <p>O telefone tocou ou o ônibus chegou ao ponto. Toque em {ui('Parar')}, no alto da tela, ou simplesmente feche a página: {K('nada se perde')}.</p>
   <p>Cada resposta fica salva na hora, e os cartões que faltam esperam por você. Volte no mesmo dia para {K('terminar a sessão')}.</p>
@@ -235,7 +238,7 @@ DOSES.append(dict(n=7, titulo='O microfone que confere', emoji='🎙️',
   <p>Com o inglês acontece o mesmo. Muita gente estuda calada, lendo os cartões no ônibus, e a leitura parece estudo; só que {K('a boca não treina')}.</p>
   <p>O microfone faz o papel do treinador. Ele garante que o treino aconteça {K('em voz alta')}, do jeito que o método pede.</p>''') +
   sec(2, 'O que o microfone faz', '👂', 'O que ele faz', f'''
-  <p>No cartão 1, ele só percebe que você falou. É assim que o site sabe {K('a hora de tocar de novo')}.</p>
+  <p>Na frente do cartão 1 e no verso do cartão 2, ele só percebe que você falou. É assim que o site sabe {K('a hora de seguir')}. No {ui('REPITA JUNTO · 3X')}, o microfone fica de fora, porque a sua voz e a do nativo tocam juntas.</p>
   <p>No cartão 2, ele confere se entendeu o bloco que você disse. Quando entende, o cartão {K('vira na hora')} e conta como acerto.</p>
   <p>Em breve, o microfone também vai avaliar a sua fala em três partes: os sons de cada palavra, a ligação entre as palavras e o ritmo da frase. Assim, você vê {K('onde está a diferença')} para o nativo, e não só se acertou.</p>
   <p>O site não guarda a sua voz. No cartão 2, ele guarda só <u>o texto</u> do que entendeu, para {K('melhorar o treino')}.</p>''') +
