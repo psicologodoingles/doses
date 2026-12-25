@@ -46,14 +46,15 @@ def vocab():
     """Treino de vocabulário, lido do vocab.json. Os ids dos cartões são os do piloto (v<nid>_1/_2)."""
     v = json.load(open(os.path.join(AQUI, 'vocab.json'), encoding='utf-8'))
     cartoes = []
-    for n in v['notas']:
+    lote = -(-len(v['notas']) // 6)   # 6 lotes, um por módulo do A1 (Thiago, 25/12: vocabulário com cadeado por módulo)
+    for i, n in enumerate(v['notas']):
         nota = 'v%d' % n['nid']
         en = re.sub(r'<[^>]+>', '', n['bloco'])
         if n['lacuna']: pista, instr = n['lacuna'], 'Complete e diga o bloco inteiro.'
         elif n['imagem']: pista, instr = '<div class="img img-big">' + n['imagem'] + '</div>', 'Diga em inglês o que a imagem mostra.'
         else: pista, instr = '', 'Diga em inglês.'
         base = {'en': en, 'bloco': n['bloco'], 'thg': n['thiagues'], 'glosa': n['glosa'], 'mini': n['mini'], 'audio': n['audio'],
-                'imagem': n['imagem'], 'contexto': n['contexto'], 'aceitas': [], 'nota': nota}
+                'imagem': n['imagem'], 'contexto': n['contexto'], 'aceitas': [], 'nota': nota, 'm': i // lote + 1}
         for k in n['cartoes']:
             c = dict(base, id='%s_%d' % (nota, k), tipo=k)
             if k == 2:
