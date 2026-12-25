@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lê o baralho exportado do Anki (.apkg, com mídia) e gera o baralho de vocabulário do treino.
 
-Uso (na raiz do repo): python3 _gerador/treino/vocab_apkg.py "caminho/🔤 Vocabulary.apkg" [Nivel::A1::A1.1]
+Uso (na raiz do repo): python3 _gerador/treino/vocab_apkg.py "caminho/🔤 Vocabulary.apkg" [Nivel::A1]
 Saída: _gerador/treino/vocab.json (notas na ordem do baralho) e treino/vocab/<arquivo> (áudios e imagens usados).
 O build.py junta o vocab.json aos baralhos. Campos iguais aos do tipo de nota Vocabulary do Thiago.
 """
@@ -48,11 +48,14 @@ def main(apkg, nivel='Nivel::A1::A1.1'):
     rows = c.execute('select n.id, n.flds, n.tags, group_concat(cd.ord), min(cd.due) from notes n '
                      'join cards cd on cd.nid = n.id group by n.id order by min(cd.due), n.id').fetchall()
     pasta = os.path.join(RAIZ, 'treino', 'vocab'); os.makedirs(pasta, exist_ok=True)
-    notas = []
+    notas, faltam = [], []
     for nid, flds, tags, ords, pos in rows:
-        if nivel not in tags.split(): continue
+        if not any(t == nivel or t.startswith(nivel + '::') for t in tags.split()): continue   # Nivel::A1 pega A1.1 a A1.4
         f = dict(zip(CAMPOS, flds.split('\x1f')))
-        sons = re.findall(r'\[sound:([^\]]+)\]', f['audio'])
+        sons = [x for x in re.findall(r'\[sound:([^\]]+)\]', f['audio']) if x in midia]
+        for nome in re.findall(r'src="([^"]+)"', f['imagem']):
+            if nome not in midia: faltam.append(nome); f['imagem'] = re.sub(r'<img[^>]*src="' + re.escape(nome) + r'"[^>]*>', '', f['imagem'])
+        if not sons: faltam.append(f['lema'] + ' (áudio)')
         for nome in sons + re.findall(r'src="([^"]+)"', f['imagem']):
             dest = os.path.join(pasta, nome)
             if not os.path.exists(dest): open(dest, 'wb').write(un(midia[nome]))
@@ -62,6 +65,7 @@ def main(apkg, nivel='Nivel::A1::A1.1'):
         notas.append(f)
     os.unlink(tmp.name)
     json.dump({'nivel': nivel, 'notas': notas}, open(os.path.join(AQUI, 'vocab.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    if faltam: print('mídia que falta no .apkg:', len(faltam), faltam[:20])
     print('vocab:', len(notas), 'notas,', sum(len(n['cartoes']) for n in notas), 'cartões,', len(os.listdir(pasta)), 'arquivos de mídia')
 
 
