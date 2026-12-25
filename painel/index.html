@@ -27,6 +27,7 @@ import { DOSES, SERIES, MODULOS } from '/conta/doses.js';
 import { PRECO } from '/conta/config.js';
 import * as E from '/conta/estatisticas.js';
 import { BARALHOS } from '/treino/baralhos.js';
+import { EXTRAS } from '/treino/extras.js';
 import { resumo as resumoTreino } from '/treino/srs.js';
 const CARTOES = BARALHOS.flatMap(b => b.cartoes);
 const CARTAO = Object.fromEntries(BARALHOS.flatMap(b => b.cartoes.map(c => [c.id, Object.assign({ baralho: b.nome, modo: b.modo }, c)])));
@@ -144,6 +145,9 @@ function modulosHtml(a) {
       '<label for="pnota">Observação (opcional)</label><input id="pnota" placeholder="Pix, cartão, cortesia…">' +
       '<label for="pate">Liberar até o módulo</label><select id="pate">' + lista.slice(prox - 1).map((_, k) => '<option value="' + (prox + k) + '">Módulo ' + (prox + k) + (k ? ' (abre também os anteriores)' : '') + '</option>').join('') + '</select>' +
       '<button class="btn" id="liberar">Liberar</button>' : '<p><b>Todos os módulos do ' + NIVEL + ' estão liberados.</b></p>') +
+    '<h3>Acesso especial</h3><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="paciente"' + (a.meta?.paciente ? ' checked' : '') + '> Paciente: sem botão de compra; eu libero os módulos à mão</label>' +
+    '<label for="vocab" style="margin-top:10px">Treino de vocabulário do ' + NIVEL + '</label><select id="vocab"><option value="">Segue os módulos liberados (padrão)</option><option value="tudo"' + (a.meta?.voc?.[NIVEL] === 'tudo' ? ' selected' : '') + '>Liberar o vocabulário inteiro do ' + NIVEL + '</option></select>' +
+    '<p style="margin:12px 0 4px"><b>Baralhos personalizados</b></p>' + (EXTRAS.length ? EXTRAS.map(e => '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-extra="' + esc(e.id) + '"' + ((a.meta?.baralhos || []).includes(e.id) ? ' checked' : '') + '> ' + esc(e.nome) + ' <small>(' + e.notas + ' blocos)</small></label>').join('') : '<p style="font-size:14px;color:var(--gray)">Nenhum baralho personalizado no site ainda.</p>') +
     (x.lib > 1 ? '<p><button class="link" id="travar">Trancar de novo o módulo ' + x.lib + '</button></p>' : '') + '<p class="msg" id="msgmod"></p>';
 }
 const tags = a => { const s = situacao(a); return s.length ? s.map(x => '<span class="tag ' + x.st + '">' + esc(x.txt) + '</span>').join('<br>') : '<span class="tag neutro">sem combinado</span>'; };
@@ -191,6 +195,7 @@ function ficha(a) {
     if (!m.ritmo) delete m.desde;
     if (a.meta?.mods) m.mods = a.meta.mods;
     if (a.meta?.pagos) m.pagos = a.meta.pagos;
+    ['paciente', 'voc', 'baralhos'].forEach(k => { if (a.meta?.[k]) m[k] = a.meta[k]; });
     try { await fb.updateDoc(refAluno(a.id), { meta: m }); a.meta = m; ficha(a); $('msg').className = 'msg ok'; $('msg').textContent = 'Combinado salvo.'; }
     catch (e) { $('msg').className = 'msg erro'; $('msg').textContent = 'Não salvou (' + (e.code || e) + ').'; }
   };
@@ -211,6 +216,22 @@ function ficha(a) {
     if ($('pnota').value.trim()) pago.nota = $('pnota').value.trim();
     salvarMod(lib, pago, 'Módulos liberados até o ' + lib + ' para ' + (a.nome || 'o aluno') + '.');
   };
+  const salvarMeta = async (campo, valor, msg) => {
+    try {
+      await fb.updateDoc(refAluno(a.id), { ['meta.' + campo]: valor === null ? fb.deleteField() : valor });
+      a.meta = Object.assign({}, a.meta);
+      const ks = campo.split('.'); let o = a.meta;
+      ks.slice(0, -1).forEach(k => { o[k] = Object.assign({}, o[k]); o = o[k]; });
+      if (valor === null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = valor;
+      ficha(a); $('msgmod').className = 'msg ok'; $('msgmod').textContent = msg;
+    } catch (e) { $('msgmod').className = 'msg erro'; $('msgmod').textContent = 'Não salvou (' + (e.code || e) + ').'; }
+  };
+  $('paciente').onchange = e => salvarMeta('paciente', e.target.checked || null, e.target.checked ? 'Marcado como paciente: o botão de compra some para ' + (a.nome || 'o aluno') + '.' : 'Desmarcado: volta o botão de compra.');
+  $('vocab').onchange = e => salvarMeta('voc.' + NIVEL, e.target.value || null, e.target.value ? 'Vocabulário inteiro do ' + NIVEL + ' liberado.' : 'Vocabulário volta a seguir os módulos.');
+  document.querySelectorAll('[data-extra]').forEach(ch => ch.onchange = () => {
+    const ids = [...document.querySelectorAll('[data-extra]:checked')].map(x => x.dataset.extra);
+    salvarMeta('baralhos', ids.length ? ids : null, (ch.checked ? 'Baralho liberado' : 'Baralho tirado') + ' para ' + (a.nome || 'o aluno') + '. Os cartões já feitos ficam guardados.');
+  });
   if ($('travar')) $('travar').onclick = () => { const lib = modulo(a, NIVEL).lib; salvarMod(lib - 1, null, 'Módulo ' + lib + ' trancado de novo (o registro do pagamento ficou guardado).'); };
   const ZERAR = { treino: { campos: ['treino'], nome: 'a Academia', v: 'começa' }, doses: { campos: ['marcas', 'dias'], nome: 'as doses', v: 'começam' } };
   document.querySelectorAll('[data-zerar]').forEach(b => b.onclick = async () => {

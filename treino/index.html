@@ -282,7 +282,7 @@ function esperarFalaVolume(gravar, aoComecar) {
 const PRIMEIRA = { fon: 'Fonética 1', gra: 'Gramática 61' };
 const concluida = id => !!(aluno && aluno.marcas && aluno.marcas[id] && aluno.marcas[id].c);
 // Vocabulário: cada módulo liberado abre um lote de palavras; o que já foi visto continua sempre (revisões nunca trancam)
-const modLib = () => CADEADO ? ((aluno && modulo(aluno, 'A1')) || { lib: 1 }).lib : 99;
+const modLib = () => !CADEADO || (aluno && aluno.meta && aluno.meta.voc && aluno.meta.voc.A1 === 'tudo') ? 99 : ((aluno && modulo(aluno, 'A1')) || { lib: 1 }).lib;
 const cartoesDe = b => b.modo === 'anki' ? b.cartoes.filter(c => !c.m || c.m <= modLib() || estados[c.id]) : b.cartoes.filter(c => concluida(c.dose));
 function embaralhar(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 // Fila do dia: cartões novos primeiro, depois as revisões, misturadas (decisão do Thiago, 18/12).
@@ -573,7 +573,7 @@ function responde(bom, contestou) {
   total = Math.max(total, feitos + fila.length + pend.length);
   const upd = { ['treino.c.' + c.id]: s, ['treino.d.' + hoje + '.r']: fb.increment(1), ultimo: fb.serverTimestamp() };
   // estatísticas do painel: respostas e acertos por treino (f, v, g) e cartão (1 ou 2), e tempo de cada sessão
-  const k = { fon: 'f', voc: 'v', gra: 'g' }[bar.id] + c.tipo, agoraMs = Date.now();
+  const k = ({ fon: 'f', voc: 'v', gra: 'g' }[bar.id] || 'x') + c.tipo, agoraMs = Date.now();
   upd['treino.d.' + hoje + '.k.' + k + '.r'] = fb.increment(1);
   if (bom) upd['treino.d.' + hoje + '.k.' + k + '.ok'] = fb.increment(1);
   if (!sessao || agoraMs - sessao.ult > 10 * 60e3) {
@@ -619,6 +619,11 @@ else {
     diasTreino = Object.entries((aluno.treino && aluno.treino.d) || {}).filter(([, v]) => v && v.r > 0).map(([d]) => d);
     ligarConta(fb, refAluno(user.uid), aluno); ref = reforco();
     if (Object.values(aluno.marcas || {}).some(m => m && m.c && m.c.toDate && dia(m.c.toDate()) === hoje)) doseJaFeita();
+    // baralhos personalizados que o Thiago liberou para este aluno no Painel (meta.baralhos)
+    for (const id of ((aluno.meta && aluno.meta.baralhos) || [])) {
+      try { const m = await import('/treino/extras/' + id + '.js?v=' + hoje); if (!BARALHOS.some(b => b.id === m.BARALHO.id)) BARALHOS.push(m.BARALHO); }
+      catch (e) { console.error('baralho', id, e); }
+    }
     inicio();
   }
 }
