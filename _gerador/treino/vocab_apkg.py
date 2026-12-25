@@ -61,6 +61,10 @@ def main(apkg, nivel='Nivel::A1::A1.1'):
             if not os.path.exists(dest): open(dest, 'wb').write(un(midia[nome]))
         f['audio'] = '/treino/vocab/' + sons[0] if sons else ''
         f['imagem'] = re.sub(r'src="([^"]+)"', lambda m: 'src="/treino/vocab/' + m.group(1) + '"', f['imagem'])
+        if not f['lacuna'] and '<img' not in f['imagem']:   # sem imagem = tipo contexto (Thiago, 25/12): lacuna no lugar da palavra laranja
+            f['imagem'] = ''
+            f['lacuna'] = re.sub(r'<span style="color:#f78a2f">.*?</span>', '<span class="gap"></span>', f['bloco'])
+            f['lacuna'] = re.sub(r'</?span(?! class="gap")[^>]*>', '', f['lacuna']).replace('<span class="gap">', '<span class="gap"></span>').replace('</span></span>', '</span>')
         f['nid'] = nid; f['pos'] = pos; f['cartoes'] = sorted(int(o) + 1 for o in ords.split(','))
         notas.append(f)
     os.unlink(tmp.name)
