@@ -141,7 +141,7 @@ DOSES.append(dict(n=3, titulo='Por que o método é assim', emoji='🧠',
   <p>Um exemplo é <b class="en" data-say="said.">said</b>. Pela letra, muita gente diz /sáiᵈ/, mas o som real é /séᵈ/. Quem {K('ouviu primeiro')} não cai nessa.</p>
   <p>Ouvindo antes de ler, a memória guarda o som certo desde o começo. Por isso o cartão 1 começa pelo áudio, e o texto aparece {K('só no verso')}.</p>''') +
   sec(3, 'A pronúncia escrita', '✍️', 'A pronúncia escrita', f'''
-  <p>No verso do cartão, logo abaixo do bloco, vem a pronúncia escrita em Thiaguês, o mesmo jeito de escrever sons da <a href="/fonetica/003/">Fonética 3</a>. Ali você encontra {K('os cinco princípios de leitura')}.</p>
+  <p>No verso do cartão, logo abaixo do bloco, vem a pronúncia escrita em Thiaguês, o mesmo jeito de escrever sons da dose de fonética <a href="/fonetica/003/">“Thiaguês: um jeito de escrever sons”</a>. Ali você encontra {K('os cinco princípios de leitura')}.</p>
   <p>No cartão há só um sinal a mais: o ponto <b>·</b> separa uma palavra da outra. Na fala, as palavras se juntam, e {K('o áudio é a referência')}.</p>''') +
   sec(4, 'Quando houver dúvida', '🧭', 'Quando houver dúvida', f'''
   <p>Às vezes o que você ouviu parece diferente do que está escrito. Nessa hora, {K('confie no áudio')} e repita do jeito que ouviu.</p>

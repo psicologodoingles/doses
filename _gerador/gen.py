@@ -214,10 +214,49 @@ def casca(pg, did, nivel, m):
     return cab + miolo + pg[b:c] + '\n' + pg[z:], partes
 
 
+# Doses citadas no texto pelo número ("na Dose 7", "as Doses 22 a 29") viram o NOME da dose, com link.
+# O número da série não bate com o dia da jornada, e a ordem dos módulos pode mudar (pedido do Thiago, 25/12).
+# A que série o número se refere: fonética nas doses de fonética e nas correções de pronúncia; gramática nas de
+# gramática e nas correções de vocabulário (que citam doses de gramática).
+SERIE_CITADA = {'f': 'fonetica', 'c': 'fonetica', 'g': 'gramatica', 'cg': 'gramatica', 'v': 'gramatica'}
+CITA = re.compile(r'(?<!· )(?<!id="sname">)\b([Dd])(oses?) (\d+)((?:(?:, | e | a )\d+)*)(?! ·)(?=[^<>]*<)')
+
+
+def sem_numeros(src, letra):
+    serie = SERIE_CITADA.get(letra)
+    if not serie:
+        return src
+    titulos = {d[0]: d[1] for d in carregar()[1][serie]}
+
+    def nome(n):
+        n = int(n)
+        if n not in titulos:
+            raise SystemExit('dose citada que não existe: %s %d' % (serie, n))
+        return '<a href="/%s/%03d/">“%s”</a>' % (serie, n, html.escape(titulos[n], quote=False))
+
+    def troca(m):
+        nums = re.findall(r'\d+', m.group(3) + m.group(4))
+        if len(nums) == 1:
+            return 'dose ' + nome(nums[0])
+        if ' a ' in m.group(4) and len(nums) == 2:
+            return 'doses de ' + nome(nums[0]) + ' a ' + nome(nums[1])
+        return 'doses ' + ', '.join(nome(x) for x in nums[:-1]) + ' e ' + nome(nums[-1])
+
+    a = src.index('>', src.index('<body')) + 1
+    z = src.rfind('<footer') if '<footer' in src else len(src)
+    corpo = re.sub(r'<a [^>]*>([Dd]oses? \d+)</a>', r'\1', src[a:z])  # link antigo em volta do número
+    # só no texto: fora de <script> e <style>
+    pedacos = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', corpo, flags=re.S)
+    for k in range(0, len(pedacos), 2):
+        pedacos[k] = CITA.sub(troca, pedacos[k])
+    return src[:a] + ''.join(pedacos) + src[z:]
+
+
 def pagina_dose(serie, i, doses):
     n, titulo, _ = doses[i]
     letra = SERIES[serie]['letra']
     src = open(os.path.join(AQUI, 'fontes', '%s%02d.html' % (letra, n)), encoding='utf-8').read()
+    src = sem_numeros(src, letra)
     if BREVE:
         for d, velho, novo in TROCAS_BREVE:
             if d == '%s%03d' % (letra, n):
