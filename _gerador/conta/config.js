@@ -13,7 +13,7 @@ export const EMULADOR = null;
 // Academia do Inglês "em breve" no site todo (pedido do Thiago, 22/12/2026). Com true: treino e manual cobertos
 // (só o Thiago logado entra), doses do manual fora da conta do módulo, sem botão "Partiu treino?".
 // Para abrir a academia: false aqui e rodar o gen.py (que também lê esta linha).
-export const ACADEMIA_BREVE = true;
+export const ACADEMIA_BREVE = false;
 
 // Módulos pagos (17/12/2026). Cada nível tem 6 módulos de 28 doses (modulos.json); o módulo 1 é grátis.
 // CADEADO = true: doses de módulos não liberados aparecem com cadeado e o aluno vê o lembrete

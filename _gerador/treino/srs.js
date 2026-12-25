@@ -1,9 +1,9 @@
 // Agendador do treino (repetição espaçada com fim). Sem dependências: dá para testar no Node.
 // Estado de um cartão: { a: acertos (0-4), p: próxima data 'AAAA-MM-DD', v: 1ª vez, u: última vez, x: aposentado, e: erros }
 // GRAMÁTICA (decisão do Thiago, 17/12): cartão 1 (shadowing) nos dias 1 e 2 e se aposenta;
-// cartão 2 (recall) estreia no dia 3 e volta 2, 7 e 30 dias depois de cada acerto; depois se aposenta.
+// cartão 2 (recall) estreia no dia 3 e volta 2, 7 e 16 dias depois (dias 3, 5, 12 e 28) de cada acerto; depois se aposenta.
 // No erro: volta 3 minutos depois e no dia seguinte, e a sequência continua de onde parou.
-export const INTERVALOS = [2, 7, 30];        // depois do 1º, 2º e 3º acerto do cartão 2; o 4º aposenta
+export const INTERVALOS = [2, 7, 16];        // cartão 2 nos dias 3, 5, 12 e 28 (Thiago, 17/12); o 4º acerto aposenta
 export const RETORNO_MIN = 3;                // minutos até o cartão errado voltar na sessão
 export const NOVOS_POR_DIA = 8;              // notas novas por dia (cartões 1)
 export const SANGUESSUGA = 5;                // erros que marcam o cartão como difícil, como o leech do Anki
