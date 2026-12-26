@@ -232,7 +232,7 @@ def sem_numeros(src, letra):
         n = int(n)
         if n not in titulos:
             raise SystemExit('dose citada que não existe: %s %d' % (serie, n))
-        return '<a href="/%s/%03d/">“%s”</a>' % (serie, n, html.escape(titulos[n], quote=False))
+        return '<a href="%s">“%s”</a>' % (endereco(serie, n), html.escape(titulos[n], quote=False))
 
     def troca(m):
         nums = re.findall(r'\d+', m.group(3) + m.group(4))
@@ -255,6 +255,30 @@ def sem_numeros(src, letra):
 _JORNADA = {}
 
 
+def endereco(serie, n):
+    """Endereço da dose no site. Na jornada do A1 o endereço é o DIA (/a1/dia/124/), para bater com o
+    rótulo "DIA 124" (pedido do Thiago, 26/12); fora dela, /<série>/NNN/. O endereço antigo vira atalho."""
+    i = '%s%03d' % (SERIES[serie]['letra'], n)
+    J = jornada()
+    if i in J['pos']:
+        return '/a1/dia/%d/' % (J['pos'][i][0] + 1)
+    return '/%s/%03d/' % (serie, n)
+
+
+def links_jornada(src):
+    """Links escritos à mão para /<série>/NNN/ de uma dose da jornada passam a apontar para o dia."""
+    J = jornada()
+    pares = {serie: cfg['letra'] for serie, cfg in SERIES.items()}
+
+    def sub(mm):
+        serie, n = mm.group(2), int(mm.group(3))
+        if serie not in pares:
+            return mm.group(0)
+        i = '%s%03d' % (pares[serie], n)
+        return mm.group(1) + J['url'][i] if i in J['pos'] else mm.group(0)
+    return re.sub(r'(href=")/([a-z-]+)/(\d{3})/', sub, src)
+
+
 def jornada():
     """Ordem da jornada do A1 (modulos.json): id -> (posição, módulo), url e título."""
     if not _JORNADA:
@@ -263,12 +287,13 @@ def jornada():
         for serie, ds in lista.items():
             for d in ds:
                 i = '%s%03d' % (SERIES[serie]['letra'], d[0])
-                url[i], titulo[i] = '/%s/%03d/' % (serie, d[0]), d[1]
+                url[i], titulo[i] = (serie, d[0]), d[1]
         ordem, pos = [], {}
         for m, ids in enumerate(modulos().get('A1', []), 1):
             for i in ids:
                 pos[i] = (len(ordem), m)
                 ordem.append(i)
+        url = {i: ('/a1/dia/%d/' % (pos[i][0] + 1) if i in pos else '/%s/%03d/' % sn) for i, sn in url.items()}
         _JORNADA.update(ordem=ordem, pos=pos, url=url, titulo=titulo)
     return _JORNADA
 
@@ -286,7 +311,7 @@ def pagina_dose(serie, i, doses):
     m = re.search(r'<meta name="claude:search" content="([^"]*)"', src)
     desc = html.unescape(m.group(1)) if m else titulo
     src = re.sub(r'\s*<meta name="claude:[^"]*"[^>]*>', '', src)
-    url = 'https://%s/%s/%03d/' % (DOMINIO, serie, n)
+    url = 'https://%s%s' % (DOMINIO, endereco(serie, n))
     nome = '%s · Dose %d' % (SERIES[serie]['nome'], n)
     if SERIES[serie].get('noindex'):
         head0 = '\n<meta name="robots" content="noindex">'
@@ -308,6 +333,10 @@ def pagina_dose(serie, i, doses):
         src = src.replace('>DOSE %d<' % n, '>DIA %d · MÓDULO %d<' % (k + 1, m), 1)
         src = src.replace('id="sname">Dose %d<' % n, 'id="sname">Dia %d<' % (k + 1), 1)
         src = src.replace("textContent = 'Dose %d'" % n, "textContent = 'Dia %d'" % (k + 1), 1)
+        src = src.replace('<title>Dose %d ·' % n, '<title>Dia %d ·' % (k + 1), 1)
+        src = re.sub(r"(textContent ?= ?')Dose %d ·" % n, lambda mm: mm.group(1) + 'Dia %d ·' % (k + 1), src)
+        src = src.replace('%s · Dose %d</footer>' % (SERIES[serie]['nome'], n), 'Dia %d · Módulo %d</footer>' % (k + 1, m))
+        src = src.replace('content="%s: ' % esc(nome), 'content="Dia %d: ' % (k + 1))
         if k > 0:
             partes.append('<a class="pdi-prev" href="%s">← Dia %d</a>' % (J['url'][J['ordem'][k - 1]], k))
         else:
@@ -339,7 +368,7 @@ def pagina_dose(serie, i, doses):
     else:
         src = src.replace('</body>', nav + '</body>', 1)
     src = src.replace('</body>', SCRIPT_CONTA + '</body>', 1)
-    return src, url
+    return links_jornada(src), url
 
 
 def indice(data):
@@ -386,7 +415,9 @@ def indice_niveis(data, lista):
     renovar = re.search(r"RENOVAR = '([^']*)'", open(os.path.join(AQUI, 'conta', 'config.js'), encoding='utf-8').read())
     dados = dict(breve=BREVE, metodo=[porid[k] for k in porid if k.startswith('m') and porid[k][1] == 'metodo'],
                  niveis=niveis, piada=SUB, biblioteca=tree, soltas=list(porid.values()),
-                 series={s: SERIES[s]['nome'] for s in SERIES}, renovar=renovar.group(1) if renovar else '')
+                 series={s: SERIES[s]['nome'] for s in SERIES},
+                 ender={'%s/%d' % (s, n): endereco(s, n) for s in SERIES for n, _, _ in lista.get(s, []) if endereco(s, n) != '/%s/%03d/' % (s, n)},
+                 renovar=renovar.group(1) if renovar else '')
     return (t.replace('{{BREVE}}', ' (em breve)' if BREVE else '').replace('{{DADOS}}', json.dumps(dados, ensure_ascii=False)).replace('{{TITULO}}', esc(TITULO)).replace('{{SUB}}', esc(SUB))
              .replace('</body>', SCRIPT_CONTA + '</body>', 1))
 
@@ -449,7 +480,7 @@ def conta(out, lista):
     for f in fotos:
         shutil.copy(os.path.join(ff, f), os.path.join(fd, f))
     open(os.path.join(fd, 'lista.json'), 'w', encoding='utf-8').write(json.dumps(fotos))
-    doses = [dict(id='%s%03d' % (SERIES[s]['letra'], x[0]), serie=s, n=x[0], t=x[1], url='/%s/%03d/' % (s, x[0]))
+    doses = [dict(id='%s%03d' % (SERIES[s]['letra'], x[0]), serie=s, n=x[0], t=x[1], url=endereco(s, x[0]))
              for s in SERIES for x in lista.get(s, [])]
     open(os.path.join(d, 'doses.js'), 'w', encoding='utf-8').write(
         '// Gerado por gen.py\nexport const SERIES = %s;\nexport const DOSES = %s;\nexport const MODULOS = %s;\n' % (
@@ -547,6 +578,7 @@ CONVITE_TROCAS = [
 
 def convite(out, lista):
     base = '/%s/' % CONVITE
+    dias_convite = [(None, (sr, x[0])) for sr in CONVITE_SERIES for x in lista.get(sr, []) if endereco(sr, x[0]) != '/%s/%03d/' % (sr, x[0])]
     fila = [(s, i) for s in CONVITE_SERIES for i in range(len(lista[s]))]
 
     def botao(k, classe, texto):
@@ -573,7 +605,12 @@ def convite(out, lista):
         pg = trocar(pg, SCRIPT_CONTA, '')
         for d, velho, novo in CONVITE_TROCAS:
             if d == did and not BREVE:   # com BREVE, as trocas de TROCAS_BREVE já cobrem estes trechos
+                if isinstance(velho, str):   # o link do Manual já foi trocado pelo dia da jornada
+                    velho = velho.replace('href="/academia/001/"', 'href="%s"' % endereco('academia', 1))
                 pg = trocar(pg, velho, novo)
+        for i, (s_, n_) in dias_convite:   # links para o dia da jornada voltam ao endereço da série, dentro do convite
+            pg = re.sub(r'(https://%s|href=")%s' % (re.escape(DOMINIO), re.escape(endereco(s_, n_))),
+                        lambda mm: mm.group(1) + '/%s/%03d/' % (s_, n_), pg)
         for s in CONVITE_SERIES:
             pg = pg.replace('https://%s/%s/' % (DOMINIO, s), 'https://%s%s%s/' % (DOMINIO, base, s))
             pg = pg.replace('href="/%s/' % s, 'href="%s%s/' % (base, s))
@@ -634,9 +671,18 @@ def paginas_soltas(out):
                 '<meta property="og:url" content="%s">\n') % (url, esc(desc), esc(titulo), esc(desc), url)
         d = os.path.join(out, f[:-5])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(src.replace('</head>', head + '</head>', 1))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(links_jornada(src.replace('</head>', head + '</head>', 1)))
         urls.append(url)
     return urls
+
+
+def atalho(out, velho, novo, titulo):
+    d = os.path.join(out, velho.strip('/'))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="https://%s%s">'
+        '<script>location.replace(%r+location.hash)</script><a href="%s">%s</a></html>' % (novo, DOMINIO, novo, novo, novo, esc(titulo)))
 
 
 def main(out):
@@ -661,9 +707,13 @@ def main(out):
                     json.dump({'id': did, 'nivel': tr[did][0], 'm': tr[did][1], 'partes': partes,
                                'hash': hashlib.sha1(''.join(partes).encode('utf-8')).hexdigest()},
                               open(os.path.join(cofre_dir, did + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-            d = os.path.join(out, serie, '%03d' % doses[i][0])
+            novo = endereco(serie, doses[i][0])
+            d = os.path.join(out, novo.strip('/'))
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pg)
+            velho = '/%s/%03d/' % (serie, doses[i][0])
+            if novo != velho:       # link antigo (já compartilhado) continua abrindo: leva ao dia da jornada
+                atalho(out, velho, novo, doses[i][1])
             if not SERIES[serie].get('noindex'):
                 urls.append(url)
     urls += paginas_soltas(out)
@@ -683,7 +733,7 @@ def main(out):
     for n, _, _ in lista.get('academia', []):
         d = os.path.join(out, 'anki', '%03d' % n)
         os.makedirs(d, exist_ok=True)
-        novo = '/academia/%03d/' % n
+        novo = endereco('academia', n)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
             '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
             '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="https://%s%s">'
