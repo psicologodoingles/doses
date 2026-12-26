@@ -19,7 +19,7 @@ SERIES = {
     'gramatica': {'nome': 'Gramática', 'emoji': '🧱', 'letra': 'g', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.'},
     'correcoes-vocabulario': {'nome': 'Top 10 correções de vocabulário', 'emoji': '🔧', 'letra': 'v', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'secao': 'vocabulario'},
     'vocabulario': {'nome': 'Vocabulário', 'emoji': '🧩', 'letra': 'w', 'desc': 'Como as palavras trabalham no inglês e por que nem tudo se traduz ao pé da letra.', 'secao': 'vocabulario'},
-    'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.'},
+    'verbos': {'nome': 'Verbos irregulares', 'emoji': '🔁', 'letra': 'vb', 'secao': 'vocabulario', 'desc': 'O trio dos irregulares e as famílias de som, em duas doses curtas; os trios se treinam na academia.'},
     'metodo': {'nome': 'Introdução ao método', 'emoji': '🧭', 'letra': 'm', 'desc': 'Como o método funciona: níveis, ingredientes, habilidades, passos, pressão, dimensões e o combinado.', 'noindex': True},
     'academia': {'nome': 'Manual da Academia do Inglês', 'emoji': '🏋️', 'letra': 'a', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'noindex': True, 'secao': 'vocabulario'},
 }
@@ -34,7 +34,7 @@ SECOES = [
     {'id': 'vocabulario', 'nome': 'Vocabulário', 'emoji': '🗂️', 'desc': 'As palavras e os blocos que você leva para a vida, com o treino de vocabulário da Academia do Inglês.', 'kids': [
         {'id': 'academia', 'nome': 'Manual da Academia do Inglês', 'emoji': '🏋️', 'desc': 'Como treinar no site, do primeiro dia em diante, a começar pelo treino de vocabulário.', 'serie': 'academia'},
         {'id': 'palavras', 'nome': 'Como o vocabulário funciona', 'emoji': '🧩', 'desc': 'As classes de palavras e o que muda do português para o inglês.', 'serie': 'vocabulario'},
-        {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'Os 88 irregulares do dia a dia, em famílias de som, com o trio para ouvir e repetir.', 'serie': 'verbos'},
+        {'id': 'verbos', 'nome': 'Verbos irregulares', 'emoji': '🔁', 'desc': 'O trio dos irregulares e as famílias de som, em duas doses curtas; os trios se treinam na academia.', 'serie': 'verbos'},
         {'id': 'correcoes', 'nome': 'Top 10 correções', 'emoji': '🔧', 'desc': 'As dez trocas de palavra que mais ajudam quem já tentou aprender inglês.', 'serie': 'correcoes-vocabulario'},
     ]},
     {'id': 'gramatica', 'nome': 'Gramática', 'emoji': '🧱', 'desc': 'Do nível A1 em diante, começando pelas 100 palavras mais usadas.', 'niveis': ['A1', 'A2', 'B1', 'B2']},
@@ -259,6 +259,8 @@ _JORNADA = {}
 
 
 CAT_NOME = {'academia': 'Academia do Inglês'}
+# séries que o aluno vê dentro de outra categoria: os verbos irregulares contam como vocabulário (Thiago, 26/12)
+CAT_SERIE = {'verbos': 'vocabulario'}
 CAT_EMOJI = {'fonetica': '🔊', 'gramatica': '🧱', 'vocabulario': '🗂️', 'verbos': '🔁', 'academia': '🏋️'}
 
 
@@ -358,8 +360,10 @@ def pagina_dose(serie, i, doses):
         k, m = J['pos'][did]
         # categoria e posição dentro dela no nível ("Fonética · 23 de 30"), para a troca de assunto
         # ser percebida de cara (pedido do Thiago, 26/12)
-        mesma = [x for x in J['ordem'] if x.rstrip('0123456789') == letra]
-        cat = '%s %s · %d de %d' % (CAT_EMOJI.get(serie, ''), CAT_NOME.get(serie, SERIES[serie]['nome']), mesma.index(did) + 1, len(mesma))
+        cs = CAT_SERIE.get(serie, serie)
+        grupo = {SERIES[s]['letra'] for s in SERIES if CAT_SERIE.get(s, s) == cs}
+        mesma = [x for x in J['ordem'] if x.rstrip('0123456789') in grupo]
+        cat = '%s %s · %d de %d' % (CAT_EMOJI.get(cs, ''), CAT_NOME.get(cs, SERIES[cs]['nome']), mesma.index(did) + 1, len(mesma))
         src = re.sub(r'<span class="dose">[^<]*</span>', '<span class="dose">DOSE %d · MÓDULO %d</span>' % (k + 1, m), src, count=1)
         src, nk = re.subn(r'(<span class="kicker">)[^<]*(</span>)', lambda mm: mm.group(1) + '<b class="pdi-cat">%s</b>' % cat.strip() + mm.group(2), src, count=1)
         assert nk, 'dose sem kicker: %s' % did
@@ -767,6 +771,9 @@ def main(out):
     conta(out, lista)
     if CONVITE:
         convite(out, lista)
+    # verbos irregulares: 6 doses viraram 2 (Thiago, 26/12); links antigos de 3 a 6 levam às famílias de som
+    for n in range(3, 7):
+        atalho(out, '/verbos/%03d/' % n, endereco('verbos', 2), 'Verbos irregulares · As famílias de som')
     # endereços antigos: /anki/NNN/ (Manual do Anki) leva para /academia/NNN/ (pedido do Thiago, 17/12)
     for n, _, _ in lista.get('academia', []):
         d = os.path.join(out, 'anki', '%03d' % n)
