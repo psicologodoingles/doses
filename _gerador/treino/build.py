@@ -65,8 +65,44 @@ def baralho_vocab(v, bid, nome, prefixo, lotes=1):
 
 
 def vocab():
-    """Treino de vocabulário, lido do vocab.json. Ids v<nid>_1/_2. 6 lotes, um por módulo do A1 (Thiago, 25/12)."""
-    return baralho_vocab(json.load(open(os.path.join(AQUI, 'vocab.json'), encoding='utf-8')), 'voc', 'Treino de vocabulário', 'v', 6)
+    """Treino de vocabulário, lido do vocab.json. Ids v<nid>_1/_2. 6 lotes, um por módulo do A1 (Thiago, 25/12).
+    Na frente, as 62 notas do trio dos verbos irregulares do A1, que só entram depois do Concluí da dose vb001."""
+    b = baralho_vocab(json.load(open(os.path.join(AQUI, 'vocab.json'), encoding='utf-8')), 'voc', 'Treino de vocabulário', 'v', 6)
+    b['cartoes'] = trios() + b['cartoes']
+    return b
+
+
+# Verbos irregulares do A1 (decidido com o Thiago em 17/12/2026; dados em verbos.json):
+# vocabulário = 1 nota por verbo com o trio (1 áudio), shadowing e depois recall pela glosa, na agenda do vocabulário;
+# gramática = 186 frases (62 verbos x 3 formas): shadowing nos dias 1 e 2, depois lacuna no verbo com glosa embaixo.
+VERBOS = json.load(open(os.path.join(AQUI, 'verbos.json'), encoding='utf-8'))
+
+
+def trios():
+    cartoes = []
+    for t in VERBOS['trios']:
+        nota = 'vt_' + t['verbo']
+        f = t['formas']
+        bloco = ' · '.join('<span style="color:#f78a2f">%s</span>' % x for x in f)
+        fala = ', '.join(f) + '.'
+        base = {'en': fala, 'bloco': bloco, 'thg': t['thg'], 'glosa': t['glosa'], 'mini': t['mini'], 'audio': audio(fala),
+                'imagem': '', 'contexto': '', 'aceitas': [' '.join(f)], 'nota': nota, 'dose': 'vb001'}
+        cartoes.append(dict(base, id=nota + '_1', tipo=1))
+        cartoes.append(dict(base, id=nota + '_2', tipo=2, irmao=nota + '_1', op='voc', instr='Diga as três formas do verbo.', pista=''))
+    return cartoes
+
+
+def frases_verbos():
+    """Os 186 cartões de frase entram na gramática depois do Concluí da dose vb002, poucos por dia (vb: 1)."""
+    cartoes = []
+    for k, x in enumerate(VERBOS['frases']):
+        nota = 'vf_%s_%d' % (x['verbo'], x['forma'])
+        base = {'en': x['en'], 'thg': x['thg'], 'glosa': x['glosa'], 'mini': '', 'audio': audio(x['en']), 'aceitas': [],
+                'dose': 'vb002', 'nota': nota, 'vb': 1}
+        cartoes.append(dict(base, id=nota + '_1', tipo=1))
+        cartoes.append(dict(base, id=nota + '_2', tipo=2, irmao=nota + '_1', op='add', instr=INSTR['add'],
+                            pista=x['lacuna']))
+    return cartoes
 
 
 def extras(out):
@@ -118,7 +154,8 @@ def pagina(v):
 def main():
     out = os.path.join(RAIZ, 'treino')
     os.makedirs(PA, exist_ok=True)
-    bs = [modulo1('fon', 'Treino de fonética'), vocab(), modulo1('gra', 'Treino de gramática')]
+    gra = modulo1('gra', 'Treino de gramática'); gra['cartoes'] += frases_verbos()
+    bs = [modulo1('fon', 'Treino de fonética'), vocab(), gra]
     js = '// Gerado por _gerador/treino/build.py\nexport const BARALHOS = %s;\n' % json.dumps(bs, ensure_ascii=False, indent=0)
     open(os.path.join(out, 'baralhos.js'), 'w', encoding='utf-8').write(js)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(pagina(hashlib.md5(js.encode()).hexdigest()[:8]))

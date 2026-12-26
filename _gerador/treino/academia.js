@@ -12,7 +12,11 @@ const PRIMEIRA = { fon: 'Fonética 1', gra: 'Gramática 61' };
 const concluida = id => !!(aluno && aluno.marcas && aluno.marcas[id] && aluno.marcas[id].c);
 // Vocabulário: cada módulo liberado abre um lote de palavras; o que já foi visto continua sempre (revisões nunca trancam)
 const modLib = () => !CADEADO || (aluno && aluno.meta && aluno.meta.voc && aluno.meta.voc.A1 === 'tudo') ? 99 : ((aluno && modulo(aluno, 'A1')) || { lib: 1 }).lib;
-const cartoesDe = b => b.modo === 'anki' ? b.cartoes.filter(c => !c.m || c.m <= modLib() || estados[c.id]) : b.cartoes.filter(c => concluida(c.dose));
+// Notas com dose (o trio dos verbos irregulares) só entram depois do Concluí daquela dose.
+const cartoesDe = b => b.modo === 'anki' ? b.cartoes.filter(c => (!c.m || c.m <= modLib() || estados[c.id]) && (!c.dose || concluida(c.dose) || estados[c.id])) : b.cartoes.filter(c => concluida(c.dose));
+// Frases dos verbos irregulares (186) na gramática: no máximo VERBOS_POR_DIA notas novas por dia, fora das 8 das doses,
+// para não chegarem de uma vez (≈ 47 dias para as 186).
+const VERBOS_POR_DIA = 4;
 function embaralhar(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 // Fila do dia: cartões novos primeiro, depois as revisões, misturadas (decisão do Thiago, 18/12).
 function filaDo(b) {
@@ -21,9 +25,12 @@ function filaDo(b) {
     const f = filaAnki(cs, estados, hoje);
     return { rev: f.rev.length + f.aprend.length, novos: f.novos.length, lista: [...f.aprend, ...f.novos, ...embaralhar(f.rev)] };
   }
-  const novosHoje = cs.filter(c => c.tipo === 1 && estados[c.id] && estados[c.id].v === hoje).length;
-  const f = filaDeHoje(cs, estados, hoje, novosHoje);
-  return { rev: f.rev.length, novos: f.novos.length, lista: [...f.novos, ...embaralhar(f.rev)] };
+  const novosDe = l => l.filter(c => c.tipo === 1 && estados[c.id] && estados[c.id].v === hoje).length;
+  const ds = cs.filter(c => !c.vb), vs = cs.filter(c => c.vb);
+  const f = filaDeHoje(ds, estados, hoje, novosDe(ds));
+  const fv = filaDeHoje(vs, estados, hoje, novosDe(vs) + NOVOS_POR_DIA - VERBOS_POR_DIA);
+  const novos = [...f.novos, ...fv.novos], rev = [...f.rev, ...fv.rev];
+  return { rev: rev.length, novos: novos.length, lista: [...novos, ...embaralhar(rev)] };
 }
 function inicio() {
   limpar(); pararSR(); lado = null; document.body.classList.remove('sessao');

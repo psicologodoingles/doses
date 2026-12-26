@@ -1,0 +1,2364 @@
+{
+ "fonte": "doses-verbos/treino (aprovado pelo Thiago em 17/12/2026)",
+ "trios": [
+  {
+   "verbo": "have",
+   "formas": [
+    "have",
+    "had",
+    "had"
+   ],
+   "glosa": "ter",
+   "thg": "/rréév · rrééᵈ · rrééᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "do",
+   "formas": [
+    "do",
+    "did",
+    "done"
+   ],
+   "glosa": "fazer",
+   "thg": "/dúú · dîᵈ · dân/",
+   "mini": ""
+  },
+  {
+   "verbo": "say",
+   "formas": [
+    "say",
+    "said",
+    "said"
+   ],
+   "glosa": "dizer",
+   "thg": "/sêi · séᵈ · séᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "go",
+   "formas": [
+    "go",
+    "went",
+    "gone"
+   ],
+   "glosa": "ir",
+   "thg": "/gôu · wénᵗ · gón/",
+   "mini": ""
+  },
+  {
+   "verbo": "get",
+   "formas": [
+    "get",
+    "got",
+    "gotten"
+   ],
+   "glosa": "conseguir, receber, ficar",
+   "thg": "/géᵗ · gáᵗ · 'gá tãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "make",
+   "formas": [
+    "make",
+    "made",
+    "made"
+   ],
+   "glosa": "fazer, criar",
+   "thg": "/mêiᵏ · mêiᵈ · mêiᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "know",
+   "formas": [
+    "know",
+    "knew",
+    "known"
+   ],
+   "glosa": "saber, conhecer",
+   "thg": "/nôu · núú · nôun/",
+   "mini": ""
+  },
+  {
+   "verbo": "think",
+   "formas": [
+    "think",
+    "thought",
+    "thought"
+   ],
+   "glosa": "pensar, achar",
+   "thg": "/thînʰᵏ · thóᵗ · thóᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "take",
+   "formas": [
+    "take",
+    "took",
+    "taken"
+   ],
+   "glosa": "pegar, levar, tomar",
+   "thg": "/têiᵏ · tôᵏ · 'têi kãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "see",
+   "formas": [
+    "see",
+    "saw",
+    "seen"
+   ],
+   "glosa": "ver",
+   "thg": "/síí · só · síín/",
+   "mini": ""
+  },
+  {
+   "verbo": "come",
+   "formas": [
+    "come",
+    "came",
+    "come"
+   ],
+   "glosa": "vir",
+   "thg": "/kâm · kêim · kâm/",
+   "mini": "A terceira forma volta a ser igual à primeira."
+  },
+  {
+   "verbo": "give",
+   "formas": [
+    "give",
+    "gave",
+    "given"
+   ],
+   "glosa": "dar",
+   "thg": "/gîv · gêiv · 'gî vãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "find",
+   "formas": [
+    "find",
+    "found",
+    "found"
+   ],
+   "glosa": "achar, encontrar",
+   "thg": "/fáinᵈ · fáunᵈ · fáunᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "tell",
+   "formas": [
+    "tell",
+    "told",
+    "told"
+   ],
+   "glosa": "contar, dizer a alguém",
+   "thg": "/tél · tôulᵈ · tôulᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "feel",
+   "formas": [
+    "feel",
+    "felt",
+    "felt"
+   ],
+   "glosa": "sentir",
+   "thg": "/fííl · félᵗ · félᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "become",
+   "formas": [
+    "become",
+    "became",
+    "become"
+   ],
+   "glosa": "tornar-se, ficar",
+   "thg": "/bi 'kâm · bi 'kêim · bi 'kâm/",
+   "mini": "A terceira forma volta a ser igual à primeira."
+  },
+  {
+   "verbo": "leave",
+   "formas": [
+    "leave",
+    "left",
+    "left"
+   ],
+   "glosa": "sair, deixar",
+   "thg": "/líív · léfᵗ · léfᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "put",
+   "formas": [
+    "put",
+    "put",
+    "put"
+   ],
+   "glosa": "pôr, colocar",
+   "thg": "/pôᵗ · pôᵗ · pôᵗ/",
+   "mini": "As três formas são iguais."
+  },
+  {
+   "verbo": "mean",
+   "formas": [
+    "mean",
+    "meant",
+    "meant"
+   ],
+   "glosa": "querer dizer",
+   "thg": "/míín · ménᵗ · ménᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "keep",
+   "formas": [
+    "keep",
+    "kept",
+    "kept"
+   ],
+   "glosa": "manter, guardar",
+   "thg": "/kíᵖ · képᵗ · képᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "let",
+   "formas": [
+    "let",
+    "let",
+    "let"
+   ],
+   "glosa": "deixar, permitir",
+   "thg": "/léᵗ · léᵗ · léᵗ/",
+   "mini": "As três formas são iguais."
+  },
+  {
+   "verbo": "begin",
+   "formas": [
+    "begin",
+    "began",
+    "begun"
+   ],
+   "glosa": "começar",
+   "thg": "/bi 'gîn · bi 'gén · bi 'gân/",
+   "mini": ""
+  },
+  {
+   "verbo": "run",
+   "formas": [
+    "run",
+    "ran",
+    "run"
+   ],
+   "glosa": "correr",
+   "thg": "/ɹân · ɹéén · ɹân/",
+   "mini": "A terceira forma volta a ser igual à primeira."
+  },
+  {
+   "verbo": "hear",
+   "formas": [
+    "hear",
+    "heard",
+    "heard"
+   ],
+   "glosa": "ouvir",
+   "thg": "/rrír · rrârᵈ · rrârᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "write",
+   "formas": [
+    "write",
+    "wrote",
+    "written"
+   ],
+   "glosa": "escrever",
+   "thg": "/ɹáiᵗ · ɹôuᵗ · 'ɹî tãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "sit",
+   "formas": [
+    "sit",
+    "sat",
+    "sat"
+   ],
+   "glosa": "sentar",
+   "thg": "/sîᵗ · séᵗ · séᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "stand",
+   "formas": [
+    "stand",
+    "stood",
+    "stood"
+   ],
+   "glosa": "ficar de pé",
+   "thg": "/stéénᵈ · stôᵈ · stôᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "lose",
+   "formas": [
+    "lose",
+    "lost",
+    "lost"
+   ],
+   "glosa": "perder",
+   "thg": "/lúúz · lósᵗ · lósᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "pay",
+   "formas": [
+    "pay",
+    "paid",
+    "paid"
+   ],
+   "glosa": "pagar",
+   "thg": "/pêi · pêiᵈ · pêiᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "meet",
+   "formas": [
+    "meet",
+    "met",
+    "met"
+   ],
+   "glosa": "conhecer, encontrar",
+   "thg": "/míᵗ · méᵗ · méᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "bring",
+   "formas": [
+    "bring",
+    "brought",
+    "brought"
+   ],
+   "glosa": "trazer",
+   "thg": "/bɹînʰ · bɹóᵗ · bɹóᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "understand",
+   "formas": [
+    "understand",
+    "understood",
+    "understood"
+   ],
+   "glosa": "entender",
+   "thg": "/an dãrs 'ténᵈ · an dãrs 'tôᵈ · an dãrs 'tôᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "speak",
+   "formas": [
+    "speak",
+    "spoke",
+    "spoken"
+   ],
+   "glosa": "falar",
+   "thg": "/spíᵏ · spôuᵏ · 'spôu kãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "read",
+   "formas": [
+    "read",
+    "read",
+    "read"
+   ],
+   "glosa": "ler",
+   "thg": "/ɹííᵈ · ɹéᵈ · ɹéᵈ/",
+   "mini": "Escrita igual nas três, mas o som muda: /ɹííᵈ/ no presente, /ɹéᵈ/ no passado e na terceira forma."
+  },
+  {
+   "verbo": "spend",
+   "formas": [
+    "spend",
+    "spent",
+    "spent"
+   ],
+   "glosa": "gastar, passar o tempo",
+   "thg": "/spénᵈ · spénᵗ · spénᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "grow",
+   "formas": [
+    "grow",
+    "grew",
+    "grown"
+   ],
+   "glosa": "crescer",
+   "thg": "/gɹôu · gɹúú · gɹôun/",
+   "mini": ""
+  },
+  {
+   "verbo": "learn",
+   "formas": [
+    "learn",
+    "learned",
+    "learned"
+   ],
+   "glosa": "aprender",
+   "thg": "/lârn · lârnᵈ · lârnᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "win",
+   "formas": [
+    "win",
+    "won",
+    "won"
+   ],
+   "glosa": "ganhar, vencer",
+   "thg": "/wîn · wân · wân/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "buy",
+   "formas": [
+    "buy",
+    "bought",
+    "bought"
+   ],
+   "glosa": "comprar",
+   "thg": "/bái · bóᵗ · bóᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "teach",
+   "formas": [
+    "teach",
+    "taught",
+    "taught"
+   ],
+   "glosa": "ensinar",
+   "thg": "/títch · tóᵗ · tóᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "fall",
+   "formas": [
+    "fall",
+    "fell",
+    "fallen"
+   ],
+   "glosa": "cair",
+   "thg": "/fól · fél · 'fó lãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "send",
+   "formas": [
+    "send",
+    "sent",
+    "sent"
+   ],
+   "glosa": "mandar, enviar",
+   "thg": "/sénᵈ · sénᵗ · sénᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "build",
+   "formas": [
+    "build",
+    "built",
+    "built"
+   ],
+   "glosa": "construir",
+   "thg": "/bîlᵈ · bîlᵗ · bîlᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "drive",
+   "formas": [
+    "drive",
+    "drove",
+    "driven"
+   ],
+   "glosa": "dirigir",
+   "thg": "/dɹáiv · dɹôuv · 'dɹî vãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "break",
+   "formas": [
+    "break",
+    "broke",
+    "broken"
+   ],
+   "glosa": "quebrar",
+   "thg": "/bɹêiᵏ · bɹôuᵏ · 'bɹôu kãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "eat",
+   "formas": [
+    "eat",
+    "ate",
+    "eaten"
+   ],
+   "glosa": "comer",
+   "thg": "/íᵗ · êiᵗ · 'í tãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "sell",
+   "formas": [
+    "sell",
+    "sold",
+    "sold"
+   ],
+   "glosa": "vender",
+   "thg": "/sél · sôulᵈ · sôulᵈ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "wear",
+   "formas": [
+    "wear",
+    "wore",
+    "worn"
+   ],
+   "glosa": "usar, vestir",
+   "thg": "/wér · wór · wórn/",
+   "mini": ""
+  },
+  {
+   "verbo": "choose",
+   "formas": [
+    "choose",
+    "chose",
+    "chosen"
+   ],
+   "glosa": "escolher",
+   "thg": "/tchúúz · tchôuz · 'tchôu zãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "draw",
+   "formas": [
+    "draw",
+    "drew",
+    "drawn"
+   ],
+   "glosa": "desenhar",
+   "thg": "/dɹó · dɹúú · dɹón/",
+   "mini": ""
+  },
+  {
+   "verbo": "cost",
+   "formas": [
+    "cost",
+    "cost",
+    "cost"
+   ],
+   "glosa": "custar",
+   "thg": "/kósᵗ · kósᵗ · kósᵗ/",
+   "mini": "As três formas são iguais."
+  },
+  {
+   "verbo": "cut",
+   "formas": [
+    "cut",
+    "cut",
+    "cut"
+   ],
+   "glosa": "cortar",
+   "thg": "/kâᵗ · kâᵗ · kâᵗ/",
+   "mini": "As três formas são iguais."
+  },
+  {
+   "verbo": "lie",
+   "formas": [
+    "lie",
+    "lay",
+    "lain"
+   ],
+   "glosa": "deitar-se",
+   "thg": "/lái · lêi · lêin/",
+   "mini": ""
+  },
+  {
+   "verbo": "drink",
+   "formas": [
+    "drink",
+    "drank",
+    "drunk"
+   ],
+   "glosa": "beber",
+   "thg": "/dɹînʰᵏ · dɹéénʰᵏ · dɹânʰᵏ/",
+   "mini": ""
+  },
+  {
+   "verbo": "sleep",
+   "formas": [
+    "sleep",
+    "slept",
+    "slept"
+   ],
+   "glosa": "dormir",
+   "thg": "/slíᵖ · slépᵗ · slépᵗ/",
+   "mini": "O passado e a terceira forma são a mesma palavra."
+  },
+  {
+   "verbo": "sing",
+   "formas": [
+    "sing",
+    "sang",
+    "sung"
+   ],
+   "glosa": "cantar",
+   "thg": "/sînʰ · séénʰ · sânʰ/",
+   "mini": ""
+  },
+  {
+   "verbo": "fly",
+   "formas": [
+    "fly",
+    "flew",
+    "flown"
+   ],
+   "glosa": "voar",
+   "thg": "/flái · flúú · flôun/",
+   "mini": ""
+  },
+  {
+   "verbo": "forget",
+   "formas": [
+    "forget",
+    "forgot",
+    "forgotten"
+   ],
+   "glosa": "esquecer",
+   "thg": "/fãr 'géᵗ · fãr 'gáᵗ · fãr 'gá tãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "swim",
+   "formas": [
+    "swim",
+    "swam",
+    "swum"
+   ],
+   "glosa": "nadar",
+   "thg": "/swîm · swéém · swâm/",
+   "mini": ""
+  },
+  {
+   "verbo": "ride",
+   "formas": [
+    "ride",
+    "rode",
+    "ridden"
+   ],
+   "glosa": "andar de (bicicleta, cavalo)",
+   "thg": "/ɹáiᵈ · ɹôuᵈ · 'ɹî dãn/",
+   "mini": ""
+  },
+  {
+   "verbo": "show",
+   "formas": [
+    "show",
+    "showed",
+    "shown"
+   ],
+   "glosa": "mostrar",
+   "thg": "/shôu · shôuᵈ · shôun/",
+   "mini": ""
+  },
+  {
+   "verbo": "wake",
+   "formas": [
+    "wake",
+    "woke",
+    "woken"
+   ],
+   "glosa": "acordar",
+   "thg": "/wêiᵏ · wôuᵏ · 'wôu kãn/",
+   "mini": ""
+  }
+ ],
+ "frases": [
+  {
+   "verbo": "have",
+   "forma": 1,
+   "en": "I have lunch every day.",
+   "lacuna": "I ___ lunch every day.",
+   "resposta": "have",
+   "glosa": "Eu almoço todos os dias.",
+   "thg": "/ái · rréév · lântch · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "have",
+   "forma": 2,
+   "en": "I had lunch yesterday.",
+   "lacuna": "I ___ lunch yesterday.",
+   "resposta": "had",
+   "glosa": "Eu almocei ontem.",
+   "thg": "/ái · rrééᵈ · lântch · 'yés tãr dei/"
+  },
+  {
+   "verbo": "have",
+   "forma": 3,
+   "en": "I could have had lunch.",
+   "lacuna": "I could have ___ lunch.",
+   "resposta": "had",
+   "glosa": "Eu podia ter almoçado.",
+   "thg": "/ái · kôᵈ · rréév · rrééᵈ · lântch/"
+  },
+  {
+   "verbo": "do",
+   "forma": 1,
+   "en": "I do my homework every day.",
+   "lacuna": "I ___ my homework every day.",
+   "resposta": "do",
+   "glosa": "Eu faço a minha lição de casa todos os dias.",
+   "thg": "/ái · dúú · mái · 'rrôum wãrᵏ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "do",
+   "forma": 2,
+   "en": "I did my homework yesterday.",
+   "lacuna": "I ___ my homework yesterday.",
+   "resposta": "did",
+   "glosa": "Eu fiz a minha lição de casa ontem.",
+   "thg": "/ái · dîᵈ · mái · 'rrôum wãrᵏ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "do",
+   "forma": 3,
+   "en": "My homework was done.",
+   "lacuna": "My homework was ___.",
+   "resposta": "done",
+   "glosa": "A minha lição de casa foi feita.",
+   "thg": "/mái · 'rrôum wãrᵏ · wâz · dân/"
+  },
+  {
+   "verbo": "say",
+   "forma": 1,
+   "en": "I say hello every day.",
+   "lacuna": "I ___ hello every day.",
+   "resposta": "say",
+   "glosa": "Eu digo oi todos os dias.",
+   "thg": "/ái · sêi · rrã 'lôu · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "say",
+   "forma": 2,
+   "en": "I said hello yesterday.",
+   "lacuna": "I ___ hello yesterday.",
+   "resposta": "said",
+   "glosa": "Eu disse oi ontem.",
+   "thg": "/ái · séᵈ · rrã 'lôu · 'yés tãr dei/"
+  },
+  {
+   "verbo": "say",
+   "forma": 3,
+   "en": "I could have said hello.",
+   "lacuna": "I could have ___ hello.",
+   "resposta": "said",
+   "glosa": "Eu podia ter dito oi.",
+   "thg": "/ái · kôᵈ · rréév · séᵈ · rrã 'lôu/"
+  },
+  {
+   "verbo": "go",
+   "forma": 1,
+   "en": "I go home every day.",
+   "lacuna": "I ___ home every day.",
+   "resposta": "go",
+   "glosa": "Eu vou para casa todos os dias.",
+   "thg": "/ái · gôu · rrôum · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "go",
+   "forma": 2,
+   "en": "I went home yesterday.",
+   "lacuna": "I ___ home yesterday.",
+   "resposta": "went",
+   "glosa": "Eu fui para casa ontem.",
+   "thg": "/ái · wénᵗ · rrôum · 'yés tãr dei/"
+  },
+  {
+   "verbo": "go",
+   "forma": 3,
+   "en": "I could have gone home.",
+   "lacuna": "I could have ___ home.",
+   "resposta": "gone",
+   "glosa": "Eu podia ter ido para casa.",
+   "thg": "/ái · kôᵈ · rréév · gón · rrôum/"
+  },
+  {
+   "verbo": "get",
+   "forma": 1,
+   "en": "I get mail every day.",
+   "lacuna": "I ___ mail every day.",
+   "resposta": "get",
+   "glosa": "Eu recebo correspondência todos os dias.",
+   "thg": "/ái · géᵗ · mêil · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "get",
+   "forma": 2,
+   "en": "I got mail yesterday.",
+   "lacuna": "I ___ mail yesterday.",
+   "resposta": "got",
+   "glosa": "Eu recebi correspondência ontem.",
+   "thg": "/ái · gáᵗ · mêil · 'yés tãr dei/"
+  },
+  {
+   "verbo": "get",
+   "forma": 3,
+   "en": "I could have gotten mail.",
+   "lacuna": "I could have ___ mail.",
+   "resposta": "gotten",
+   "glosa": "Eu podia ter recebido correspondência.",
+   "thg": "/ái · kôᵈ · rréév · 'gá tãn · mêil/"
+  },
+  {
+   "verbo": "make",
+   "forma": 1,
+   "en": "I make my bed every day.",
+   "lacuna": "I ___ my bed every day.",
+   "resposta": "make",
+   "glosa": "Eu arrumo a minha cama todos os dias.",
+   "thg": "/ái · mêiᵏ · mái · béᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "make",
+   "forma": 2,
+   "en": "I made my bed yesterday.",
+   "lacuna": "I ___ my bed yesterday.",
+   "resposta": "made",
+   "glosa": "Eu arrumei a minha cama ontem.",
+   "thg": "/ái · mêiᵈ · mái · béᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "make",
+   "forma": 3,
+   "en": "My bed was made.",
+   "lacuna": "My bed was ___.",
+   "resposta": "made",
+   "glosa": "A minha cama foi arrumada.",
+   "thg": "/mái · béᵈ · wâz · mêiᵈ/"
+  },
+  {
+   "verbo": "know",
+   "forma": 1,
+   "en": "I know the answer.",
+   "lacuna": "I ___ the answer.",
+   "resposta": "know",
+   "glosa": "Eu sei a resposta.",
+   "thg": "/ái · nôu · dhã · 'én sãr/"
+  },
+  {
+   "verbo": "know",
+   "forma": 2,
+   "en": "I knew the answer yesterday.",
+   "lacuna": "I ___ the answer yesterday.",
+   "resposta": "knew",
+   "glosa": "Eu sabia a resposta ontem.",
+   "thg": "/ái · núú · dhã · 'én sãr · 'yés tãr dei/"
+  },
+  {
+   "verbo": "know",
+   "forma": 3,
+   "en": "I could have known the answer.",
+   "lacuna": "I could have ___ the answer.",
+   "resposta": "known",
+   "glosa": "Eu podia ter sabido a resposta.",
+   "thg": "/ái · kôᵈ · rréév · nôun · dhã · 'én sãr/"
+  },
+  {
+   "verbo": "think",
+   "forma": 1,
+   "en": "I think about it every day.",
+   "lacuna": "I ___ about it every day.",
+   "resposta": "think",
+   "glosa": "Eu penso nisso todos os dias.",
+   "thg": "/ái · thînʰᵏ · ã 'báuᵗ · îᵗ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "think",
+   "forma": 2,
+   "en": "I thought about it yesterday.",
+   "lacuna": "I ___ about it yesterday.",
+   "resposta": "thought",
+   "glosa": "Eu pensei nisso ontem.",
+   "thg": "/ái · thóᵗ · ã 'báuᵗ · îᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "think",
+   "forma": 3,
+   "en": "I could have thought about it.",
+   "lacuna": "I could have ___ about it.",
+   "resposta": "thought",
+   "glosa": "Eu podia ter pensado nisso.",
+   "thg": "/ái · kôᵈ · rréév · thóᵗ · ã 'báuᵗ · îᵗ/"
+  },
+  {
+   "verbo": "take",
+   "forma": 1,
+   "en": "I take a photo every day.",
+   "lacuna": "I ___ a photo every day.",
+   "resposta": "take",
+   "glosa": "Eu tiro uma foto todos os dias.",
+   "thg": "/ái · têiᵏ · ã · 'fôu ɾou · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "take",
+   "forma": 2,
+   "en": "I took a photo yesterday.",
+   "lacuna": "I ___ a photo yesterday.",
+   "resposta": "took",
+   "glosa": "Eu tirei uma foto ontem.",
+   "thg": "/ái · tôᵏ · ã · 'fôu ɾou · 'yés tãr dei/"
+  },
+  {
+   "verbo": "take",
+   "forma": 3,
+   "en": "A photo was taken.",
+   "lacuna": "A photo was ___.",
+   "resposta": "taken",
+   "glosa": "Uma foto foi tirada.",
+   "thg": "/ã · 'fôu ɾou · wâz · 'têi kãn/"
+  },
+  {
+   "verbo": "see",
+   "forma": 1,
+   "en": "I see my mom every day.",
+   "lacuna": "I ___ my mom every day.",
+   "resposta": "see",
+   "glosa": "Eu vejo a minha mãe todos os dias.",
+   "thg": "/ái · síí · mái · máám · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "see",
+   "forma": 2,
+   "en": "I saw my mom yesterday.",
+   "lacuna": "I ___ my mom yesterday.",
+   "resposta": "saw",
+   "glosa": "Eu vi a minha mãe ontem.",
+   "thg": "/ái · só · mái · máám · 'yés tãr dei/"
+  },
+  {
+   "verbo": "see",
+   "forma": 3,
+   "en": "I could have seen my mom.",
+   "lacuna": "I could have ___ my mom.",
+   "resposta": "seen",
+   "glosa": "Eu podia ter visto a minha mãe.",
+   "thg": "/ái · kôᵈ · rréév · síín · mái · máám/"
+  },
+  {
+   "verbo": "come",
+   "forma": 1,
+   "en": "I come here every day.",
+   "lacuna": "I ___ here every day.",
+   "resposta": "come",
+   "glosa": "Eu venho aqui todos os dias.",
+   "thg": "/ái · kâm · rrír · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "come",
+   "forma": 2,
+   "en": "I came here yesterday.",
+   "lacuna": "I ___ here yesterday.",
+   "resposta": "came",
+   "glosa": "Eu vim aqui ontem.",
+   "thg": "/ái · kêim · rrír · 'yés tãr dei/"
+  },
+  {
+   "verbo": "come",
+   "forma": 3,
+   "en": "I could have come here.",
+   "lacuna": "I could have ___ here.",
+   "resposta": "come",
+   "glosa": "Eu podia ter vindo aqui.",
+   "thg": "/ái · kôᵈ · rréév · kâm · rrír/"
+  },
+  {
+   "verbo": "give",
+   "forma": 1,
+   "en": "I give a tip every day.",
+   "lacuna": "I ___ a tip every day.",
+   "resposta": "give",
+   "glosa": "Eu dou uma gorjeta todos os dias.",
+   "thg": "/ái · gîv · ã · tîᵖ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "give",
+   "forma": 2,
+   "en": "I gave a tip yesterday.",
+   "lacuna": "I ___ a tip yesterday.",
+   "resposta": "gave",
+   "glosa": "Eu dei uma gorjeta ontem.",
+   "thg": "/ái · gêiv · ã · tîᵖ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "give",
+   "forma": 3,
+   "en": "A tip was given.",
+   "lacuna": "A tip was ___.",
+   "resposta": "given",
+   "glosa": "Uma gorjeta foi dada.",
+   "thg": "/ã · tîᵖ · wâz · 'gî vãn/"
+  },
+  {
+   "verbo": "find",
+   "forma": 1,
+   "en": "I find my keys every day.",
+   "lacuna": "I ___ my keys every day.",
+   "resposta": "find",
+   "glosa": "Eu acho as minhas chaves todos os dias.",
+   "thg": "/ái · fáinᵈ · mái · kííz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "find",
+   "forma": 2,
+   "en": "I found my keys yesterday.",
+   "lacuna": "I ___ my keys yesterday.",
+   "resposta": "found",
+   "glosa": "Eu achei as minhas chaves ontem.",
+   "thg": "/ái · fáunᵈ · mái · kííz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "find",
+   "forma": 3,
+   "en": "My keys were found.",
+   "lacuna": "My keys were ___.",
+   "resposta": "found",
+   "glosa": "As minhas chaves foram achadas.",
+   "thg": "/mái · kííz · wâr · fáunᵈ/"
+  },
+  {
+   "verbo": "tell",
+   "forma": 1,
+   "en": "I tell a story every day.",
+   "lacuna": "I ___ a story every day.",
+   "resposta": "tell",
+   "glosa": "Eu conto uma história todos os dias.",
+   "thg": "/ái · tél · ã · 'stó ɹi · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "tell",
+   "forma": 2,
+   "en": "I told a story yesterday.",
+   "lacuna": "I ___ a story yesterday.",
+   "resposta": "told",
+   "glosa": "Eu contei uma história ontem.",
+   "thg": "/ái · tôulᵈ · ã · 'stó ɹi · 'yés tãr dei/"
+  },
+  {
+   "verbo": "tell",
+   "forma": 3,
+   "en": "A story was told.",
+   "lacuna": "A story was ___.",
+   "resposta": "told",
+   "glosa": "Uma história foi contada.",
+   "thg": "/ã · 'stó ɹi · wâz · tôulᵈ/"
+  },
+  {
+   "verbo": "feel",
+   "forma": 1,
+   "en": "I feel tired every day.",
+   "lacuna": "I ___ tired every day.",
+   "resposta": "feel",
+   "glosa": "Eu me sinto cansado todos os dias.",
+   "thg": "/ái · fííl · 'tái ãrᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "feel",
+   "forma": 2,
+   "en": "I felt tired yesterday.",
+   "lacuna": "I ___ tired yesterday.",
+   "resposta": "felt",
+   "glosa": "Eu me senti cansado ontem.",
+   "thg": "/ái · félᵗ · 'tái ãrᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "feel",
+   "forma": 3,
+   "en": "I could have felt tired.",
+   "lacuna": "I could have ___ tired.",
+   "resposta": "felt",
+   "glosa": "Eu podia ter me sentido cansado.",
+   "thg": "/ái · kôᵈ · rréév · félᵗ · 'tái ãrᵈ/"
+  },
+  {
+   "verbo": "become",
+   "forma": 1,
+   "en": "It becomes cold every day.",
+   "lacuna": "It ___ cold every day.",
+   "resposta": "becomes",
+   "glosa": "Fica frio todos os dias.",
+   "thg": "/îᵗ · bi 'kâmz · kôulᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "become",
+   "forma": 2,
+   "en": "It became cold yesterday.",
+   "lacuna": "It ___ cold yesterday.",
+   "resposta": "became",
+   "glosa": "Ficou frio ontem.",
+   "thg": "/îᵗ · bi 'kêim · kôulᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "become",
+   "forma": 3,
+   "en": "It could have become cold.",
+   "lacuna": "It could have ___ cold.",
+   "resposta": "become",
+   "glosa": "Podia ter ficado frio.",
+   "thg": "/îᵗ · kôᵈ · rréév · bi 'kâm · kôulᵈ/"
+  },
+  {
+   "verbo": "leave",
+   "forma": 1,
+   "en": "I leave home every day.",
+   "lacuna": "I ___ home every day.",
+   "resposta": "leave",
+   "glosa": "Eu saio de casa todos os dias.",
+   "thg": "/ái · líív · rrôum · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "leave",
+   "forma": 2,
+   "en": "I left home yesterday.",
+   "lacuna": "I ___ home yesterday.",
+   "resposta": "left",
+   "glosa": "Eu saí de casa ontem.",
+   "thg": "/ái · léfᵗ · rrôum · 'yés tãr dei/"
+  },
+  {
+   "verbo": "leave",
+   "forma": 3,
+   "en": "I could have left home.",
+   "lacuna": "I could have ___ home.",
+   "resposta": "left",
+   "glosa": "Eu podia ter saído de casa.",
+   "thg": "/ái · kôᵈ · rréév · léfᵗ · rrôum/"
+  },
+  {
+   "verbo": "put",
+   "forma": 1,
+   "en": "I put my bag here every day.",
+   "lacuna": "I ___ my bag here every day.",
+   "resposta": "put",
+   "glosa": "Eu ponho a minha bolsa aqui todos os dias.",
+   "thg": "/ái · pôᵗ · mái · bééᵍ · rrír · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "put",
+   "forma": 2,
+   "en": "I put my bag here yesterday.",
+   "lacuna": "I ___ my bag here yesterday.",
+   "resposta": "put",
+   "glosa": "Eu pus a minha bolsa aqui ontem.",
+   "thg": "/ái · pôᵗ · mái · bééᵍ · rrír · 'yés tãr dei/"
+  },
+  {
+   "verbo": "put",
+   "forma": 3,
+   "en": "My bag was put here.",
+   "lacuna": "My bag was ___ here.",
+   "resposta": "put",
+   "glosa": "A minha bolsa foi posta aqui.",
+   "thg": "/mái · bééᵍ · wâz · pôᵗ · rrír/"
+  },
+  {
+   "verbo": "mean",
+   "forma": 1,
+   "en": "I mean it.",
+   "lacuna": "I ___ it.",
+   "resposta": "mean",
+   "glosa": "Eu falo sério.",
+   "thg": "/ái · míín · îᵗ/"
+  },
+  {
+   "verbo": "mean",
+   "forma": 2,
+   "en": "I meant it yesterday.",
+   "lacuna": "I ___ it yesterday.",
+   "resposta": "meant",
+   "glosa": "Eu falei sério ontem.",
+   "thg": "/ái · ménᵗ · îᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "mean",
+   "forma": 3,
+   "en": "I could have meant it.",
+   "lacuna": "I could have ___ it.",
+   "resposta": "meant",
+   "glosa": "Eu podia ter falado sério.",
+   "thg": "/ái · kôᵈ · rréév · ménᵗ · îᵗ/"
+  },
+  {
+   "verbo": "keep",
+   "forma": 1,
+   "en": "I keep my receipt every day.",
+   "lacuna": "I ___ my receipt every day.",
+   "resposta": "keep",
+   "glosa": "Eu guardo o meu recibo todos os dias.",
+   "thg": "/ái · kíᵖ · mái · ɹi 'síᵗ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "keep",
+   "forma": 2,
+   "en": "I kept my receipt yesterday.",
+   "lacuna": "I ___ my receipt yesterday.",
+   "resposta": "kept",
+   "glosa": "Eu guardei o meu recibo ontem.",
+   "thg": "/ái · képᵗ · mái · ɹi 'síᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "keep",
+   "forma": 3,
+   "en": "My receipt was kept.",
+   "lacuna": "My receipt was ___.",
+   "resposta": "kept",
+   "glosa": "O meu recibo foi guardado.",
+   "thg": "/mái · ɹi 'síᵗ · wâz · képᵗ/"
+  },
+  {
+   "verbo": "let",
+   "forma": 1,
+   "en": "I let my son play every day.",
+   "lacuna": "I ___ my son play every day.",
+   "resposta": "let",
+   "glosa": "Eu deixo o meu filho brincar todos os dias.",
+   "thg": "/ái · léᵗ · mái · sân · plêi · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "let",
+   "forma": 2,
+   "en": "I let my son play yesterday.",
+   "lacuna": "I ___ my son play yesterday.",
+   "resposta": "let",
+   "glosa": "Eu deixei o meu filho brincar ontem.",
+   "thg": "/ái · léᵗ · mái · sân · plêi · 'yés tãr dei/"
+  },
+  {
+   "verbo": "let",
+   "forma": 3,
+   "en": "I could have let my son play.",
+   "lacuna": "I could have ___ my son play.",
+   "resposta": "let",
+   "glosa": "Eu podia ter deixado o meu filho brincar.",
+   "thg": "/ái · kôᵈ · rréév · léᵗ · mái · sân · plêi/"
+  },
+  {
+   "verbo": "begin",
+   "forma": 1,
+   "en": "I begin early every day.",
+   "lacuna": "I ___ early every day.",
+   "resposta": "begin",
+   "glosa": "Eu começo cedo todos os dias.",
+   "thg": "/ái · bi 'gîn · 'âr li · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "begin",
+   "forma": 2,
+   "en": "I began early yesterday.",
+   "lacuna": "I ___ early yesterday.",
+   "resposta": "began",
+   "glosa": "Eu comecei cedo ontem.",
+   "thg": "/ái · bi 'gén · 'âr li · 'yés tãr dei/"
+  },
+  {
+   "verbo": "begin",
+   "forma": 3,
+   "en": "I could have begun early.",
+   "lacuna": "I could have ___ early.",
+   "resposta": "begun",
+   "glosa": "Eu podia ter começado cedo.",
+   "thg": "/ái · kôᵈ · rréév · bi 'gân · 'âr li/"
+  },
+  {
+   "verbo": "run",
+   "forma": 1,
+   "en": "I run every day.",
+   "lacuna": "I ___ every day.",
+   "resposta": "run",
+   "glosa": "Eu corro todos os dias.",
+   "thg": "/ái · ɹân · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "run",
+   "forma": 2,
+   "en": "I ran yesterday.",
+   "lacuna": "I ___ yesterday.",
+   "resposta": "ran",
+   "glosa": "Eu corri ontem.",
+   "thg": "/ái · ɹéén · 'yés tãr dei/"
+  },
+  {
+   "verbo": "run",
+   "forma": 3,
+   "en": "I could have run.",
+   "lacuna": "I could have ___.",
+   "resposta": "run",
+   "glosa": "Eu podia ter corrido.",
+   "thg": "/ái · kôᵈ · rréév · ɹân/"
+  },
+  {
+   "verbo": "hear",
+   "forma": 1,
+   "en": "I hear music every day.",
+   "lacuna": "I ___ music every day.",
+   "resposta": "hear",
+   "glosa": "Eu ouço música todos os dias.",
+   "thg": "/ái · rrír · 'myú ziᵏ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "hear",
+   "forma": 2,
+   "en": "I heard music yesterday.",
+   "lacuna": "I ___ music yesterday.",
+   "resposta": "heard",
+   "glosa": "Eu ouvi música ontem.",
+   "thg": "/ái · rrârᵈ · 'myú ziᵏ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "hear",
+   "forma": 3,
+   "en": "Music was heard.",
+   "lacuna": "Music was ___.",
+   "resposta": "heard",
+   "glosa": "Música foi ouvida.",
+   "thg": "/'myú ziᵏ · wâz · rrârᵈ/"
+  },
+  {
+   "verbo": "write",
+   "forma": 1,
+   "en": "I write a note every day.",
+   "lacuna": "I ___ a note every day.",
+   "resposta": "write",
+   "glosa": "Eu escrevo um bilhete todos os dias.",
+   "thg": "/ái · ɹáiᵗ · ã · nôuᵗ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "write",
+   "forma": 2,
+   "en": "I wrote a note yesterday.",
+   "lacuna": "I ___ a note yesterday.",
+   "resposta": "wrote",
+   "glosa": "Eu escrevi um bilhete ontem.",
+   "thg": "/ái · ɹôuᵗ · ã · nôuᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "write",
+   "forma": 3,
+   "en": "A note was written.",
+   "lacuna": "A note was ___.",
+   "resposta": "written",
+   "glosa": "Um bilhete foi escrito.",
+   "thg": "/ã · nôuᵗ · wâz · 'ɹî tãn/"
+  },
+  {
+   "verbo": "sit",
+   "forma": 1,
+   "en": "I sit here every day.",
+   "lacuna": "I ___ here every day.",
+   "resposta": "sit",
+   "glosa": "Eu me sento aqui todos os dias.",
+   "thg": "/ái · sîᵗ · rrír · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "sit",
+   "forma": 2,
+   "en": "I sat here yesterday.",
+   "lacuna": "I ___ here yesterday.",
+   "resposta": "sat",
+   "glosa": "Eu me sentei aqui ontem.",
+   "thg": "/ái · séᵗ · rrír · 'yés tãr dei/"
+  },
+  {
+   "verbo": "sit",
+   "forma": 3,
+   "en": "I could have sat here.",
+   "lacuna": "I could have ___ here.",
+   "resposta": "sat",
+   "glosa": "Eu podia ter me sentado aqui.",
+   "thg": "/ái · kôᵈ · rréév · séᵗ · rrír/"
+  },
+  {
+   "verbo": "stand",
+   "forma": 1,
+   "en": "I stand here every day.",
+   "lacuna": "I ___ here every day.",
+   "resposta": "stand",
+   "glosa": "Eu fico em pé aqui todos os dias.",
+   "thg": "/ái · stéénᵈ · rrír · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "stand",
+   "forma": 2,
+   "en": "I stood here yesterday.",
+   "lacuna": "I ___ here yesterday.",
+   "resposta": "stood",
+   "glosa": "Eu fiquei em pé aqui ontem.",
+   "thg": "/ái · stôᵈ · rrír · 'yés tãr dei/"
+  },
+  {
+   "verbo": "stand",
+   "forma": 3,
+   "en": "I could have stood here.",
+   "lacuna": "I could have ___ here.",
+   "resposta": "stood",
+   "glosa": "Eu podia ter ficado em pé aqui.",
+   "thg": "/ái · kôᵈ · rréév · stôᵈ · rrír/"
+  },
+  {
+   "verbo": "lose",
+   "forma": 1,
+   "en": "I lose my phone every day.",
+   "lacuna": "I ___ my phone every day.",
+   "resposta": "lose",
+   "glosa": "Eu perco o meu celular todos os dias.",
+   "thg": "/ái · lúúz · mái · fôun · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "lose",
+   "forma": 2,
+   "en": "I lost my phone yesterday.",
+   "lacuna": "I ___ my phone yesterday.",
+   "resposta": "lost",
+   "glosa": "Eu perdi o meu celular ontem.",
+   "thg": "/ái · lósᵗ · mái · fôun · 'yés tãr dei/"
+  },
+  {
+   "verbo": "lose",
+   "forma": 3,
+   "en": "My phone was lost.",
+   "lacuna": "My phone was ___.",
+   "resposta": "lost",
+   "glosa": "O meu celular foi perdido.",
+   "thg": "/mái · fôun · wâz · lósᵗ/"
+  },
+  {
+   "verbo": "pay",
+   "forma": 1,
+   "en": "I pay for lunch every day.",
+   "lacuna": "I ___ for lunch every day.",
+   "resposta": "pay",
+   "glosa": "Eu pago o almoço todos os dias.",
+   "thg": "/ái · pêi · fãr · lântch · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "pay",
+   "forma": 2,
+   "en": "I paid for lunch yesterday.",
+   "lacuna": "I ___ for lunch yesterday.",
+   "resposta": "paid",
+   "glosa": "Eu paguei o almoço ontem.",
+   "thg": "/ái · pêiᵈ · fãr · lântch · 'yés tãr dei/"
+  },
+  {
+   "verbo": "pay",
+   "forma": 3,
+   "en": "I could have paid for lunch.",
+   "lacuna": "I could have ___ for lunch.",
+   "resposta": "paid",
+   "glosa": "Eu podia ter pagado o almoço.",
+   "thg": "/ái · kôᵈ · rréév · pêiᵈ · fãr · lântch/"
+  },
+  {
+   "verbo": "meet",
+   "forma": 1,
+   "en": "I meet my friends every day.",
+   "lacuna": "I ___ my friends every day.",
+   "resposta": "meet",
+   "glosa": "Eu encontro os meus amigos todos os dias.",
+   "thg": "/ái · míᵗ · mái · fɹéndz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "meet",
+   "forma": 2,
+   "en": "I met my friends yesterday.",
+   "lacuna": "I ___ my friends yesterday.",
+   "resposta": "met",
+   "glosa": "Eu encontrei os meus amigos ontem.",
+   "thg": "/ái · méᵗ · mái · fɹéndz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "meet",
+   "forma": 3,
+   "en": "I could have met my friends.",
+   "lacuna": "I could have ___ my friends.",
+   "resposta": "met",
+   "glosa": "Eu podia ter encontrado os meus amigos.",
+   "thg": "/ái · kôᵈ · rréév · méᵗ · mái · fɹéndz/"
+  },
+  {
+   "verbo": "bring",
+   "forma": 1,
+   "en": "I bring my lunch every day.",
+   "lacuna": "I ___ my lunch every day.",
+   "resposta": "bring",
+   "glosa": "Eu trago o meu almoço todos os dias.",
+   "thg": "/ái · bɹînʰ · mái · lântch · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "bring",
+   "forma": 2,
+   "en": "I brought my lunch yesterday.",
+   "lacuna": "I ___ my lunch yesterday.",
+   "resposta": "brought",
+   "glosa": "Eu trouxe o meu almoço ontem.",
+   "thg": "/ái · bɹóᵗ · mái · lântch · 'yés tãr dei/"
+  },
+  {
+   "verbo": "bring",
+   "forma": 3,
+   "en": "My lunch was brought.",
+   "lacuna": "My lunch was ___.",
+   "resposta": "brought",
+   "glosa": "O meu almoço foi trazido.",
+   "thg": "/mái · lântch · wâz · bɹóᵗ/"
+  },
+  {
+   "verbo": "understand",
+   "forma": 1,
+   "en": "I understand my teacher every day.",
+   "lacuna": "I ___ my teacher every day.",
+   "resposta": "understand",
+   "glosa": "Eu entendo o meu professor todos os dias.",
+   "thg": "/ái · an dãrs 'ténᵈ · mái · 'tí tchãr · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "understand",
+   "forma": 2,
+   "en": "I understood my teacher yesterday.",
+   "lacuna": "I ___ my teacher yesterday.",
+   "resposta": "understood",
+   "glosa": "Eu entendi o meu professor ontem.",
+   "thg": "/ái · an dãrs 'tôᵈ · mái · 'tí tchãr · 'yés tãr dei/"
+  },
+  {
+   "verbo": "understand",
+   "forma": 3,
+   "en": "I could have understood my teacher.",
+   "lacuna": "I could have ___ my teacher.",
+   "resposta": "understood",
+   "glosa": "Eu podia ter entendido o meu professor.",
+   "thg": "/ái · kôᵈ · rréév · an dãrs 'tôᵈ · mái · 'tí tchãr/"
+  },
+  {
+   "verbo": "speak",
+   "forma": 1,
+   "en": "I speak English every day.",
+   "lacuna": "I ___ English every day.",
+   "resposta": "speak",
+   "glosa": "Eu falo inglês todos os dias.",
+   "thg": "/ái · spíᵏ · 'înʰ glish · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "speak",
+   "forma": 2,
+   "en": "I spoke English yesterday.",
+   "lacuna": "I ___ English yesterday.",
+   "resposta": "spoke",
+   "glosa": "Eu falei inglês ontem.",
+   "thg": "/ái · spôuᵏ · 'înʰ glish · 'yés tãr dei/"
+  },
+  {
+   "verbo": "speak",
+   "forma": 3,
+   "en": "English was spoken.",
+   "lacuna": "English was ___.",
+   "resposta": "spoken",
+   "glosa": "Inglês foi falado.",
+   "thg": "/'înʰ glish · wâz · 'spôu kãn/"
+  },
+  {
+   "verbo": "read",
+   "forma": 1,
+   "en": "I read the news every day.",
+   "lacuna": "I ___ the news every day.",
+   "resposta": "read",
+   "glosa": "Eu leio as notícias todos os dias.",
+   "thg": "/ái · ɹííᵈ · dhã · núúz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "read",
+   "forma": 2,
+   "en": "I read the news yesterday.",
+   "lacuna": "I ___ the news yesterday.",
+   "resposta": "read",
+   "glosa": "Eu li as notícias ontem.",
+   "thg": "/ái · ɹéᵈ · dhã · núúz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "read",
+   "forma": 3,
+   "en": "The news was read.",
+   "lacuna": "The news was ___.",
+   "resposta": "read",
+   "glosa": "As notícias foram lidas.",
+   "thg": "/dhã · núúz · wâz · ɹéᵈ/"
+  },
+  {
+   "verbo": "spend",
+   "forma": 1,
+   "en": "I spend some money every day.",
+   "lacuna": "I ___ some money every day.",
+   "resposta": "spend",
+   "glosa": "Eu gasto dinheiro todos os dias.",
+   "thg": "/ái · spénᵈ · sãm · 'mâ ni · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "spend",
+   "forma": 2,
+   "en": "I spent some money yesterday.",
+   "lacuna": "I ___ some money yesterday.",
+   "resposta": "spent",
+   "glosa": "Eu gastei dinheiro ontem.",
+   "thg": "/ái · spénᵗ · sãm · 'mâ ni · 'yés tãr dei/"
+  },
+  {
+   "verbo": "spend",
+   "forma": 3,
+   "en": "Some money was spent.",
+   "lacuna": "Some money was ___.",
+   "resposta": "spent",
+   "glosa": "Um pouco de dinheiro foi gasto.",
+   "thg": "/sãm · 'mâ ni · wâz · spénᵗ/"
+  },
+  {
+   "verbo": "grow",
+   "forma": 1,
+   "en": "My hair grows every day.",
+   "lacuna": "My hair ___ every day.",
+   "resposta": "grows",
+   "glosa": "O meu cabelo cresce todos os dias.",
+   "thg": "/mái · rrér · gɹôuz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "grow",
+   "forma": 2,
+   "en": "My hair grew yesterday.",
+   "lacuna": "My hair ___ yesterday.",
+   "resposta": "grew",
+   "glosa": "O meu cabelo cresceu ontem.",
+   "thg": "/mái · rrér · gɹúú · 'yés tãr dei/"
+  },
+  {
+   "verbo": "grow",
+   "forma": 3,
+   "en": "My hair could have grown.",
+   "lacuna": "My hair could have ___.",
+   "resposta": "grown",
+   "glosa": "O meu cabelo podia ter crescido.",
+   "thg": "/mái · rrér · kôᵈ · rréév · gɹôun/"
+  },
+  {
+   "verbo": "learn",
+   "forma": 1,
+   "en": "I learn a word every day.",
+   "lacuna": "I ___ a word every day.",
+   "resposta": "learn",
+   "glosa": "Eu aprendo uma palavra todos os dias.",
+   "thg": "/ái · lârn · ã · wârᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "learn",
+   "forma": 2,
+   "en": "I learned a word yesterday.",
+   "lacuna": "I ___ a word yesterday.",
+   "resposta": "learned",
+   "glosa": "Eu aprendi uma palavra ontem.",
+   "thg": "/ái · lârnᵈ · ã · wârᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "learn",
+   "forma": 3,
+   "en": "A word was learned.",
+   "lacuna": "A word was ___.",
+   "resposta": "learned",
+   "glosa": "Uma palavra foi aprendida.",
+   "thg": "/ã · wârᵈ · wâz · lârnᵈ/"
+  },
+  {
+   "verbo": "win",
+   "forma": 1,
+   "en": "I win a game every day.",
+   "lacuna": "I ___ a game every day.",
+   "resposta": "win",
+   "glosa": "Eu ganho um jogo todos os dias.",
+   "thg": "/ái · wîn · ã · gêim · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "win",
+   "forma": 2,
+   "en": "I won a game yesterday.",
+   "lacuna": "I ___ a game yesterday.",
+   "resposta": "won",
+   "glosa": "Eu ganhei um jogo ontem.",
+   "thg": "/ái · wân · ã · gêim · 'yés tãr dei/"
+  },
+  {
+   "verbo": "win",
+   "forma": 3,
+   "en": "A game was won.",
+   "lacuna": "A game was ___.",
+   "resposta": "won",
+   "glosa": "Um jogo foi ganho.",
+   "thg": "/ã · gêim · wâz · wân/"
+  },
+  {
+   "verbo": "buy",
+   "forma": 1,
+   "en": "I buy some bread every day.",
+   "lacuna": "I ___ some bread every day.",
+   "resposta": "buy",
+   "glosa": "Eu compro pão todos os dias.",
+   "thg": "/ái · bái · sãm · bɹéᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "buy",
+   "forma": 2,
+   "en": "I bought some bread yesterday.",
+   "lacuna": "I ___ some bread yesterday.",
+   "resposta": "bought",
+   "glosa": "Eu comprei pão ontem.",
+   "thg": "/ái · bóᵗ · sãm · bɹéᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "buy",
+   "forma": 3,
+   "en": "Some bread was bought.",
+   "lacuna": "Some bread was ___.",
+   "resposta": "bought",
+   "glosa": "Um pouco de pão foi comprado.",
+   "thg": "/sãm · bɹéᵈ · wâz · bóᵗ/"
+  },
+  {
+   "verbo": "teach",
+   "forma": 1,
+   "en": "I teach English every day.",
+   "lacuna": "I ___ English every day.",
+   "resposta": "teach",
+   "glosa": "Eu ensino inglês todos os dias.",
+   "thg": "/ái · títch · 'înʰ glish · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "teach",
+   "forma": 2,
+   "en": "I taught English yesterday.",
+   "lacuna": "I ___ English yesterday.",
+   "resposta": "taught",
+   "glosa": "Eu ensinei inglês ontem.",
+   "thg": "/ái · tóᵗ · 'înʰ glish · 'yés tãr dei/"
+  },
+  {
+   "verbo": "teach",
+   "forma": 3,
+   "en": "English was taught.",
+   "lacuna": "English was ___.",
+   "resposta": "taught",
+   "glosa": "Inglês foi ensinado.",
+   "thg": "/'înʰ glish · wâz · tóᵗ/"
+  },
+  {
+   "verbo": "fall",
+   "forma": 1,
+   "en": "I fall every day.",
+   "lacuna": "I ___ every day.",
+   "resposta": "fall",
+   "glosa": "Eu caio todos os dias.",
+   "thg": "/ái · fól · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "fall",
+   "forma": 2,
+   "en": "I fell yesterday.",
+   "lacuna": "I ___ yesterday.",
+   "resposta": "fell",
+   "glosa": "Eu caí ontem.",
+   "thg": "/ái · fél · 'yés tãr dei/"
+  },
+  {
+   "verbo": "fall",
+   "forma": 3,
+   "en": "I could have fallen.",
+   "lacuna": "I could have ___.",
+   "resposta": "fallen",
+   "glosa": "Eu podia ter caído.",
+   "thg": "/ái · kôᵈ · rréév · 'fó lãn/"
+  },
+  {
+   "verbo": "send",
+   "forma": 1,
+   "en": "I send an email every day.",
+   "lacuna": "I ___ an email every day.",
+   "resposta": "send",
+   "glosa": "Eu mando um e-mail todos os dias.",
+   "thg": "/ái · sénᵈ · ãn · i 'mêil · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "send",
+   "forma": 2,
+   "en": "I sent an email yesterday.",
+   "lacuna": "I ___ an email yesterday.",
+   "resposta": "sent",
+   "glosa": "Eu mandei um e-mail ontem.",
+   "thg": "/ái · sénᵗ · ãn · i 'mêil · 'yés tãr dei/"
+  },
+  {
+   "verbo": "send",
+   "forma": 3,
+   "en": "An email was sent.",
+   "lacuna": "An email was ___.",
+   "resposta": "sent",
+   "glosa": "Um e-mail foi mandado.",
+   "thg": "/ãn · i 'mêil · wâz · sénᵗ/"
+  },
+  {
+   "verbo": "build",
+   "forma": 1,
+   "en": "I build something every day.",
+   "lacuna": "I ___ something every day.",
+   "resposta": "build",
+   "glosa": "Eu construo alguma coisa todos os dias.",
+   "thg": "/ái · bîlᵈ · 'sâm thinʰ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "build",
+   "forma": 2,
+   "en": "I built something yesterday.",
+   "lacuna": "I ___ something yesterday.",
+   "resposta": "built",
+   "glosa": "Eu construí alguma coisa ontem.",
+   "thg": "/ái · bîlᵗ · 'sâm thinʰ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "build",
+   "forma": 3,
+   "en": "Something was built.",
+   "lacuna": "Something was ___.",
+   "resposta": "built",
+   "glosa": "Alguma coisa foi construída.",
+   "thg": "/'sâm thinʰ · wâz · bîlᵗ/"
+  },
+  {
+   "verbo": "drive",
+   "forma": 1,
+   "en": "I drive my car every day.",
+   "lacuna": "I ___ my car every day.",
+   "resposta": "drive",
+   "glosa": "Eu dirijo o meu carro todos os dias.",
+   "thg": "/ái · dɹáiv · mái · káár · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "drive",
+   "forma": 2,
+   "en": "I drove my car yesterday.",
+   "lacuna": "I ___ my car yesterday.",
+   "resposta": "drove",
+   "glosa": "Eu dirigi o meu carro ontem.",
+   "thg": "/ái · dɹôuv · mái · káár · 'yés tãr dei/"
+  },
+  {
+   "verbo": "drive",
+   "forma": 3,
+   "en": "My car was driven.",
+   "lacuna": "My car was ___.",
+   "resposta": "driven",
+   "glosa": "O meu carro foi dirigido.",
+   "thg": "/mái · káár · wâz · 'dɹî vãn/"
+  },
+  {
+   "verbo": "break",
+   "forma": 1,
+   "en": "I break an egg every day.",
+   "lacuna": "I ___ an egg every day.",
+   "resposta": "break",
+   "glosa": "Eu quebro um ovo todos os dias.",
+   "thg": "/ái · bɹêiᵏ · ãn · éᵍ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "break",
+   "forma": 2,
+   "en": "I broke an egg yesterday.",
+   "lacuna": "I ___ an egg yesterday.",
+   "resposta": "broke",
+   "glosa": "Eu quebrei um ovo ontem.",
+   "thg": "/ái · bɹôuᵏ · ãn · éᵍ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "break",
+   "forma": 3,
+   "en": "An egg was broken.",
+   "lacuna": "An egg was ___.",
+   "resposta": "broken",
+   "glosa": "Um ovo foi quebrado.",
+   "thg": "/ãn · éᵍ · wâz · 'bɹôu kãn/"
+  },
+  {
+   "verbo": "eat",
+   "forma": 1,
+   "en": "I eat some rice every day.",
+   "lacuna": "I ___ some rice every day.",
+   "resposta": "eat",
+   "glosa": "Eu como arroz todos os dias.",
+   "thg": "/ái · íᵗ · sãm · ɹáis · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "eat",
+   "forma": 2,
+   "en": "I ate some rice yesterday.",
+   "lacuna": "I ___ some rice yesterday.",
+   "resposta": "ate",
+   "glosa": "Eu comi arroz ontem.",
+   "thg": "/ái · êiᵗ · sãm · ɹáis · 'yés tãr dei/"
+  },
+  {
+   "verbo": "eat",
+   "forma": 3,
+   "en": "Some rice was eaten.",
+   "lacuna": "Some rice was ___.",
+   "resposta": "eaten",
+   "glosa": "Um pouco de arroz foi comido.",
+   "thg": "/sãm · ɹáis · wâz · 'í tãn/"
+  },
+  {
+   "verbo": "sell",
+   "forma": 1,
+   "en": "I sell some bread every day.",
+   "lacuna": "I ___ some bread every day.",
+   "resposta": "sell",
+   "glosa": "Eu vendo pão todos os dias.",
+   "thg": "/ái · sél · sãm · bɹéᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "sell",
+   "forma": 2,
+   "en": "I sold some bread yesterday.",
+   "lacuna": "I ___ some bread yesterday.",
+   "resposta": "sold",
+   "glosa": "Eu vendi pão ontem.",
+   "thg": "/ái · sôulᵈ · sãm · bɹéᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "sell",
+   "forma": 3,
+   "en": "Some bread was sold.",
+   "lacuna": "Some bread was ___.",
+   "resposta": "sold",
+   "glosa": "Um pouco de pão foi vendido.",
+   "thg": "/sãm · bɹéᵈ · wâz · sôulᵈ/"
+  },
+  {
+   "verbo": "wear",
+   "forma": 1,
+   "en": "I wear my glasses every day.",
+   "lacuna": "I ___ my glasses every day.",
+   "resposta": "wear",
+   "glosa": "Eu uso os meus óculos todos os dias.",
+   "thg": "/ái · wér · mái · 'glé siz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "wear",
+   "forma": 2,
+   "en": "I wore my glasses yesterday.",
+   "lacuna": "I ___ my glasses yesterday.",
+   "resposta": "wore",
+   "glosa": "Eu usei os meus óculos ontem.",
+   "thg": "/ái · wór · mái · 'glé siz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "wear",
+   "forma": 3,
+   "en": "My glasses were worn.",
+   "lacuna": "My glasses were ___.",
+   "resposta": "worn",
+   "glosa": "Os meus óculos foram usados.",
+   "thg": "/mái · 'glé siz · wâr · wórn/"
+  },
+  {
+   "verbo": "choose",
+   "forma": 1,
+   "en": "I choose my clothes every day.",
+   "lacuna": "I ___ my clothes every day.",
+   "resposta": "choose",
+   "glosa": "Eu escolho as minhas roupas todos os dias.",
+   "thg": "/ái · tchúúz · mái · klôudhz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "choose",
+   "forma": 2,
+   "en": "I chose my clothes yesterday.",
+   "lacuna": "I ___ my clothes yesterday.",
+   "resposta": "chose",
+   "glosa": "Eu escolhi as minhas roupas ontem.",
+   "thg": "/ái · tchôuz · mái · klôudhz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "choose",
+   "forma": 3,
+   "en": "My clothes were chosen.",
+   "lacuna": "My clothes were ___.",
+   "resposta": "chosen",
+   "glosa": "As minhas roupas foram escolhidas.",
+   "thg": "/mái · klôudhz · wâr · 'tchôu zãn/"
+  },
+  {
+   "verbo": "draw",
+   "forma": 1,
+   "en": "I draw a cat every day.",
+   "lacuna": "I ___ a cat every day.",
+   "resposta": "draw",
+   "glosa": "Eu desenho um gato todos os dias.",
+   "thg": "/ái · dɹó · ã · kéᵗ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "draw",
+   "forma": 2,
+   "en": "I drew a cat yesterday.",
+   "lacuna": "I ___ a cat yesterday.",
+   "resposta": "drew",
+   "glosa": "Eu desenhei um gato ontem.",
+   "thg": "/ái · dɹúú · ã · kéᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "draw",
+   "forma": 3,
+   "en": "A cat was drawn.",
+   "lacuna": "A cat was ___.",
+   "resposta": "drawn",
+   "glosa": "Um gato foi desenhado.",
+   "thg": "/ã · kéᵗ · wâz · dɹón/"
+  },
+  {
+   "verbo": "cost",
+   "forma": 1,
+   "en": "My lunch costs ten dollars every day.",
+   "lacuna": "My lunch ___ ten dollars every day.",
+   "resposta": "costs",
+   "glosa": "O meu almoço custa dez dólares todos os dias.",
+   "thg": "/mái · lântch · kósts · tén · 'dá lãrz · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "cost",
+   "forma": 2,
+   "en": "My lunch cost ten dollars yesterday.",
+   "lacuna": "My lunch ___ ten dollars yesterday.",
+   "resposta": "cost",
+   "glosa": "O meu almoço custou dez dólares ontem.",
+   "thg": "/mái · lântch · kósᵗ · tén · 'dá lãrz · 'yés tãr dei/"
+  },
+  {
+   "verbo": "cost",
+   "forma": 3,
+   "en": "My lunch could have cost ten dollars.",
+   "lacuna": "My lunch could have ___ ten dollars.",
+   "resposta": "cost",
+   "glosa": "O meu almoço podia ter custado dez dólares.",
+   "thg": "/mái · lântch · kôᵈ · rréév · kósᵗ · tén · 'dá lãrz/"
+  },
+  {
+   "verbo": "cut",
+   "forma": 1,
+   "en": "I cut some bread every day.",
+   "lacuna": "I ___ some bread every day.",
+   "resposta": "cut",
+   "glosa": "Eu corto pão todos os dias.",
+   "thg": "/ái · kâᵗ · sãm · bɹéᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "cut",
+   "forma": 2,
+   "en": "I cut some bread yesterday.",
+   "lacuna": "I ___ some bread yesterday.",
+   "resposta": "cut",
+   "glosa": "Eu cortei pão ontem.",
+   "thg": "/ái · kâᵗ · sãm · bɹéᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "cut",
+   "forma": 3,
+   "en": "Some bread was cut.",
+   "lacuna": "Some bread was ___.",
+   "resposta": "cut",
+   "glosa": "Um pouco de pão foi cortado.",
+   "thg": "/sãm · bɹéᵈ · wâz · kâᵗ/"
+  },
+  {
+   "verbo": "lie",
+   "forma": 1,
+   "en": "I lie down every day.",
+   "lacuna": "I ___ down every day.",
+   "resposta": "lie",
+   "glosa": "Eu me deito todos os dias.",
+   "thg": "/ái · lái · dáun · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "lie",
+   "forma": 2,
+   "en": "I lay down yesterday.",
+   "lacuna": "I ___ down yesterday.",
+   "resposta": "lay",
+   "glosa": "Eu me deitei ontem.",
+   "thg": "/ái · lêi · dáun · 'yés tãr dei/"
+  },
+  {
+   "verbo": "lie",
+   "forma": 3,
+   "en": "I could have lain down.",
+   "lacuna": "I could have ___ down.",
+   "resposta": "lain",
+   "glosa": "Eu podia ter me deitado.",
+   "thg": "/ái · kôᵈ · rréév · lêin · dáun/"
+  },
+  {
+   "verbo": "drink",
+   "forma": 1,
+   "en": "I drink my coffee every day.",
+   "lacuna": "I ___ my coffee every day.",
+   "resposta": "drink",
+   "glosa": "Eu bebo o meu café todos os dias.",
+   "thg": "/ái · dɹînʰᵏ · mái · 'kó fi · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "drink",
+   "forma": 2,
+   "en": "I drank my coffee yesterday.",
+   "lacuna": "I ___ my coffee yesterday.",
+   "resposta": "drank",
+   "glosa": "Eu bebi o meu café ontem.",
+   "thg": "/ái · dɹéénʰᵏ · mái · 'kó fi · 'yés tãr dei/"
+  },
+  {
+   "verbo": "drink",
+   "forma": 3,
+   "en": "My coffee was drunk.",
+   "lacuna": "My coffee was ___.",
+   "resposta": "drunk",
+   "glosa": "O meu café foi bebido.",
+   "thg": "/mái · 'kó fi · wâz · dɹânʰᵏ/"
+  },
+  {
+   "verbo": "sleep",
+   "forma": 1,
+   "en": "I sleep late every day.",
+   "lacuna": "I ___ late every day.",
+   "resposta": "sleep",
+   "glosa": "Eu durmo até tarde todos os dias.",
+   "thg": "/ái · slíᵖ · lêiᵗ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "sleep",
+   "forma": 2,
+   "en": "I slept late yesterday.",
+   "lacuna": "I ___ late yesterday.",
+   "resposta": "slept",
+   "glosa": "Eu dormi até tarde ontem.",
+   "thg": "/ái · slépᵗ · lêiᵗ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "sleep",
+   "forma": 3,
+   "en": "I could have slept late.",
+   "lacuna": "I could have ___ late.",
+   "resposta": "slept",
+   "glosa": "Eu podia ter dormido até tarde.",
+   "thg": "/ái · kôᵈ · rréév · slépᵗ · lêiᵗ/"
+  },
+  {
+   "verbo": "sing",
+   "forma": 1,
+   "en": "I sing a song every day.",
+   "lacuna": "I ___ a song every day.",
+   "resposta": "sing",
+   "glosa": "Eu canto uma música todos os dias.",
+   "thg": "/ái · sînʰ · ã · sónʰ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "sing",
+   "forma": 2,
+   "en": "I sang a song yesterday.",
+   "lacuna": "I ___ a song yesterday.",
+   "resposta": "sang",
+   "glosa": "Eu cantei uma música ontem.",
+   "thg": "/ái · séénʰ · ã · sónʰ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "sing",
+   "forma": 3,
+   "en": "A song was sung.",
+   "lacuna": "A song was ___.",
+   "resposta": "sung",
+   "glosa": "Uma música foi cantada.",
+   "thg": "/ã · sónʰ · wâz · sânʰ/"
+  },
+  {
+   "verbo": "fly",
+   "forma": 1,
+   "en": "I fly every day.",
+   "lacuna": "I ___ every day.",
+   "resposta": "fly",
+   "glosa": "Eu voo todos os dias.",
+   "thg": "/ái · flái · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "fly",
+   "forma": 2,
+   "en": "I flew yesterday.",
+   "lacuna": "I ___ yesterday.",
+   "resposta": "flew",
+   "glosa": "Eu voei ontem.",
+   "thg": "/ái · flúú · 'yés tãr dei/"
+  },
+  {
+   "verbo": "fly",
+   "forma": 3,
+   "en": "I could have flown.",
+   "lacuna": "I could have ___.",
+   "resposta": "flown",
+   "glosa": "Eu podia ter voado.",
+   "thg": "/ái · kôᵈ · rréév · flôun/"
+  },
+  {
+   "verbo": "forget",
+   "forma": 1,
+   "en": "I forget my password every day.",
+   "lacuna": "I ___ my password every day.",
+   "resposta": "forget",
+   "glosa": "Eu esqueço a minha senha todos os dias.",
+   "thg": "/ái · fãr 'géᵗ · mái · 'pés wãrᵈ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "forget",
+   "forma": 2,
+   "en": "I forgot my password yesterday.",
+   "lacuna": "I ___ my password yesterday.",
+   "resposta": "forgot",
+   "glosa": "Eu esqueci a minha senha ontem.",
+   "thg": "/ái · fãr 'gáᵗ · mái · 'pés wãrᵈ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "forget",
+   "forma": 3,
+   "en": "My password was forgotten.",
+   "lacuna": "My password was ___.",
+   "resposta": "forgotten",
+   "glosa": "A minha senha foi esquecida.",
+   "thg": "/mái · 'pés wãrᵈ · wâz · fãr 'gá tãn/"
+  },
+  {
+   "verbo": "swim",
+   "forma": 1,
+   "en": "I swim every day.",
+   "lacuna": "I ___ every day.",
+   "resposta": "swim",
+   "glosa": "Eu nado todos os dias.",
+   "thg": "/ái · swîm · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "swim",
+   "forma": 2,
+   "en": "I swam yesterday.",
+   "lacuna": "I ___ yesterday.",
+   "resposta": "swam",
+   "glosa": "Eu nadei ontem.",
+   "thg": "/ái · swéém · 'yés tãr dei/"
+  },
+  {
+   "verbo": "swim",
+   "forma": 3,
+   "en": "I could have swum.",
+   "lacuna": "I could have ___.",
+   "resposta": "swum",
+   "glosa": "Eu podia ter nadado.",
+   "thg": "/ái · kôᵈ · rréév · swâm/"
+  },
+  {
+   "verbo": "ride",
+   "forma": 1,
+   "en": "I ride my bike every day.",
+   "lacuna": "I ___ my bike every day.",
+   "resposta": "ride",
+   "glosa": "Eu ando de bicicleta todos os dias.",
+   "thg": "/ái · ɹáiᵈ · mái · báiᵏ · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "ride",
+   "forma": 2,
+   "en": "I rode my bike yesterday.",
+   "lacuna": "I ___ my bike yesterday.",
+   "resposta": "rode",
+   "glosa": "Eu andei de bicicleta ontem.",
+   "thg": "/ái · ɹôuᵈ · mái · báiᵏ · 'yés tãr dei/"
+  },
+  {
+   "verbo": "ride",
+   "forma": 3,
+   "en": "I could have ridden my bike.",
+   "lacuna": "I could have ___ my bike.",
+   "resposta": "ridden",
+   "glosa": "Eu podia ter andado de bicicleta.",
+   "thg": "/ái · kôᵈ · rréév · 'ɹî dãn · mái · báiᵏ/"
+  },
+  {
+   "verbo": "show",
+   "forma": 1,
+   "en": "I show my ID every day.",
+   "lacuna": "I ___ my ID every day.",
+   "resposta": "show",
+   "glosa": "Eu mostro o meu documento todos os dias.",
+   "thg": "/ái · shôu · mái · ai 'dí · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "show",
+   "forma": 2,
+   "en": "I showed my ID yesterday.",
+   "lacuna": "I ___ my ID yesterday.",
+   "resposta": "showed",
+   "glosa": "Eu mostrei o meu documento ontem.",
+   "thg": "/ái · shôuᵈ · mái · ai 'dí · 'yés tãr dei/"
+  },
+  {
+   "verbo": "show",
+   "forma": 3,
+   "en": "My ID was shown.",
+   "lacuna": "My ID was ___.",
+   "resposta": "shown",
+   "glosa": "O meu documento foi mostrado.",
+   "thg": "/mái · ai 'dí · wâz · shôun/"
+  },
+  {
+   "verbo": "wake",
+   "forma": 1,
+   "en": "I wake up early every day.",
+   "lacuna": "I ___ up early every day.",
+   "resposta": "wake",
+   "glosa": "Eu acordo cedo todos os dias.",
+   "thg": "/ái · wêiᵏ · âᵖ · 'âr li · 'é vɹi · dêi/"
+  },
+  {
+   "verbo": "wake",
+   "forma": 2,
+   "en": "I woke up early yesterday.",
+   "lacuna": "I ___ up early yesterday.",
+   "resposta": "woke",
+   "glosa": "Eu acordei cedo ontem.",
+   "thg": "/ái · wôuᵏ · âᵖ · 'âr li · 'yés tãr dei/"
+  },
+  {
+   "verbo": "wake",
+   "forma": 3,
+   "en": "I could have woken up early.",
+   "lacuna": "I could have ___ up early.",
+   "resposta": "woken",
+   "glosa": "Eu podia ter acordado cedo.",
+   "thg": "/ái · kôᵈ · rréév · 'wôu kãn · âᵖ · 'âr li/"
+  }
+ ],
+ "ordem": "frequência aproximada no inglês do dia a dia (os mais usados primeiro)"
+}
