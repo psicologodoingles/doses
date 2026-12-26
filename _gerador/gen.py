@@ -106,6 +106,9 @@ TITULO = 'Aprender inglês é dose? 💊'
 SUB = 'Muita gente acha. Eu também. Por isso, aqui é uma dose por vez, sem overdose.'
 
 NAV_CSS = """<style id="pdi-nav-css">
+.pdi-ipa{white-space:nowrap}
+.kicker:has(.pdi-cat){font-style:normal;background:rgba(255,255,255,.94);border-color:transparent}
+.kicker .pdi-cat{color:#1A6E6E;font-weight:900;font-size:1.08em;letter-spacing:.01em}
 .pdi-nav{max-width:716px;margin:36px auto 28px;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif}
 .pdi-nav a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;text-align:center;border:2px solid #2bb7b8;color:#1A6E6E;background:transparent}
 .pdi-nav a small{display:block;font-weight:600;font-size:14px;opacity:.85}
@@ -255,6 +258,29 @@ def sem_numeros(src, letra):
 _JORNADA = {}
 
 
+CAT_NOME = {'academia': 'Academia do Inglês'}
+CAT_EMOJI = {'fonetica': '🔊', 'gramatica': '🧱', 'vocabulario': '🗂️', 'verbos': '🔁', 'academia': '🏋️'}
+
+
+def barras(src):
+    """Pronúncia entre barras (/ór/) não quebra de linha no meio: curta fica inteira; longa só quebra
+    nos espaços de dentro, nunca colada às barras (pedido do Thiago, 26/12)."""
+    a = src.index('>', src.index('<body')) + 1
+    pedacos = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', src[a:], flags=re.S)
+    ipa = re.compile(r'(?<![\w/:.])/(?=[^\s/])([^/<>\n]{1,60}?)(?<=[^\s/])/(?![\w/])')
+
+    def emb(mm):
+        t = mm.group(1)
+        if len(t) <= 26 or ' ' not in t:
+            return '<span class="pdi-ipa">/%s/</span>' % t
+        p, _, r = t.partition(' ')
+        r, _, u = r.rpartition(' ')
+        return '<span class="pdi-ipa">/%s</span> %s <span class="pdi-ipa">%s/</span>' % (p, r, u) if r else '<span class="pdi-ipa">/%s</span> <span class="pdi-ipa">%s/</span>' % (p, u)
+    for k in range(0, len(pedacos), 2):
+        pedacos[k] = ipa.sub(emb, pedacos[k])
+    return src[:a] + ''.join(pedacos)
+
+
 def endereco(serie, n):
     """Endereço da dose no site. Na jornada do A1 o endereço é a posição na jornada (/a1/dose/124/),
     para bater com o rótulo "DOSE 124 · MÓDULO 5" (pedido do Thiago, 26/12: "o projeto todo é em doses"); fora dela, /<série>/NNN/. O endereço antigo vira atalho."""
@@ -302,7 +328,7 @@ def pagina_dose(serie, i, doses):
     n, titulo, _ = doses[i]
     letra = SERIES[serie]['letra']
     src = open(os.path.join(AQUI, 'fontes', '%s%02d.html' % (letra, n)), encoding='utf-8').read()
-    src = sem_numeros(src, letra)
+    src = barras(sem_numeros(src, letra))
     if BREVE:
         for d, velho, novo in TROCAS_BREVE:
             if d == '%s%03d' % (letra, n):
@@ -330,7 +356,13 @@ def pagina_dose(serie, i, doses):
     partes = []
     if did in J['pos']:
         k, m = J['pos'][did]
-        src = src.replace('>DOSE %d<' % n, '>DOSE %d · MÓDULO %d<' % (k + 1, m), 1)
+        # categoria e posição dentro dela no nível ("Fonética · 23 de 30"), para a troca de assunto
+        # ser percebida de cara (pedido do Thiago, 26/12)
+        mesma = [x for x in J['ordem'] if x.rstrip('0123456789') == letra]
+        cat = '%s %s · %d de %d' % (CAT_EMOJI.get(serie, ''), CAT_NOME.get(serie, SERIES[serie]['nome']), mesma.index(did) + 1, len(mesma))
+        src = re.sub(r'<span class="dose">[^<]*</span>', '<span class="dose">DOSE %d · MÓDULO %d</span>' % (k + 1, m), src, count=1)
+        src, nk = re.subn(r'(<span class="kicker">)[^<]*(</span>)', lambda mm: mm.group(1) + '<b class="pdi-cat">%s</b>' % cat.strip() + mm.group(2), src, count=1)
+        assert nk, 'dose sem kicker: %s' % did
         src = src.replace('id="sname">Dose %d<' % n, 'id="sname">Dose %d<' % (k + 1), 1)
         src = src.replace("textContent = 'Dose %d'" % n, "textContent = 'Dose %d'" % (k + 1), 1)
         src = src.replace('<title>Dose %d ·' % n, '<title>Dose %d ·' % (k + 1), 1)
