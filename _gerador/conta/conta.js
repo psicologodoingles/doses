@@ -134,13 +134,21 @@ function lembreteHtml(x, email) {
   return '<div class="pdi-renovar"><b>' + (x.fim ? '🎉 Você fechou o módulo ' + x.m + ' do ' + x.nivel + '!' : 'Faltam ' + faltam + (faltam === 1 ? ' dose' : ' doses') + ' para fechar o módulo ' + x.m + ' do ' + x.nivel + '.') +
     '</b>' + compraHtml(x, email) + '</div>';
 }
+// id da dose a partir do link: /a1/dia/124/ (jornada do A1) ou /<série>/NNN/
+const diaParaId = (MODULOS?.A1 || []).flat();
+function idDoLink(href, comHash) {
+  const d = href.match(comHash ? /(?:^|\/)a1\/dia\/(\d+)\/?(?:#.*)?$/ : /(?:^|\/)a1\/dia\/(\d+)\/?$/);
+  if (d) return diaParaId[+d[1] - 1];
+  const m = href.match(comHash ? /(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?(?:#.*)?$/
+                               : /(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?$/);
+  if (!m) return;
+  return Object.keys(porId).find(k => porId[k].serie === m[1] && porId[k].n === +m[2]);
+}
 // cadeado em qualquer link para uma dose de módulo ainda não liberado
 function cadeados(aluno) {
   const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
     if (a.closest('.pdi-nav') || a.classList.contains('pdi-prox') || a.dataset.pdiCad) return;
-    const mm = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?(?:#.*)?$/);
-    if (!mm) return;
-    const id = Object.keys(porId).find(k => porId[k].serie === mm[1] && porId[k].n === +mm[2]);
+    const id = idDoLink(a.getAttribute('href'), true);
     if (!id || !travada(aluno, id)) return;
     a.dataset.pdiCad = '1';
     a.classList.add('pdi-trancada');
@@ -166,9 +174,7 @@ function telaTrancada(id, user, aluno) {
 function selos(marcas) {
   const marcar = () => document.querySelectorAll('a[href]').forEach(a => {
     if (a.closest('.pdi-nav') || a.dataset.pdiSelo) return;
-    const m = a.getAttribute('href').match(/(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?$/);
-    if (!m) return;
-    const id = Object.keys(porId).find(k => porId[k].serie === m[1] && porId[k].n === +m[2]);
+    const id = idDoLink(a.getAttribute('href'));
     if (!id || !marcas[id]?.c) return;
     a.dataset.pdiSelo = '1';
     a.classList.add('pdi-feita');

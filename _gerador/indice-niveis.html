@@ -272,7 +272,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pad=n=>String(n).padStart(3,'0');
 const CURTO={academia:'Academia',correcoes:'Correções','correcoes-gramatica':'Correções','correcoes-vocabulario':'Correções',metodo:'Método',verbos:'Verbos'};
-const url=(s,n)=>'/'+s+'/'+pad(n)+'/';
+const url=(s,n)=>(D.ender||{})[s+'/'+n]||'/'+s+'/'+pad(n)+'/';
 const app=document.getElementById('app'),list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
 // quem está olhando: preenchido por /conta/conta.js (evento pdi-aluno)
 let EU={logado:false,admin:false,lib:{},feitas:{}};
