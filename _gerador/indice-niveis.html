@@ -314,7 +314,7 @@ function home(){
         '<a class="btn" href="'+url(mi[1],mi[2])+'">'+(mfe?'Continuar a introdução':'Começar pela introdução')+' →</a></section>';
     }else if(a&&a.dose){
       const ids=valem(a.L.mods[a.m-1].ids),f=feitasEm(ids);
-      h+='<section class="hoje"><div><span class="ola">Olá, '+esc(EU.nome||'tudo bem')+'!</span><h3>Dia '+a.dia+' de '+a.L.dias+' · '+esc(a.dose[3])+'</h3>'+
+      h+='<section class="hoje"><div><span class="ola">Olá, '+esc(EU.nome||'tudo bem')+'!</span><h3>Dose '+a.dia+' de '+a.L.dias+' · '+esc(a.dose[3])+'</h3>'+
         '<p>Nível '+a.L.nivel+' · Módulo '+a.m+' · '+f+' de '+ids.length+' doses feitas neste módulo.</p><div class="bar"><i style="width:'+Math.round(100*f/ids.length)+'%"></i></div></div>'+
         (a.aberto?'<a class="btn" href="'+url(a.dose[1],a.dose[2])+'">Fazer a dose de hoje →</a>':'<a class="btn sec" href="#a1/m'+a.m+'">🔒 Módulo '+a.m+'</a>')+'</section>';
     }

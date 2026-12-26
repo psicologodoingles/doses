@@ -50,7 +50,7 @@ export const dataHora = t => { const d = t?.toDate ? t.toDate() : null; return d
 // Na jornada do A1, a dose se chama pelo dia (o número da série não bate com o dia: pedido do Thiago, 25/12)
 const diaJornada = {};
 (MODULOS?.A1 || []).flat().forEach((k, p) => { diaJornada[k] = p + 1; });
-export const nomeDose = id => { const d = porId[id]; if (!d) return id; return diaJornada[id] ? 'Dia ' + diaJornada[id] : SERIES[d.serie] + ' · Dose ' + d.n; };
+export const nomeDose = id => { const d = porId[id]; if (!d) return id; return diaJornada[id] ? 'Dose ' + diaJornada[id] : SERIES[d.serie] + ' · Dose ' + d.n; };
 export const minutos = s => s >= 60 ? Math.round(s / 60) + ' min' : (s ? s + ' s' : '—');
 const diaDe = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 export const diasEntre = (a, b) => Math.round((diaDe(b) - diaDe(a)) / 864e5);
@@ -134,10 +134,10 @@ function lembreteHtml(x, email) {
   return '<div class="pdi-renovar"><b>' + (x.fim ? '🎉 Você fechou o módulo ' + x.m + ' do ' + x.nivel + '!' : 'Faltam ' + faltam + (faltam === 1 ? ' dose' : ' doses') + ' para fechar o módulo ' + x.m + ' do ' + x.nivel + '.') +
     '</b>' + compraHtml(x, email) + '</div>';
 }
-// id da dose a partir do link: /a1/dia/124/ (jornada do A1) ou /<série>/NNN/
+// id da dose a partir do link: /a1/dose/124/ (ou o antigo /a1/dia/124/) (jornada do A1) ou /<série>/NNN/
 const diaParaId = (MODULOS?.A1 || []).flat();
 function idDoLink(href, comHash) {
-  const d = href.match(comHash ? /(?:^|\/)a1\/dia\/(\d+)\/?(?:#.*)?$/ : /(?:^|\/)a1\/dia\/(\d+)\/?$/);
+  const d = href.match(comHash ? /(?:^|\/)a1\/(?:dose|dia)\/(\d+)\/?(?:#.*)?$/ : /(?:^|\/)a1\/(?:dose|dia)\/(\d+)\/?$/);
   if (d) return diaParaId[+d[1] - 1];
   const m = href.match(comHash ? /(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?(?:#.*)?$/
                                : /(?:^|\/)(fonetica|correcoes|gramatica|academia|anki|metodo|vocabulario|verbos|correcoes-gramatica|correcoes-vocabulario)\/(\d{3})\/?$/);
