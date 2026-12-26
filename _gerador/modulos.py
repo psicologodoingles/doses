@@ -15,6 +15,10 @@ import json, os
 AQUI = os.path.dirname(os.path.abspath(__file__))
 POR_MODULO = 28
 
+# O Manual da Academia (a001-a010) também saiu das 168 (pedido do Thiago, 26/12): fica na abertura do site,
+# junto da Introdução, sempre aberto. As doses seguintes andam para a frente e cada módulo fica com 28.
+MANUAL_FORA = True
+
 MODULO_1 = ['a001', 'f001', 'f002', 'a002', 'f003', 'g061', 'g062',
             'a003', 'f004', 'f005', 'g063', 'f006', 'a004', 'f007',
             'f008', 'a005', 'f009', 'g064', 'f010', 'f011', 'g065',
@@ -53,21 +57,27 @@ DIAS_29_168 = [
 ]
 
 
+def fora(x):
+    return MANUAL_FORA and x.startswith('a')
+
+
 def montar_a1(existe):
+    """A ordem inteira (módulo 1 + dias 29-168), só com as doses que existem e que contam nas 168,
+    cortada em módulos de 28: o módulo nunca fica com buraco; dose nova empurra as seguintes."""
     assert len(DIAS_29_168) == 140
-    return [[x for x in DIAS_29_168[k:k + POR_MODULO] if x in existe] for k in range(0, 140, POR_MODULO)]
+    ordem = [x for x in MODULO_1 + DIAS_29_168 if x in existe and not fora(x)]
+    return [ordem[k:k + POR_MODULO] for k in range(0, len(ordem), POR_MODULO)]
 
 
 def main():
     letra = {'metodo': 'm', 'fonetica': 'f', 'gramatica': 'g', 'academia': 'a', 'vocabulario': 'w', 'verbos': 'vb'}
     data = json.load(open(os.path.join(AQUI, 'doses.json'), encoding='utf-8'))
     existe = {'%s%03d' % (l, x[0]) for serie, l in letra.items() for g in data[serie] for x in g['doses']}
-    resto = montar_a1(existe)
+    mods = montar_a1(existe)
     planejadas = [x for x in DIAS_29_168 if x != 'REV']
     assert len(planejadas) == len(set(planejadas)) and not set(planejadas) & set(MODULO_1)
-    faltam = existe - set(MODULO_1) - set(planejadas) - {x for x in existe if x[0] == 'm'}
+    faltam = existe - set(MODULO_1) - set(planejadas) - {x for x in existe if x[0] == 'm' or fora(x)}
     assert not faltam, 'doses do A1 fora do mapa: %s' % sorted(faltam)
-    mods = [MODULO_1] + resto
     out = {'A1': mods}
     json.dump(out, open(os.path.join(AQUI, 'modulos.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for i, m in enumerate(mods, 1):

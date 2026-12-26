@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dose 31 · Por que começar por 100 palavras</title>
+<title>Dose 31 · Dele e dela</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
 <style>
+
 :root{
   --teal:#2bb7b8; --teal-l:#75dedf; --teal-xl:#baefef; --teal-xxl:#f1fcfc;
   --teal-d:#229293; --teal-xd:#1A6E6E;
@@ -53,30 +54,67 @@ p{margin:0 0 18px}
 .say button:hover{background:var(--teal-xxl)}
 .say button.playing{background:var(--or-xl)}
 
-/* ---------- Frase interativa ---------- */
-.demo{margin:6px 0 22px;border:1.5px solid var(--teal-xl);border-radius:18px;background:var(--teal-xxl);padding:18px 16px 16px;box-shadow:0 2px 0 var(--teal-xl)}
-.sent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:26px;line-height:1.3}
-.sent .w{transition:color .4s,opacity .5s}
-.sent .say{margin-left:0}
-.demo .pt{font-size:16px;font-style:italic;color:var(--gray);margin:8px 0 0}
-.demo.s1 .t{color:var(--or)}
-.demo.s2 .t{color:var(--or);opacity:.08}
-.say-line{margin-top:4px}
-.msg{min-height:56px;margin:12px 0 0;font-size:17px;line-height:1.45;color:var(--teal-xd);font-weight:700}
-.btnbar{display:flex;margin:10px 0 0}
-.btn{border:1.5px solid var(--or-l);background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:38px}
-.btn:hover{background:var(--or);border-color:var(--or);color:#fff}
+.hl{color:var(--or)}
+p b.en[data-say]{cursor:pointer;border-radius:4px;transition:background .2s}
+p b.en[data-say]:hover{background:var(--teal-xxl)}
+b.en.playing{background:var(--or-xl)}
 
-/* ---------- Mapa das partes ---------- */
-.conds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 22px}
-.cond{border:1.5px solid var(--teal-xl);border-radius:14px;background:var(--teal-xxl);padding:12px 14px;font-size:17px;line-height:1.45}
-.cond .k1{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;font-size:15px;margin-bottom:4px}
-.cond .t1{font-weight:800;color:var(--teal-xd);display:block}
-@media(max-width:640px){.conds{grid-template-columns:1fr}}
+/* ---------- Quadro: quem faz ---------- */
+.who{margin:6px 0 22px;border:1.5px solid var(--teal-xl);border-radius:18px;background:var(--teal-xxl);padding:16px 16px 14px;box-shadow:0 2px 0 var(--teal-xl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1.5px solid var(--teal-l);background:#fff;color:var(--teal-xd);font-family:inherit;font-weight:800;font-size:16px;border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chip:hover{background:var(--teal-xxl)}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--teal-xl);border-radius:14px;padding:10px 14px;margin:0 0 8px;min-height:58px}
+.row .lb{flex:0 0 78px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
+.row .tx{flex:1 1 auto;font-size:24px;line-height:1.3}
+.row .tx b{font-weight:800}
+.row .say{margin-left:0;top:0}
+.who .msg{min-height:52px;margin:8px 2px 0;font-size:17px;line-height:1.45;color:var(--teal-xd);font-weight:700}
+@media(max-width:480px){.row{flex-wrap:wrap;gap:2px 10px}.row .lb{flex-basis:100%}.row .tx{font-size:22px}}
 
-.next{margin:28px 0 0;background:linear-gradient(160deg,var(--teal-d),var(--teal-xd));color:#fff;border-radius:20px;padding:24px 20px;font-style:italic;font-size:19px}
+.sum{margin:24px 0 0;background:var(--or-xxl);border:1.5px solid var(--or-xl);border-radius:16px;padding:16px 18px;font-size:19px}
+.sum .t1{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--or-d);font-weight:800;margin-bottom:4px}
+.next{margin:22px 0 0;background:linear-gradient(160deg,var(--teal-d),var(--teal-xd));color:#fff;border-radius:20px;padding:24px 20px;font-style:italic;font-size:19px}
 footer{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--gray)}
 footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin:0 6px;vertical-align:middle}
+
+.seg{display:inline-flex;border:1.5px solid var(--or-l);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.seg button{border:0;background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;padding:7px 18px;cursor:pointer;min-height:38px}
+.seg button.on{background:var(--or);color:#fff}
+
+
+.ptl{display:block;font-size:16px;font-style:italic;font-weight:400;color:var(--gray);margin-top:2px}
+.row.st .tx{font-size:22px}
+
+.ptl{display:block;font-size:15px;font-style:italic;font-weight:400;color:var(--gray);margin-top:2px}
+#pr{font-weight:800;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:78px minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 22px;align-items:stretch}
+.grid2 .gh{text-align:center;font-weight:800;color:var(--teal-xd);font-size:17px}
+.grid2 .gl{display:grid;place-items:center;font-weight:900;font-size:15px;color:#222;background:var(--teal-xxl);border-radius:12px;border:1.5px solid var(--teal-xl)}
+.gc{font-family:inherit;text-align:left;background:#fff;border:1.5px solid var(--teal-xl);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:20px;line-height:1.25;color:var(--ink)}
+.gc:hover{background:var(--teal-xxl)}
+.gc.playing{background:var(--or-xxl);border-color:var(--or-l)}
+.warn,.box{margin:0 0 18px;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.55}
+.warn{background:var(--or-xxl);border:1.5px solid var(--or-l)}
+.box{margin:0 0 22px;background:var(--teal-xxl);border:1.5px solid var(--teal-xl)}
+.warn .t1,.box .t1{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-bottom:4px}
+.warn .t1{color:var(--or-d)}.box .t1{color:var(--teal-d)}
+.tb{width:100%;border-collapse:separate;border-spacing:0 6px;margin:0 0 22px;font-size:18px}
+.tb th{background:var(--teal);color:#fff;text-align:left;padding:8px 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.tb th:first-child{border-radius:10px 0 0 10px}.tb th:last-child{border-radius:0 10px 10px 0}
+.tb td{padding:2px 6px;vertical-align:middle}.tb td .gc{width:100%}
+.grid2 .gl small{display:block;font-size:12px;font-weight:600;color:var(--gray)}
+.grid2 .gl{text-align:center;line-height:1.2;padding:4px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 22px}
+.pc{font-family:inherit;text-align:left;background:#fff;border:1.5px solid var(--teal-xl);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);line-height:1.35}
+.pc:hover{background:var(--teal-xxl)}.pc.playing{background:var(--or-xxl);border-color:var(--or-l)}
+.pc b{display:block;font-size:26px}.pc .pron{display:block;font-weight:800;font-size:19px;margin:2px 0 4px}.pc .pn{display:block;font-size:15px;color:var(--gray)}
+.mute{color:var(--gray-l)}
+.strike{color:var(--gray-l);text-decoration:line-through;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--or-l);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.seg button{border:0;background:#fff;color:var(--or-xd);font-family:inherit;font-weight:800;font-size:16px;padding:7px 18px;cursor:pointer;min-height:38px}
+.seg button.on{background:var(--or);color:#fff}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -88,7 +126,7 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
 <meta name="description" content="Dose do módulo 2 do A1. Entre na sua conta para ler.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Psicólogo do Inglês">
-<meta property="og:title" content="Dose 31: Por que começar por 100 palavras">
+<meta property="og:title" content="Dose 31: Dele e dela">
 <meta property="og:description" content="Dose do módulo 2 do A1. Entre na sua conta para ler.">
 <meta property="og:url" content="https://doses.psicologodoingles.com.br/a1/dose/31/">
 <style id="pdi-nav-css">
@@ -108,10 +146,10 @@ footer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;backgrou
 </style>
 </head>
 <body>
-<div id="pdi-cofre" data-dose="g001" data-partes="1" data-modulo="2" data-nivel="A1"><p style="text-align:center;font:600 18px/1.5 Nunito,system-ui,sans-serif;color:#6b7b7b;margin:120px 20px">Abrindo a dose… 🔒</p></div>
-<div id="pdi-conta" data-dose="g001" hidden></div>
+<div id="pdi-cofre" data-dose="g006" data-partes="1" data-modulo="2" data-nivel="A1"><p style="text-align:center;font:600 18px/1.5 Nunito,system-ui,sans-serif;color:#6b7b7b;margin:120px 20px">Abrindo a dose… 🔒</p></div>
+<div id="pdi-conta" data-dose="g006" hidden></div>
 <div class="pdi-partiu"><a href="/treino/">Partiu treino? 🏋️<small>Academia do Inglês</small></a></div>
-<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-prev" href="/a1/dose/30/">← Dose 30</a><a class="pdi-all" href="/#a1/m2">Módulo 2</a><a class="pdi-next" href="/a1/dose/32/"><span>Dose 32 →<small>Os tijolos da frase</small></span></a></nav>
+<nav class="pdi-nav" aria-label="Navegação entre doses"><a class="pdi-prev" href="/a1/dose/30/">← Dose 30</a><a class="pdi-all" href="/#a1/m2">Módulo 2</a><a class="pdi-next" href="/a1/dose/32/"><span>Dose 32 →<small>Nosso, de vocês e deles</small></span></a></nav>
 <script type="module" src="/conta/conta.js"></script>
 <div id="pdi-inicio-folga" aria-hidden="true" style="height:64px"></div><a id="pdi-inicio" href="/" aria-label="Voltar para a página inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.6h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5z"/></svg><span>Início</span></a>
 <style id="pdi-inicio-css">#pdi-inicio{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:6px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#229293;color:#fff;font:800 15px/1 'Nunito',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(11,52,54,.28);opacity:.94;transition:transform .15s,opacity .15s}#pdi-inicio:hover,#pdi-inicio:focus-visible{opacity:1;transform:translateY(-2px);outline:none}#pdi-inicio:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #f78a2f}@media print{#pdi-inicio{display:none}}</style>

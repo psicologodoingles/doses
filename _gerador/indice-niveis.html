@@ -324,6 +324,8 @@ function home(){
   const mt=D.metodo,mf=feitasEm(mt);
   h+='<div class="sec-h"><h2><span class="passo">1</span>Comece por aqui</h2></div>'+
     '<a class="start" href="#metodo"><span class="em">🧭</span><span><b>Introdução ao método</b><span class="d">Leia antes da primeira dose. Como tudo funciona, em '+mt.length+' doses curtas: os níveis, os ingredientes, as habilidades e o combinado.'+(EU.logado?' ('+mf+' de '+mt.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';
+  if(D.manual&&D.manual.length){const ma=D.manual,maf=feitasEm(ma);
+    h+='<a class="start" href="#manual" style="margin-top:12px"><span class="em">🏋️</span><span><b>Manual da Academia do Inglês</b><span class="d">Como funciona o treino de cada dia, em '+ma.length+' doses curtas. Fica sempre aberto: leia quando quiser e volte quando tiver dúvida.'+(EU.logado?' ('+maf+' de '+ma.length+' feitas)':'')+'</span></span><span class="go">→</span></a>';}
   h+='<div class="sec-h"><h2><span class="passo">2</span>Sua jornada</h2><span>uma dose por dia, 24 semanas por nível</span></div><div class="niveis">'+
     D.niveis.map(L=>{
       if(!L.mods.length)return '<div class="nv off"><span class="sig">'+L.nivel+'</span><b>'+esc(L.desc)+'</b><span class="d">6 módulos · 24 semanas · 168 doses</span><span class="tag">em breve</span></div>';
@@ -334,6 +336,9 @@ function home(){
 }
 function telaMetodo(){
   return crumb([['Introdução ao método']])+'<h2 class="cur">🧭 Introdução ao método</h2><p style="color:var(--gray);margin-top:-8px">'+D.metodo.length+' doses curtas para entender o caminho. Leia todas antes da primeira dose do módulo 1; elas ficam sempre abertas.</p><ol>'+D.metodo.map(x=>linha(x,x[2])).join('')+'</ol>';
+}
+function telaManual(){
+  return crumb([['Manual da Academia do Inglês']])+'<h2 class="cur">🏋️ Manual da Academia do Inglês</h2><p style="color:var(--gray);margin-top:-8px">'+D.manual.length+' doses curtas sobre o treino de cada dia. Ficam fora das 168 doses do nível e sempre abertas.</p><ol>'+D.manual.map(x=>linha(x,x[2])).join('')+'</ol>';
 }
 function telaNivel(L){
   const a=EU.logado?agora(L.id):null;
@@ -381,6 +386,7 @@ function draw(){
   const [a,b]=path;let h;
   if(!a)h=home();
   else if(a==='metodo')h=telaMetodo();
+  else if(a==='manual'&&D.manual)h=telaManual();
   else if(a==='biblioteca')h=path.length>1?telaBib(path.slice(1)):crumb([['Biblioteca']])+'<h2 class="cur">Biblioteca</h2><div class="kids">'+D.biblioteca.filter(s=>s.id!=='metodo').map(s=>kidCard(s,'biblioteca/'+s.id)).join('')+'</div>';
   else{const L=nivel(a);const m=b&&+b.slice(1);h=!L||!L.mods.length?home():(m&&L.mods[m-1]?telaModulo(L,m):telaNivel(L));}
   app.innerHTML=h;
@@ -405,7 +411,7 @@ function route(){
   // endereços antigos (botão "Todas as doses" das doses, links salvos): levam para a Biblioteca
   const ALIAS={anki:'vocabulario/academia',academia:'vocabulario/academia','vocabulario/anki':'vocabulario/academia',correcoes:'fonetica/correcoes'};
   const hh=path.join('/');if(ALIAS[hh])path=ALIAS[hh].split('/');
-  if(path.length&&path[0]!=='metodo'&&D.biblioteca.some(s=>s.id===path[0]))path=['biblioteca'].concat(path);
+  if(path.length&&path[0]!=='metodo'&&path[0]!=='manual'&&D.biblioteca.some(s=>s.id===path[0]))path=['biblioteca'].concat(path);
   document.body.classList.toggle('dentro',path.length>0);
   draw();
   window.scrollTo(0,0);

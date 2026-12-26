@@ -219,4 +219,4 @@ DOSES.append(dict(n=7, titulo='O combinado', emoji='🤝',
   sec(5, 'Os módulos', '🧩', 'Os módulos', f'''
   <p>Depois desta introdução, começa o conteúdo. As 28 primeiras doses formam o módulo 1, e ele é {K('grátis')}. Os módulos seguintes abrem quando são liberados para você.</p>
   <p>O que foi liberado {K('fica seu para sempre')}. As revisões da Academia do Inglês também continuam abertas, mesmo entre um módulo e outro.</p>
-  <div class="next">A seguir: a primeira dose do módulo 1, que abre o {ACADEMIA} para o seu primeiro treino.</div>''')))
+  <div class="next">A seguir: a primeira dose do módulo 1. O {ACADEMIA}, que explica o treino de cada dia, fica logo abaixo desta introdução, na página inicial, sempre aberto.</div>''')))

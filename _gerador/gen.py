@@ -144,7 +144,7 @@ TROCAS_BREVE = [
      'Ele marca a dose como feita e, em breve, vai <span class="k">liberar os cartões dela</span> na Academia do Inglês.'),
     ('m007', 'os cartões daquela dose não chegam.', 'os cartões daquela dose não vão chegar.'),
     ('m007', 'As revisões da Academia do Inglês também continuam abertas,', 'As revisões da Academia do Inglês, que chega em breve, também vão continuar abertas,'),
-    ('m007', 'A seguir: a primeira dose do módulo 1, que abre o <a href="/academia/001/">Manual da Academia do Inglês</a> para o seu primeiro treino.',
+    ('m007', 'A seguir: a primeira dose do módulo 1. O <a href="/academia/001/">Manual da Academia do Inglês</a>, que explica o treino de cada dia, fica logo abaixo desta introdução, na página inicial, sempre aberto.',
      'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
 ]
 
@@ -381,7 +381,10 @@ def pagina_dose(serie, i, doses):
         if i > 0:
             p = doses[i - 1][0]
             partes.append('<a class="pdi-prev" href="../%03d/">← Dose %d</a>' % (p, p))
-        partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % ONDE.get((serie, n), serie))
+        if serie == 'academia':      # o Manual fica fora das 168, na abertura do site (26/12)
+            partes.append('<a class="pdi-all" href="/#manual">Manual da Academia</a>')
+        else:
+            partes.append('<a class="pdi-all" href="../../#%s">Todas as doses</a>' % ONDE.get((serie, n), serie))
         if i + 1 < len(doses):
             q, tq, _ = doses[i + 1]
             partes.append('<a class="pdi-next" href="../%03d/"><span>Dose %d →<small>%s</small></span></a>' % (q, q, esc(tq)))
@@ -445,7 +448,9 @@ def indice_niveis(data, lista):
             ms.append(dict(nome=nomes[k] if k < len(nomes) else 'Módulo %d' % (k + 1), ids=[porid[i] for i in ids if i in porid]))
         niveis.append(dict(id=nv.lower(), nivel=nv, desc=desc, mods=ms, dias=28 * len(ms)))
     renovar = re.search(r"RENOVAR = '([^']*)'", open(os.path.join(AQUI, 'conta', 'config.js'), encoding='utf-8').read())
+    na_jornada = {i for ids in mods.get('A1', []) for i in ids}
     dados = dict(breve=BREVE, metodo=[porid[k] for k in porid if k.startswith('m') and porid[k][1] == 'metodo'],
+                 manual=[porid[k] for k in porid if porid[k][1] == 'academia' and k not in na_jornada],
                  niveis=niveis, piada=SUB, biblioteca=tree, soltas=list(porid.values()),
                  series={s: SERIES[s]['nome'] for s in SERIES},
                  ender={'%s/%d' % (s, n): endereco(s, n) for s in SERIES for n, _, _ in lista.get(s, []) if endereco(s, n) != '/%s/%03d/' % (s, n)},
@@ -603,7 +608,7 @@ CONVITE_SERIES = ('metodo', 'fonetica')
 CONVITE_TROCAS = [
     ('f001', re.compile(r'[ \t]*<div class="box"><span class="t1">[^<]*Seu primeiro treino de fonética</span>.*?</div>\n', re.S), ''),
     ('m002', '<a href="/academia/001/">Manual da Academia do Inglês</a>', 'Manual da Academia do Inglês'),
-    ('m007', 'A seguir: a primeira dose do módulo 1, que abre o <a href="/academia/001/">Manual da Academia do Inglês</a> para o seu primeiro treino.',
+    ('m007', 'A seguir: a primeira dose do módulo 1. O <a href="/academia/001/">Manual da Academia do Inglês</a>, que explica o treino de cada dia, fica logo abaixo desta introdução, na página inicial, sempre aberto.',
      'A seguir: a primeira dose de fonética, sobre por que começar pelos sons.'),
 ]
 
